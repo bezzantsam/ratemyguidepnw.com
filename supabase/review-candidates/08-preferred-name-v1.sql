@@ -146,6 +146,18 @@ BEGIN
  END $fn$
  $ddl$;
  EXECUTE $ddl$
+ CREATE FUNCTION rmg_private.own_profile_name_v1(p_jurisdiction text,p_source_id text) RETURNS jsonb
+ LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path='' AS $fn$
+ DECLARE actor uuid:=rmg_private.require_actor(); gid uuid; result jsonb;
+ BEGIN
+  gid:=rmg_private.resolve_guide(p_jurisdiction,p_source_id);
+  IF NOT EXISTS(SELECT 1 FROM public.guide_claims c WHERE c.guide_id=gid AND c.claimant_id=actor AND c.status='approved') THEN RAISE EXCEPTION 'Not authorized' USING ERRCODE='42501'; END IF;
+  SELECT jsonb_build_object('name',CASE WHEN d.preferred_name_by=actor THEN d.preferred_name ELSE NULL END,'overridden',a.preferred_name IS NOT NULL) INTO result
+  FROM (SELECT gid AS id) x LEFT JOIN rmg_private.profile_declarations d ON d.guide_id=x.id LEFT JOIN rmg_private.profile_name_admin_v1 a ON a.guide_id=x.id;
+  RETURN result;
+ END $fn$
+ $ddl$;
+ EXECUTE $ddl$
  CREATE FUNCTION rmg_private.profile_name_review_v1(p_jurisdiction text,p_source_id text) RETURNS jsonb
  LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path='' AS $fn$
  DECLARE actor uuid:=rmg_private.require_actor(); gid uuid; result jsonb;
@@ -160,10 +172,11 @@ BEGIN
  $ddl$;
  EXECUTE $ddl$ CREATE FUNCTION public.rmg_set_profile_name_v1(p_jurisdiction text,p_source_id text,p_name text) RETURNS jsonb LANGUAGE sql SECURITY INVOKER SET search_path='' AS $fn$SELECT rmg_private.set_profile_name_v1($1,$2,$3)$fn$ $ddl$;
  EXECUTE $ddl$ CREATE FUNCTION public.rmg_admin_set_profile_name_v1(p_jurisdiction text,p_source_id text,p_name text,p_reason text) RETURNS jsonb LANGUAGE sql SECURITY INVOKER SET search_path='' AS $fn$SELECT rmg_private.admin_set_profile_name_v1($1,$2,$3,$4)$fn$ $ddl$;
+ EXECUTE $ddl$ CREATE FUNCTION public.rmg_own_profile_name_v1(p_jurisdiction text,p_source_id text) RETURNS jsonb LANGUAGE sql STABLE SECURITY INVOKER SET search_path='' AS $fn$SELECT rmg_private.own_profile_name_v1($1,$2)$fn$ $ddl$;
  EXECUTE $ddl$ CREATE FUNCTION public.rmg_profile_name_review_v1(p_jurisdiction text,p_source_id text) RETURNS jsonb LANGUAGE sql STABLE SECURITY INVOKER SET search_path='' AS $fn$SELECT rmg_private.profile_name_review_v1($1,$2)$fn$ $ddl$;
  EXECUTE $ddl$ CREATE FUNCTION public.rmg_profile_names_v1(p_jurisdiction text,p_source_ids text[]) RETURNS jsonb LANGUAGE sql STABLE SECURITY INVOKER SET search_path='' AS $fn$SELECT rmg_private.profile_names_v1($1,$2)$fn$ $ddl$;
- EXECUTE 'REVOKE ALL ON FUNCTION rmg_private.normalize_preferred_name_v1(text),rmg_private.set_profile_name_v1(text,text,text),rmg_private.admin_set_profile_name_v1(text,text,text,text),rmg_private.profile_names_v1(text,text[]),rmg_private.profile_name_review_v1(text,text),public.rmg_profile_name_review_v1(text,text),public.rmg_set_profile_name_v1(text,text,text),public.rmg_admin_set_profile_name_v1(text,text,text,text),public.rmg_profile_names_v1(text,text[]) FROM PUBLIC,anon,authenticated';
- EXECUTE 'GRANT EXECUTE ON FUNCTION rmg_private.set_profile_name_v1(text,text,text),rmg_private.admin_set_profile_name_v1(text,text,text,text),public.rmg_set_profile_name_v1(text,text,text),public.rmg_admin_set_profile_name_v1(text,text,text,text),rmg_private.profile_name_review_v1(text,text),public.rmg_profile_name_review_v1(text,text) TO authenticated';
+ EXECUTE 'REVOKE ALL ON FUNCTION rmg_private.normalize_preferred_name_v1(text),rmg_private.set_profile_name_v1(text,text,text),rmg_private.admin_set_profile_name_v1(text,text,text,text),rmg_private.profile_names_v1(text,text[]),rmg_private.profile_name_review_v1(text,text),public.rmg_profile_name_review_v1(text,text),rmg_private.own_profile_name_v1(text,text),public.rmg_own_profile_name_v1(text,text),public.rmg_set_profile_name_v1(text,text,text),public.rmg_admin_set_profile_name_v1(text,text,text,text),public.rmg_profile_names_v1(text,text[]) FROM PUBLIC,anon,authenticated';
+ EXECUTE 'GRANT EXECUTE ON FUNCTION rmg_private.set_profile_name_v1(text,text,text),rmg_private.admin_set_profile_name_v1(text,text,text,text),public.rmg_set_profile_name_v1(text,text,text),public.rmg_admin_set_profile_name_v1(text,text,text,text),rmg_private.profile_name_review_v1(text,text),public.rmg_profile_name_review_v1(text,text),rmg_private.own_profile_name_v1(text,text),public.rmg_own_profile_name_v1(text,text) TO authenticated';
  EXECUTE 'GRANT EXECUTE ON FUNCTION rmg_private.profile_names_v1(text,text[]),public.rmg_profile_names_v1(text,text[]) TO anon,authenticated';
 END
 $migration$;

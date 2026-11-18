@@ -13,6 +13,7 @@ SET ROLE anon;
 DO $$BEGIN
  BEGIN PERFORM public.rmg_profile_names_v1('OR',ARRAY['fixture-1']); RAISE EXCEPTION 'disabled read accepted'; EXCEPTION WHEN SQLSTATE 'P5030' THEN NULL; END;
  BEGIN PERFORM public.rmg_set_profile_name_v1('OR','fixture-1','Sam'); RAISE EXCEPTION 'anonymous write accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ BEGIN PERFORM public.rmg_own_profile_name_v1('OR','fixture-1'); RAISE EXCEPTION 'anonymous owner read accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
  BEGIN PERFORM * FROM rmg_private.profile_name_audit_v1; RAISE EXCEPTION 'audit leaked'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
 END$$;
 RESET ROLE;
@@ -31,6 +32,7 @@ SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000003',false);
 DO $$BEGIN
  BEGIN PERFORM public.rmg_set_profile_name_v1('OR','fixture-1','Other'); RAISE EXCEPTION 'unrelated owner write accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ BEGIN PERFORM public.rmg_own_profile_name_v1('OR','fixture-1'); RAISE EXCEPTION 'unrelated owner read accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
  BEGIN PERFORM public.rmg_admin_set_profile_name_v1('OR','fixture-1','Other','reason'); RAISE EXCEPTION 'nonadmin correction accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
  BEGIN PERFORM public.rmg_profile_name_review_v1('OR','fixture-1'); RAISE EXCEPTION 'nonadmin audit view accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
  BEGIN PERFORM * FROM rmg_private.profile_name_admin_v1; RAISE EXCEPTION 'admin state exposed'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
@@ -38,6 +40,7 @@ DO $$BEGIN
  BEGIN UPDATE rmg_private.profile_declarations SET preferred_name='Bypass'; RAISE EXCEPTION 'direct declaration write accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
 END$$;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000005',false);
+SELECT public.fixture_assert(public.rmg_own_profile_name_v1('OR','fixture-1')->'name'='null'::jsonb AND NOT (public.rmg_own_profile_name_v1('OR','fixture-1')->>'overridden')::boolean,'owner sees no declaration or override initially');
 DO $$BEGIN
  BEGIN PERFORM public.rmg_set_profile_name_v1('OR','fixture-2','Other'); RAISE EXCEPTION 'wrong guide write accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
  BEGIN PERFORM public.rmg_set_profile_name_v1('WA','fixture-1','Other'); RAISE EXCEPTION 'wrong jurisdiction accepted'; EXCEPTION WHEN no_data_found THEN NULL; END;
@@ -70,6 +73,7 @@ END$$;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000005',false);
 SELECT public.fixture_assert(public.rmg_set_profile_name_v1('OR','fixture-1','Captain Sam')->>'status'='saved','owner edit persists under override');
 SELECT public.fixture_assert(public.rmg_profile_names_v1('OR',ARRAY['fixture-1'])->0->>'preferred_name'='Scott','owner edit does not replace admin override');
+SELECT public.fixture_assert(public.rmg_own_profile_name_v1('OR','fixture-1')->>'name'='Captain Sam' AND (public.rmg_own_profile_name_v1('OR','fixture-1')->>'overridden')::boolean,'owner can read own hidden value and override state');
 SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000004',false);
 SELECT public.fixture_assert(public.rmg_admin_set_profile_name_v1('OR','fixture-1',NULL,'remove editorial override')->>'status'='saved','admin can clear override');
 SELECT public.fixture_assert(public.rmg_profile_names_v1('OR',ARRAY['fixture-1'])->0->>'preferred_name'='Captain Sam','clearing override reveals owner value');
@@ -91,7 +95,15 @@ SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000005'
 SELECT public.fixture_assert(public.rmg_profile_names_v1('OR',ARRAY['fixture-1'])='[]'::jsonb,'revoked owner name is not projected');
 DO $$BEGIN
  BEGIN PERFORM public.rmg_set_profile_name_v1('OR','fixture-1','Stale Owner'); RAISE EXCEPTION 'revoked owner edit accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
+ BEGIN PERFORM public.rmg_own_profile_name_v1('OR','fixture-1'); RAISE EXCEPTION 'revoked owner read accepted'; EXCEPTION WHEN insufficient_privilege THEN NULL; END;
 END$$;
+RESET ROLE;
+INSERT INTO public.guide_claims(id,guide_id,claimant_id,status) VALUES ('20000000-0000-0000-0000-000000000004','10000000-0000-0000-0000-000000000001','00000000-0000-0000-0000-000000000006','approved');
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000006',false);
+SELECT public.fixture_assert(public.rmg_own_profile_name_v1('OR','fixture-1')->'name'='null'::jsonb AND NOT (public.rmg_own_profile_name_v1('OR','fixture-1')->>'overridden')::boolean,'new claimant cannot read previous owner declaration');
+SELECT public.fixture_assert(public.rmg_profile_names_v1('OR',ARRAY['fixture-1'])='[]'::jsonb,'previous owner name stays hidden after ownership changes');
+SELECT public.fixture_assert(NOT (public.rmg_own_profile_name_v1('OR','fixture-1') ? 'actor_id'),'owner response excludes private actor ID');
 RESET ROLE;
 UPDATE auth.users SET email_confirmed_at=NULL WHERE id='00000000-0000-0000-0000-000000000004';
 SET ROLE authenticated;
