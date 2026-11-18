@@ -53,7 +53,7 @@ BEGIN
  DECLARE result text;
  BEGIN
   IF p_name IS NULL THEN RETURN NULL; END IF;
-  result:=pg_catalog.regexp_replace(p_name,'^[[:space:]]+|[[:space:]]+$','','g');
+  result:=pg_catalog.btrim(p_name,U&'\0009\000A\000B\000C\000D\0020\00A0\1680\2000\2001\2002\2003\2004\2005\2006\2007\2008\2009\200A\2028\2029\202F\205F\3000\FEFF');
   IF result='' THEN RETURN NULL; END IF;
   IF pg_catalog.char_length(result)>80 OR result ~ '[<>[:cntrl:]]' THEN
    RAISE EXCEPTION 'Invalid preferred name' USING ERRCODE='22023';
@@ -108,7 +108,7 @@ BEGIN
  EXECUTE $ddl$
  CREATE FUNCTION rmg_private.admin_set_profile_name_v1(p_jurisdiction text,p_source_id text,p_name text,p_reason text) RETURNS jsonb
  LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $fn$
- DECLARE actor uuid:=rmg_private.require_actor(); gid uuid; name_value text; prior text; why text:=btrim(coalesce(p_reason,''));
+ DECLARE actor uuid:=rmg_private.require_actor(); gid uuid; name_value text; prior text; why text:=pg_catalog.btrim(coalesce(p_reason,''),U&'\0009\000A\000B\000C\000D\0020\00A0\1680\2000\2001\2002\2003\2004\2005\2006\2007\2008\2009\200A\2028\2029\202F\205F\3000\FEFF');
  BEGIN
   IF NOT public.is_site_admin() THEN RAISE EXCEPTION 'Not authorized' USING ERRCODE='42501'; END IF;
   IF char_length(why) NOT BETWEEN 1 AND 500 OR why ~ '[[:cntrl:]]' THEN RAISE EXCEPTION 'Invalid correction reason' USING ERRCODE='22023'; END IF;

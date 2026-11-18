@@ -62,13 +62,14 @@ SELECT public.fixture_assert(public.rmg_profile_details('OR','fixture-1') IS NUL
 SELECT public.fixture_assert(public.rmg_edit_details('OR','fixture-1','Boat','Gear',5::smallint,'Expertise','Species')->>'status'='saved','old detail write remains compatible');
 SELECT public.fixture_assert(public.rmg_profile_details('OR','fixture-1')->>'boat'='Boat','old detail projection activates only after detail declaration');
 SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000004',false);
-SELECT public.fixture_assert(public.rmg_admin_set_profile_name_v1('OR','fixture-1',' Scott ','Sam editorial correction')->>'status'='saved','admin can record attributed correction');
+SELECT public.fixture_assert(public.rmg_admin_set_profile_name_v1('OR','fixture-1',' Scott ',U&'\00A0Sam editorial correction\2003')->>'status'='saved','admin can record attributed correction');
 SELECT public.fixture_assert(public.rmg_profile_names_v1('OR',ARRAY['fixture-1'])->0->>'preferred_name'='Scott','admin correction wins');
 SELECT public.fixture_assert(public.rmg_profile_name_review_v1('OR','fixture-1')->>'captain_name'='Zoë 🐟' AND public.rmg_profile_name_review_v1('OR','fixture-1')->>'admin_name'='Scott','admin can review both values');
 SELECT public.fixture_assert(jsonb_array_length(public.rmg_profile_name_review_v1('OR','fixture-1')->'history')=2 AND NOT (public.rmg_profile_name_review_v1('OR','fixture-1')->'history'->0 ? 'actor_id'),'admin can review bounded history without actor IDs');
 SELECT public.fixture_assert(public.rmg_profile_names_v1('WA',ARRAY['wa-777'])->0->>'provenance'='admin','reviewed cross-state source returns same preferred value');
 DO $$BEGIN
  BEGIN PERFORM public.rmg_admin_set_profile_name_v1('OR','fixture-1','Sam','  '); RAISE EXCEPTION 'missing reason accepted'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
+ BEGIN PERFORM public.rmg_admin_set_profile_name_v1('OR','fixture-1','Sam',U&'\00A0\2003'); RAISE EXCEPTION 'Unicode whitespace-only reason accepted'; EXCEPTION WHEN invalid_parameter_value THEN NULL; END;
 END$$;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000005',false);
 SELECT public.fixture_assert(public.rmg_set_profile_name_v1('OR','fixture-1','Captain Sam')->>'status'='saved','owner edit persists under override');
@@ -83,7 +84,24 @@ SELECT public.fixture_assert(public.rmg_profile_names_v1('OR',ARRAY['fixture-1']
 SELECT public.fixture_assert(public.rmg_set_profile_name_v1('OR','fixture-1',repeat('é',80))->>'status'='saved','80 Unicode codepoints accepted');
 RESET ROLE;
 SELECT public.fixture_assert((SELECT count(*)=6 FROM rmg_private.profile_name_audit_v1),'owner/admin changes and clear retain audit');
+SELECT public.fixture_assert(rmg_private.normalize_preferred_name_v1(U&'\00A0Scott\2003')='Scott','Unicode whitespace trims independent of database locale');
+SELECT public.fixture_assert(rmg_private.normalize_preferred_name_v1(U&'\00A0\2003') IS NULL,'Unicode whitespace-only input clears');
+DO $$DECLARE cp integer; white text; BEGIN
+ FOREACH cp IN ARRAY ARRAY[9,10,11,12,13,32,160,5760,8192,8193,8194,8195,8196,8197,8198,8199,8200,8201,8202,8232,8233,8239,8287,12288,65279] LOOP
+  white:=chr(cp);
+  IF rmg_private.normalize_preferred_name_v1(white||'Scott'||white) IS DISTINCT FROM 'Scott' OR rmg_private.normalize_preferred_name_v1(white) IS NOT NULL THEN RAISE EXCEPTION 'Unicode whitespace mismatch: %',cp; END IF;
+ END LOOP;
+ RAISE NOTICE 'PASS: all 25 ECMAScript whitespace characters trim and clear';
+END$$;
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000006',false);
+SELECT public.fixture_assert(public.rmg_set_profile_name_v1('OR','fixture-4',U&'\00A0\2003')->>'status'='saved','direct owner RPC clears Unicode whitespace');
+SELECT public.fixture_assert(public.rmg_own_profile_name_v1('OR','fixture-4')->'name'='null'::jsonb AND public.rmg_profile_names_v1('OR',ARRAY['fixture-4'])='[]'::jsonb,'Unicode whitespace-only value is absent from projection');
+SELECT public.fixture_assert(public.rmg_set_profile_name_v1('OR','fixture-4',U&'\00A0Scott\2003')->>'status'='saved','direct owner RPC accepts Unicode padded name');
+SELECT public.fixture_assert(public.rmg_own_profile_name_v1('OR','fixture-4')->>'name'='Scott' AND public.rmg_profile_names_v1('OR',ARRAY['fixture-4'])->0->>'preferred_name'='Scott','Unicode padded name round-trips trimmed');
+RESET ROLE;
 SELECT public.fixture_assert((SELECT count(*)=2 FROM rmg_private.profile_name_audit_v1 WHERE origin='admin' AND actor_id='00000000-0000-0000-0000-000000000004' AND reason IS NOT NULL),'admin evidence records actor and reason privately');
+SELECT public.fixture_assert((SELECT count(*)=1 FROM rmg_private.profile_name_audit_v1 WHERE origin='admin' AND reason='Sam editorial correction'),'Unicode padded editorial reason is trimmed');
 SELECT public.fixture_assert((SELECT md5(string_agg(row_to_json(x)::text,',' ORDER BY id)) FROM public.guides x)=current_setting('test.guide_hash'),'canonical guide rows unchanged');
 SELECT public.fixture_assert((SELECT md5(string_agg(row_to_json(x)::text,',' ORDER BY id)) FROM public.guide_claims x)=current_setting('test.claim_hash'),'claim rows and links unchanged');
 SELECT public.fixture_assert((SELECT md5(string_agg(row_to_json(x)::text,',' ORDER BY id)) FROM public.reviews x)=current_setting('test.review_hash'),'reviews and links unchanged');
