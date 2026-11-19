@@ -11,6 +11,7 @@ export type CharterOffering = {
   waterway?: string;
   sourceUrl: string;
   sourceLabel?: 'Port authority listing';
+  availability?: 'Call list, conditions permitting';
   boat?: string;
   businessId?: string;
   portAliases?: string[];

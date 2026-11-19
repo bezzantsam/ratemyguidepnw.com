@@ -7,11 +7,13 @@ export function approvedCharterOfferings(input: unknown): CharterOffering[] {
   const offerings = new Map<string, CharterOffering>();
   for (const item of input) {
     if (!item || typeof item !== 'object' || 'guide_id' in item || !approvedSource(item, ['operator_site', 'port_authority'])) continue;
-    const { operator, city, state, value, kind, scope, boat, source, relationship, business_id, port_aliases, departure_source, operator_source } = item;
+    const { operator, city, state, value, kind, scope, boat, source, relationship, business_id, port_aliases, departure_source, operator_source, availability } = item;
     const portAuthority = source.source_type === 'port_authority';
     if ((kind !== 'species' && kind !== 'trip_type' && kind !== 'method') ||
         (portAuthority && (scope !== 'operator_team' || kind === 'trip_type' ||
           !approvedSource({...item, source:operator_source}, ['operator_site']))) ||
+        (availability !== undefined &&
+          (scope !== 'operator_team' || kind !== 'species' || availability !== 'Call list, conditions permitting')) ||
         (state !== 'OR' && state !== 'WA') ||
         typeof operator !== 'string' || !operator.trim() ||
         typeof city !== 'string' || !city.trim() ||
@@ -34,6 +36,7 @@ export function approvedCharterOfferings(input: unknown): CharterOffering[] {
     const offering: CharterOffering = {
       operator, city, state: state === 'OR' ? 'Oregon' : 'Washington',
       ...details, sourceUrl: source.url,
+      ...(availability === 'Call list, conditions permitting' ? { availability } : {}),
       ...(portAuthority ? { sourceLabel: 'Port authority listing' as const } : {}),
       ...(typeof boat === 'string' ? { boat } : {}),
       ...(scope==='operator_team'&&typeof business_id==='string'?{businessId:business_id}:{}),

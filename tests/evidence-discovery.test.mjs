@@ -115,7 +115,7 @@ test('charter evidence stays outside guide attribution and matches the same sour
   './approved-charter-offerings.json':raw,'./guide-attributes':evidence
  });
  const {filterCharterOfferings}=load('lib/charter-offerings.ts',{'./directory-query':query});
- assert.equal(charterOfferings.length,22);
+ assert.equal(charterOfferings.length,24);
  assert.equal(approvedCharterOfferings([{...raw[0],guide_id:'wa-122'}]).length,0);
  assert.equal(approvedCharterOfferings([{...raw[0],publication_approved:false}]).length,0);
  assert.equal(approvedCharterOfferings([{...raw[0],source:{...raw[0].source,url:'http://example.com'}}]).length,0);
@@ -149,6 +149,13 @@ test('charter evidence stays outside guide attribution and matches the same sour
  }
  assert.deepEqual(find('Bandon',{method:'Bottom fishing'}),['Prowler Charters']);
  assert.deepEqual(find('Bandon',{species:'Albacore tuna'}),[]);
+ assert.deepEqual(find('Brookings albacore'),['Tidewind Sportfishing']);
+ assert.deepEqual(find('Brookings bottom fishing'),['Tidewind Sportfishing']);
+ assert.deepEqual(find('Gold Beach albacore'),[]);
+ assert.deepEqual(find('Brookings halibut'),[]);
+ const tidewind=charterOfferings.filter(offer=>offer.businessId==='tidewind-sportfishing-brookings');
+ assert.equal(tidewind.find(offer=>offer.species==='Albacore tuna').availability,'Call list, conditions permitting');
+ assert.equal(tidewind.find(offer=>offer.method==='Bottom fishing').availability,undefined);
  const prowler=raw.find(offer=>offer.business_id==='prowler-charters-bandon');
  assert.equal(charterOfferings.find(offer=>offer.businessId===prowler.business_id).sourceLabel,'Port authority listing');
  for (const patch of [{operator_source:undefined},{departure_source:undefined},{scope:'charter_operator_only'},{guide_id:'OG.0002422'}]) {
@@ -182,6 +189,15 @@ test('southern Oregon bottom fishing facts keep operator-team attribution and se
  assert.equal(lacey.supporting_sources.find(source=>source.trip_label).url,'https://southcoasttours.net/tours/fish-forage-feast/');
  const rejected={...lacey,source:{...lacey.source,source_type:'port_authority'}};
  assert.equal(approvedAttributes([rejected],ids).length,0);
+});
+test('Huber bottom-fishing evidence retains each departure and availability independently',()=>{
+ const raw=JSON.parse(read('lib/approved-guide-attributes.json'));
+ const ids=new Set(['OG.0001127']);
+ const facts=Array.from(approvedAttributes(raw,ids),fact=>[fact.location.city,fact.value,fact.source.url,fact.availability]);
+ assert.deepEqual(facts,[
+  ['Brookings','Bottom fishing','https://stevehuberguideservice.com/brookings-bay-fishing.html','Seasonal departure'],
+  ['Gold Beach','Bottom fishing','https://crescentcityfishing.com/fishing-gold.html','Departure depends on ocean conditions']
+ ]);
 });
 test('a port-qualified fishery search needs the location and target on the same guide fact',()=>{
  const base={states:['Oregon'],areas:['Garibaldi'],advertisedWaters:[],searchAliases:[],advertisedSpecies:['Albacore tuna']};

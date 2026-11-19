@@ -5,7 +5,7 @@ export type AttributeKind='species'|'method'|'trip_type'|'business_name'|'person
 export type EvidenceScope='operator_advertises'|'industry_lists';
 type SourceType='operator_site'|'industry_directory'|'third_party_directory'|'port_authority'|'state_tourism';
 export type AttributeEvidence={url:string;source_type:SourceType;reviewed_on:string;locator:string;trip_label?:string};
-export type EvidenceAttribute={guide_id:string;kind:AttributeKind;value:string;source:AttributeEvidence;supporting_sources?:AttributeEvidence[];evidence_scope:EvidenceScope;editorial_status:'approved'|'pending'|'rejected';publication_approved:boolean;offering_scope?:'operator_business';location?:{city:string;state:'OR'|'WA';aliases?:string[]};relationship?:{species?:string;method?:string;waterway?:string}};
+export type EvidenceAttribute={guide_id:string;kind:AttributeKind;value:string;source:AttributeEvidence;supporting_sources?:AttributeEvidence[];evidence_scope:EvidenceScope;editorial_status:'approved'|'pending'|'rejected';publication_approved:boolean;offering_scope?:'operator_business';availability?:'Seasonal departure'|'Departure depends on ocean conditions';location?:{city:string;state:'OR'|'WA';aliases?:string[]};relationship?:{species?:string;method?:string;waterway?:string}};
 const holds=new Set(holdData.held_guides.map(x=>x.guide_id));
 const kinds=new Set(['species','method','trip_type','business_name','person_name']);
 const scopes=new Set(['operator_advertises','industry_lists']);
@@ -50,6 +50,8 @@ export function approvedAttributes(input:unknown,known:ReadonlySet<string>):Evid
    if(holdData.excluded_waterways.some(exclusion=>exclusion.guide_id===x.guide_id&&(norm(x.value as string)===norm(exclusion.value)||(x.relationship&&typeof x.relationship==='object'&&norm(String((x.relationship as Record<string,unknown>).waterway??''))===norm(exclusion.value)))))return false;
    if(x.offering_scope!==undefined&&(x.offering_scope!=='operator_business'||x.evidence_scope!=='operator_advertises'||
     (x.kind!=='trip_type'&&(!x.location||!['species','method'].includes(x.kind)))))return false;
+   if(x.availability!==undefined&&(!x.location||x.evidence_scope!=='operator_advertises'||
+    (x.availability!=='Seasonal departure'&&x.availability!=='Departure depends on ocean conditions')))return false;
    if(x.location!==undefined){
     const location=x.location as EvidenceAttribute['location'];
     if(!location||!text(location.city)||(location.state!=='OR'&&location.state!=='WA')||!['species','method','trip_type'].includes(x.kind))return false;
@@ -70,7 +72,7 @@ export function approvedAttributes(input:unknown,known:ReadonlySet<string>):Evid
    const conflicts=(['species','method'] as const).some(kind=>{const value=relationship?.[kind];if(!value)return false;const relatedKey=JSON.stringify([x.guide_id,kind,norm(value)]);return groups.has(relatedKey)&&!validGroups.get(relatedKey)});
    if(conflicts)continue;
    const location=x.location as EvidenceAttribute['location'];
-   const fingerprint=JSON.stringify([source.url,source.source_type,source.reviewed_on,source.locator,x.supporting_sources??[],x.evidence_scope,x.offering_scope??'',location,relationship?.species??'',relationship?.method??'',relationship?.waterway??'']);
+   const fingerprint=JSON.stringify([source.url,source.source_type,source.reviewed_on,source.locator,x.supporting_sources??[],x.evidence_scope,x.offering_scope??'',x.availability??'',location,relationship?.species??'',relationship?.method??'',relationship?.waterway??'']);
    if(!seen.has(fingerprint)){seen.add(fingerprint);result.push(x as EvidenceAttribute)}
   }
  }

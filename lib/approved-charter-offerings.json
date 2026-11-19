@@ -524,5 +524,52 @@
       "locator": "About Prowler Charters names the boat and lists the target in its three-item fishing charter menu.",
       "source_type": "operator_site"
     }
+  },
+  {
+    "operator": "Tidewind Sportfishing",
+    "business_id": "tidewind-sportfishing-brookings",
+    "city": "Brookings",
+    "state": "OR",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://tidewindsportfishing.com/trips-rates/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Named local and long-range trips target rockfish and lingcod. The homepage's Bottom Fishing description explicitly says it runs out of Brookings-Harbor.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://tidewindsportfishing.com/find-us/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Directions and address place the business inside Brookings Harbor. Its footer explicitly says trips run out of the Port of Brookings.",
+      "source_type": "operator_site"
+    }
+  },
+  {
+    "operator": "Tidewind Sportfishing",
+    "business_id": "tidewind-sportfishing-brookings",
+    "city": "Brookings",
+    "state": "OR",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://tidewindsportfishing.com/trips-rates/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Dedicated albacore trip, offered by call list when weather and water conditions allow. The menu describes trips from the Port of Brookings.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://tidewindsportfishing.com/find-us/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Directions and address place the business inside Brookings Harbor. Its footer explicitly says trips run out of the Port of Brookings.",
+      "source_type": "operator_site"
+    },
+    "availability": "Call list, conditions permitting"
   }
 ]

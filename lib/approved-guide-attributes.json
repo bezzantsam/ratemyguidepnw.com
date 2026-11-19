@@ -1045,5 +1045,135 @@
         "trip_label": "Fishing and foraging boat trip"
       }
     ]
+  },
+  {
+    "guide_id": "OG.0000384",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://www.charthousesportfish.com/charters.html",
+      "reviewed_on": "2026-11-19",
+      "locator": "Halibut listing and its charter rate.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "evidence_scope": "operator_advertises",
+    "location": {
+      "city": "Brookings",
+      "state": "OR"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://www.charthousesportfish.com/about.html",
+        "reviewed_on": "2026-11-19",
+        "locator": "Six-pack introduction pairs Captain James Bithell, the cabin cruiser and the named fishing targets.",
+        "source_type": "operator_site"
+      },
+      {
+        "url": "https://www.charthousesportfish.com/contactmap.html",
+        "reviewed_on": "2026-11-19",
+        "locator": "Contact Charthouse Sportfishing identifies Dock E, Slip 9 in Brookings. The same site's charter menu is labeled Brookings deep sea fishing charters.",
+        "source_type": "operator_site"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0000384",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://www.charthousesportfish.com/charters.html",
+      "reviewed_on": "2026-11-19",
+      "locator": "Named Lingcod & Rockfishing charter, with directed lingcod fishing.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "evidence_scope": "operator_advertises",
+    "location": {
+      "city": "Brookings",
+      "state": "OR"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://www.charthousesportfish.com/about.html",
+        "reviewed_on": "2026-11-19",
+        "locator": "Six-pack introduction pairs Captain James Bithell, the cabin cruiser and the named fishing targets.",
+        "source_type": "operator_site"
+      },
+      {
+        "url": "https://www.charthousesportfish.com/contactmap.html",
+        "reviewed_on": "2026-11-19",
+        "locator": "Contact Charthouse Sportfishing identifies Dock E, Slip 9 in Brookings. The same site's charter menu is labeled Brookings deep sea fishing charters.",
+        "source_type": "operator_site"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0001127",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://stevehuberguideservice.com/brookings-bay-fishing.html",
+      "reviewed_on": "2026-11-19",
+      "locator": "Named half-day trip follows the paragraph connecting the Port of Brookings to targeted rockfish and lingcod fishing.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "evidence_scope": "operator_advertises",
+    "location": {
+      "city": "Brookings",
+      "state": "OR"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://stevehuberguideservice.com/",
+        "reviewed_on": "2026-11-19",
+        "locator": "Names Steve Huber and his river and ocean service. The Crescent City Fishing Charters trip page names the same owner and links back to this domain.",
+        "source_type": "operator_site"
+      },
+      {
+        "url": "https://stevehuberguideservice.com/brookings-bay-fishing.html",
+        "reviewed_on": "2026-11-19",
+        "locator": "Brookings Bay Fishing describes beginning the bottom-fishing season at the Port of Brookings and moving to Crescent City later.",
+        "source_type": "operator_site"
+      }
+    ],
+    "availability": "Seasonal departure"
+  },
+  {
+    "guide_id": "OG.0001127",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://crescentcityfishing.com/fishing-gold.html",
+      "reviewed_on": "2026-11-19",
+      "locator": "Gold Beach Fishing narrative identifies Captain Steve's gear and personally run service. Fishing Rates has the dedicated rock and lingcod option.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "evidence_scope": "operator_advertises",
+    "location": {
+      "city": "Gold Beach",
+      "state": "OR"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://stevehuberguideservice.com/",
+        "reviewed_on": "2026-11-19",
+        "locator": "Names Steve Huber and his river and ocean service. The Crescent City Fishing Charters trip page names the same owner and links back to this domain.",
+        "source_type": "operator_site"
+      },
+      {
+        "url": "https://crescentcityfishing.com/fishing-gold.html",
+        "reviewed_on": "2026-11-19",
+        "locator": "Lingcod and rockfish trip paragraph specifies that ocean conditions dictate fishing out of Gold Beach. The page's Meeting Location embed points to Harbor Way, Gold Beach. Separate footer describes the vessel's Crescent City berth.",
+        "source_type": "operator_site"
+      }
+    ],
+    "availability": "Departure depends on ocean conditions"
   }
 ]

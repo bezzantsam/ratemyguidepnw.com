@@ -42,6 +42,7 @@ export default function GuideEnrichmentPanel({registration}:{registration:string
        {item.supporting_sources?.map(source=>source.trip_label&&<span key={source.url}> · <a href={source.url} target="_blank" rel="noopener noreferrer">{source.trip_label} ↗</a></span>)}
        {item.offering_scope==='operator_business'&&<span> · Operator team trip. Ask who will guide.</span>}
        {item.location&&<span> · {item.location.city}, {item.location.state}</span>}
+       {item.availability&&<span> · {item.availability}</span>}
        {item.relationship&&<span> · Source explicitly connects: {[item.relationship.species,item.relationship.method,item.relationship.waterway].filter(Boolean).join(' · ')}</span>}
      </li>)}</ul>
    </div>}
