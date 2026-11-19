@@ -7,8 +7,9 @@ export const browseableProfilePaths = new Set(
   directoryEntries.filter(guide => !guide.testFixture).map(guide => guide.href),
 );
 
-const isProduction = process.env.VERCEL_ENV === 'production';
-export const publicRobots = { index: isProduction, follow: isProduction };
+const indexingEnabled =
+  process.env.VERCEL_ENV === 'production' && process.env.RMG_PUBLIC_INDEXING_ENABLED === 'true';
+export const publicRobots = { index: indexingEnabled, follow: indexingEnabled };
 
 export function directoryPageMetadata(path: (typeof publicDirectoryPages)[number]): Metadata {
   return {

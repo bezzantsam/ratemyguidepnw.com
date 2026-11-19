@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { PUBLIC_ORIGIN } from '@/lib/canonical-share';
+import { publicRobots } from '@/lib/discoverability';
 
 export default function robots(): MetadataRoute.Robots {
-  if (process.env.VERCEL_ENV !== 'production') {
+  if (!publicRobots.index) {
     return { rules: { userAgent: '*', disallow: '/' } };
   }
 
