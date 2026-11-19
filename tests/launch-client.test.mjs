@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import * as catalog from '../lib/captain-fishing/catalog.mjs';
 import ts from 'typescript';
 function compile(path,imports={}) {
   const code=ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText;
@@ -9,7 +10,7 @@ function compile(path,imports={}) {
 }
 const model=compile('components/launch/submission-model.ts');
 const trip=compile('components/launch/trip-responses.ts');
-const {createLaunchClient}=compile('lib/launch-client.ts',{'@/components/launch/submission-model':model,'@/components/launch/trip-responses':trip});
+const {createLaunchClient}=compile('lib/launch-client.ts',{'@/lib/captain-fishing/catalog.mjs':catalog,'@/components/launch/submission-model':model,'@/components/launch/trip-responses':trip});
 const id='10000000-0000-4000-8000-000000000001';
 const source={jurisdiction:'OR',sourceId:'OG.0002254'};
 const draft={quality:4,intensity:3,wouldBookAgain:false,body:'A firsthand account of the trip and guide. '.repeat(3),firsthand:true,relationship:'none',tripMonth:null};
@@ -217,4 +218,19 @@ test('public review details retain explicit negatives and not applicable respons
   const [result]=(await client.publicReviews(source)).reviews;
   assert.ok(result.tripDetails.some(line=>line.includes('Was a dog present? No')));
   assert.ok(result.tripDetails.some(line=>line.includes('Were children on the trip? Not applicable')));
+});
+
+test('captain fishing selections read and save through the authenticated adapter with bounded IDs',async()=>{
+ const draft={methodIds:['fly-fishing'],gearIds:['electric-fishing-reels'],revision:1};
+ const requests=[];
+ let result=draft;
+ const client=createLaunchClient({enabled:true,getAccessToken:async()=>'owner-token',fetcher:async(_url,init)=>{
+  requests.push([init.headers.Authorization, JSON.parse(init.body)]);return response(result);
+ }});
+ assert.deepEqual(JSON.parse(JSON.stringify(await client.ownFishingDraft(source))),draft);
+ assert.deepEqual(requests[0],['Bearer owner-token',{operation:'own_fishing_draft',...source}]);
+ result={...draft,revision:2};await client.saveFishingDraft(source,draft);
+ assert.deepEqual(requests[1],['Bearer owner-token',{operation:'save_fishing_draft',...source,draft}]);
+ result={...draft,methodIds:[]};await assert.rejects(client.saveFishingDraft(source,draft),errorCode('service_unavailable'));
+ await assert.rejects(client.saveFishingDraft(source,{...draft,gearIds:['unregistered-id']}),errorCode('invalid_input'));
 });

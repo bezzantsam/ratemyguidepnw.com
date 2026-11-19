@@ -44,3 +44,16 @@ test('auth return accepts only allowed internal destinations and intent',()=>{
  assert.equal(safeReturnTo(`/guides/og-123?review=${id}#review-${id}`),`/guides/og-123?review=${id}#review-${id}`);
  for(const bad of ['https://evil.example/','//evil.example/','/\\evil.example','/%2f%2fevil.example','/guides/a?token=secret','/guides/a#private','/other','/guides/a\n',`/guides/a?review=${id}&x=1`,`/guides/a?review=${id}#review-${other}`,`/admin?review=${id}`,`/guides/a?intent=review#review-${id}`,`/guides/a?review=${id}#write-review`])assert.equal(safeReturnTo(bad),null,bad);
 });
+
+test('all captain picker IDs match the SQL bounds and stay scoped to their category',async()=>{
+ const {fishingOptions,validFishingSelection}=await import('../../lib/captain-fishing/catalog.mjs');
+ const {readFileSync}=await import('node:fs');
+ const sql=readFileSync(new URL('../../supabase/review-candidates/10-captain-fishing-draft-v1.sql',import.meta.url),'utf8');
+ const arrays=Array.from(sql.matchAll(/ARRAY\[([^\]]+)\]/g),match=>Array.from(match[1].matchAll(/'([^']+)'/g),value=>value[1]));
+ const lists=['method','gear'].map(kind=>fishingOptions.filter(item=>item.kind===kind).map(item=>item.id));
+ assert.deepEqual(arrays,lists);
+ assert.equal(new Set(lists.flat()).size,lists.flat().length);
+ assert.equal(validFishingSelection(...lists),true);
+ assert.equal(validFishingSelection(lists[1],lists[0]),false);
+ assert.ok(fishingOptions.find(item=>item.id==='electric-pot-pullers').aliases.includes('automatic pot puller'));
+});

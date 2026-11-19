@@ -135,3 +135,26 @@ test('sign-in check only verifies confirmed roles and reads queue availability w
   {operation:'operator_queue',kind:'claim',offset:0,limit:1},
  ])assert.equal((await handleLaunch(req(candidate,'token'),()=>assert.fail('operation reached the database'),flags)).status,503);
 });
+test('captain draft operations enforce claim, jurisdiction and verified-session boundaries',async()=>{
+ const source={jurisdiction:'OR',sourceId:'guide'};
+ const draft={methodIds:['mooching'],gearIds:['manual-pot-pullers'],revision:0};
+ const operations=[{operation:'own_fishing_draft',...source},{operation:'save_fishing_draft',...source,draft}];
+ const flags={...env,RMG_CLAIMS_ENABLED:'true'};
+ for (const input of operations) {
+  const b=backend();
+  assert.equal((await handleLaunch(req(input,'token'),b.factory,env)).status,503);
+  assert.equal((await handleLaunch(req({...input,jurisdiction:'WA'},'token'),b.factory,flags)).status,403);
+  assert.equal((await handleLaunch(req(input),b.factory,flags)).status,401);
+  assert.deepEqual(b.calls,[]);
+ }
+ const b=backend({rpcResult:{...draft,revision:1}});
+ const result=await handleLaunch(req(operations[1],'token'),b.factory,flags);
+ assert.equal(result.status,200);
+ assert.deepEqual(await result.json(),{...draft,revision:1});
+ assert.deepEqual(b.calls.at(-1),['rmg_save_captain_fishing_draft_v1',{p_jurisdiction:'OR',p_source_id:'guide',p_methods:['mooching'],p_gear:['manual-pot-pullers'],p_revision:0}]);
+ const bad=backend();
+ for(const fields of [{methodIds:['bogus']},{gearIds:['jigging']},{methodIds:['trolling','trolling']},{methodIds:Array(1000).fill('jigging')},{revision:-1},{revision:null},{status:'published'}]) {
+  assert.equal((await handleLaunch(req({...operations[1],draft:{...draft,...fields}},'token'),bad.factory,flags)).status,400);
+ }
+ assert.deepEqual(bad.calls,[]);
+});

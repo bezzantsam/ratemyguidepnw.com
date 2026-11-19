@@ -6,6 +6,7 @@ import {createLaunchClient,LaunchClientError,type GuideSource,type OwnStatus,typ
 import {publishedReviewIdFromHash} from '@/lib/canonical-share';
 import {ProfileSharing} from './ProfileSharing';
 import {PublishedReviews,ReviewCard,validReviewPage,type PublishedReview,type ReviewLoadState} from './PublishedReviews';
+import {CaptainFishingEditor} from './CaptainFishingEditor';
 import {ClaimSubmission,ReviewSubmission} from './SubmissionViews';
 import type {ReviewDraft} from './submission-model';
 
@@ -129,6 +130,7 @@ export function GuideEngagement({source,profilePath,guideName,claimsEnabled=fals
           <section id="your-submissions"><h3>Your submissions</h3>{existingReview&&<div><p>Review: <strong>{existingReview.status}</strong></p><p>{existingReview.status==='pending'?'Your review is awaiting review and is not public.':existingReview.status==='published'?'Your review is published.':existingReview.status==='removed'?'Your review is no longer published.':'Your review was not published.'}</p>{canReview&&existingReview.status==='published'&&!pendingRevision&&!more&&submissions!==null&&!statusError&&<button type="button" onClick={()=>void editReview(existingReview.id)}>Edit your review</button>}{existingReview.status==='published'&&pendingRevision&&<p>Your changes are awaiting review.</p>}</div>}{statusError?<><p role="status">Your submission status is temporarily unavailable.</p><button type="button" onClick={()=>void loadSubmissions()}>Retry status</button></>:submissions===null?<p role="status">Loading your submissions…</p>:<>{own.filter(item=>item.kind!=='review').map(item=><div key={`${item.kind}:${item.id}`}><p>{item.kind==='revision'?'Review edit':'Claim request'}: <strong>{item.status}</strong></p><p>{nextSteps(item)}</p></div>)}{more&&<><p>Load the remaining submissions to check your full review history.</p><button type="button" onClick={()=>void loadSubmissions(nextOffset)}>Load more submissions</button></>}</>}
             {revisionError&&<p role="alert">{revisionError}</p>}{revision&&<ReviewSubmission key={revision.id} initial={revision.initial} mode="revision" allowTripResponses writeAvailable={canReview} onSubmit={async draft=>{try{const receipt=await api.submitRevision(revision.id,draft);void loadSubmissions();return receipt}catch(error){recordWriteFailure(error);throw error}}}/>}
           </section>
+          {canClaim&&owner&&<CaptainFishingEditor key={guideKey} api={api} source={stableSource}/>}
           {canClaim&&owner&&details.status==='ready'&&<OwnerEditor initial={details.value} onSave={saveDetails}/>}
         </>}
       </>:<p role="status">Review tools are temporarily unavailable for this listing.</p>}

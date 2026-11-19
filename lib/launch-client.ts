@@ -1,3 +1,4 @@
+import {validDraft, type CaptainFishingDraft} from '@/lib/captain-fishing/catalog.mjs';
 import {type ClaimDraft, type ReviewDraft, validateReviewDraft} from '@/components/launch/submission-model';
 import {decodeTripResponses,describeTripResponses,encodeTripResponses} from '@/components/launch/trip-responses';
 
@@ -157,6 +158,21 @@ export function createLaunchClient(options:Options) {
       if(!UUID.test(id))throw new LaunchClientError('invalid_input');
       const data=record(await call('review_detail',{...sourceArgs(source),id},false));
       return publicRecord(data?.review,id);
+    },
+    async ownFishingDraft(source:GuideSource):Promise<CaptainFishingDraft> {
+      const draft=await call('own_fishing_draft',sourceArgs(source),true);
+      if(!validDraft(draft))throw new LaunchClientError('service_unavailable');
+      return draft;
+    },
+    async saveFishingDraft(source:GuideSource,draft:CaptainFishingDraft):Promise<CaptainFishingDraft> {
+      if(!validDraft(draft))throw new LaunchClientError('invalid_input');
+      const saved=await call('save_fishing_draft',{...sourceArgs(source),draft},true);
+      if(!validDraft(saved) || saved.revision<draft.revision ||
+        saved.methodIds.length!==draft.methodIds.length || !saved.methodIds.every(id=>draft.methodIds.includes(id)) ||
+        saved.gearIds.length!==draft.gearIds.length || !saved.gearIds.every(id=>draft.gearIds.includes(id))) {
+        throw new LaunchClientError('service_unavailable');
+      }
+      return saved;
     },
     async profileDetails(source:GuideSource):Promise<OwnerDetails|null> {
       const data=record(await call('profile_details',sourceArgs(source),false));

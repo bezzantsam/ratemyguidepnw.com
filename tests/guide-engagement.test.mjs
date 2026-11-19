@@ -21,11 +21,11 @@ test('mapped profile connects actual returned ratings, own status and review/cla
   const auth={auth:{getSession:async()=>({data:{session:currentSession}}),onAuthStateChange(fn){listener=fn;return {data:{subscription:{unsubscribe(){}}}}}}};
   const initial={quality:4,intensity:3,wouldBookAgain:false,body:'A firsthand account of this trip. '.repeat(3),firsthand:false,tripMonth:null,relationship:'none',tripResponses:null};
   const api={reviewWriteAvailability:async()=>true,ownReviewForGuide:async()=>({id,status:'published'}),publicReviews:async()=>({count:1,averageQuality:4,reviews:[{id,quality:4,body:initial.body,publishedAt:'2026-11-17T00:00:00Z',tripDetails:[]}]}),publicReview:async(_s,requested)=>{if(requested!==id)throw Error('unavailable');return {id,quality:4,body:initial.body,publishedAt:'2026-11-17T00:00:00Z',tripDetails:[]}},profileDetails:async()=>null,session:async()=>({authenticated:true,operator:false}),mySubmissions:async()=>[{id,kind:'review',status:'published',jurisdiction:'OR',sourceId:source.sourceId,identities:[source]},{id:claim,kind:'claim',status:'approved',jurisdiction:'WA',sourceId:'wa-123',identities:[{jurisdiction:'WA',sourceId:'wa-123'},source]}],submitReview:async(s,d)=>{submitted={s,d};return {id,status:'pending'}},submitClaim:async(s,d)=>{claimed={s,d};return {id:claim,status:'pending'}},reviewDetail:async()=>initial,submitRevision:async(i,d)=>{edited={i,d};return {id,status:'pending'}}};
-  function PublishedReviews(){}function ReviewCard(){}function ReviewSubmission(){}function ClaimSubmission(){}function ProfileSharing(){}function AuthPanel(){}
+  function CaptainFishingEditor(){} function PublishedReviews(){}function ReviewCard(){}function ReviewSubmission(){}function ClaimSubmission(){}function ProfileSharing(){}function AuthPanel(){}
   const browser={location:{hash:''},setTimeout:()=>0,addEventListener(_name,fn){hashListener=fn},removeEventListener(){}};
   const canonical=compile('lib/canonical-share.ts',{});
   const {validReviewPage}=compile('components/launch/PublishedReviews.tsx',{'./ReviewShare':{},'./ReportReview':{}});
-  const views=compile('components/launch/GuideEngagement.tsx',{react,'@/components/AuthPanel':{__esModule:true,default:AuthPanel,client:auth},'@/lib/launch-client':{createLaunchClient:()=>api},'@/lib/canonical-share':canonical,'./ProfileSharing':{ProfileSharing},'./PublishedReviews':{PublishedReviews,ReviewCard,validReviewPage},'./SubmissionViews':{ReviewSubmission,ClaimSubmission}},{window:browser});
+  const views=compile('components/launch/GuideEngagement.tsx',{react,'./CaptainFishingEditor':{CaptainFishingEditor},'@/components/AuthPanel':{__esModule:true,default:AuthPanel,client:auth},'@/lib/launch-client':{createLaunchClient:()=>api},'@/lib/canonical-share':canonical,'./ProfileSharing':{ProfileSharing},'./PublishedReviews':{PublishedReviews,ReviewCard,validReviewPage},'./SubmissionViews':{ReviewSubmission,ClaimSubmission}},{window:browser});
   function render(claimsEnabled=true, compactProfile=false){cursor=0;effects=[];return views.GuideEngagement({source,profilePath,guideName:'Example',claimsEnabled,compactProfile})}
   render();for(const effect of effects)effect();await tick();await tick();
   let tree=render(),published=find(tree,n=>n.type===PublishedReviews),sharing=find(tree,n=>n.type===ProfileSharing);
@@ -39,9 +39,11 @@ test('mapped profile connects actual returned ratings, own status and review/cla
   const claimForm=find(tree,n=>n.type===ClaimSubmission);
   assert.equal(find(tree,n=>n.type===ReviewSubmission&&n.props.mode!=='revision'),undefined,'existing author is not invited to submit again');assert.ok(claimForm);
   assert.equal(find(tree,n=>typeof n.props?.children==='string'&&n.props.children.startsWith('Sign in to share')),undefined,'signed-in account is not told to sign in');
+  assert.ok(find(tree,n=>n.type===CaptainFishingEditor),'approved owner can edit private fishing selections');
   assert.ok(find(tree,n=>typeof n.type==='function'&&n.type.name==='OwnerEditor'),'approved cross-state identity exposes declared profile editor');
   const reviewOnly=render(false);
   assert.equal(find(reviewOnly,n=>n.type===ClaimSubmission),undefined);
+  assert.equal(find(reviewOnly,n=>n.type===CaptainFishingEditor),undefined);
   assert.equal(find(reviewOnly,n=>typeof n.type==='function'&&n.type.name==='OwnerEditor'),undefined);
   assert.ok(find(reviewOnly,n=>n.type==='button'&&n.props.children==='Edit your review'));
   assert.equal(find(reviewOnly,n=>n.type===ProfileSharing).props.reviewAvailable,true);
