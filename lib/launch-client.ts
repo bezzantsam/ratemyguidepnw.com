@@ -14,6 +14,7 @@ export type ReportReason='not_firsthand'|'harassment_or_private_info'|'other';
 export type OwnSubmission=Readonly<{id:string;kind:OwnedKind;status:string;createdAt:string;jurisdiction:'OR'|'WA'|null;sourceId:string|null;reviewId:string|null;identities:readonly GuideSource[]}>;
 export type OwnerDetails=Readonly<{boat:string;gear:string;yearsExperience:number|null;expertise:string;species:string}>;
 export type PreferredName=Readonly<{jurisdiction:'OR'|'WA';sourceId:string;name:string;provenance:'captain'|'admin'}>;
+export type PreferredNameReview=Readonly<{captainName:string|null;captainNameActive:boolean;adminName:string|null;history:ReadonlyArray<{origin:'captain'|'admin';oldName:string|null;newName:string|null;reason:string|null;createdAt:string}>}>;
 export type OperatorItem=Readonly<{id:string;kind:SubmissionKind;guideName:string|null;reviewId:string|null;description:string;createdAt:string;canApprove:boolean}>;
 
 export class LaunchClientError extends Error {
@@ -86,6 +87,14 @@ export function createLaunchClient(options:Options) {
     },
     async setProfileName(source:GuideSource,name:string|null):Promise<void> {
       if(!validatePreferredName(name))throw new LaunchClientError('invalid_input');const result=record(await call('set_profile_name_v1',{...sourceArgs(source),name:name?.trim()||null},true));if(result?.status!=='saved')throw new LaunchClientError('service_unavailable');
+    },
+    async adminSetProfileName(source:GuideSource,name:string|null,reason:string):Promise<void> {
+      if(!validatePreferredName(name)||typeof reason!=='string'||Array.from(reason.trim()).length<1||Array.from(reason.trim()).length>500||/[\u0000-\u001f\u007f]/.test(reason.trim()))throw new LaunchClientError('invalid_input');const result=record(await call('admin_set_profile_name_v1',{...sourceArgs(source),name:name?.trim()||null,reason:reason.trim()},true));if(result?.status!=='saved')throw new LaunchClientError('service_unavailable');
+    },
+    async profileNameReview(source:GuideSource):Promise<PreferredNameReview> {
+      const d=record(record(await call('profile_name_review_v1',sourceArgs(source),true))?.review);if(!d||![d.captain_name,d.admin_name].every(v=>v===null||typeof v==='string')||typeof d.captain_name_active!=='boolean'||!Array.isArray(d.history)||d.history.length>50)throw new LaunchClientError('service_unavailable');
+      const history=d.history.map(value=>{const h=record(value);if(!h||!['captain','admin'].includes(String(h.origin))||![h.old_name,h.new_name,h.reason].every(v=>v===null||typeof v==='string')||typeof h.created_at!=='string')throw new LaunchClientError('service_unavailable');return {origin:h.origin as 'captain'|'admin',oldName:h.old_name as string|null,newName:h.new_name as string|null,reason:h.reason as string|null,createdAt:h.created_at}});
+      return {captainName:d.captain_name as string|null,captainNameActive:d.captain_name_active,adminName:d.admin_name as string|null,history};
     },
     async session() {
       const data=record(await call('session',{},true));
