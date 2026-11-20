@@ -10,6 +10,8 @@ import {editorialGuideCorrections} from './editorial-guide-corrections';
 export type DirectoryEntry={
   id:string;
   name:string;
+  displayName?:string;
+  preferredName?:{name:string;provenance:'captain'|'admin'};
   business:string|null;
   states:('Oregon'|'Washington')[];
   /** Source-imported broad registration zones, NOT verified launch locations. */
