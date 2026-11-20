@@ -9,13 +9,15 @@ import {PUBLIC_ORIGIN} from '@/lib/canonical-share';
 import {captainTripKey,captainTripMonths,fetchCaptainTripsForDirectory,type CaptainTrip} from '@/lib/public-captain-trips';
 import {fishingOptions} from '@/lib/captain-fishing/catalog.mjs';
 import {fetchPublicGuideRatings,guideRatingKey,type GuideRatingSummary} from '@/lib/public-guide-ratings';
+import {createLaunchClient,type PreferredName} from '@/lib/launch-client';
+import {applyPreferredNames,loadPreferredNames} from '@/lib/preferred-name';
 import DirectoryEmptyState from './DirectoryEmptyState';
 import GuideSearchRating from './GuideSearchRating';
 
 const noCharters: CharterOffering[] = [];
 const guideSource=({id,href}:DirectoryEntry)=>({jurisdiction:href.startsWith('/washington/')?'WA' as const:'OR' as const,sourceId:id});
 
-export default function UnifiedSearch({entries:sourceEntries,charters=noCharters,reviewMode=false,reviewEnabled=false,home=false,captainTripsEnabled=false}:{entries:DirectoryEntry[];charters?:CharterOffering[];reviewMode?:boolean;reviewEnabled?:boolean;home?:boolean;captainTripsEnabled?:boolean}){
+export default function UnifiedSearch({entries:sourceEntries,charters=noCharters,reviewMode=false,reviewEnabled=false,home=false,captainTripsEnabled=false,preferredNamesEnabled=false}:{entries:DirectoryEntry[];charters?:CharterOffering[];reviewMode?:boolean;reviewEnabled?:boolean;home?:boolean;captainTripsEnabled?:boolean;preferredNamesEnabled?:boolean}){
  const readCaptainTrips=captainTripsEnabled&&!reviewMode;
  const [published,setPublished]=useState<Map<string,CaptainTrip[]>|'error'|null>(null);
  useEffect(()=>{
@@ -26,11 +28,25 @@ export default function UnifiedSearch({entries:sourceEntries,charters=noCharters
   }).catch(()=>{if(!controller.signal.aborted)setPublished('error');});
   return ()=>controller.abort();
  },[readCaptainTrips]);
- const entries=useMemo(()=>readCaptainTrips&&published instanceof Map&&published.size
+ const tripEntries=useMemo(()=>readCaptainTrips&&published instanceof Map&&published.size
   ?sourceEntries.map(entry=>{
    const captainTrips=published.get(captainTripKey(guideSource(entry)));
    return captainTrips?.length?{...entry,captainTrips}:entry;
   }):sourceEntries,[sourceEntries,readCaptainTrips,published]);
+ const namesEnabled=reviewEnabled&&preferredNamesEnabled;
+ const [nameOverlay,setNameOverlay]=useState<{entries:DirectoryEntry[];names:PreferredName[]}|null>(null);
+ useEffect(()=>{
+  if(!namesEnabled)return;
+  const controller=new AbortController();
+  const api=createLaunchClient({enabled:true,getAccessToken:async()=>null,
+   fetcher:(input,init)=>fetch(input,{...init,signal:controller.signal})});
+  void loadPreferredNames(sourceEntries,ids=>api.profileNames('OR',ids)).then(names=>{
+   if(!controller.signal.aborted)setNameOverlay({entries:sourceEntries,names});
+  }).catch(()=>{if(!controller.signal.aborted)setNameOverlay(null)});
+  return ()=>controller.abort();
+ },[sourceEntries,namesEnabled]);
+ const entries=useMemo(()=>namesEnabled&&nameOverlay?.entries===sourceEntries
+  ?applyPreferredNames(tripEntries,nameOverlay.names):tripEntries,[tripEntries,nameOverlay,namesEnabled,sourceEntries]);
  const projectionPending=readCaptainTrips&&published===null;
  const [selection,setSelection]=useState<DirectoryState>(DEFAULT_DIRECTORY_STATE);
  const [selectionRestored,setSelectionRestored]=useState(false);
@@ -214,12 +230,14 @@ export default function UnifiedSearch({entries:sourceEntries,charters=noCharters
      {readRatings?<GuideSearchRating summary={visibleRatings?.get(guideRatingKey(guideSource(g)))} loading={!visibleRatings}/>
       :<div className="rating-tile"><strong>—</strong><span>{reviewEnabled?'View reviews':'Reviews unavailable'}</span></div>}
      <div className="guide-result-body">
-      <div className="guide-result-top"><h3>{g.name}</h3>
+      <div className="guide-result-top"><h3>{g.displayName??g.name}</h3>
        <span className="listing-chip">{g.states.join(' + ')}</span>
       </div>
+      {g.displayName&&g.displayName!==g.name&&<p className="guide-meta">Listed as {g.name}</p>}
+      {g.preferredName&&<p className="guide-meta">{g.preferredName.provenance==='captain'?'Captain-declared name':'Editorially corrected name'}: {g.preferredName.name}</p>}
       {(guideSearchScore(g,q)??0)>=60&&<p className="guide-meta"><strong>Similar spelling match</strong> · Confirm the person and business.</p>}
       <p className="outfit-name">{g.business||'Fishing guide'}</p>
-      {g.searchAliases.some(name=>!g.editorialSearchAliases?.some(alias=>alias.value===name))&&<p className="guide-meta">Other names (business or person): {g.searchAliases.filter(name=>!g.editorialSearchAliases?.some(alias=>alias.value===name)).join(' · ')}</p>}
+      {g.searchAliases.some(name=>name!==g.preferredName?.name&&!g.editorialSearchAliases?.some(alias=>alias.value===name))&&<p className="guide-meta">Other names (business or person): {g.searchAliases.filter(name=>name!==g.preferredName?.name&&!g.editorialSearchAliases?.some(alias=>alias.value===name)).join(' · ')}</p>}
       {g.editorialSearchAliases?.map(alias=><p className="guide-meta" key={`${alias.value}:${alias.attributedTo}`}>Editorial search name supplied by {alias.attributedTo}: {alias.value}</p>)}
       {g.businessSearchKeywords?.map(keyword=><p className="guide-meta" key={keyword.value}>Business search keyword supplied by {keyword.attributedTo}: {[keyword.value,...(keyword.variants??[])].join(' / ')}</p>)}
       {!directoryEntryInState(g,state)&&<p className="guide-meta">{state} fishing offering</p>}
