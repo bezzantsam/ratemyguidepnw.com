@@ -77,6 +77,7 @@ for migration in \
  10-oregon-claims-v1.sql \
  11-guard-legacy-claim-decision-v1.sql \
  structured-guide-offerings-v1.sql \
+ structured-guide-offerings-amenities-v1.sql \
  public-review-summaries-v1.sql \
  wa-review-pilot-v1.sql \
  wa-listed-review-identity-proof-v1.sql \

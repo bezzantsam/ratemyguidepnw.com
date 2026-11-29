@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {fishingOptions} from '../../lib/captain-fishing/catalog.mjs';
+import {tripAmenities} from '../../lib/guide-offerings/amenities.mjs';
 import {handleGuideOfferings} from '../../lib/guide-offerings/handler.mjs';
 
 const env={RMG_GUIDE_OFFERINGS_ENABLED:'true',NEXT_PUBLIC_SUPABASE_URL:'https://example.invalid',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'synthetic'};
@@ -68,4 +69,13 @@ test('SQL validates exactly the method, gear and grouped target choices exposed 
  assert.deepEqual(choices('methodIds'),fishingOptions.filter(option=>option.kind==='method').map(option=>option.id));
  assert.deepEqual(choices('gearIds'),fishingOptions.filter(option=>option.kind==='gear').map(option=>option.id));
  assert.deepEqual(choices('species'),JSON.parse(readFileSync('lib/guide-offerings/species.json','utf8')));
+});
+
+test('amenities candidate pins the shared allowlist and backfills older trips',()=>{
+ const sql=readFileSync('supabase/review-candidates/structured-guide-offerings-amenities-v1.sql','utf8');
+ const amenities=sql.match(/offering_choices_v1\(trip->'amenityIds',ARRAY\[([^\]]+)\]/)[1]
+  .split(',').map(value=>value.slice(1,-1));
+ assert.deepEqual(amenities,tripAmenities.map(option=>option.id));
+ assert.match(sql,/guide_offerings_with_amenities_v1/);
+ assert.match(sql,/amenityIds":\[\]/);
 });

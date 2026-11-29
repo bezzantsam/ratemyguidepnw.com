@@ -4,6 +4,7 @@ import test from 'node:test';
 import {runInNewContext} from 'node:vm';
 import ts from 'typescript';
 import * as catalog from '../lib/captain-fishing/catalog.mjs';
+import * as amenities from '../lib/guide-offerings/amenities.mjs';
 
 const code = ts.transpileModule(
   readFileSync(new URL('../lib/public-captain-trips.ts', import.meta.url), 'utf8'),
@@ -15,8 +16,9 @@ function loadClient(responses, requests) {
   runInNewContext(code, {
     exports,
     require(name) {
-      assert.equal(name, './captain-fishing/catalog.mjs');
-      return catalog;
+      if (name === './captain-fishing/catalog.mjs') return catalog;
+      if (name === './guide-offerings/amenities.mjs') return amenities;
+      throw new Error(`Unexpected dependency ${name}`);
     },
     async fetch(url, options) {
       assert.equal(url, '/api/guide-offerings');
@@ -31,7 +33,7 @@ function loadClient(responses, requests) {
 const offering = {
   id: 'p1', title: 'Estuary trip', jurisdiction: 'OR', waterway: 'Columbia River',
   launchArea: 'Astoria', species: ['Sturgeon'], months: [], methodIds: [], gearIds: [],
-  vesselId: null, duration: 'half_day', bookingStyle: 'call_to_confirm',
+  amenityIds: [], vesselId: null, duration: 'half_day', bookingStyle: 'call_to_confirm',
 };
 const profile = sourceId => ({
   jurisdiction: 'OR', sourceId, publishedVersion: 1, attribution: 'captain_declared',

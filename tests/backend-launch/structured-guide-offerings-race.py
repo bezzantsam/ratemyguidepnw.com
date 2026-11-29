@@ -53,13 +53,13 @@ def race(first,second,end,expected=None):
 
 gate='UPDATE rmg_private.guide_offerings_control_v1 SET enabled='
 revision="SELECT revision FROM rmg_private.guide_offerings_drafts_v1 WHERE claim_id='20000000-0000-0000-0000-000000000001'"
-assert query(revision)=='2'
-race(save(2),save(2),'COMMIT;',expected='P0001')
 assert query(revision)=='3'
-race(save(3),gate+'false WHERE singleton;','ROLLBACK;')
-assert query(revision)=='3' and query('SELECT NOT enabled FROM rmg_private.guide_offerings_control_v1')=='t'
+race(save(3),save(3),'COMMIT;',expected='P0001')
+assert query(revision)=='4'
+race(save(4),gate+'false WHERE singleton;','ROLLBACK;')
+assert query(revision)=='4' and query('SELECT NOT enabled FROM rmg_private.guide_offerings_control_v1')=='t'
 query(gate+'true WHERE singleton;')
-race(gate+'false WHERE singleton;',save(3),'COMMIT;',expected='P5030')
-assert query(revision)=='3'
+race(gate+'false WHERE singleton;',save(4),'COMMIT;',expected='P5030')
+assert query(revision)=='4'
 query(gate+'true WHERE singleton;')
 print('PASS concurrent owner saves admit one winner; offerings-only disable serializes in both lock orders')
