@@ -6,7 +6,7 @@ This preflight is read-only. It does not connect to Supabase, restore a project,
 
 Issue #52 records a read-only audit from November 13–14, 2026: the Supabase project was reported inactive, and the live schema could not be inventoried. Treat that as the last recorded observation, not as current project status. Recheck status only under an explicitly approved read-only audit. Until then, the current state is unknown.
 
-The integration branch has no review submission route, no claim page, and the published-review feed is read-only. An empty feed or a successful Next.js build is not evidence that review or claim writes are safe.
+The integration branch has no review submission route. Its per-profile claim pages say claim submissions are unavailable, and the published-review feed is read-only. An empty feed or a successful Next.js build is not evidence that review or claim writes are safe.
 
 ## Static schema crosswalk to resolve
 
