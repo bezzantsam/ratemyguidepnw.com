@@ -27,6 +27,9 @@ export default function Home() {
         Directory records are not live license checks. Published reviews require moderation;
         guide rankings cannot be purchased.
       </p>
+      <p className="muted" style={{ marginTop: 12 }}>
+        <Link href="/coverage">See which source states are represented →</Link>
+      </p>
     </main>
   );
 }
