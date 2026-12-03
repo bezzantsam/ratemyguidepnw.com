@@ -6,7 +6,6 @@ import ts from 'typescript';
 
 const rows=JSON.parse(readFileSync('lib/washington-raw.json','utf8'));
 const allocations=JSON.parse(readFileSync('lib/washington-stable-ids.json','utf8'));
-const excluded=new Set(['tony fisher','shane magnuson','casey weigel','marc bush','nicholas ney','daniel benowitz','jeffrey keightley sr.']);
 const source=readFileSync('lib/washington.ts','utf8');
 const compiled=ts.transpileModule(source,{
  compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,esModuleInterop:true,resolveJsonModule:true}
@@ -24,26 +23,33 @@ function load(assigned=allocations){
  return module.exports;
 }
 
-test('all preexisting WA guide URLs exactly match the old source-order IDs',()=>{
- const guides=load().washingtonGuides;
- const formerlyListed=rows.filter(row=>!excluded.has(row.name.toLowerCase()));
+test('all allocated Washington guide URLs remain stable and all five exact held sources stay out of search',()=>{
+ const api=load();
+ const guides=api.washingtonGuides;
+ const formerlyListed=rows.filter(row=>allocations[api.washingtonSourceKey(row)]);
+ const held=rows.filter(row=>!allocations[api.washingtonSourceKey(row)]);
  assert.equal(formerlyListed.length,158);
- assert.equal(guides.length,formerlyListed.length);
+ assert.equal(held.length,5);
+ assert.equal(guides.length,158);
  for(let i=0;i<formerlyListed.length;i++){
   assert.equal(guides[i].id,'wa-'+String(i).padStart(3,'0'));
   assert.equal(guides[i].name,formerlyListed[i].name);
   assert.equal(guides[i].business,formerlyListed[i].business);
  }
+ for(const row of held)assert.equal(api.mapWashingtonGuides([row]).length,0);
 });
 
-test('reordering and adding excluded cross-state sources never shifts known public URLs',()=>{
+test('reordering preserves IDs and an unallocated namesake fails instead of being silently suppressed',()=>{
  const api=load();
  const original=Object.fromEntries(api.washingtonGuides.map(row=>[api.washingtonSourceKey(row),row.id]));
  const after=api.mapWashingtonGuides([...rows].reverse());
  const reordered=Object.fromEntries(after.map(row=>[api.washingtonSourceKey(row),row.id]));
  assert.deepEqual(reordered,original);
- const excludedSource={name:'Tony Fisher',business:'Different Import',source:'WDFW',notes:null};
- assert.equal(api.mapWashingtonGuides([excludedSource,...rows]).length,158);
+ const held=rows.find(row=>!allocations[api.washingtonSourceKey(row)]);
+ assert.ok(held);
+ const namesake={...held,business:'Unrelated hypothetical outfit',source:'Unreviewed source'};
+ assert.equal(namesake.name,held.name);
+ assert.throws(()=>api.mapWashingtonGuides([namesake]),/needs a reviewed stable ID assignment/);
 });
 
 test('new source identities must receive explicit reviewed ID before import',()=>{
@@ -55,7 +61,7 @@ test('new source identities must receive explicit reviewed ID before import',()=
 
 test('duplicate source identities never produce a public link',()=>{
  const api=load();
- const known=rows.find(row=>!excluded.has(row.name.toLowerCase()));
+ const known=rows.find(row=>allocations[api.washingtonSourceKey(row)]);
  assert.throws(()=>api.mapWashingtonGuides([...rows,known]),/Duplicate Washington source identity key/);
 });
 
@@ -65,7 +71,7 @@ test('two distinct sources cannot share one public profile ID',()=>{
  assert.throws(()=>load(altered),/Washington public guide ID assigned twice/);
 });
 
-test('map covers every included imported source exactly once',()=>{
+test('map covers every allocated imported source exactly once',()=>{
  const api=load();
  const ids=new Set();
  for(const row of api.washingtonGuides){
