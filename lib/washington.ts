@@ -5,11 +5,14 @@ import {reconciledWashingtonCaptains} from './washington-reconciled';
 export type WashingtonGuide={id:string;name:string;business:string|null;source:string;notes:string|null};
 type SourceGuide=Omit<WashingtonGuide,'id'>;
 
-// Explicit curated OR/WA links. An imported Washington source row is not proof
-// of an active license, nor is a shared business a verified person match.
-const crossStateNames=new Set([
- 'tony fisher','shane magnuson','casey weigel','marc bush',
- 'nicholas ney','daniel benowitz','jeffrey keightley sr.'
+// These five source rows remain held until their exact source identities are reviewed.
+// Holds use the normalized (name, business, source) key so an unrelated namesake is never dropped.
+const unresolvedSourceKeyHolds=new Set([
+ '["daniel benowitz","phd guide service","wsga"]',
+ '["jeffrey keightley sr.","astoria fishing","wsga"]',
+ '["marc bush","twisted waters guide service","wsga"]',
+ '["nicholas ney","neys fishing adventures","wsga"]',
+ '["tony fisher","fishers catch outfitters","wsga/local"]',
 ]);
 
 function normalize(value:string):string {
@@ -32,10 +35,10 @@ export function mapWashingtonGuides(source:SourceGuide[]):WashingtonGuide[] {
  const seenSourceKeys=new Set<string>();
  const results:WashingtonGuide[]=[];
  for (const row of source) {
-  if (crossStateNames.has(normalize(row.name)))continue;
   const key=washingtonSourceKey(row);
   if(seenSourceKeys.has(key))throw new Error('Duplicate Washington source identity key: '+key);
   seenSourceKeys.add(key);
+  if(unresolvedSourceKeyHolds.has(key))continue;
   const id=allocated[key];
   if(!id||!/^wa-\d{3,}$/.test(id))
    throw new Error('Washington source record needs a reviewed stable ID assignment: '+key);
