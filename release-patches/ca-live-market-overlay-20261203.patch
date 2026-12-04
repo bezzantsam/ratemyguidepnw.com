@@ -14,15 +14,13 @@ diff --git a/app/page.tsx b/app/page.tsx
            <h1>Find a fishing guide.</h1>
 -          <p className="lead">Search Oregon and Washington trips by species, fishing water or departure port.</p>
 +          <p className="lead">Find fishing trips by species, fishing water or departure port.</p>
-@@ -68,3 +68,8 @@
+@@ -68,1 +68,6 @@
          <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} listingSuggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'} reviewEnabled={enabled} tripDiscoveryEnabled={enabled&&process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'} captainTripsEnabled={process.env.RMG_GUIDE_OFFERINGS_ENABLED==='true'} home />
 +        <p className="muted">The guide search below currently covers Oregon and Washington.</p>
 +        <nav aria-label="Live markets">
 +          <Link href="/guides">Oregon and Washington listings</Link>
 +          <Link href="/california">San Diego, California charters</Link>
 +        </nav>
-       </div>
-       <p><Link className={styles.finderLink} href="/explore#guided-trips">Explore guided trips by species and water <ArrowRight size={17} aria-hidden="true" /></Link></p>
 diff --git a/app/guides/page.tsx b/app/guides/page.tsx
 --- a/app/guides/page.tsx
 +++ b/app/guides/page.tsx
