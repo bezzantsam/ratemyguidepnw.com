@@ -8,14 +8,13 @@ diff --git a/app/page.tsx b/app/page.tsx
 +  '/', 'Rate Your Guide | Fishing guides and charters',
 +  'Explore fishing guide listings and charter profiles by live market. Each page states its available search scope and offers.',
  );
-@@ -50,3 +50,3 @@
+@@ -50,1 +50,1 @@
 -          <p className="eyebrow">OREGON AND WASHINGTON</p>
 +          <p className="eyebrow">FISHING GUIDES AND CHARTERS</p>
-           <h1>Find a fishing guide.</h1>
+@@ -52,1 +52,1 @@
 -          <p className="lead">Search Oregon and Washington trips by species, fishing water or departure port.</p>
 +          <p className="lead">Find fishing trips by species, fishing water or departure port.</p>
-@@ -68,1 +68,6 @@
-         <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} listingSuggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'} reviewEnabled={enabled} tripDiscoveryEnabled={enabled&&process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'} captainTripsEnabled={process.env.RMG_GUIDE_OFFERINGS_ENABLED==='true'} home />
+@@ -68,0 +69,5 @@
 +        <p className="muted">The guide search below currently covers Oregon and Washington.</p>
 +        <nav aria-label="Live markets">
 +          <Link href="/guides">Oregon and Washington listings</Link>
