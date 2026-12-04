@@ -1,36 +1,58 @@
 diff --git a/app/page.tsx b/app/page.tsx
 --- a/app/page.tsx
 +++ b/app/page.tsx
-@@ -17,4 +17,4 @@
+@@ -15,8 +15,8 @@
+ import { charterOfferings } from '@/lib/charter-offerings-server';
+ 
  const homeMetadata = publicPageMetadata(
 -  '/', 'Rate Your Guide | Oregon and Washington fishing guide reviews',
 -  'Find fishing guides in Oregon and Washington by species, fishing water or departure port, and read published angler reviews.',
 +  '/', 'Rate Your Guide | Fishing guides and charters',
 +  'Explore fishing guide listings and charter profiles by live market. Each page states its available search scope and offers.',
  );
-@@ -50,1 +50,1 @@
+ 
+ export async function generateMetadata() {
+@@ -47,9 +47,9 @@
+     <main className={`home-search ${styles.main}`}>
+       <div className={styles.browse}>
+         <div className={styles.heroCopy}>
 -          <p className="eyebrow">OREGON AND WASHINGTON</p>
 +          <p className="eyebrow">FISHING GUIDES AND CHARTERS</p>
-@@ -52,1 +52,1 @@
+           <h1>Find a fishing guide.</h1>
 -          <p className="lead">Search Oregon and Washington trips by species, fishing water or departure port.</p>
 +          <p className="lead">Find fishing trips by species, fishing water or departure port.</p>
-@@ -68,0 +69,5 @@
+           <div className={styles.actions}>
+             <Link className="button" href="/write-review">Rate your guide</Link>
+             <Link href="/guides" className={styles.finderLink}>Find your guide <ArrowRight size={17} aria-hidden="true" /></Link>
+@@ -66,6 +66,11 @@
+         </figure>
+         <Suspense fallback={null}><HomeDock /></Suspense>
+         <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} listingSuggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'} reviewEnabled={enabled} tripDiscoveryEnabled={enabled&&process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'} captainTripsEnabled={process.env.RMG_GUIDE_OFFERINGS_ENABLED==='true'} home />
 +        <p className="muted">The guide search below currently covers Oregon and Washington.</p>
 +        <nav aria-label="Live markets">
 +          <Link href="/guides">Oregon and Washington listings</Link>
 +          <Link href="/california">San Diego, California charters</Link>
 +        </nav>
+       </div>
+       <p><Link className={styles.finderLink} href="/explore#guided-trips">Explore guided trips by species and water <ArrowRight size={17} aria-hidden="true" /></Link></p>
+       <section style={{ marginTop: 32 }} aria-labelledby="angler-trip-heading">
 diff --git a/app/guides/page.tsx b/app/guides/page.tsx
 --- a/app/guides/page.tsx
 +++ b/app/guides/page.tsx
-@@ -10,4 +10,4 @@
+@@ -8,17 +8,21 @@
+ import {directoryEntries} from '@/lib/directory';
+ 
  export const metadata = publicPageMetadata(
 -  '/guides', 'Find a fishing guide in Oregon or Washington | Rate Your Guide',
 -  'Browse fishing guide listings in Oregon and Washington. Search by guide name, fishing water, species or departure port.',
 +  '/guides', 'Find a fishing guide | Rate Your Guide',
 +  'Browse the Oregon and Washington fishing guide directory. Search by guide name, fishing water, species or departure port.',
  );
-@@ -19,4 +19,8 @@
+ 
+ export default function Page() {
+  const sponsoredSearchEnabled=premiumPilotEnabled() && process.env.RMG_PREMIUM_SEARCH_ENABLED==='true';
+   const enabled=process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true';
+  return <main className={styles.directoryPage}>
 -  <p className="eyebrow">PACIFIC NORTHWEST · CAPTAIN DIRECTORY</p>
 +  <p className="eyebrow">FISHING GUIDE DIRECTORY</p>
    <h1>Find your fishing guide.</h1>
@@ -40,10 +62,13 @@ diff --git a/app/guides/page.tsx b/app/guides/page.tsx
 +   <Link href="/california">San Diego, California charters</Link>
 +  </nav>
    <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} reviewEnabled={enabled}
+    listingSuggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'}
+    tripDiscoveryEnabled={enabled&&process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'}
 diff --git a/app/layout.tsx b/app/layout.tsx
 --- a/app/layout.tsx
 +++ b/app/layout.tsx
-@@ -26,5 +26,6 @@
+@@ -25,7 +25,8 @@
+             <Link className="brand" href="/">Rate Your <span>Guide</span></Link>
              <div className="site-navigation-links">
                <Link href="/write-review">Write a Review</Link>
 -              <Link href="/guides">Find your guide</Link>
@@ -51,18 +76,19 @@ diff --git a/app/layout.tsx b/app/layout.tsx
 +              <Link href="/california">San Diego charters</Link>
                <Link href="/about">About</Link>
              </div>
+             <Link className="site-claim" href="/for-guides">{claimAvailability().open ? 'Claim your listing' : 'For guides'}</Link>
 diff --git a/app/california/page.tsx b/app/california/page.tsx
 new file mode 100644
---- /dev/null
+--- a/app/california/page.tsx
 +++ b/app/california/page.tsx
-@@ -0,0 +1,45 @@
+@@ -0,0 +1,51 @@
 +import type {Metadata} from 'next';
 +import {PUBLIC_ORIGIN} from '@/lib/canonical-share';
 +
 +export const metadata: Metadata = {
 +  title: 'San Diego fishing charters | Rate Your Guide',
 +  description: 'Browse San Diego fishing charter departure listings.',
-+  alternates: {canonical: `${PUBLIC_ORIGIN}/california`},
++  alternates: {canonical: PUBLIC_ORIGIN + '/california'},
 +  robots: {index: true, follow: true},
 +};
 +
@@ -107,14 +133,54 @@ new file mode 100644
 +    </main>
 +  );
 +}
-diff --git a/app/sitemap.ts b/app/sitemap.ts
---- a/app/sitemap.ts
-+++ b/app/sitemap.ts
-@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-   if (!isProductionApex((await headers()).get('host'))) notFound();
-   return [
-     ...PUBLIC_PAGES.map(path => ({url: PUBLIC_ORIGIN + path})),
-+    {url: PUBLIC_ORIGIN + '/california'},
-     ...fishingTripTopics.map(trip => ({url: PUBLIC_ORIGIN + trip.href})),
-     ...oregonGuides.map(guide => ({url: canonicalProfileUrl('/guides/' + guideSlug(guide))})),
-     ...washingtonGuides.map(guide => ({url: canonicalProfileUrl('/washington/' + guide.id)})),
+diff --git a/lib/canonical-share.ts b/lib/canonical-share.ts
+--- a/lib/canonical-share.ts
++++ b/lib/canonical-share.ts
+@@ -67,7 +67,7 @@
+ // Only these directory and information pages opt out of the private layout default.
+ export const PUBLIC_PAGES = [
+   '/', '/guides', '/washington', '/explore', '/reviews', '/for-guides',
+-  '/about', '/guides/verification', '/privacy', '/terms',
++  '/about', '/guides/verification', '/privacy', '/terms', '/california',
+ ] as const;
+ 
+ export const FISHING_TRIP_SLUGS = [
+diff --git a/tests/public-indexing.test.mjs b/tests/public-indexing.test.mjs
+--- a/tests/public-indexing.test.mjs
++++ b/tests/public-indexing.test.mjs
+@@ -39,7 +39,7 @@
+ test('clean public pages and the sitemap are crawlable only on the production apex', async () => {
+   const {header, robots} = requestPolicy();
+   for (const path of ['/', '/guides', '/explore', '/reviews', '/for-guides', '/washington', '/guides/verification',
+-    '/privacy', '/terms', '/about', '/explore/oregon-steelhead-guides', '/guides/og-0001225-f-f', '/washington/wa-144', '/robots.txt', '/sitemap.xml']) {
++    '/privacy', '/terms', '/about', '/california', '/explore/oregon-steelhead-guides', '/guides/og-0001225-f-f', '/washington/wa-144', '/robots.txt', '/sitemap.xml']) {
+     assert.equal(header(path), null, path);
+   }
+   const policy = await robots();
+@@ -47,7 +47,7 @@
+   assert.equal(policy.sitemap, 'https://rateyourguide.com/sitemap.xml');
+   for (const path of ['/admin', '/saved', '/write-review', '/claim/wa-144', '/suggest-guide', '/auth/callback',
+     '/api/launch', '/explore/unknown-guides', '/explore/washington-walleye-guides?state=WA', '/claim/wa-144/checkout-return', '/intel/methodology', '/listings/anything', '/waterways',
+-    '/guides?state=Oregon', '/for-guides?q=example', '/?utm_source=facebook', '/washington/wa-144?intent=claim',
++    '/guides?state=Oregon', '/california?utm_source=example', '/for-guides?q=example', '/?utm_source=facebook', '/washington/wa-144?intent=claim',
+     '/guides/og-0001225-f-f?intent=edit', '/guides/og-0001225-f-f?code=example', '/reviews?after=cursor']) {
+     assert.equal(header(path), 'noindex, nofollow', path);
+   }
+@@ -55,6 +55,8 @@
+     ['ratemyguidepnw.vercel.app',{VERCEL_ENV:'production'}], [apex,{VERCEL_ENV:'preview'}], [apex,{}]]) {
+     const excluded = requestPolicy(host, env);
+     assert.equal(excluded.header('/washington/wa-144'), 'noindex, nofollow');
++    assert.equal(excluded.header('/california'), 'noindex, nofollow');
++    assert.equal(excluded.header('/california?utm_source=example'), 'noindex, nofollow');
+     assert.equal((await excluded.robots()).rules.disallow, '/');
+     assert.equal((await excluded.robots()).sitemap, undefined);
+   }
+@@ -87,7 +89,7 @@
+     assert.equal(url.href, url.origin + url.pathname);
+     return url.pathname;
+   }));
+-  const expected = ['/', '/guides', '/washington', '/explore', '/reviews', '/for-guides', '/about', '/guides/verification', '/privacy', '/terms',
++  const expected = ['/', '/guides', '/washington', '/explore', '/reviews', '/for-guides', '/about', '/guides/verification', '/privacy', '/terms', '/california',
+     ...['buoy-10-salmon-guides','umpqua-river-fishing-guides','oregon-steelhead-guides','washington-salmon-guides',
+       'washington-walleye-guides','banks-lake-potholes-reservoir-guides'].map(slug => '/explore/' + slug),
+     ...registry.oregonGuides.map(guide => '/guides/' + registry.guideSlug(guide)),
