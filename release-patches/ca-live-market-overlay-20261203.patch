@@ -1,0 +1,123 @@
+diff --git a/app/page.tsx b/app/page.tsx
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -17,4 +17,4 @@
+ const homeMetadata = publicPageMetadata(
+-  '/', 'Rate Your Guide | Oregon and Washington fishing guide reviews',
+-  'Find fishing guides in Oregon and Washington by species, fishing water or departure port, and read published angler reviews.',
++  '/', 'Rate Your Guide | Fishing guides and charters',
++  'Explore fishing guide listings and charter profiles by live market. Each page states its available search scope and offers.',
+ );
+@@ -50,3 +50,3 @@
+-          <p className="eyebrow">OREGON AND WASHINGTON</p>
++          <p className="eyebrow">FISHING GUIDES AND CHARTERS</p>
+           <h1>Find a fishing guide.</h1>
+-          <p className="lead">Search Oregon and Washington trips by species, fishing water or departure port.</p>
++          <p className="lead">Find fishing trips by species, fishing water or departure port.</p>
+@@ -68,2 +68,9 @@
+         <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} listingSuggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'} reviewEnabled={enabled} tripDiscoveryEnabled={enabled&&process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'} captainTripsEnabled={process.env.RMG_GUIDE_OFFERINGS_ENABLED==='true'} home />
++        <p className="muted">The guide search below currently covers Oregon and Washington.</p>
++        <nav aria-label="Live markets">
++          <Link href="/guides">Oregon and Washington listings</Link>
++          <Link href="/california">San Diego, California charters</Link>
++        </nav>
+       </div>
+       <p><Link className={styles.finderLink} href="/explore#guided-trips">Explore guided trips by species and water <ArrowRight size={17} aria-hidden="true" /></Link></p>
+diff --git a/app/guides/page.tsx b/app/guides/page.tsx
+--- a/app/guides/page.tsx
++++ b/app/guides/page.tsx
+@@ -10,4 +10,4 @@
+ export const metadata = publicPageMetadata(
+-  '/guides', 'Find a fishing guide in Oregon or Washington | Rate Your Guide',
+-  'Browse fishing guide listings in Oregon and Washington. Search by guide name, fishing water, species or departure port.',
++  '/guides', 'Find a fishing guide | Rate Your Guide',
++  'Browse the Oregon and Washington fishing guide directory. Search by guide name, fishing water, species or departure port.',
+ );
+@@ -19,4 +19,8 @@
+-  <p className="eyebrow">PACIFIC NORTHWEST · CAPTAIN DIRECTORY</p>
++  <p className="eyebrow">FISHING GUIDE DIRECTORY</p>
+   <h1>Find your fishing guide.</h1>
+   <p className={`lead ${styles.intro}`}>Browse {directoryEntries.length.toLocaleString()} Oregon and Washington guide listings. <Link href="/explore">Explore fishing waters by state →</Link></p>
++  <nav aria-label="Live markets">
++   <Link href="/guides">Oregon and Washington listings</Link>
++   <Link href="/california">San Diego, California charters</Link>
++  </nav>
+   <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} reviewEnabled={enabled}
+diff --git a/app/layout.tsx b/app/layout.tsx
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -26,5 +26,6 @@
+             <div className="site-navigation-links">
+               <Link href="/write-review">Write a Review</Link>
+-              <Link href="/guides">Find your guide</Link>
++              <Link href="/guides">Oregon and Washington</Link>
++              <Link href="/california">San Diego charters</Link>
+               <Link href="/about">About</Link>
+             </div>
+diff --git a/app/california/page.tsx b/app/california/page.tsx
+new file mode 100644
+--- /dev/null
++++ b/app/california/page.tsx
+@@ -0,0 +1,45 @@
++import type {Metadata} from 'next';
++import {PUBLIC_ORIGIN} from '@/lib/canonical-share';
++
++export const metadata: Metadata = {
++  title: 'San Diego fishing charters | Rate Your Guide',
++  description: 'Browse San Diego fishing charter departure listings.',
++  alternates: {canonical: `${PUBLIC_ORIGIN}/california`},
++  robots: {index: true, follow: true},
++};
++
++const charters = [
++  {
++    name: 'Tomahawk Sportfishing',
++    details: ['Vessel: Tomahawk', 'Departure: Fisherman’s Landing, San Diego, CA'],
++    website: 'https://www.tomahawksportfishing.com/',
++  },
++  {
++    name: 'Excel Long Range Sportfishing',
++    details: ['Departure: Fisherman’s Landing'],
++    website: 'https://www.excelsportfishing.com/',
++  },
++  {
++    name: 'American Angler Sportfishing',
++    details: ['Departure: Point Loma Sportfishing'],
++    website: 'https://americananglersportfishing.com/',
++  },
++  {
++    name: 'Vagabond Sportfishing',
++    details: ['Departure: Point Loma Sportfishing'],
++    website: 'https://www.vagabondsportfishing.com/',
++  },
++];
++
++export default function CaliforniaPage() {
++  return (
++    <main>
++      <p className="eyebrow">SAN DIEGO · CALIFORNIA</p>
++      <h1>San Diego fishing charters.</h1>
++      <p className="lead">Departure listings for San Diego sportfishing charters.</p>
++      <div className="grid">
++        {charters.map((charter) => (
++          <article className="card" key={charter.name}>
++            <h2>{charter.name}</h2>
++            {charter.details.map((detail) => <p key={detail}>{detail}</p>)}
++            <p><a href={charter.website}>Operator website</a></p>
++          </article>
++        ))}
++      </div>
++    </main>
++  );
++}
+diff --git a/app/sitemap.ts b/app/sitemap.ts
+--- a/app/sitemap.ts
++++ b/app/sitemap.ts
+@@ -11,6 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+   if (!isProductionApex((await headers()).get('host'))) notFound();
+   return [
+     ...PUBLIC_PAGES.map(path => ({url: PUBLIC_ORIGIN + path})),
++    {url: PUBLIC_ORIGIN + '/california'},
+     ...fishingTripTopics.map(trip => ({url: PUBLIC_ORIGIN + trip.href})),
+     ...oregonGuides.map(guide => ({url: canonicalProfileUrl('/guides/' + guideSlug(guide))})),
+     ...washingtonGuides.map(guide => ({url: canonicalProfileUrl('/washington/' + guide.id)})),
