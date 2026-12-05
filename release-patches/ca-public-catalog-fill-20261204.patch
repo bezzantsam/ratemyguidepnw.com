@@ -387,7 +387,7 @@ diff --git a/app/california/catalog.ts b/app/california/catalog.ts
 +    name: "Black Pearl Sportfishing",
 +    region: "central-coast",
 +    sources: [{"kind":"official","url":"https://www.blackpearlsportfishing.net/"}],
-+    departure: "Morro Bay, CA",
++    base: "Morro Bay, CA",
 +  },
 +  {
 +    id: "bent-rod-sportfishing",
@@ -494,7 +494,7 @@ diff --git a/app/california/page.tsx b/app/california/page.tsx
 diff --git a/tests/california-public-catalog.test.mjs b/tests/california-public-catalog.test.mjs
 --- a/tests/california-public-catalog.test.mjs
 +++ b/tests/california-public-catalog.test.mjs
-@@ -1,78 +1,97 @@
+@@ -1,78 +1,99 @@
 -import assert from 'node:assert/strict';
 -import {readFileSync} from 'node:fs';
 -import test from 'node:test';
@@ -637,6 +637,8 @@ diff --git a/tests/california-public-catalog.test.mjs b/tests/california-public-
 +  assert.equal(find('pacific-charters-sport-fishing').sources[0].url, 'https://morrobayfishingcharters.com/services/');
 +  assert.equal(find('central-coast-fishing-charters').serviceArea, 'Estero Bay to Big Sur, California');
 +  assert.equal(find('bent-rod-sportfishing').departure, undefined);
++  assert.equal(find('black-pearl-sportfishing').base, 'Morro Bay, CA');
++  assert.equal(find('black-pearl-sportfishing').departure, undefined);
 +});
 +
 +test('California route groups cards and labels source and locality fields', () => {
@@ -670,3 +672,343 @@ diff --git a/tests/california-public-catalog.test.mjs b/tests/california-public-
 +  assert.match(jacobText,/Marketplace listed locality \(not a confirmed departure\): Lakehead and Anderson/);
 +  assert.doesNotMatch(rendered,/Book now|Claim listing|Write a review|Price:|Species:/i);
 +});
+diff --git a/app/page.tsx b/app/page.tsx
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -1,86 +1,86 @@
+-import {headers} from 'next/headers';
+-import {isProductionApex, publicPageMetadata} from '@/lib/canonical-share';
+-import {Suspense} from 'react';
+-import {claimAvailability} from '@/lib/guide-claims';
+-import {premiumProfileControls} from '@/lib/guide-premium/profile-controls';
+-import {FOUNDING_PREMIUM_OFFER} from '@/lib/guide-premium/founding-offer.mjs';
+-import Link from 'next/link';
+-import Image from 'next/image';
+-import styles from './home.module.css';
+-import { ArrowRight, ShieldCheck } from 'lucide-react';
+-import DockReviews from '@/components/DockReviews';
+-import {getPublishedDockReviews} from '@/lib/dock-talk';
+-import UnifiedSearch from '@/components/UnifiedSearch';
+-import { directoryEntries } from '@/lib/directory';
+-import { charterOfferings } from '@/lib/charter-offerings-server';
+-
+-const homeMetadata = publicPageMetadata(
+-  '/', 'Rate Your Guide | Fishing guides and charters',
+-  'Explore fishing guide listings and charter profiles by live market. Each page states its available search scope and offers.',
+-);
+-
+-export async function generateMetadata() {
+-  const token = process.env.RMG_GOOGLE_SITE_VERIFICATION?.trim();
+-  if (!token || !isProductionApex((await headers()).get('host'))) {
+-    return homeMetadata;
+-  }
+-  return {...homeMetadata, verification: {google: token}};
+-}
+-
+-async function HomeDock() {
+-  const {reviews} = await getPublishedDockReviews(3);
+-  if (!reviews.length) return null;
+-  return <section className={styles.dock} id="dock-talk" aria-labelledby="dock-heading" tabIndex={-1}>
+-    <div className={styles.dockHeading}>
+-      <div><h2 id="dock-heading">Dock Talk</h2><p>Latest angler reviews</p></div>
+-      <Link href="/reviews">All reviews</Link>
+-    </div>
+-    <DockReviews reviews={reviews} preview />
+-  </section>;
+-}
+-
+-export default function Home() {
+-  const {searchEnabled: sponsoredSearchEnabled, checkoutEnabled} = premiumProfileControls(true);
+-  const enabled=process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true';
+-  const claimsOpen = claimAvailability().open;
+-  return (
+-    <main className={`home-search ${styles.main}`}>
+-      <div className={styles.browse}>
+-        <div className={styles.heroCopy}>
+-          <p className="eyebrow">FISHING GUIDES AND CHARTERS</p>
+-          <h1>Find a fishing guide.</h1>
+-          <p className="lead">Find fishing trips by species, fishing water or departure port.</p>
+-          <div className={styles.actions}>
+-            <Link className="button" href="/write-review">Rate your guide</Link>
+-            <Link href="/guides" className={styles.finderLink}>Find your guide <ArrowRight size={17} aria-hidden="true" /></Link>
+-          </div>
+-          <div className={styles.captainEntry}>
+-            <Link href="/for-guides">{claimsOpen ? 'Claim your guide listing' : 'Find your guide listing'} <ArrowRight size={16} aria-hidden="true" /></Link>
+-            {claimsOpen && <p>It’s free to claim.{checkoutEnabled && ` Founding Captain Premium adds your booking link for ${FOUNDING_PREMIUM_OFFER.priceLabel}.`}</p>}
+-          </div>
+-          {!enabled && <p role="status">Review submissions are not open yet.</p>}
+-        </div>
+-        <figure className={styles.photo}>
+-          <Image src="/locations/columbia-gorge.webp" alt="The Columbia River curves past forested bluffs at Crown Point." width={1024} height={709} unoptimized priority />
+-          <figcaption><a href="https://www.loc.gov/item/2018699512/" aria-label="Columbia River Gorge photo by Carol M. Highsmith, Library of Congress">Columbia River Gorge · Carol M. Highsmith</a></figcaption>
+-        </figure>
+-        <Suspense fallback={null}><HomeDock /></Suspense>
+-        <p className="muted">The guide search below currently covers Oregon and Washington.</p>
+-        <p className="muted">Live markets: <Link href="/guides">Oregon and Washington listings</Link> · <Link href="/california">San Diego, California charters</Link>.</p>
+-        <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} listingSuggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'} reviewEnabled={enabled} tripDiscoveryEnabled={enabled&&process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'} captainTripsEnabled={process.env.RMG_GUIDE_OFFERINGS_ENABLED==='true'} home />
+-      </div>
+-      <p><Link className={styles.finderLink} href="/explore#guided-trips">Explore guided trips by species and water <ArrowRight size={17} aria-hidden="true" /></Link></p>
+-      <section style={{ marginTop: 32 }} aria-labelledby="angler-trip-heading">
+-        <h2 id="angler-trip-heading">How was your trip?</h2>
+-        <p>Help the next angler choose. Rate your guide and share your experience.</p>
+-        {!enabled && <p>Review submissions are not open yet.</p>}
+-        <Link className="button" href="/write-review">Rate your guide</Link>
+-      </section>
+-      <p className="muted" style={{ marginTop: 22 }}>
+-        <ShieldCheck size={15} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: 6 }} />
+-        Directory records are not live license checks. {enabled?'Anglers can flag reviews for moderator attention;':'Review submissions are unavailable;'}
+-        {sponsoredSearchEnabled?'sponsored search results are labeled. Ratings come from anglers.':'guide rankings cannot be purchased.'}
+-      </p>
+-    </main>
+-  );
+-}
++import {headers} from 'next/headers';
++import {isProductionApex, publicPageMetadata} from '@/lib/canonical-share';
++import {Suspense} from 'react';
++import {claimAvailability} from '@/lib/guide-claims';
++import {premiumProfileControls} from '@/lib/guide-premium/profile-controls';
++import {FOUNDING_PREMIUM_OFFER} from '@/lib/guide-premium/founding-offer.mjs';
++import Link from 'next/link';
++import Image from 'next/image';
++import styles from './home.module.css';
++import { ArrowRight, ShieldCheck } from 'lucide-react';
++import DockReviews from '@/components/DockReviews';
++import {getPublishedDockReviews} from '@/lib/dock-talk';
++import UnifiedSearch from '@/components/UnifiedSearch';
++import { directoryEntries } from '@/lib/directory';
++import { charterOfferings } from '@/lib/charter-offerings-server';
++
++const homeMetadata = publicPageMetadata(
++  '/', 'Rate Your Guide | Fishing guides and charters',
++  'Explore fishing guide listings and charter profiles by live market. Each page states its available search scope and offers.',
++);
++
++export async function generateMetadata() {
++  const token = process.env.RMG_GOOGLE_SITE_VERIFICATION?.trim();
++  if (!token || !isProductionApex((await headers()).get('host'))) {
++    return homeMetadata;
++  }
++  return {...homeMetadata, verification: {google: token}};
++}
++
++async function HomeDock() {
++  const {reviews} = await getPublishedDockReviews(3);
++  if (!reviews.length) return null;
++  return <section className={styles.dock} id="dock-talk" aria-labelledby="dock-heading" tabIndex={-1}>
++    <div className={styles.dockHeading}>
++      <div><h2 id="dock-heading">Dock Talk</h2><p>Latest angler reviews</p></div>
++      <Link href="/reviews">All reviews</Link>
++    </div>
++    <DockReviews reviews={reviews} preview />
++  </section>;
++}
++
++export default function Home() {
++  const {searchEnabled: sponsoredSearchEnabled, checkoutEnabled} = premiumProfileControls(true);
++  const enabled=process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true';
++  const claimsOpen = claimAvailability().open;
++  return (
++    <main className={`home-search ${styles.main}`}>
++      <div className={styles.browse}>
++        <div className={styles.heroCopy}>
++          <p className="eyebrow">FISHING GUIDES AND CHARTERS</p>
++          <h1>Find a fishing guide.</h1>
++          <p className="lead">Find fishing trips by species, fishing water or departure port.</p>
++          <div className={styles.actions}>
++            <Link className="button" href="/write-review">Rate your guide</Link>
++            <Link href="/guides" className={styles.finderLink}>Find your guide <ArrowRight size={17} aria-hidden="true" /></Link>
++          </div>
++          <div className={styles.captainEntry}>
++            <Link href="/for-guides">{claimsOpen ? 'Claim your guide listing' : 'Find your guide listing'} <ArrowRight size={16} aria-hidden="true" /></Link>
++            {claimsOpen && <p>It’s free to claim.{checkoutEnabled && ` Founding Captain Premium adds your booking link for ${FOUNDING_PREMIUM_OFFER.priceLabel}.`}</p>}
++          </div>
++          {!enabled && <p role="status">Review submissions are not open yet.</p>}
++        </div>
++        <figure className={styles.photo}>
++          <Image src="/locations/columbia-gorge.webp" alt="The Columbia River curves past forested bluffs at Crown Point." width={1024} height={709} unoptimized priority />
++          <figcaption><a href="https://www.loc.gov/item/2018699512/" aria-label="Columbia River Gorge photo by Carol M. Highsmith, Library of Congress">Columbia River Gorge · Carol M. Highsmith</a></figcaption>
++        </figure>
++        <Suspense fallback={null}><HomeDock /></Suspense>
++        <p className="muted">The guide search below currently covers Oregon and Washington.</p>
++        <p className="muted">Live markets: <Link href="/guides">Oregon and Washington listings</Link> · <Link href="/california">California fishing guides and charters</Link>.</p>
++        <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} listingSuggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'} reviewEnabled={enabled} tripDiscoveryEnabled={enabled&&process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'} captainTripsEnabled={process.env.RMG_GUIDE_OFFERINGS_ENABLED==='true'} home />
++      </div>
++      <p><Link className={styles.finderLink} href="/explore#guided-trips">Explore guided trips by species and water <ArrowRight size={17} aria-hidden="true" /></Link></p>
++      <section style={{ marginTop: 32 }} aria-labelledby="angler-trip-heading">
++        <h2 id="angler-trip-heading">How was your trip?</h2>
++        <p>Help the next angler choose. Rate your guide and share your experience.</p>
++        {!enabled && <p>Review submissions are not open yet.</p>}
++        <Link className="button" href="/write-review">Rate your guide</Link>
++      </section>
++      <p className="muted" style={{ marginTop: 22 }}>
++        <ShieldCheck size={15} aria-hidden="true" style={{ verticalAlign: 'middle', marginRight: 6 }} />
++        Directory records are not live license checks. {enabled?'Anglers can flag reviews for moderator attention;':'Review submissions are unavailable;'}
++        {sponsoredSearchEnabled?'sponsored search results are labeled. Ratings come from anglers.':'guide rankings cannot be purchased.'}
++      </p>
++    </main>
++  );
++}
+diff --git a/app/guides/page.tsx b/app/guides/page.tsx
+--- a/app/guides/page.tsx
++++ b/app/guides/page.tsx
+@@ -1,30 +1,30 @@
+-import FishingTripLinks from '@/components/FishingTripLinks';
+-import {publicPageMetadata} from '@/lib/canonical-share';
+-import {premiumPilotEnabled} from '@/lib/guide-premium/flags';
+-import Link from 'next/link';
+-import styles from '@/components/DirectoryBrowse.module.css';
+-import UnifiedSearch from '@/components/UnifiedSearch';
+-import {charterOfferings} from '@/lib/charter-offerings-server';
+-import {directoryEntries} from '@/lib/directory';
+-
+-export const metadata = publicPageMetadata(
+-  '/guides', 'Find a fishing guide | Rate Your Guide',
+-  'Browse the Oregon and Washington fishing-guide directory. Search by guide name, fishing water, species or departure port.',
+-);
+-
+-export default function Page() {
+- const sponsoredSearchEnabled=premiumPilotEnabled() && process.env.RMG_PREMIUM_SEARCH_ENABLED==='true';
+-  const enabled=process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true';
+- return <main className={styles.directoryPage}>
+-  <p className="eyebrow">FISHING GUIDE DIRECTORY</p>
+-  <h1>Find your fishing guide.</h1>
+-  <p className={`lead ${styles.intro}`}>Browse {directoryEntries.length.toLocaleString()} Oregon and Washington guide listings. <Link href="/explore">Explore fishing waters by state →</Link></p>
+-  <p className="muted">Live markets: <Link href="/guides">Oregon and Washington guide listings</Link> · <Link href="/california">San Diego, California charters</Link>.</p>
+-  <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} reviewEnabled={enabled}
+-   listingSuggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'}
+-   tripDiscoveryEnabled={enabled&&process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'}
+-   captainTripsEnabled={process.env.RMG_GUIDE_OFFERINGS_ENABLED==='true'}/>
+-  <FishingTripLinks/>
+-  <p className="muted">Directory sources are not a live licensing check. No ratings have been fabricated. <Link href="/guides/verification">Learn what our verification labels mean →</Link></p>
+- </main>;
+-}
++import FishingTripLinks from '@/components/FishingTripLinks';
++import {publicPageMetadata} from '@/lib/canonical-share';
++import {premiumPilotEnabled} from '@/lib/guide-premium/flags';
++import Link from 'next/link';
++import styles from '@/components/DirectoryBrowse.module.css';
++import UnifiedSearch from '@/components/UnifiedSearch';
++import {charterOfferings} from '@/lib/charter-offerings-server';
++import {directoryEntries} from '@/lib/directory';
++
++export const metadata = publicPageMetadata(
++  '/guides', 'Find a fishing guide | Rate Your Guide',
++  'Browse the Oregon and Washington fishing-guide directory. Search by guide name, fishing water, species or departure port.',
++);
++
++export default function Page() {
++ const sponsoredSearchEnabled=premiumPilotEnabled() && process.env.RMG_PREMIUM_SEARCH_ENABLED==='true';
++  const enabled=process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true';
++ return <main className={styles.directoryPage}>
++  <p className="eyebrow">FISHING GUIDE DIRECTORY</p>
++  <h1>Find your fishing guide.</h1>
++  <p className={`lead ${styles.intro}`}>Browse {directoryEntries.length.toLocaleString()} Oregon and Washington guide listings. <Link href="/explore">Explore fishing waters by state →</Link></p>
++  <p className="muted">Live markets: <Link href="/guides">Oregon and Washington guide listings</Link> · <Link href="/california">California fishing guides and charters</Link>.</p>
++  <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} reviewEnabled={enabled}
++   listingSuggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'}
++   tripDiscoveryEnabled={enabled&&process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'}
++   captainTripsEnabled={process.env.RMG_GUIDE_OFFERINGS_ENABLED==='true'}/>
++  <FishingTripLinks/>
++  <p className="muted">Directory sources are not a live licensing check. No ratings have been fabricated. <Link href="/guides/verification">Learn what our verification labels mean →</Link></p>
++ </main>;
++}
+diff --git a/app/layout.tsx b/app/layout.tsx
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -1,48 +1,48 @@
+-import type { Metadata } from 'next';
+-import Link from 'next/link';
+-import { BRAND_NAME, PUBLIC_ORIGIN } from '@/lib/canonical-share';
+-import {premiumPilotEnabled} from '@/lib/guide-premium/flags';
+-import {portalLoginUrl} from '@/lib/guide-premium/stripe.mjs';
+-import {claimAvailability} from '@/lib/guide-claims';
+-import './globals.css';
+-
+-export const metadata: Metadata = {
+-  metadataBase: new URL(PUBLIC_ORIGIN),
+-  title: `${BRAND_NAME} | Fishing guide reviews`,
+-  applicationName: BRAND_NAME,
+-  openGraph: { siteName: BRAND_NAME, images: [{ url: '/share-card.png', width: 1200, height: 630, alt: `${BRAND_NAME} fishing guide directory` }] },
+-  description: process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true'?'Browse Oregon and Washington fishing-guide listings and angler reviews.':'Browse Oregon and Washington fishing-guide listings with transparent source information. Reviews and profile claims are currently unavailable.',
+-  robots: { index: false, follow: false },
+-};
+-
+-export default function Layout({ children }: { children: React.ReactNode }) {
+-  const billingLogin = portalLoginUrl(process.env, premiumPilotEnabled());
+-  return (
+-    <html lang="en">
+-      <body>
+-        <header>
+-          <nav className="site-navigation" aria-label="Main navigation">
+-            <Link className="brand" href="/">Rate Your <span>Guide</span></Link>
+-            <div className="site-navigation-links">
+-              <Link href="/write-review">Write a Review</Link>
+-              <Link href="/guides">Oregon and Washington</Link>
+-              <Link href="/california">San Diego charters</Link>
+-              <Link href="/about">About</Link>
+-            </div>
+-            <Link className="site-claim" href="/for-guides">{claimAvailability().open ? 'Claim your listing' : 'For guides'}</Link>
+-          </nav>
+-        </header>
+-        {children}
+-        <footer>
+-          © {new Date().getFullYear()} {BRAND_NAME} · Independent by design{process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true'?'':' · Pre-launch'}
+-          <div className="footer-finder"><Link href="/guides">Find your guide</Link></div>
+-          <nav className="footer-links" aria-label="Footer links">
+-            <Link href="/privacy">Privacy policy</Link>
+-            <Link href="/terms">Terms of service</Link>
+-            {billingLogin && <a href={billingLogin} rel="noreferrer">Billing</a>}
+-          </nav>
+-        </footer>
+-      </body>
+-    </html>
+-  );
+-}
++import type { Metadata } from 'next';
++import Link from 'next/link';
++import { BRAND_NAME, PUBLIC_ORIGIN } from '@/lib/canonical-share';
++import {premiumPilotEnabled} from '@/lib/guide-premium/flags';
++import {portalLoginUrl} from '@/lib/guide-premium/stripe.mjs';
++import {claimAvailability} from '@/lib/guide-claims';
++import './globals.css';
++
++export const metadata: Metadata = {
++  metadataBase: new URL(PUBLIC_ORIGIN),
++  title: `${BRAND_NAME} | Fishing guide reviews`,
++  applicationName: BRAND_NAME,
++  openGraph: { siteName: BRAND_NAME, images: [{ url: '/share-card.png', width: 1200, height: 630, alt: `${BRAND_NAME} fishing guide directory` }] },
++  description: process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true'?'Browse Oregon and Washington fishing-guide listings and angler reviews.':'Browse Oregon and Washington fishing-guide listings with transparent source information. Reviews and profile claims are currently unavailable.',
++  robots: { index: false, follow: false },
++};
++
++export default function Layout({ children }: { children: React.ReactNode }) {
++  const billingLogin = portalLoginUrl(process.env, premiumPilotEnabled());
++  return (
++    <html lang="en">
++      <body>
++        <header>
++          <nav className="site-navigation" aria-label="Main navigation">
++            <Link className="brand" href="/">Rate Your <span>Guide</span></Link>
++            <div className="site-navigation-links">
++              <Link href="/write-review">Write a Review</Link>
++              <Link href="/guides">Oregon and Washington</Link>
++              <Link href="/california">California guides and charters</Link>
++              <Link href="/about">About</Link>
++            </div>
++            <Link className="site-claim" href="/for-guides">{claimAvailability().open ? 'Claim your listing' : 'For guides'}</Link>
++          </nav>
++        </header>
++        {children}
++        <footer>
++          © {new Date().getFullYear()} {BRAND_NAME} · Independent by design{process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true'?'':' · Pre-launch'}
++          <div className="footer-finder"><Link href="/guides">Find your guide</Link></div>
++          <nav className="footer-links" aria-label="Footer links">
++            <Link href="/privacy">Privacy policy</Link>
++            <Link href="/terms">Terms of service</Link>
++            {billingLogin && <a href={billingLogin} rel="noreferrer">Billing</a>}
++          </nav>
++        </footer>
++      </body>
++    </html>
++  );
++}
