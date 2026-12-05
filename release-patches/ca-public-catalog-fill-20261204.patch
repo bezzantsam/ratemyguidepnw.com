@@ -99,7 +99,7 @@ diff --git a/app/california/catalog.ts b/app/california/catalog.ts
 +    region: "sacramento-delta",
 +    sources: [{"kind":"official","url":"https://norcalsalmonguide.com/"}],
 +    serviceArea: "Sacramento and Feather Rivers",
-+    marketplaceLocality: "Sacramento",
++
 +  },
 +  {
 +    id: "tidal-ca-delta-fishing",
@@ -107,21 +107,21 @@ diff --git a/app/california/catalog.ts b/app/california/catalog.ts
 +    region: "sacramento-delta",
 +    sources: [{"kind":"official","url":"https://tidalcadeltafishing.com/"}],
 +    serviceArea: "California Delta",
-+    marketplaceLocality: "Bethel Island",
++
 +  },
 +  {
 +    id: "team-mc-fishing-guide-service",
 +    name: "Team Mc Fishing Guide Service",
 +    region: "sacramento-delta",
 +    sources: [{"kind":"official","url":"https://www.team-mc-fishing.com/our-charter-trips.html"}],
-+    serviceArea: "California Delta; launch sites vary",
++    serviceArea: "California Delta",
 +  },
 +  {
 +    id: "quetzal-adventures",
 +    name: "Quetzal Adventures",
 +    region: "sacramento-delta",
 +    sources: [{"kind":"official","url":"https://www.deltafishingguide.com/"}],
-+    departure: "Bethel Harbor Marina, Bethel Island, CA",
++    base: "Bethel Harbor Marina, Bethel Island, CA",
 +    serviceArea: "California Delta",
 +  },
 +  {
@@ -130,7 +130,7 @@ diff --git a/app/california/catalog.ts b/app/california/catalog.ts
 +    region: "sacramento-delta",
 +    sources: [{"kind":"official","url":"https://www.rudystrophycatcherguideservice.com/"}],
 +    serviceArea: "Folsom Lake",
-+    marketplaceLocality: "Granite Bay",
++
 +  },
 +  {
 +    id: "out-cast-guide-service",
@@ -149,7 +149,7 @@ diff --git a/app/california/catalog.ts b/app/california/catalog.ts
 +  },
 +  {
 +    id: "orland-outfitters-striped-bass",
-+    name: "Orland Outfitters – Striped Bass",
++    name: "Orland Outfitters",
 +    region: "sacramento-delta",
 +    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/24416"}],
 +    marketplaceLocality: "Meridian",
@@ -356,7 +356,7 @@ diff --git a/app/california/catalog.ts b/app/california/catalog.ts
 +  },
 +  {
 +    id: "chris-fishing-trips",
-+    name: "Chris’ Fishing Trips",
++    name: "Chris’ Sport Fishing",
 +    region: "central-coast",
 +    sources: [{"kind":"official","url":"https://chrissfishing.com/"}],
 +    departure: "Old Fisherman’s Wharf, Monterey, CA",
@@ -409,7 +409,7 @@ diff --git a/app/california/catalog.ts b/app/california/catalog.ts
 +    id: "pacific-charters-sport-fishing",
 +    name: "Pacific Charters Sport Fishing",
 +    region: "central-coast",
-+    sources: [{"kind":"official","url":"https://morrobayfishingcharters.com/about/"}],
++    sources: [{"kind":"official","url":"https://morrobayfishingcharters.com/services/"}],
 +    departure: "Morro Bay, CA",
 +  },
 +] as const satisfies readonly CaliforniaPublicListing[];
@@ -495,7 +495,7 @@ diff --git a/app/california/page.tsx b/app/california/page.tsx
 diff --git a/tests/california-public-catalog.test.mjs b/tests/california-public-catalog.test.mjs
 --- a/tests/california-public-catalog.test.mjs
 +++ b/tests/california-public-catalog.test.mjs
-@@ -1,78 +1,89 @@
+@@ -1,78 +1,94 @@
 -import assert from 'node:assert/strict';
 -import {readFileSync} from 'node:fs';
 -import test from 'node:test';
@@ -619,10 +619,13 @@ diff --git a/tests/california-public-catalog.test.mjs b/tests/california-public-
 +  }
 +  const find = id => californiaPublicListings.find(x => x.id === id);
 +  assert.equal(find('tomahawk').departure, 'Fisherman’s Landing, San Diego, CA');
-+  assert.equal(find('northern-california-guide-service').marketplaceLocality, 'Sacramento');
++  assert.equal(find('northern-california-guide-service').marketplaceLocality, undefined);
 +  assert.equal(find('northern-california-guide-service').departure, undefined);
-+  assert.equal(find('team-mc-fishing-guide-service').serviceArea, 'California Delta; launch sites vary');
-+  assert.equal(find('quetzal-adventures').departure, 'Bethel Harbor Marina, Bethel Island, CA');
++  assert.equal(find('tidal-ca-delta-fishing').marketplaceLocality, undefined);
++  assert.equal(find('trophy-catcher-guide-service').marketplaceLocality, undefined);
++  assert.equal(find('team-mc-fishing-guide-service').serviceArea, 'California Delta');
++  assert.equal(find('quetzal-adventures').base, 'Bethel Harbor Marina, Bethel Island, CA');
++  assert.equal(find('quetzal-adventures').departure, undefined);
 +  assert.deepEqual(Array.from(find('jacob-fryes-guide-service').sources, x => x.url), [
 +    'https://fishingbooker.com/charters/view/38645',
 +    'https://fishingbooker.com/charters/view/11456',
@@ -630,7 +633,9 @@ diff --git a/tests/california-public-catalog.test.mjs b/tests/california-public-
 +  assert.equal(find('out-cast-guide-service').sources[0].kind, 'marketplace');
 +  assert.equal(find('topline-sport-fishing').serviceArea, undefined);
 +  assert.equal(find('mfs-fly-fishing').base, undefined);
++  assert.equal(find('chris-fishing-trips').name, 'Chris’ Sport Fishing');
 +  assert.equal(find('chris-fishing-trips').departure, 'Old Fisherman’s Wharf, Monterey, CA');
++  assert.equal(find('pacific-charters-sport-fishing').sources[0].url, 'https://morrobayfishingcharters.com/services/');
 +  assert.equal(find('central-coast-fishing-charters').serviceArea, 'Estero Bay to Big Sur, California');
 +  assert.equal(find('bent-rod-sportfishing').departure, undefined);
 +});
