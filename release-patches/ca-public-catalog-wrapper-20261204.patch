@@ -29,13 +29,9 @@ diff --git a/src/overlay/scripts/prepare-overlay.sh b/src/overlay/scripts/prepar
 diff --git a/src/overlay/scripts/build-production.sh b/src/overlay/scripts/build-production.sh
 --- a/src/overlay/scripts/build-production.sh
 +++ b/src/overlay/scripts/build-production.sh
-@@ -1,13 +1,14 @@
+@@ -1,9 +1,10 @@
 -#!/bin/sh
 -set -eu
--node merchant-release/patch-home.cjs
--node merchant-release/patch-plans.cjs
--node booking-release/apply.cjs
--node --test booking-release/http.test.mjs
 -npm run test:dependencies
 -npm run test:intel
 -npm run test:mvp
@@ -45,10 +41,6 @@ diff --git a/src/overlay/scripts/build-production.sh b/src/overlay/scripts/build
 -npm run build
 +#!/bin/sh
 +set -eu
-+node merchant-release/patch-home.cjs
-+node merchant-release/patch-plans.cjs
-+node booking-release/apply.cjs
-+node --test booking-release/http.test.mjs
 +npm run test:dependencies
 +npm run test:intel
 +npm run test:mvp
