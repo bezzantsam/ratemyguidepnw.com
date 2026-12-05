@@ -63,7 +63,7 @@ diff --git a/app/california/catalog.ts b/app/california/catalog.ts
 +  { id: 'central-coast', title: 'Central Coast' },
 +] as const satisfies readonly Readonly<{ id: CaliforniaRegionId; title: string }>[];
 +
-+export const californiaPublicListings = [
++export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
 +  {
 +    id: "tomahawk",
 +    name: "Tomahawk Sportfishing",
@@ -412,8 +412,7 @@ diff --git a/app/california/catalog.ts b/app/california/catalog.ts
 +    sources: [{"kind":"official","url":"https://morrobayfishingcharters.com/services/"}],
 +    departure: "Morro Bay, CA",
 +  },
-+] as const satisfies readonly CaliforniaPublicListing[];
-
++];
 diff --git a/app/california/page.tsx b/app/california/page.tsx
 --- a/app/california/page.tsx
 +++ b/app/california/page.tsx
