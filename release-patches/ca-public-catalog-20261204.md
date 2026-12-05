@@ -25,3 +25,13 @@ The catalog contains the same reviewed facts as the public route: Tomahawk Sport
 - New regression: 2 passed, 0 failed. Baseline `test:launch`: 110 passed, 0 failed. The build script also completed its dependency, intel, and MVP test suites, typecheck, and Next.js 15.5.29 production build. Existing CSS autoprefixer warnings appeared; the build completed.
 - No production alias or deployment was changed. Independent route-level preview QA is pending.
 
+
+## Corrected source-derived preview and shell parity
+
+This validation supersedes the earlier preview reference above. The earlier dpl_49 candidate used the wrong baseline wrapper and is not used for shell-parity conclusions.
+
+- Correct candidate: Vercel deployment `dpl_HZq6sjw6pb8SVtsCcAG9fSaFNGb9`, [protected preview](https://ratemyguidepnw-8x52dwj91-bezzantsams-projects.vercel.app). It is READY with `target: null` and no aliases. It was built from the exact archived source (same `source.tgz` SHA-1 as production dpl_Gbp3WkpoFGy8MCBovhkcHKQdnbiy) and current production overlay input hashes; only the catalog, catalog test, and wrapper additions differ.
+- Build log receipts: dependency tests 17/17, intel tests 17/17, MVP tests 110/110, launch tests 34/34, catalog regression 2/2; typecheck succeeded; Next production build compiled and generated all 26 static pages. No build failure.
+- Independent preview route QA passed: `/california` returns the four approved catalog records with the expected departure points and official homepage links; no registry-only rows or per-card claim/review/checkout actions.
+- Shell comparison: live apex and the protected deployment hostname for production dpl_Gbp3WkpoFGy8MCBovhkcHKQdnbiy return identical production shell copy, while this no-alias preview has `For guides` and hides the claim CTA/pricing. This is an environment gate, not host routing or a static source mismatch: source input hashes for `app/layout.tsx` and `app/page.tsx` match the production inputs, and `claimAvailability().open` controls the header label and home CTA. `lib/guide-claims.ts` requires `RMG_CLAIMS_ENABLED=true` plus `NEXT_PUBLIC_RMG_CLAIMS_ENABLED=true` for Oregon, or `RMG_WA_CLAIMS_ENABLED=true` for Washington. Production-target deployment environment enables the claim surface; preview-target environment keeps it closed. The preview also has the expected noindex response. No code change is indicated.
+- No production alias or deployment was changed.
