@@ -1,0 +1,665 @@
+diff --git a/app/california/catalog.ts b/app/california/catalog.ts
+--- a/app/california/catalog.ts
++++ b/app/california/catalog.ts
+@@ -1,37 +1,374 @@
+-export type CaliforniaPublicListing = Readonly<{
+-  id: string;
+-  name: string;
+-  vessel?: string;
+-  departure: string;
+-  homepage: `https://${string}`;
+-}>;
+-
+-// This is the route's explicit public display catalog. It is independent of
+-// state registries and carries only fields reviewed for these four cards.
+-export const californiaPublicListings = [
+-  {
+-    id: 'tomahawk',
+-    name: 'Tomahawk Sportfishing',
+-    vessel: 'Tomahawk',
+-    departure: 'Fisherman’s Landing, San Diego, CA',
+-    homepage: 'https://www.tomahawksportfishing.com/',
+-  },
+-  {
+-    id: 'excel',
+-    name: 'Excel Long Range Sportfishing',
+-    departure: 'Fisherman’s Landing, San Diego, CA',
+-    homepage: 'https://www.excelsportfishing.com/',
+-  },
+-  {
+-    id: 'american-angler',
+-    name: 'American Angler Sportfishing',
+-    departure: 'Point Loma Sportfishing, San Diego, CA',
+-    homepage: 'https://americananglersportfishing.com/',
+-  },
+-  {
+-    id: 'vagabond',
+-    name: 'Vagabond Sportfishing',
+-    departure: 'Point Loma Sportfishing, San Diego, CA',
+-    homepage: 'https://www.vagabondsportfishing.com/',
+-  },
+-] as const satisfies readonly CaliforniaPublicListing[];
++export type CaliforniaRegionId = 'san-diego' | 'sacramento-delta' | 'shasta-north-state' | 'lake-tahoe' | 'truckee-eastern-sierra' | 'central-coast';
++export type CaliforniaSourceKind = 'official' | 'marketplace';
++export type CaliforniaSource = Readonly<{ kind: CaliforniaSourceKind; url: `https://${string}` }>;
++export type CaliforniaPublicListing = Readonly<{
++  id: string;
++  name: string;
++  region: CaliforniaRegionId;
++  sources: readonly CaliforniaSource[];
++  departure?: string;
++  base?: string;
++  serviceArea?: string;
++  marketplaceLocality?: string;
++  vessel?: string;
++}>;
++
++export const californiaRegions = [
++  { id: 'san-diego', title: 'San Diego' },
++  { id: 'sacramento-delta', title: 'Sacramento and Delta' },
++  { id: 'shasta-north-state', title: 'Shasta and North State' },
++  { id: 'lake-tahoe', title: 'Lake Tahoe' },
++  { id: 'truckee-eastern-sierra', title: 'Truckee and Eastern Sierra' },
++  { id: 'central-coast', title: 'Central Coast' },
++] as const satisfies readonly Readonly<{ id: CaliforniaRegionId; title: string }>[];
++
++export const californiaPublicListings = [
++  {
++    id: "tomahawk",
++    name: "Tomahawk Sportfishing",
++    region: "san-diego",
++    sources: [{"kind":"official","url":"https://www.tomahawksportfishing.com/"}],
++    departure: "Fisherman’s Landing, San Diego, CA",
++    vessel: "Tomahawk",
++  },
++  {
++    id: "excel",
++    name: "Excel Long Range Sportfishing",
++    region: "san-diego",
++    sources: [{"kind":"official","url":"https://www.excelsportfishing.com/"}],
++    departure: "Fisherman’s Landing, San Diego, CA",
++  },
++  {
++    id: "american-angler",
++    name: "American Angler Sportfishing",
++    region: "san-diego",
++    sources: [{"kind":"official","url":"https://americananglersportfishing.com/"}],
++    departure: "Point Loma Sportfishing, San Diego, CA",
++  },
++  {
++    id: "vagabond",
++    name: "Vagabond Sportfishing",
++    region: "san-diego",
++    sources: [{"kind":"official","url":"https://www.vagabondsportfishing.com/"}],
++    departure: "Point Loma Sportfishing, San Diego, CA",
++  },
++  {
++    id: "northern-california-guide-service",
++    name: "Northern California Guide Service",
++    region: "sacramento-delta",
++    sources: [{"kind":"official","url":"https://norcalsalmonguide.com/"}],
++    serviceArea: "Sacramento and Feather Rivers",
++    marketplaceLocality: "Sacramento",
++  },
++  {
++    id: "tidal-ca-delta-fishing",
++    name: "Tidal CA Delta Fishing",
++    region: "sacramento-delta",
++    sources: [{"kind":"official","url":"https://tidalcadeltafishing.com/"}],
++    serviceArea: "California Delta",
++    marketplaceLocality: "Bethel Island",
++  },
++  {
++    id: "team-mc-fishing-guide-service",
++    name: "Team Mc Fishing Guide Service",
++    region: "sacramento-delta",
++    sources: [{"kind":"official","url":"https://www.team-mc-fishing.com/our-charter-trips.html"}],
++    serviceArea: "California Delta; launch sites vary",
++  },
++  {
++    id: "quetzal-adventures",
++    name: "Quetzal Adventures",
++    region: "sacramento-delta",
++    sources: [{"kind":"official","url":"https://www.deltafishingguide.com/"}],
++    departure: "Bethel Harbor Marina, Bethel Island, CA",
++    serviceArea: "California Delta",
++  },
++  {
++    id: "trophy-catcher-guide-service",
++    name: "Trophy Catcher Guide Service",
++    region: "sacramento-delta",
++    sources: [{"kind":"official","url":"https://www.rudystrophycatcherguideservice.com/"}],
++    serviceArea: "Folsom Lake",
++    marketplaceLocality: "Granite Bay",
++  },
++  {
++    id: "out-cast-guide-service",
++    name: "Out Cast Guide Service",
++    region: "sacramento-delta",
++    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/9220"}],
++    serviceArea: "Sacramento River, Feather River and California Delta",
++    marketplaceLocality: "Olivehurst",
++  },
++  {
++    id: "topline-sport-fishing",
++    name: "Topline Sport Fishing",
++    region: "sacramento-delta",
++    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/15110"}],
++    marketplaceLocality: "Isleton / Rio Vista",
++  },
++  {
++    id: "orland-outfitters-striped-bass",
++    name: "Orland Outfitters – Striped Bass",
++    region: "sacramento-delta",
++    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/24416"}],
++    marketplaceLocality: "Meridian",
++  },
++  {
++    id: "feeding-frenzy-sportfishing",
++    name: "Feeding Frenzy Sportfishing",
++    region: "sacramento-delta",
++    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/27833"}],
++    marketplaceLocality: "Rio Vista",
++  },
++  {
++    id: "jps-reel-adventures",
++    name: "JP’s Reel Adventures",
++    region: "sacramento-delta",
++    sources: [{"kind":"official","url":"https://www.jpsreeladventures.com/"}],
++    serviceArea: "Sacramento, Feather and American Rivers and the California Delta",
++  },
++  {
++    id: "hookem-heckys",
++    name: "Hook’em Hecky’s",
++    region: "sacramento-delta",
++    sources: [{"kind":"official","url":"https://www.hookemheckys.com/"}],
++    serviceArea: "Sacramento and Trinity Rivers",
++  },
++  {
++    id: "sc-guide-service",
++    name: "SC Guide Service",
++    region: "shasta-north-state",
++    sources: [{"kind":"official","url":"https://www.caldwellfishing.com/"}],
++    serviceArea: "Shasta Lake and North State waters",
++  },
++  {
++    id: "jeff-goodwin-fishing",
++    name: "Jeff Goodwin Fishing",
++    region: "shasta-north-state",
++    sources: [{"kind":"official","url":"https://www.jeffgoodwinfishing.com/guided-trips"}],
++    base: "Palo Cedro, CA",
++    serviceArea: "Shasta Lake, Sacramento River and Feather River",
++  },
++  {
++    id: "sac-river-guide",
++    name: "Sac River Guide",
++    region: "shasta-north-state",
++    sources: [{"kind":"official","url":"https://www.sacriverguide.com/"}],
++    base: "Redding, CA",
++    serviceArea: "Sacramento River, Shasta Lake and Whiskeytown",
++  },
++  {
++    id: "jacob-fryes-guide-service",
++    name: "Jacob Frye’s Guide Service",
++    region: "shasta-north-state",
++    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38645"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/11456"}],
++    marketplaceLocality: "Lakehead and Anderson",
++  },
++  {
++    id: "jerry-frye-norcal-guide",
++    name: "Jerry Frye NorCal Guide",
++    region: "shasta-north-state",
++    sources: [{"kind":"official","url":"https://www.fryesfishing.com/guide-jerry-frye-of-redding"}],
++    base: "Redding, CA",
++    serviceArea: "Sacramento River",
++  },
++  {
++    id: "taco-fly-fishing-company",
++    name: "Taco Fly Fishing Company",
++    region: "shasta-north-state",
++    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/30614"}],
++    serviceArea: "Lower Sacramento River",
++    marketplaceLocality: "Redding",
++  },
++  {
++    id: "captain-chris-fishing-charters",
++    name: "Captain Chris’ Fishing Charters",
++    region: "lake-tahoe",
++    sources: [{"kind":"official","url":"https://tahoefishingcharters.com/"}],
++    departure: "Tahoe City Marina, CA",
++  },
++  {
++    id: "tahoe-sportfishing",
++    name: "Tahoe Sportfishing",
++    region: "lake-tahoe",
++    sources: [{"kind":"official","url":"https://tahoesportfishing.com/"}],
++    departure: "Ski Run Marina, South Lake Tahoe, CA",
++  },
++  {
++    id: "mile-high-fishing-charters",
++    name: "Mile High Fishing Charters",
++    region: "lake-tahoe",
++    sources: [{"kind":"official","url":"https://fishtahoe.com/"}],
++    departure: "Tahoe Keys Marina, South Lake Tahoe, CA",
++  },
++  {
++    id: "tahoe-fly-fishing-outfitters",
++    name: "Tahoe Fly Fishing Outfitters",
++    region: "lake-tahoe",
++    sources: [{"kind":"official","url":"https://tahoeflyfishing.com/guide-services"}],
++    base: "South Lake Tahoe, CA",
++    serviceArea: "Lake Tahoe and adjacent Sierra waters",
++  },
++  {
++    id: "nor-cal-charters",
++    name: "Nor-Cal Charters",
++    region: "lake-tahoe",
++    sources: [{"kind":"official","url":"https://fishingintahoe.com/charters/"}],
++    departure: "Camp Richardson Marina, South Lake Tahoe, CA",
++    serviceArea: "Lake Tahoe; California departure points",
++  },
++  {
++    id: "hooked-up-sport-fishing",
++    name: "Hooked Up Sport Fishing",
++    region: "lake-tahoe",
++    sources: [{"kind":"official","url":"https://hookeduplaketahoe.com/"}],
++    departure: "Carnelian Bay, CA",
++  },
++  {
++    id: "pyramid-lake-fishing-trips-tahoe",
++    name: "Pyramid Lake Fishing Trips & Lake Tahoe Fishing Trips",
++    region: "lake-tahoe",
++    sources: [{"kind":"official","url":"https://www.laketahoefishingtrips.com/lake-tahoe-fishing-trips"}],
++    serviceArea: "Lake Tahoe",
++  },
++  {
++    id: "four-seasons-fly-fishing",
++    name: "Four Seasons Fly Fishing",
++    region: "truckee-eastern-sierra",
++    sources: [{"kind":"official","url":"https://www.flyfishingtruckee-tahoe.com/guided-trips"}],
++    base: "Truckee, CA",
++    serviceArea: "Truckee and Little Truckee Rivers and area reservoirs",
++  },
++  {
++    id: "trout-creek-outfitters",
++    name: "Trout Creek Outfitters",
++    region: "truckee-eastern-sierra",
++    sources: [{"kind":"official","url":"https://www.troutcreekoutfitters.com/pages/guided-trips"}],
++    base: "Truckee, CA",
++    serviceArea: "Truckee and Little Truckee Rivers, Yuba River and stillwaters",
++  },
++  {
++    id: "gilligans-guide-service",
++    name: "Gilligan’s Guide Service",
++    region: "truckee-eastern-sierra",
++    sources: [{"kind":"official","url":"https://gilligansguideservice.com/"}],
++    serviceArea: "Truckee and Truckee River",
++  },
++  {
++    id: "matt-heron-fly-fishing",
++    name: "Matt Heron Fly Fishing",
++    region: "truckee-eastern-sierra",
++    sources: [{"kind":"official","url":"https://mattheronflyfishing.com/"}],
++    base: "Truckee, CA",
++    serviceArea: "Truckee and Little Truckee Rivers and Middle Fork Feather River",
++  },
++  {
++    id: "shauns-guide-service",
++    name: "Shaun’s Guide Service",
++    region: "truckee-eastern-sierra",
++    sources: [{"kind":"official","url":"https://shaunsguideservice.com/"}],
++    serviceArea: "Donner, Collins, Stampede, Boca, Sacramento River and Feather River waters",
++  },
++  {
++    id: "christophels-guide-service",
++    name: "Christophel’s Guide Service",
++    region: "truckee-eastern-sierra",
++    sources: [{"kind":"official","url":"https://www.truckeefishingguide.com/"}],
++    serviceArea: "Donner Lake and Stampede Reservoir",
++  },
++  {
++    id: "sierra-drifters-guide-service",
++    name: "Sierra Drifters Guide Service",
++    region: "truckee-eastern-sierra",
++    sources: [{"kind":"official","url":"https://sierradrifters.com/"}],
++    serviceArea: "Mammoth Lakes, Crowley Lake, Bishop, Bridgeport and nearby Eastern Sierra waters",
++  },
++  {
++    id: "fishmammoth",
++    name: "FishMammoth",
++    region: "truckee-eastern-sierra",
++    sources: [{"kind":"official","url":"https://fishmammoth.com/book-a-trip"}],
++    base: "Mammoth Lakes, CA",
++    serviceArea: "Crowley Lake and Eastern Sierra; launch varies",
++  },
++  {
++    id: "mammoth-lakes-fly-fishing",
++    name: "Mammoth Lakes Fly Fishing",
++    region: "truckee-eastern-sierra",
++    sources: [{"kind":"official","url":"https://www.mammothlakesflyfishing.com/"}],
++    serviceArea: "Mammoth Lakes and Eastern Sierra; launch varies",
++  },
++  {
++    id: "mfs-fly-fishing",
++    name: "MFS Fly Fishing",
++    region: "truckee-eastern-sierra",
++    sources: [{"kind":"official","url":"https://mfsflyfishing.com/guide-trips/"}],
++    serviceArea: "Mammoth Lakes and Eastern Sierra",
++  },
++  {
++    id: "performance-anglers-guide-service",
++    name: "Performance Anglers Guide Service",
++    region: "truckee-eastern-sierra",
++    sources: [{"kind":"official","url":"https://www.performanceanglers.info/"}],
++    base: "Mammoth Lakes, CA",
++    serviceArea: "Eastern Sierra",
++  },
++  {
++    id: "chris-fishing-trips",
++    name: "Chris’ Fishing Trips",
++    region: "central-coast",
++    sources: [{"kind":"official","url":"https://chrissfishing.com/"}],
++    departure: "Old Fisherman’s Wharf, Monterey, CA",
++  },
++  {
++    id: "jm-sport-fishing",
++    name: "J&M Sport Fishing",
++    region: "central-coast",
++    sources: [{"kind":"official","url":"https://jmsportfishing.com/about/"}],
++    departure: "Old Fisherman’s Wharf, Monterey, CA",
++  },
++  {
++    id: "starfire-sportfishing",
++    name: "Starfire Sportfishing",
++    region: "central-coast",
++    sources: [{"kind":"official","url":"https://www.starfiresportfishing.net/"}],
++    departure: "Morro Bay Landing, Morro Bay, CA",
++  },
++  {
++    id: "virgs-landing",
++    name: "Virg’s Landing",
++    region: "central-coast",
++    sources: [{"kind":"official","url":"https://www.virgslanding.com/"}],
++    departure: "Morro Bay Harbor, CA",
++  },
++  {
++    id: "black-pearl-sportfishing",
++    name: "Black Pearl Sportfishing",
++    region: "central-coast",
++    sources: [{"kind":"official","url":"https://www.blackpearlsportfishing.net/"}],
++    departure: "Morro Bay, CA",
++  },
++  {
++    id: "bent-rod-sportfishing",
++    name: "Bent Rod Sportfishing",
++    region: "central-coast",
++    sources: [{"kind":"official","url":"https://bentrodsportfishing.com/about/"}],
++    base: "Morro Bay, CA",
++    serviceArea: "California Central Coast",
++  },
++  {
++    id: "central-coast-fishing-charters",
++    name: "Central Coast Fishing Charters",
++    region: "central-coast",
++    sources: [{"kind":"official","url":"https://www.centralcoastfishingcharter.com/about"}],
++    departure: "Morro Bay, CA",
++    serviceArea: "Estero Bay to Big Sur, California",
++  },
++  {
++    id: "pacific-charters-sport-fishing",
++    name: "Pacific Charters Sport Fishing",
++    region: "central-coast",
++    sources: [{"kind":"official","url":"https://morrobayfishingcharters.com/about/"}],
++    departure: "Morro Bay, CA",
++  },
++] as const satisfies readonly CaliforniaPublicListing[];
+
+diff --git a/app/california/page.tsx b/app/california/page.tsx
+--- a/app/california/page.tsx
++++ b/app/california/page.tsx
+@@ -1,27 +1,46 @@
+-import type { Metadata } from 'next';
+-import { californiaPublicListings } from './catalog';
+-
+-export const metadata: Metadata = {
+-  title: 'San Diego fishing charters | Rate Your Guide',
+-  description: 'Fishing charter departure listings in San Diego, California, including Fisherman’s Landing and Point Loma Sportfishing.',
+-  alternates: { canonical: '/california' },
+-  robots: { index: true, follow: true },
+-};
+-
+-export default function CaliforniaPage() {
+-  return (
+-    <main className="home-search">
+-      <p className="eyebrow">CALIFORNIA · SAN DIEGO</p>
+-      <h1>San Diego fishing charter listings</h1>
+-      {californiaPublicListings.map((listing) => (
+-        <section key={listing.id} className="directory-panel" aria-labelledby={listing.id}>
+-          <h2 id={listing.id}>{listing.name}</h2>
+-          {'vessel' in listing && <p>Vessel: {listing.vessel}</p>}
+-          <p>Departure point: {listing.departure}</p>
+-          <p><a href={listing.homepage} rel="noreferrer">Official homepage</a></p>
+-        </section>
+-      ))}
+-      <p className="muted">Departure points describe where trips begin, not where catches are made.</p>
+-    </main>
+-  );
+-}
++import type { Metadata } from 'next';
++import { californiaPublicListings, californiaRegions } from './catalog';
++
++export const metadata: Metadata = {
++  title: 'California fishing guides and charters | Rate Your Guide',
++  description: 'Browse California fishing guide and charter operators by region. Departure points, operating bases, service areas and marketplace localities are labeled separately.',
++  alternates: { canonical: '/california' },
++  robots: { index: true, follow: true },
++};
++
++const sourceLabel = {
++  official: 'Official website',
++  marketplace: 'Marketplace listing',
++} as const;
++
++export default function CaliforniaPage() {
++  return (
++    <main className="home-search">
++      <p className="eyebrow">CALIFORNIA FISHING OPERATORS</p>
++      <h1>Fishing guides and charters in California</h1>
++      <p className="lead">Browse operator listings by region. A service area or listed locality is not necessarily a trip departure point.</p>
++      {californiaRegions.map((region) => {
++        const listings = californiaPublicListings.filter((listing) => listing.region === region.id);
++        return listings.length ? (
++          <section key={region.id} aria-labelledby={region.id}>
++            <h2 id={region.id}>{region.title}</h2>
++            {listings.map((listing) => (
++              <article key={listing.id} className="directory-panel" aria-labelledby={`${listing.id}-heading`}>
++                <h3 id={`${listing.id}-heading`}>{listing.name}</h3>
++                {'vessel' in listing && <p>Vessel: {listing.vessel}</p>}
++                {listing.departure && <p>Trip departure: {listing.departure}</p>}
++                {listing.base && <p>Operator base: {listing.base}</p>}
++                {listing.serviceArea && <p>Service area: {listing.serviceArea}</p>}
++                {listing.marketplaceLocality && <p>Marketplace listed locality (not a confirmed departure): {listing.marketplaceLocality}</p>}
++                <p className="catalog-links">{listing.sources.map((source) => (
++                  <a key={source.url} href={source.url} rel="noreferrer">{sourceLabel[source.kind]}</a>
++                ))}</p>
++              </article>
++            ))}
++          </section>
++        ) : null;
++      })}
++      <p className="muted">A listed service area does not identify where a trip departs. Marketplace locality describes the linked listing and is not a confirmed launch point.</p>
++    </main>
++  );
++}
+
+diff --git a/tests/california-public-catalog.test.mjs b/tests/california-public-catalog.test.mjs
+--- a/tests/california-public-catalog.test.mjs
++++ b/tests/california-public-catalog.test.mjs
+@@ -1,78 +1,89 @@
+-import assert from 'node:assert/strict';
+-import {readFileSync} from 'node:fs';
+-import test from 'node:test';
+-import vm from 'node:vm';
+-import ts from 'typescript';
+-
+-function load(path, imports = {}) {
+-  const code = ts.transpileModule(readFileSync(path, 'utf8'), {compilerOptions: {
+-    module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true, jsx: ts.JsxEmit.ReactJSX,
+-  }, fileName:path}).outputText;
+-  const exports = {};
+-  vm.runInNewContext(code, {exports, require: key => {
+-    assert.ok(Object.hasOwn(imports, key), 'unexpected dependency: ' + key);
+-    return imports[key];
+-  }});
+-  return exports;
+-}
+-
+-const approved = [
+-  {id:'tomahawk', name:'Tomahawk Sportfishing', vessel:'Tomahawk',
+-    departure:'Fisherman’s Landing, San Diego, CA', homepage:'https://www.tomahawksportfishing.com/'},
+-  {id:'excel', name:'Excel Long Range Sportfishing',
+-    departure:'Fisherman’s Landing, San Diego, CA', homepage:'https://www.excelsportfishing.com/'},
+-  {id:'american-angler', name:'American Angler Sportfishing',
+-    departure:'Point Loma Sportfishing, San Diego, CA', homepage:'https://americananglersportfishing.com/'},
+-  {id:'vagabond', name:'Vagabond Sportfishing',
+-    departure:'Point Loma Sportfishing, San Diego, CA', homepage:'https://www.vagabondsportfishing.com/'},
+-];
+-
+-test('California catalog contains exactly the approved public fields and four cards', () => {
+-  const {californiaPublicListings} = load('app/california/catalog.ts');
+-  const rows = JSON.parse(JSON.stringify(californiaPublicListings));
+-  assert.deepEqual(rows, approved);
+-  assert.equal(new Set(rows.map(row => row.id)).size, 4);
+-  for (const row of rows) {
+-    assert.ok(['id','name','departure','homepage'].every(key => Object.hasOwn(row, key)));
+-    assert.ok(Object.keys(row).every(key => ['id','name','vessel','departure','homepage'].includes(key)));
+-    assert.match(row.homepage, /^https:\/\//);
+-    assert.equal(new URL(row.homepage).protocol, 'https:');
+-    assert.equal(Object.hasOwn(row, 'species'), false);
+-    assert.equal(Object.hasOwn(row, 'registryId'), false);
+-    assert.equal(Object.hasOwn(row, 'sourceUrl'), false);
+-  }
+-});
+-
+-test('California page renders only catalog cards and their approved display fields', () => {
+-  const catalog = load('app/california/catalog.ts');
+-  const jsx = (type, props) => ({type, props});
+-  const page = load('app/california/page.tsx', {
+-    './catalog': catalog,
+-    'react/jsx-runtime': {jsx, jsxs:jsx},
+-  }).default();
+-  const nodes = [];
+-  const visit = node => {
+-    if (Array.isArray(node)) return node.forEach(visit);
+-    if (!node || typeof node !== 'object') return;
+-    nodes.push(node);
+-    visit(node.props?.children);
+-  };
+-  visit(page);
+-  const cards = nodes.filter(node => node.type === 'section');
+-  assert.equal(cards.length, approved.length);
+-  assert.deepEqual(cards.map(card => card.props['aria-labelledby']), approved.map(row => row.id));
+-  assert.deepEqual(cards.map(card => nodes.find(node => node.type === 'h2' && node.props.id === card.props['aria-labelledby']).props.children),
+-    approved.map(row => row.name));
+-  for (const card of cards) {
+-    const children = Array.isArray(card.props.children) ? card.props.children : [card.props.children];
+-    const renderedText = children.flatMap(child => child?.props?.children ?? []).filter(value => typeof value === 'string').join(' ');
+-    const listing = approved.find(row => row.id === card.props['aria-labelledby']);
+-    assert.ok(renderedText.includes(listing.departure));
+-    if (listing.vessel) assert.ok(renderedText.includes(listing.vessel));
+-    else assert.ok(!renderedText.includes('Vessel:'));
+-    const anchors = nodes.filter(node => node.type === 'a' && node.props.href === listing.homepage);
+-    assert.equal(anchors.length, 1);
+-    assert.equal(anchors[0].props.children, 'Official homepage');
+-  }
+-  assert.equal(nodes.some(node => node.type === 'form'), false);
+-});
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import test from 'node:test';
++import vm from 'node:vm';
++import ts from 'typescript';
++
++function load(path, imports = {}) {
++  const code = ts.transpileModule(readFileSync(path, 'utf8'), {compilerOptions: {
++    module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true, jsx: ts.JsxEmit.ReactJSX,
++  }, fileName:path}).outputText;
++  const exports = {};
++  vm.runInNewContext(code, {exports, require: key => {
++    assert.ok(Object.hasOwn(imports, key), 'unexpected dependency: ' + key);
++    return imports[key];
++  }});
++  return exports;
++}
++
++const expectedIds = ["tomahawk","excel","american-angler","vagabond","northern-california-guide-service","tidal-ca-delta-fishing","team-mc-fishing-guide-service","quetzal-adventures","trophy-catcher-guide-service","out-cast-guide-service","topline-sport-fishing","orland-outfitters-striped-bass","feeding-frenzy-sportfishing","jps-reel-adventures","hookem-heckys","sc-guide-service","jeff-goodwin-fishing","sac-river-guide","jacob-fryes-guide-service","jerry-frye-norcal-guide","taco-fly-fishing-company","captain-chris-fishing-charters","tahoe-sportfishing","mile-high-fishing-charters","tahoe-fly-fishing-outfitters","nor-cal-charters","hooked-up-sport-fishing","pyramid-lake-fishing-trips-tahoe","four-seasons-fly-fishing","trout-creek-outfitters","gilligans-guide-service","matt-heron-fly-fishing","shauns-guide-service","christophels-guide-service","sierra-drifters-guide-service","fishmammoth","mammoth-lakes-fly-fishing","mfs-fly-fishing","performance-anglers-guide-service","chris-fishing-trips","jm-sport-fishing","starfire-sportfishing","virgs-landing","black-pearl-sportfishing","bent-rod-sportfishing","central-coast-fishing-charters","pacific-charters-sport-fishing"];
++const allowed = new Set(['id','name','region','sources','departure','base','serviceArea','marketplaceLocality','vessel']);
++const expectedRegions = {
++  'san-diego':'San Diego',
++  'sacramento-delta':'Sacramento and Delta',
++  'shasta-north-state':'Shasta and North State',
++  'lake-tahoe':'Lake Tahoe',
++  'truckee-eastern-sierra':'Truckee and Eastern Sierra',
++  'central-coast':'Central Coast',
++};
++
++test('California catalog contains exactly the approved operator-level cards and public fields', () => {
++  const {californiaPublicListings, californiaRegions} = load('app/california/catalog.ts');
++  assert.equal(californiaPublicListings.length, 47);
++  assert.deepEqual(Array.from(californiaPublicListings, x => x.id).sort(), expectedIds.slice().sort());
++  assert.equal(new Set(Array.from(californiaPublicListings, x => x.id)).size, 47);
++  assert.deepEqual(Object.fromEntries(Array.from(californiaRegions, x => [x.id,x.title])), expectedRegions);
++  for (const listing of californiaPublicListings) {
++    assert.ok(Array.from(Object.keys(listing)).every(key => allowed.has(key)), listing.id);
++    assert.ok(listing.sources.length >= 1, listing.id);
++    for (const source of listing.sources) {
++      assert.ok(source.url.startsWith('https://'), listing.id);
++      assert.ok(['official','marketplace'].includes(source.kind), listing.id);
++    }
++  }
++  const find = id => californiaPublicListings.find(x => x.id === id);
++  assert.equal(find('tomahawk').departure, 'Fisherman’s Landing, San Diego, CA');
++  assert.equal(find('northern-california-guide-service').marketplaceLocality, 'Sacramento');
++  assert.equal(find('northern-california-guide-service').departure, undefined);
++  assert.equal(find('team-mc-fishing-guide-service').serviceArea, 'California Delta; launch sites vary');
++  assert.equal(find('quetzal-adventures').departure, 'Bethel Harbor Marina, Bethel Island, CA');
++  assert.deepEqual(Array.from(find('jacob-fryes-guide-service').sources, x => x.url), [
++    'https://fishingbooker.com/charters/view/38645',
++    'https://fishingbooker.com/charters/view/11456',
++  ]);
++  assert.equal(find('out-cast-guide-service').sources[0].kind, 'marketplace');
++  assert.equal(find('topline-sport-fishing').serviceArea, undefined);
++  assert.equal(find('mfs-fly-fishing').base, undefined);
++  assert.equal(find('chris-fishing-trips').departure, 'Old Fisherman’s Wharf, Monterey, CA');
++  assert.equal(find('central-coast-fishing-charters').serviceArea, 'Estero Bay to Big Sur, California');
++  assert.equal(find('bent-rod-sportfishing').departure, undefined);
++});
++
++test('California route groups cards and labels source and locality fields', () => {
++  const catalog = load('app/california/catalog.ts');
++  const runtime = {jsx:(type,props)=>({type,props}), jsxs:(type,props)=>({type,props})};
++  const {default: CaliforniaPage} = load('app/california/page.tsx', {'./catalog':catalog,'react/jsx-runtime':runtime});
++  const nodes = [];
++  const visit = node => {
++    if (node == null || typeof node === 'boolean') return;
++    if (Array.isArray(node)) return node.forEach(visit);
++    if (typeof node === 'object' && node.type) { nodes.push(node); visit(node.props?.children); }
++  };
++  visit(CaliforniaPage());
++  const texts = nodes.map(n=>n.props?.children).filter(x=>typeof x==='string');
++  assert.ok(texts.includes('Fishing guides and charters in California'));
++  assert.ok(texts.includes('Sacramento and Delta'));
++  assert.ok(texts.includes('Truckee and Eastern Sierra'));
++  assert.ok(texts.includes('Central Coast'));
++  assert.equal(texts.filter(x=>x==='Tomahawk Sportfishing').length,1);
++  assert.equal(texts.filter(x=>x==='Northern California Guide Service').length,1);
++  const flatten = value => Array.isArray(value) ? value.map(flatten).join(' ') : typeof value==='object' && value ? flatten(value.props?.children) : String(value ?? '');
++  const rendered = nodes.filter(n=>n.type==='p').map(n=>flatten(n.props.children)).join(' ');
++  assert.match(rendered,/Official website/);
++  assert.match(rendered,/Marketplace listing/);
++  assert.match(rendered,/Trip departure:/);
++  assert.match(rendered,/Operator base:/);
++  assert.match(rendered,/Service area:/);
++  assert.match(rendered,/Marketplace listed locality \(not a confirmed departure\): Sacramento/);
++  assert.doesNotMatch(rendered,/Book now|Claim listing|Write a review|Price:|Species:/i);
++});
