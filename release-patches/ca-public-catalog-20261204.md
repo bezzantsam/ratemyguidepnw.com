@@ -14,7 +14,8 @@ This is a second, additive patch after [the original verified live-market overla
 - `app/california/catalog.ts` exports a readonly typed catalog with exactly four allowlisted card rows. The type restricts the homepage to HTTPS and permits only ID, operator display name, optional vessel, departure, and homepage. No species or registry/source fields are present.
 - `app/california/page.tsx` renders that module instead of defining data inline.
 - `tests/california-public-catalog.test.mjs` checks the exact record set and allowed fields, route rendering, and absence of extra cards or form actions.
+- Apply [the companion Vercel wrapper patch](ca-public-catalog-wrapper-20261204.patch) to the source-input tree. It copies the catalog and test into the extracted source tree and runs the new test as part of the existing production build check sequence.
 
 The catalog uses the same reviewed four facts as the live `/california` route: Tomahawk Sportfishing / Tomahawk / Fisherman’s Landing / official site; Excel Long Range Sportfishing / Fisherman’s Landing / official site; American Angler Sportfishing / Point Loma / official site; Vagabond Sportfishing / Point Loma / official site.
 
-Validation status: patch application and runtime tests are pending source-check and remote-preview availability. No production alias or deployment changes were made.
+Validation status: the archive patch applies in memory. Wrapper patch application and runtime tests are in progress. No production alias or deployment changes were made.

@@ -1,0 +1,59 @@
+diff --git a/src/overlay/scripts/prepare-overlay.sh b/src/overlay/scripts/prepare-overlay.sh
+--- a/src/overlay/scripts/prepare-overlay.sh
++++ b/src/overlay/scripts/prepare-overlay.sh
+@@ -1,11 +1,13 @@
+-#!/bin/sh
+-set -eu
+-mkdir -p app/california scripts tests
+-cp overlay/app/page.tsx app/page.tsx
+-cp overlay/app/layout.tsx app/layout.tsx
+-cp overlay/app/guides/page.tsx app/guides/page.tsx
+-cp overlay/app/sitemap.ts app/sitemap.ts
+-cp overlay/app/california/page.tsx app/california/page.tsx
+-cp overlay/lib/canonical-share.ts lib/canonical-share.ts
+-cp overlay/tests/public-indexing.test.mjs tests/public-indexing.test.mjs
+-cp overlay/scripts/build-production.sh scripts/build-production.sh
++#!/bin/sh
++set -eu
++mkdir -p app/california scripts tests
++cp overlay/app/page.tsx app/page.tsx
++cp overlay/app/layout.tsx app/layout.tsx
++cp overlay/app/guides/page.tsx app/guides/page.tsx
++cp overlay/app/sitemap.ts app/sitemap.ts
++cp overlay/app/california/page.tsx app/california/page.tsx
++cp overlay/app/california/catalog.ts app/california/catalog.ts
++cp overlay/lib/canonical-share.ts lib/canonical-share.ts
++cp overlay/tests/public-indexing.test.mjs tests/public-indexing.test.mjs
++cp overlay/tests/california-public-catalog.test.mjs tests/california-public-catalog.test.mjs
++cp overlay/scripts/build-production.sh scripts/build-production.sh
+diff --git a/src/overlay/scripts/build-production.sh b/src/overlay/scripts/build-production.sh
+--- a/src/overlay/scripts/build-production.sh
++++ b/src/overlay/scripts/build-production.sh
+@@ -1,13 +1,14 @@
+-#!/bin/sh
+-set -eu
+-node merchant-release/patch-home.cjs
+-node merchant-release/patch-plans.cjs
+-node booking-release/apply.cjs
+-node --test booking-release/http.test.mjs
+-npm run test:dependencies
+-npm run test:intel
+-npm run test:mvp
+-npm run test:launch
+-npm run typecheck
+-node -e 'const p="./lib/trip-features/equipment.json",d=require(p);d.boat.splice(10,0,{brand:"River Wild",models:[],aliases:["River Wild Boats"],source:"https://www.riverwildboats.com/"});require("fs").writeFileSync(p,JSON.stringify(d))'
+-npm run build
++#!/bin/sh
++set -eu
++node merchant-release/patch-home.cjs
++node merchant-release/patch-plans.cjs
++node booking-release/apply.cjs
++node --test booking-release/http.test.mjs
++npm run test:dependencies
++npm run test:intel
++npm run test:mvp
++npm run test:launch
++node --test tests/california-public-catalog.test.mjs
++npm run typecheck
++node -e 'const p="./lib/trip-features/equipment.json",d=require(p);d.boat.splice(10,0,{brand:"River Wild",models:[],aliases:["River Wild Boats"],source:"https://www.riverwildboats.com/"});require("fs").writeFileSync(p,JSON.stringify(d))'
++npm run build
