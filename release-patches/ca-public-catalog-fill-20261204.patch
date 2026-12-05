@@ -494,7 +494,7 @@ diff --git a/app/california/page.tsx b/app/california/page.tsx
 diff --git a/tests/california-public-catalog.test.mjs b/tests/california-public-catalog.test.mjs
 --- a/tests/california-public-catalog.test.mjs
 +++ b/tests/california-public-catalog.test.mjs
-@@ -1,78 +1,94 @@
+@@ -1,78 +1,97 @@
 -import assert from 'node:assert/strict';
 -import {readFileSync} from 'node:fs';
 -import test from 'node:test';
@@ -664,6 +664,9 @@ diff --git a/tests/california-public-catalog.test.mjs b/tests/california-public-
 +  assert.match(rendered,/Trip departure:/);
 +  assert.match(rendered,/Operator base:/);
 +  assert.match(rendered,/Service area:/);
-+  assert.match(rendered,/Marketplace listed locality \(not a confirmed departure\):\s+Lakehead and Anderson/);
++  const jacobCard = nodes.find(n => n.type==='article' && n.props['aria-labelledby']==='jacob-fryes-guide-service-heading');
++  assert.ok(jacobCard);
++  const jacobText = flatten(jacobCard.props.children).replace(/\s+/g,' ');
++  assert.match(jacobText,/Marketplace listed locality \(not a confirmed departure\): Lakehead and Anderson/);
 +  assert.doesNotMatch(rendered,/Book now|Claim listing|Write a review|Price:|Species:/i);
 +});
