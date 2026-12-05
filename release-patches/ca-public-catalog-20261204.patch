@@ -1,0 +1,180 @@
+diff --git a/app/california/page.tsx b/app/california/page.tsx
+--- a/app/california/page.tsx
++++ b/app/california/page.tsx
+@@ -1,4 +1,5 @@
+ import type { Metadata } from 'next';
++import { californiaPublicListings } from './catalog';
+ 
+ export const metadata: Metadata = {
+   title: 'San Diego fishing charters | Rate Your Guide',
+@@ -8,27 +9,6 @@ export const metadata: Metadata = {
+   robots: { index: true, follow: true },
+ };
+ 
+-const listings = [
+-  {
+-    id: 'tomahawk',
+-    name: 'Tomahawk Sportfishing',
+-    vessel: 'Tomahawk',
+-    departure: 'Fisherman’s Landing, San Diego, CA',
+-    homepage: 'https://www.tomahawksportfishing.com/',
+-  },
+-  {
+-    id: 'excel',
+-    name: 'Excel Long Range Sportfishing',
+-    departure: 'Fisherman’s Landing, San Diego, CA',
+-    homepage: 'https://www.excelsportfishing.com/',
+-  },
+-  {
+-    id: 'american-angler',
+-    name: 'American Angler Sportfishing',
+-    departure: 'Point Loma Sportfishing, San Diego, CA',
+-    homepage: 'https://americananglersportfishing.com/',
+-  },
+-  {
+-    id: 'vagabond',
+-    name: 'Vagabond Sportfishing',
+-    departure: 'Point Loma Sportfishing, San Diego, CA',
+-    homepage: 'https://www.vagabondsportfishing.com/',
+-  },
+-];
+-
+ export default function CaliforniaPage() {
+   return (
+     <main className="home-search">
+       <p className="eyebrow">CALIFORNIA · SAN DIEGO</p>
+       <h1>San Diego fishing charter listings</h1>
+-      {listings.map((listing) => (
++      {californiaPublicListings.map((listing) => (
+         <section key={listing.id} className="directory-panel" aria-labelledby={listing.id}>
+           <h2 id={listing.id}>{listing.name}</h2>
+           {'vessel' in listing && <p>Vessel: {listing.vessel}</p>}
+@@ -39,6 +19,21 @@ export default function CaliforniaPage() {
+     </main>
+   );
+ }
+diff --git a/app/california/catalog.ts b/app/california/catalog.ts
+new file mode 100644
+--- /dev/null
++++ b/app/california/catalog.ts
+@@ -0,0 +1,37 @@
++export type CaliforniaPublicListing = Readonly<{
++  id: string;
++  name: string;
++  vessel?: string;
++  departure: string;
++  homepage: `https://${string}`;
++}>;
++
++// This is the route's explicit public display catalog. It is independent of
++// state registries and carries only fields reviewed for these four cards.
++export const californiaPublicListings = [
++  {
++    id: 'tomahawk',
++    name: 'Tomahawk Sportfishing',
++    vessel: 'Tomahawk',
++    departure: 'Fisherman’s Landing, San Diego, CA',
++    homepage: 'https://www.tomahawksportfishing.com/',
++  },
++  {
++    id: 'excel',
++    name: 'Excel Long Range Sportfishing',
++    departure: 'Fisherman’s Landing, San Diego, CA',
++    homepage: 'https://www.excelsportfishing.com/',
++  },
++  {
++    id: 'american-angler',
++    name: 'American Angler Sportfishing',
++    departure: 'Point Loma Sportfishing, San Diego, CA',
++    homepage: 'https://americananglersportfishing.com/',
++  },
++  {
++    id: 'vagabond',
++    name: 'Vagabond Sportfishing',
++    departure: 'Point Loma Sportfishing, San Diego, CA',
++    homepage: 'https://www.vagabondsportfishing.com/',
++  },
++] as const satisfies readonly CaliforniaPublicListing[];
+diff --git a/tests/california-public-catalog.test.mjs b/tests/california-public-catalog.test.mjs
+new file mode 100644
+--- /dev/null
++++ b/tests/california-public-catalog.test.mjs
+@@ -0,0 +1,85 @@
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import test from 'node:test';
++import vm from 'node:vm';
++import ts from 'typescript';
++
++function load(path, imports = {}) {
++  const code = ts.transpileModule(readFileSync(path, 'utf8'), {compilerOptions: {
++    module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020, esModuleInterop: true, jsx: ts.JsxEmit.ReactJSX,
++  }, fileName:path}).outputText;
++  const exports = {};
++  vm.runInNewContext(code, {exports, require: key => {
++    assert.ok(Object.hasOwn(imports, key), 'unexpected dependency: ' + key);
++    return imports[key];
++  }});
++  return exports;
++}
++
++const approved = [
++  {id:'tomahawk', name:'Tomahawk Sportfishing', vessel:'Tomahawk',
++    departure:'Fisherman’s Landing, San Diego, CA', homepage:'https://www.tomahawksportfishing.com/'},
++  {id:'excel', name:'Excel Long Range Sportfishing',
++    departure:'Fisherman’s Landing, San Diego, CA', homepage:'https://www.excelsportfishing.com/'},
++  {id:'american-angler', name:'American Angler Sportfishing',
++    departure:'Point Loma Sportfishing, San Diego, CA', homepage:'https://americananglersportfishing.com/'},
++  {id:'vagabond', name:'Vagabond Sportfishing',
++    departure:'Point Loma Sportfishing, San Diego, CA', homepage:'https://www.vagabondsportfishing.com/'},
++];
++
++test('California catalog contains exactly the approved public fields and four cards', () => {
++  const {californiaPublicListings} = load('app/california/catalog.ts');
++  const rows = JSON.parse(JSON.stringify(californiaPublicListings));
++  assert.deepEqual(rows, approved);
++  assert.equal(new Set(rows.map(row => row.id)).size, 4);
++  for (const row of rows) {
++    assert.ok(['id','name','departure','homepage'].every(key => Object.hasOwn(row, key)));
++    assert.ok(Object.keys(row).every(key => ['id','name','vessel','departure','homepage'].includes(key)));
++    assert.match(row.homepage, /^https:\/\//);
++    assert.equal(new URL(row.homepage).protocol, 'https:');
++    assert.equal(Object.hasOwn(row, 'species'), false);
++    assert.equal(Object.hasOwn(row, 'registryId'), false);
++    assert.equal(Object.hasOwn(row, 'sourceUrl'), false);
++  }
++});
++
++test('California page renders only catalog cards and their approved display fields', () => {
++  const catalog = load('app/california/catalog.ts');
++  const jsx = (type, props) => ({type, props});
++  const page = load('app/california/page.tsx', {
++    './catalog': catalog,
++    'react/jsx-runtime': {jsx, jsxs:jsx},
++  }).default();
++  const nodes = [];
++  const visit = node => {
++    if (Array.isArray(node)) return node.forEach(visit);
++    if (!node || typeof node !== 'object') return;
++    nodes.push(node);
++    visit(node.props?.children);
++  };
++  visit(page);
++  const cards = nodes.filter(node => node.type === 'section');
++  assert.equal(cards.length, approved.length);
++  assert.deepEqual(cards.map(card => card.props['aria-labelledby']), approved.map(row => row.id));
++  assert.deepEqual(cards.map(card => nodes.find(node => node.type === 'h2' && node.props.id === card.props['aria-labelledby']).props.children),
++    approved.map(row => row.name));
++  for (const card of cards) {
++    const children = Array.isArray(card.props.children) ? card.props.children : [card.props.children];
++    const renderedText = children.flatMap(child => child?.props?.children ?? []).filter(value => typeof value === 'string').join(' ');
++    const listing = approved.find(row => row.id === card.props['aria-labelledby']);
++    assert.ok(renderedText.includes(listing.departure));
++    if (listing.vessel) assert.ok(renderedText.includes(listing.vessel));
++    else assert.ok(!renderedText.includes('Vessel:'));
++    const anchors = nodes.filter(node => node.type === 'a' && node.props.href === listing.homepage);
++    assert.equal(anchors.length, 1);
++    assert.equal(anchors[0].props.children, 'Official homepage');
++  }
++  assert.equal(nodes.some(node => node.type === 'form'), false);
++});
