@@ -665,6 +665,6 @@ diff --git a/tests/california-public-catalog.test.mjs b/tests/california-public-
 +  assert.match(rendered,/Trip departure:/);
 +  assert.match(rendered,/Operator base:/);
 +  assert.match(rendered,/Service area:/);
-+  assert.match(rendered,/Marketplace listed locality \(not a confirmed departure\): Lakehead and Anderson/);
++  assert.match(rendered,/Marketplace listed locality \(not a confirmed departure\):\\s+Lakehead and Anderson/);
 +  assert.doesNotMatch(rendered,/Book now|Claim listing|Write a review|Price:|Species:/i);
 +});
