@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {fishingOptions} from '../../lib/captain-fishing/catalog.mjs';
@@ -78,4 +79,22 @@ test('amenities candidate pins the shared allowlist and backfills older trips',(
  assert.deepEqual(amenities,tripAmenities.map(option=>option.id));
  assert.match(sql,/guide_offerings_with_amenities_v1/);
  assert.match(sql,/amenityIds":\[\]/);
+});
+
+test('amenities rollback restores the base validator text exactly and guards on the two known bodies',()=>{
+ const read=name=>readFileSync('supabase/review-candidates/'+name,'utf8');
+ const validator=sql=>sql.match(/CREATE (?:OR REPLACE )?FUNCTION (rmg_private\.valid_guide_offerings_v1\(payload jsonb, for_submission boolean\)\nRETURNS boolean LANGUAGE plpgsql IMMUTABLE SET search_path='' AS \$\$([\s\S]*?)\$\$;)/);
+ const md5=value=>createHash('md5').update(value).digest('hex');
+ const rollbackSql=read('structured-guide-offerings-amenities-v1-rollback.sql');
+ const base=validator(read('structured-guide-offerings-v1.sql'));
+ const amenities=validator(read('structured-guide-offerings-amenities-v1.sql'));
+ const rollback=validator(rollbackSql);
+ assert.equal(rollback[1],base[1]);
+ assert.notEqual(amenities[2],base[2]);
+ assert.doesNotMatch(rollback[2],/amenityIds/);
+ assert.ok(rollbackSql.includes(`installed NOT IN ('${md5(amenities[2])}','${md5(base[2])}')`));
+ assert.ok(rollbackSql.includes(`IS DISTINCT FROM '${md5(base[2])}'`));
+ assert.match(rollbackSql,/^BEGIN;$/m);
+ assert.match(rollbackSql,/^COMMIT;\n$/m);
+ assert.match(rollbackSql,/DROP FUNCTION IF EXISTS rmg_private\.guide_offerings_with_amenities_v1\(jsonb\);/);
 });

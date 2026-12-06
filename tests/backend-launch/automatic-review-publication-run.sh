@@ -90,9 +90,17 @@ for migration in \
  review-moderator-own-submission-v1.sql \
  automatic-review-publication-v1.sql; do
   "${ps[@]}" --single-transaction --file="$root/supabase/review-candidates/$migration"
+  if [[ $migration == structured-guide-offerings-v1.sql ]]; then
+    # Fingerprint of the base offerings validator, for the amenities rollback check below.
+    base_validator=$("${ps[@]}" --tuples-only --no-align --command="SELECT md5(p.prosrc)||':'||md5(pg_get_functiondef(p.oid))||':'||COALESCE(p.proacl::text,'default') FROM pg_catalog.pg_proc p WHERE p.oid='rmg_private.valid_guide_offerings_v1(jsonb,boolean)'::regprocedure")
+  fi
 done
 "${ps[@]}" --file="$root/tests/backend-launch/automatic-review-publication-v1.sql"
 "${ps[@]}" --file="$root/tests/backend-launch/automatic-review-publication-rollback-before.sql" \
  --file="$root/supabase/review-candidates/automatic-review-publication-v1-rollback.sql" \
  --file="$root/tests/backend-launch/automatic-review-publication-rollback-after.sql"
+"${ps[@]}" --set=base_validator="$base_validator" \
+ --set=rollback_sql="$root/supabase/review-candidates/structured-guide-offerings-amenities-v1-rollback.sql" \
+ --file="$root/tests/backend-launch/structured-guide-offerings-amenities-rollback.sql"
+echo 'PASS: trip amenities rollback restores the base offerings validator on PostgreSQL 17.'
 echo 'PASS: automatic review publication, revision, report and authorization fixture on PostgreSQL 17.'
