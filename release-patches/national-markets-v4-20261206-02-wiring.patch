@@ -1,0 +1,197 @@
+diff --git a/app/guides/page.tsx b/app/guides/page.tsx
+--- a/app/guides/page.tsx
++++ b/app/guides/page.tsx
+@@ -6,6 +6,7 @@ import styles from '@/components/DirectoryBrowse.module.css';
+ import UnifiedSearch from '@/components/UnifiedSearch';
+ import {charterOfferings} from '@/lib/charter-offerings-server';
+ import {directoryEntries} from '@/lib/directory';
++import {PUBLISHED_STATE_COUNT} from '@/lib/markets';
+ 
+ export const metadata = publicPageMetadata(
+   '/guides', 'Find a fishing guide | Rate Your Guide',
+@@ -19,7 +20,7 @@ export default function Page() {
+   <p className="eyebrow">FISHING GUIDE DIRECTORY</p>
+   <h1>Find your fishing guide.</h1>
+   <p className={`lead ${styles.intro}`}>Browse {directoryEntries.length.toLocaleString()} Oregon and Washington guide listings. <Link href="/explore">Explore fishing waters by state →</Link></p>
+-  <p className="muted">Live markets: <Link href="/guides">Oregon and Washington guide listings</Link> · <Link href="/california">California fishing guides and charters</Link>.</p>
++  <p className="muted">Published coverage: {PUBLISHED_STATE_COUNT} states. This directory covers Oregon and Washington only; <Link href="/states">browse the other states</Link>.</p>
+   <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} reviewEnabled={enabled}
+    listingSuggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'}
+    tripDiscoveryEnabled={enabled&&process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'}
+diff --git a/app/layout.tsx b/app/layout.tsx
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -11,7 +11,7 @@ export const metadata: Metadata = {
+   title: `${BRAND_NAME} | Fishing guide reviews`,
+   applicationName: BRAND_NAME,
+   openGraph: { siteName: BRAND_NAME, images: [{ url: '/share-card.png', width: 1200, height: 630, alt: `${BRAND_NAME} fishing guide directory` }] },
+-  description: process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true'?'Browse Oregon and Washington fishing-guide listings and angler reviews.':'Browse Oregon and Washington fishing-guide listings with transparent source information. Reviews and profile claims are currently unavailable.',
++  description: process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true'?'Browse fishing guide and charter listings by state, with transparent source information and angler reviews.':'Browse fishing guide and charter listings by state, with transparent source information. Reviews and profile claims are currently unavailable.',
+   robots: { index: false, follow: false },
+ };
+ 
+@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
+             <div className="site-navigation-links">
+               <Link href="/write-review">Write a Review</Link>
+               <Link href="/guides">Oregon and Washington</Link>
+-              <Link href="/california">California guides and charters</Link>
++              <Link href="/states">Browse by state</Link>
+               <Link href="/about">About</Link>
+             </div>
+             <Link className="site-claim" href="/for-guides">{claimAvailability().open ? 'Claim your listing' : 'For guides'}</Link>
+diff --git a/app/page.tsx b/app/page.tsx
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -13,6 +13,7 @@ import {getPublishedDockReviews} from '@/lib/dock-talk';
+ import UnifiedSearch from '@/components/UnifiedSearch';
+ import { directoryEntries } from '@/lib/directory';
+ import { charterOfferings } from '@/lib/charter-offerings-server';
++import { PUBLISHED_STATE_COUNT } from '@/lib/markets';
+ 
+ const homeMetadata = publicPageMetadata(
+   '/', 'Rate Your Guide | Fishing guides and charters',
+@@ -65,8 +66,8 @@ export default function Home() {
+           <figcaption><a href="https://www.loc.gov/item/2018699512/" aria-label="Columbia River Gorge photo by Carol M. Highsmith, Library of Congress">Columbia River Gorge · Carol M. Highsmith</a></figcaption>
+         </figure>
+         <Suspense fallback={null}><HomeDock /></Suspense>
+-        <p className="muted">The guide search below currently covers Oregon and Washington.</p>
+-        <p className="muted">Live markets: <Link href="/guides">Oregon and Washington listings</Link> · <Link href="/california">California fishing guides and charters</Link>.</p>
++        <p className="muted">Published coverage: fishing guide and charter listings in {PUBLISHED_STATE_COUNT} states. <Link href="/states">Browse by state</Link>.</p>
++        <p className="muted">The guide search below covers the Oregon and Washington directory only ({directoryEntries.length.toLocaleString()} listings). Other states are browsed on their own pages.</p>
+         <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} listingSuggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'} reviewEnabled={enabled} tripDiscoveryEnabled={enabled&&process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'} captainTripsEnabled={process.env.RMG_GUIDE_OFFERINGS_ENABLED==='true'} home />
+       </div>
+       <p><Link className={styles.finderLink} href="/explore#guided-trips">Explore guided trips by species and water <ArrowRight size={17} aria-hidden="true" /></Link></p>
+diff --git a/lib/canonical-share.ts b/lib/canonical-share.ts
+--- a/lib/canonical-share.ts
++++ b/lib/canonical-share.ts
+@@ -64,10 +64,70 @@ export function guideAuthRestoredPath(pathname:string, search:string, hash:strin
+   return null;
+ }
+ 
++// markets:start
++// Single registry of live market pages (one generated catalog page per market at /<slug>).
++// It feeds PUBLIC_PAGES below and, through lib/markets.ts, the /states index and the
++// "Published coverage" lines. Plain data, alphabetical by slug. state is the US state the
++// market belongs to (states are counted once however many markets they have); cards is the
++// number of cards in app/<slug>/catalog.ts (tests/states-index.test.mjs checks it).
++export type UsRegion = 'West' | 'Gulf Coast' | 'Southeast' | 'Mid-Atlantic' | 'Northeast' | 'Midwest' | 'Plains and Mountain West';
++export const LIVE_MARKETS = [
++  { slug: 'alabama', state: 'Alabama', usRegion: 'Gulf Coast', cards: 183 },
++  { slug: 'alaska', state: 'Alaska', usRegion: 'West', cards: 110 },
++  { slug: 'arizona', state: 'Arizona', usRegion: 'West', cards: 44 },
++  { slug: 'arkansas', state: 'Arkansas', usRegion: 'Southeast', cards: 47 },
++  { slug: 'california', state: 'California', usRegion: 'West', cards: 139 },
++  { slug: 'colorado', state: 'Colorado', usRegion: 'Plains and Mountain West', cards: 35 },
++  { slug: 'connecticut', state: 'Connecticut', usRegion: 'Northeast', cards: 43 },
++  { slug: 'delaware', state: 'Delaware', usRegion: 'Mid-Atlantic', cards: 43 },
++  { slug: 'florida', state: 'Florida', usRegion: 'Gulf Coast', cards: 615 },
++  { slug: 'georgia', state: 'Georgia', usRegion: 'Southeast', cards: 44 },
++  { slug: 'hawaii', state: 'Hawaii', usRegion: 'West', cards: 86 },
++  { slug: 'idaho', state: 'Idaho', usRegion: 'Plains and Mountain West', cards: 43 },
++  { slug: 'illinois', state: 'Illinois', usRegion: 'Midwest', cards: 42 },
++  { slug: 'indiana', state: 'Indiana', usRegion: 'Midwest', cards: 41 },
++  { slug: 'iowa', state: 'Iowa', usRegion: 'Midwest', cards: 36 },
++  { slug: 'kansas', state: 'Kansas', usRegion: 'Plains and Mountain West', cards: 24 },
++  { slug: 'kentucky', state: 'Kentucky', usRegion: 'Southeast', cards: 42 },
++  { slug: 'louisiana', state: 'Louisiana', usRegion: 'Gulf Coast', cards: 98 },
++  { slug: 'maine', state: 'Maine', usRegion: 'Northeast', cards: 45 },
++  { slug: 'maryland', state: 'Maryland', usRegion: 'Mid-Atlantic', cards: 64 },
++  { slug: 'massachusetts', state: 'Massachusetts', usRegion: 'Northeast', cards: 43 },
++  { slug: 'michigan', state: 'Michigan', usRegion: 'Midwest', cards: 114 },
++  { slug: 'minnesota', state: 'Minnesota', usRegion: 'Midwest', cards: 46 },
++  { slug: 'mississippi', state: 'Mississippi', usRegion: 'Gulf Coast', cards: 100 },
++  { slug: 'missouri', state: 'Missouri', usRegion: 'Midwest', cards: 54 },
++  { slug: 'montana', state: 'Montana', usRegion: 'Plains and Mountain West', cards: 38 },
++  { slug: 'nebraska', state: 'Nebraska', usRegion: 'Plains and Mountain West', cards: 26 },
++  { slug: 'nevada', state: 'Nevada', usRegion: 'West', cards: 42 },
++  { slug: 'new-hampshire', state: 'New Hampshire', usRegion: 'Northeast', cards: 40 },
++  { slug: 'new-jersey', state: 'New Jersey', usRegion: 'Mid-Atlantic', cards: 42 },
++  { slug: 'new-mexico', state: 'New Mexico', usRegion: 'Plains and Mountain West', cards: 40 },
++  { slug: 'new-york', state: 'New York', usRegion: 'Mid-Atlantic', cards: 145 },
++  { slug: 'north-carolina', state: 'North Carolina', usRegion: 'Southeast', cards: 57 },
++  { slug: 'north-dakota', state: 'North Dakota', usRegion: 'Plains and Mountain West', cards: 42 },
++  { slug: 'ohio', state: 'Ohio', usRegion: 'Midwest', cards: 47 },
++  { slug: 'oklahoma', state: 'Oklahoma', usRegion: 'Plains and Mountain West', cards: 47 },
++  { slug: 'pennsylvania', state: 'Pennsylvania', usRegion: 'Mid-Atlantic', cards: 41 },
++  { slug: 'rhode-island', state: 'Rhode Island', usRegion: 'Northeast', cards: 44 },
++  { slug: 'south-carolina', state: 'South Carolina', usRegion: 'Southeast', cards: 96 },
++  { slug: 'south-dakota', state: 'South Dakota', usRegion: 'Plains and Mountain West', cards: 41 },
++  { slug: 'tennessee', state: 'Tennessee', usRegion: 'Southeast', cards: 45 },
++  { slug: 'texas', state: 'Texas', usRegion: 'Gulf Coast', cards: 277 },
++  { slug: 'utah', state: 'Utah', usRegion: 'Plains and Mountain West', cards: 42 },
++  { slug: 'vermont', state: 'Vermont', usRegion: 'Northeast', cards: 41 },
++  { slug: 'virginia', state: 'Virginia', usRegion: 'Mid-Atlantic', cards: 102 },
++  { slug: 'west-virginia', state: 'West Virginia', usRegion: 'Mid-Atlantic', cards: 43 },
++  { slug: 'wisconsin', state: 'Wisconsin', usRegion: 'Midwest', cards: 49 },
++  { slug: 'wyoming', state: 'Wyoming', usRegion: 'Plains and Mountain West', cards: 42 },
++] as const satisfies readonly Readonly<{ slug: string; state: string; usRegion: UsRegion; cards: number }>[];
++export const LIVE_MARKET_PATHS = LIVE_MARKETS.map((market) => `/${market.slug}` as const);
++// markets:end
++
+ // Only these public directory, information, and market pages opt out of the private layout default.
+ export const PUBLIC_PAGES = [
+   '/', '/guides', '/washington', '/explore', '/reviews', '/for-guides',
+-  '/about', '/guides/verification', '/privacy', '/terms', '/california',
++  '/about', '/guides/verification', '/privacy', '/terms', '/states', ...LIVE_MARKET_PATHS,
+ ] as const;
+ 
+ export const FISHING_TRIP_SLUGS = [
+diff --git a/tests/public-indexing.test.mjs b/tests/public-indexing.test.mjs
+--- a/tests/public-indexing.test.mjs
++++ b/tests/public-indexing.test.mjs
+@@ -38,7 +38,9 @@ function requestPolicy(host = apex, env = {VERCEL_ENV:'production'}) {
+ 
+ test('clean public pages and the sitemap are crawlable only on the production apex', async () => {
+   const {header, robots} = requestPolicy();
+-  for (const path of ['/', '/guides', '/california', '/explore', '/reviews', '/for-guides', '/washington', '/guides/verification',
++  for (const path of ['/', '/guides', '/california', '/states',
++    ...['alabama','alaska','arizona','arkansas','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug),
++    '/explore', '/reviews', '/for-guides', '/washington', '/guides/verification',
+     '/privacy', '/terms', '/about', '/explore/oregon-steelhead-guides', '/guides/og-0001225-f-f', '/washington/wa-144', '/robots.txt', '/sitemap.xml']) {
+     assert.equal(header(path), null, path);
+   }
+@@ -47,7 +49,9 @@ test('clean public pages and the sitemap are crawlable only on the production ap
+   assert.equal(policy.sitemap, 'https://rateyourguide.com/sitemap.xml');
+   for (const path of ['/admin', '/saved', '/write-review', '/claim/wa-144', '/suggest-guide', '/auth/callback',
+     '/api/launch', '/explore/unknown-guides', '/explore/washington-walleye-guides?state=WA', '/claim/wa-144/checkout-return', '/intel/methodology', '/listings/anything', '/waterways',
+-    '/guides?state=Oregon', '/for-guides?q=example', '/california?utm_source=facebook', '/?utm_source=facebook', '/washington/wa-144?intent=claim',
++    '/guides?state=Oregon', '/for-guides?q=example', '/california?utm_source=facebook', '/states?utm_source=facebook',
++    ...['alabama','alaska','arizona','arkansas','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug + '?utm_source=facebook'),
++    '/?utm_source=facebook', '/washington/wa-144?intent=claim',
+     '/guides/og-0001225-f-f?intent=edit', '/guides/og-0001225-f-f?code=example', '/reviews?after=cursor']) {
+     assert.equal(header(path), 'noindex, nofollow', path);
+   }
+@@ -55,7 +59,9 @@ test('clean public pages and the sitemap are crawlable only on the production ap
+     ['ratemyguidepnw.vercel.app',{VERCEL_ENV:'production'}], [apex,{VERCEL_ENV:'preview'}], [apex,{}]]) {
+     const excluded = requestPolicy(host, env);
+     assert.equal(excluded.header('/washington/wa-144'), 'noindex, nofollow');
+-    assert.equal(excluded.header('/california'), 'noindex, nofollow');
++    for (const path of ['/states', ...['alabama','alaska','arizona','arkansas','california','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug)]) {
++      assert.equal(excluded.header(path), 'noindex, nofollow', path);
++    }
+     assert.equal((await excluded.robots()).rules.disallow, '/');
+     assert.equal((await excluded.robots()).sitemap, undefined);
+   }
+@@ -88,7 +94,8 @@ test('the sitemap contains exactly the eligible registry profiles and public lan
+     assert.equal(url.href, url.origin + url.pathname);
+     return url.pathname;
+   }));
+-  const expected = ['/', '/guides', '/washington', '/explore', '/reviews', '/for-guides', '/about', '/guides/verification', '/privacy', '/terms', '/california',
++  const expected = ['/', '/guides', '/washington', '/explore', '/reviews', '/for-guides', '/about', '/guides/verification', '/privacy', '/terms', '/states',
++    ...['alabama','alaska','arizona','arkansas','california','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug),
+     ...['buoy-10-salmon-guides','umpqua-river-fishing-guides','oregon-steelhead-guides','washington-salmon-guides',
+       'washington-walleye-guides','banks-lake-potholes-reservoir-guides'].map(slug => '/explore/' + slug),
+     ...registry.oregonGuides.map(guide => '/guides/' + registry.guideSlug(guide)),
+@@ -142,9 +149,11 @@ test('optional Search Console ownership metadata appears on the production apex
+     const deps = Object.fromEntries(['react/jsx-runtime','react','next/link','next/image','./home.module.css','lucide-react',
+       '@/lib/guide-claims','@/lib/guide-premium/profile-controls','@/lib/guide-premium/founding-offer.mjs','@/components/DockReviews','@/lib/dock-talk','@/components/UnifiedSearch','@/lib/directory',
+       '@/lib/charter-offerings-server'].map(key=>[key,{}]));
++    const share = load('lib/canonical-share.ts',{},env);
+     const home = load('app/page.tsx', {...deps,
+       'next/headers':{headers:async()=>new Headers({host})},
+-      '@/lib/canonical-share':load('lib/canonical-share.ts',{},env),
++      '@/lib/canonical-share':share,
++      '@/lib/markets':load('lib/markets.ts',{'./canonical-share':share},env),
+     },env);
+     return home.generateMetadata();
+   }

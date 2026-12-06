@@ -1,0 +1,31 @@
+diff --git a/app/page.tsx b/app/page.tsx
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -11,6 +11,7 @@ import { ArrowRight, ShieldCheck } from 'lucide-react';
+ import DockReviews from '@/components/DockReviews';
+ import {getPublishedDockReviews} from '@/lib/dock-talk';
+ import UnifiedSearch from '@/components/UnifiedSearch';
++import GuideFinderMount from '@/components/GuideFinderMount';
+ import { directoryEntries } from '@/lib/directory';
+ import { charterOfferings } from '@/lib/charter-offerings-server';
+ import { PUBLISHED_STATE_COUNT } from '@/lib/markets';
+@@ -70,6 +71,7 @@ export default function Home() {
+         <p className="muted">The guide search below covers the Oregon and Washington directory only ({directoryEntries.length.toLocaleString()} listings). Other states are browsed on their own pages.</p>
+         <UnifiedSearch entries={directoryEntries} charters={charterOfferings} sponsoredSearchEnabled={sponsoredSearchEnabled} listingSuggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'} reviewEnabled={enabled} tripDiscoveryEnabled={enabled&&process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'} captainTripsEnabled={process.env.RMG_GUIDE_OFFERINGS_ENABLED==='true'} home />
+       </div>
++      <GuideFinderMount />
+       <p><Link className={styles.finderLink} href="/explore#guided-trips">Explore guided trips by species and water <ArrowRight size={17} aria-hidden="true" /></Link></p>
+       <section style={{ marginTop: 32 }} aria-labelledby="angler-trip-heading">
+         <h2 id="angler-trip-heading">How was your trip?</h2>
+diff --git a/tests/public-indexing.test.mjs b/tests/public-indexing.test.mjs
+--- a/tests/public-indexing.test.mjs
++++ b/tests/public-indexing.test.mjs
+@@ -147,7 +147,7 @@ test('optional Search Console ownership metadata appears on the production apex
+   async function homeMetadata(host, environment, value) {
+     const env = {VERCEL_ENV:environment, RMG_GOOGLE_SITE_VERIFICATION:value};
+     const deps = Object.fromEntries(['react/jsx-runtime','react','next/link','next/image','./home.module.css','lucide-react',
+-      '@/lib/guide-claims','@/lib/guide-premium/profile-controls','@/lib/guide-premium/founding-offer.mjs','@/components/DockReviews','@/lib/dock-talk','@/components/UnifiedSearch','@/lib/directory',
++      '@/lib/guide-claims','@/lib/guide-premium/profile-controls','@/lib/guide-premium/founding-offer.mjs','@/components/DockReviews','@/lib/dock-talk','@/components/UnifiedSearch','@/components/GuideFinderMount','@/lib/directory',
+       '@/lib/charter-offerings-server'].map(key=>[key,{}]));
+     const share = load('lib/canonical-share.ts',{},env);
+     const home = load('app/page.tsx', {...deps,
