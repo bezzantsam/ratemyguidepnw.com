@@ -1,0 +1,128 @@
+diff --git a/app/guides/page.tsx b/app/guides/page.tsx
+index 2690440..2031418 100644
+--- a/app/guides/page.tsx
++++ b/app/guides/page.tsx
+@@ -8,0 +9 @@ import {directoryEntries} from '@/lib/directory';
++import {PUBLISHED_STATE_COUNT} from '@/lib/markets';
+@@ -22 +23 @@ export default function Page() {
+-  <p className="muted">Live markets: <Link href="/guides">Oregon and Washington guide listings</Link> · <Link href="/california">California fishing guides and charters</Link>.</p>
++  <p className="muted">Published coverage: {PUBLISHED_STATE_COUNT} states. This directory covers Oregon and Washington only; <Link href="/states">browse the other states</Link>.</p>
+diff --git a/app/layout.tsx b/app/layout.tsx
+index 61c12a3..badde68 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -14 +14 @@ export const metadata: Metadata = {
+-  description: process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true'?'Browse Oregon and Washington fishing-guide listings and angler reviews.':'Browse Oregon and Washington fishing-guide listings with transparent source information. Reviews and profile claims are currently unavailable.',
++  description: process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true'?'Browse fishing guide and charter listings by state, with transparent source information and angler reviews.':'Browse fishing guide and charter listings by state, with transparent source information. Reviews and profile claims are currently unavailable.',
+@@ -29 +29 @@ export default function Layout({ children }: { children: React.ReactNode }) {
+-              <Link href="/california">California guides and charters</Link>
++              <Link href="/states">Browse by state</Link>
+diff --git a/app/page.tsx b/app/page.tsx
+index f41744a..1cea5d8 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -15,0 +16 @@ import { charterOfferings } from '@/lib/charter-offerings-server';
++import { PUBLISHED_STATE_COUNT } from '@/lib/markets';
+@@ -68,2 +69,2 @@ export default function Home() {
+-        <p className="muted">The guide search below currently covers Oregon and Washington.</p>
+-        <p className="muted">Live markets: <Link href="/guides">Oregon and Washington listings</Link> · <Link href="/california">California fishing guides and charters</Link>.</p>
++        <p className="muted">Published coverage: fishing guide and charter listings in {PUBLISHED_STATE_COUNT} states. <Link href="/states">Browse by state</Link>.</p>
++        <p className="muted">The guide search below covers the Oregon and Washington directory only ({directoryEntries.length.toLocaleString()} listings). Other states are browsed on their own pages.</p>
+diff --git a/lib/canonical-share.ts b/lib/canonical-share.ts
+index 555138f..77bace9 100644
+--- a/lib/canonical-share.ts
++++ b/lib/canonical-share.ts
+@@ -66,0 +67,60 @@ export function guideAuthRestoredPath(pathname:string, search:string, hash:strin
++// markets:start
++// Single registry of live market pages (one generated catalog page per market at /<slug>).
++// It feeds PUBLIC_PAGES below and, through lib/markets.ts, the /states index and the
++// "Published coverage" lines. Plain data, alphabetical by slug. state is the US state the
++// market belongs to (states are counted once however many markets they have); cards is the
++// number of cards in app/<slug>/catalog.ts (tests/states-index.test.mjs checks it).
++export type UsRegion = 'West' | 'Gulf Coast' | 'Southeast' | 'Mid-Atlantic' | 'Northeast' | 'Midwest' | 'Plains and Mountain West';
++export const LIVE_MARKETS = [
++  { slug: 'alabama', state: 'Alabama', usRegion: 'Gulf Coast', cards: 186 },
++  { slug: 'alaska', state: 'Alaska', usRegion: 'West', cards: 115 },
++  { slug: 'arizona', state: 'Arizona', usRegion: 'West', cards: 14 },
++  { slug: 'arkansas', state: 'Arkansas', usRegion: 'Southeast', cards: 25 },
++  { slug: 'california', state: 'California', usRegion: 'West', cards: 142 },
++  { slug: 'colorado', state: 'Colorado', usRegion: 'Plains and Mountain West', cards: 27 },
++  { slug: 'connecticut', state: 'Connecticut', usRegion: 'Northeast', cards: 25 },
++  { slug: 'delaware', state: 'Delaware', usRegion: 'Mid-Atlantic', cards: 16 },
++  { slug: 'florida', state: 'Florida', usRegion: 'Gulf Coast', cards: 671 },
++  { slug: 'georgia', state: 'Georgia', usRegion: 'Southeast', cards: 14 },
++  { slug: 'hawaii', state: 'Hawaii', usRegion: 'West', cards: 88 },
++  { slug: 'idaho', state: 'Idaho', usRegion: 'Plains and Mountain West', cards: 14 },
++  { slug: 'illinois', state: 'Illinois', usRegion: 'Midwest', cards: 42 },
++  { slug: 'indiana', state: 'Indiana', usRegion: 'Midwest', cards: 41 },
++  { slug: 'iowa', state: 'Iowa', usRegion: 'Midwest', cards: 22 },
++  { slug: 'kansas', state: 'Kansas', usRegion: 'Plains and Mountain West', cards: 15 },
++  { slug: 'kentucky', state: 'Kentucky', usRegion: 'Southeast', cards: 18 },
++  { slug: 'louisiana', state: 'Louisiana', usRegion: 'Gulf Coast', cards: 49 },
++  { slug: 'maine', state: 'Maine', usRegion: 'Northeast', cards: 11 },
++  { slug: 'maryland', state: 'Maryland', usRegion: 'Mid-Atlantic', cards: 69 },
++  { slug: 'massachusetts', state: 'Massachusetts', usRegion: 'Northeast', cards: 11 },
++  { slug: 'michigan', state: 'Michigan', usRegion: 'Midwest', cards: 120 },
++  { slug: 'minnesota', state: 'Minnesota', usRegion: 'Midwest', cards: 36 },
++  { slug: 'mississippi', state: 'Mississippi', usRegion: 'Gulf Coast', cards: 87 },
++  { slug: 'missouri', state: 'Missouri', usRegion: 'Midwest', cards: 54 },
++  { slug: 'montana', state: 'Montana', usRegion: 'Plains and Mountain West', cards: 23 },
++  { slug: 'nebraska', state: 'Nebraska', usRegion: 'Plains and Mountain West', cards: 14 },
++  { slug: 'nevada', state: 'Nevada', usRegion: 'West', cards: 15 },
++  { slug: 'new-hampshire', state: 'New Hampshire', usRegion: 'Northeast', cards: 19 },
++  { slug: 'new-jersey', state: 'New Jersey', usRegion: 'Mid-Atlantic', cards: 35 },
++  { slug: 'new-mexico', state: 'New Mexico', usRegion: 'Plains and Mountain West', cards: 16 },
++  { slug: 'new-york', state: 'New York', usRegion: 'Mid-Atlantic', cards: 148 },
++  { slug: 'north-carolina', state: 'North Carolina', usRegion: 'Southeast', cards: 89 },
++  { slug: 'north-dakota', state: 'North Dakota', usRegion: 'Plains and Mountain West', cards: 34 },
++  { slug: 'ohio', state: 'Ohio', usRegion: 'Midwest', cards: 47 },
++  { slug: 'oklahoma', state: 'Oklahoma', usRegion: 'Plains and Mountain West', cards: 38 },
++  { slug: 'pennsylvania', state: 'Pennsylvania', usRegion: 'Mid-Atlantic', cards: 42 },
++  { slug: 'rhode-island', state: 'Rhode Island', usRegion: 'Northeast', cards: 17 },
++  { slug: 'south-carolina', state: 'South Carolina', usRegion: 'Southeast', cards: 54 },
++  { slug: 'south-dakota', state: 'South Dakota', usRegion: 'Plains and Mountain West', cards: 27 },
++  { slug: 'tennessee', state: 'Tennessee', usRegion: 'Southeast', cards: 15 },
++  { slug: 'texas', state: 'Texas', usRegion: 'Gulf Coast', cards: 274 },
++  { slug: 'utah', state: 'Utah', usRegion: 'Plains and Mountain West', cards: 15 },
++  { slug: 'vermont', state: 'Vermont', usRegion: 'Northeast', cards: 16 },
++  { slug: 'virginia', state: 'Virginia', usRegion: 'Mid-Atlantic', cards: 71 },
++  { slug: 'west-virginia', state: 'West Virginia', usRegion: 'Mid-Atlantic', cards: 18 },
++  { slug: 'wisconsin', state: 'Wisconsin', usRegion: 'Midwest', cards: 51 },
++  { slug: 'wyoming', state: 'Wyoming', usRegion: 'Plains and Mountain West', cards: 23 },
++] as const satisfies readonly Readonly<{ slug: string; state: string; usRegion: UsRegion; cards: number }>[];
++export const LIVE_MARKET_PATHS = LIVE_MARKETS.map((market) => `/${market.slug}` as const);
++// markets:end
++
+@@ -70 +130 @@ export const PUBLIC_PAGES = [
+-  '/about', '/guides/verification', '/privacy', '/terms', '/california',
++  '/about', '/guides/verification', '/privacy', '/terms', '/states', ...LIVE_MARKET_PATHS,
+diff --git a/tests/public-indexing.test.mjs b/tests/public-indexing.test.mjs
+index a3a4ff9..0974c72 100644
+--- a/tests/public-indexing.test.mjs
++++ b/tests/public-indexing.test.mjs
+@@ -41 +41,3 @@ test('clean public pages and the sitemap are crawlable only on the production ap
+-  for (const path of ['/', '/guides', '/california', '/explore', '/reviews', '/for-guides', '/washington', '/guides/verification',
++  for (const path of ['/', '/guides', '/california', '/states',
++    ...['alabama','alaska','arizona','arkansas','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug),
++    '/explore', '/reviews', '/for-guides', '/washington', '/guides/verification',
+@@ -50 +52,3 @@ test('clean public pages and the sitemap are crawlable only on the production ap
+-    '/guides?state=Oregon', '/for-guides?q=example', '/california?utm_source=facebook', '/?utm_source=facebook', '/washington/wa-144?intent=claim',
++    '/guides?state=Oregon', '/for-guides?q=example', '/california?utm_source=facebook', '/states?utm_source=facebook',
++    ...['alabama','alaska','arizona','arkansas','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug + '?utm_source=facebook'),
++    '/?utm_source=facebook', '/washington/wa-144?intent=claim',
+@@ -58 +62,3 @@ test('clean public pages and the sitemap are crawlable only on the production ap
+-    assert.equal(excluded.header('/california'), 'noindex, nofollow');
++    for (const path of ['/states', ...['alabama','alaska','arizona','arkansas','california','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug)]) {
++      assert.equal(excluded.header(path), 'noindex, nofollow', path);
++    }
+@@ -91 +97,2 @@ test('the sitemap contains exactly the eligible registry profiles and public lan
+-  const expected = ['/', '/guides', '/washington', '/explore', '/reviews', '/for-guides', '/about', '/guides/verification', '/privacy', '/terms', '/california',
++  const expected = ['/', '/guides', '/washington', '/explore', '/reviews', '/for-guides', '/about', '/guides/verification', '/privacy', '/terms', '/states',
++    ...['alabama','alaska','arizona','arkansas','california','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug),
+@@ -144,0 +152,2 @@ test('optional Search Console ownership metadata appears on the production apex
++    const canonicalShare = load('lib/canonical-share.ts',{},env);
++    const markets = load('lib/markets.ts', {'./canonical-share':canonicalShare});
+@@ -147 +156,2 @@ test('optional Search Console ownership metadata appears on the production apex
+-      '@/lib/canonical-share':load('lib/canonical-share.ts',{},env),
++      '@/lib/canonical-share':canonicalShare,
++      '@/lib/markets':markets,
