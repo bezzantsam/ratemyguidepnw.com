@@ -8,8 +8,10 @@
 --  2. Takes the offerings control row FOR UPDATE. Owner and moderator operations hold that row
 --     FOR SHARE (lock_guide_offerings_v1), so admitted writes finish first and new ones wait
 --     for COMMIT. The enabled flag is not changed.
---  3. Removes the amenityIds key from every trip in guide_offerings_drafts_v1 and
---     guide_offerings_proposals_v1 (all statuses). No other key, row, revision or version changes.
+--  3. Removes the amenityIds key from every trip in guide_offerings_drafts_v1 and in
+--     guide_offerings_proposals_v1 rows whose status is not 'approved' (the schema's statuses
+--     are pending, approved, rejected; so: pending and rejected). Approved proposals are left
+--     untouched by default. No other key, row, revision or version changes.
 --  4. Restores rmg_private.valid_guide_offerings_v1 to the text of
 --     structured-guide-offerings-v1.sql (byte-identical body, pinned by
 --     tests/backend-launch/structured-guide-offerings.test.mjs), drops the backfill helper
@@ -17,14 +19,38 @@
 --  5. Verifies the result before COMMIT and aborts on any mismatch.
 -- Idempotent: a second run updates no rows and leaves the same definitions.
 --
+-- Why approved proposals are left alone, and why that is safe with the unmodified validator:
+--  * Approved proposals back live publications (guide_offerings_projection_v1 emits their
+--    payload). Changing them changes public cards without a moderation decision.
+--  * The restored base validator rejects amenityIds as an unknown trip key, but it is never
+--    evaluated against an approved row. Its only callers in structured-guide-offerings-v1.sql
+--    are owner_save on the submitted draft (line 174), owner_submit on the stored draft
+--    (line 180) and moderator_decide on a proposal that is still pending (line 236, reached
+--    only after the status check at line 227). Nothing updates the payload of a decided
+--    proposal. So approved rows that keep amenityIds cannot make any later write fail, and
+--    the validator text does not need to be changed to tolerate them.
+--  * Readers tolerate the extra key: the SQL projection passes the payload through, and the
+--    pre-amenities public parser (lib/public-captain-trips.ts parseTrip on main) reads named
+--    keys only and ignores amenityIds. With the pre-amenities frontend the public cards simply
+--    do not show amenities; the approved data stays as moderated.
+--  * Drafts, pending and rejected proposals are not public. Drafts and pending proposals must
+--    be stripped or the base validator rejects them at the next submit or approval.
+--
+-- Opt-in to also strip approved proposals (changes live published payloads; needs an explicit
+-- decision). In the same session, before running this file:
+--     SET rmg.amenities_rollback_strip_approved = 'on';
+-- Accepted values are 'on' and 'off' (or unset). Any other value aborts. Without the opt-in the
+-- script reports how many approved proposals still carry amenityIds in a NOTICE and commits.
+-- RESET rmg.amenities_rollback_strip_approved afterwards.
+--
 -- Known limits, stated plainly:
 --  * The restored validator is exact with respect to this repository. Which candidates are
 --    applied to the hosted database cannot be determined from GitHub; step 1 is the guard.
 --    A body pasted with different line endings or whitespace will fail the guard by design.
 --  * Step 3 is destructive and cannot be undone by re-running the forward candidate (which
---    backfills empty selections only). It also removes amenities from approved proposals that
---    back live publications, so public cards lose the amenities line without a new moderation
---    decision. Export the selections first (query A2) if they may be wanted later.
+--    backfills empty selections only). Export the selections first (query A2) if they may be
+--    wanted later. With the opt-in it also removes amenities from approved proposals, so
+--    public cards lose the amenities line without a new moderation decision.
 --  * The base validator rejects amenityIds as an unknown trip key. A frontend that still sends
 --    amenityIds gets invalid_input on owner save after this runs. Revert the frontend in the
 --    same window. See docs/trip-amenities-rollout.md.
@@ -56,7 +82,8 @@
 --
 -- Post-check (read-only):
 --  B1. Query A1 again: validator_md5 = e14fc3fc9a13fdc5c5e76e51280821ad, helper_present = false, offerings_enabled unchanged.
---  B2. Query A2 again: zero rows.
+--  B2. Query A2 again: only rows with kind 'proposal' and status 'approved' may remain
+--      (zero rows if the opt-in was used).
 --  B3. SELECT has_function_privilege(r,'rmg_private.valid_guide_offerings_v1(jsonb,boolean)','EXECUTE')
 --      FROM unnest(ARRAY['anon','authenticated','service_role']) r;  -- all false
 
@@ -65,6 +92,8 @@ BEGIN;
 DO $$
 DECLARE installed text;
 BEGIN
+ IF COALESCE(current_setting('rmg.amenities_rollback_strip_approved',true),'') NOT IN ('','on','off')
+ THEN RAISE EXCEPTION 'rmg.amenities_rollback_strip_approved must be on or off' USING ERRCODE='22023'; END IF;
  IF to_regclass('rmg_private.guide_offerings_control_v1') IS NULL
   OR to_regclass('rmg_private.guide_offerings_drafts_v1') IS NULL
   OR to_regclass('rmg_private.guide_offerings_proposals_v1') IS NULL
@@ -98,7 +127,8 @@ UPDATE rmg_private.guide_offerings_proposals_v1 AS p
  WHERE EXISTS (
    SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p.payload->'offerings')='array'
     THEN p.payload->'offerings' ELSE '[]'::jsonb END) AS item(trip)
-   WHERE jsonb_typeof(item.trip)='object' AND item.trip ? 'amenityIds');
+   WHERE jsonb_typeof(item.trip)='object' AND item.trip ? 'amenityIds')
+  AND (p.status<>'approved' OR COALESCE(current_setting('rmg.amenities_rollback_strip_approved',true),'')='on');
 
 -- Verbatim from structured-guide-offerings-v1.sql, with CREATE changed to CREATE OR REPLACE.
 CREATE OR REPLACE FUNCTION rmg_private.valid_guide_offerings_v1(payload jsonb, for_submission boolean)
@@ -157,6 +187,7 @@ REVOKE ALL ON FUNCTION rmg_private.valid_guide_offerings_v1(jsonb,boolean)
  FROM PUBLIC,anon,authenticated,service_role;
 
 DO $$
+DECLARE approved_kept bigint;
 BEGIN
  IF (SELECT md5(p.prosrc) FROM pg_catalog.pg_proc p
    WHERE p.oid=to_regprocedure('rmg_private.valid_guide_offerings_v1(jsonb,boolean)'))
@@ -166,11 +197,19 @@ BEGIN
     SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(d.payload->'offerings')='array'
      THEN d.payload->'offerings' ELSE '[]'::jsonb END) AS item(trip)
     WHERE jsonb_typeof(item.trip)='object' AND item.trip ? 'amenityIds'))
-  OR EXISTS (SELECT 1 FROM rmg_private.guide_offerings_proposals_v1 p WHERE EXISTS (
+  OR EXISTS (SELECT 1 FROM rmg_private.guide_offerings_proposals_v1 p WHERE (p.status<>'approved'
+   OR COALESCE(current_setting('rmg.amenities_rollback_strip_approved',true),'')='on')
+   AND EXISTS (
     SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p.payload->'offerings')='array'
      THEN p.payload->'offerings' ELSE '[]'::jsonb END) AS item(trip)
     WHERE jsonb_typeof(item.trip)='object' AND item.trip ? 'amenityIds'))
  THEN RAISE EXCEPTION 'Amenities rollback verification failed; nothing was changed' USING ERRCODE='P5030'; END IF;
+ SELECT count(*) INTO approved_kept FROM rmg_private.guide_offerings_proposals_v1 p
+  WHERE p.status='approved' AND EXISTS (
+    SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p.payload->'offerings')='array'
+     THEN p.payload->'offerings' ELSE '[]'::jsonb END) AS item(trip)
+    WHERE jsonb_typeof(item.trip)='object' AND item.trip ? 'amenityIds');
+ RAISE NOTICE 'Amenities rollback: % approved proposal(s) still carry amenityIds and were left unchanged',approved_kept;
 END $$;
 
 COMMIT;

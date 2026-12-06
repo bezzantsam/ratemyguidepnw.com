@@ -83,7 +83,7 @@ The fingerprints are `md5` of the function body exactly as written in the two ca
 
 ## Rollback
 
-`supabase/review-candidates/structured-guide-offerings-amenities-v1-rollback.sql`. Its header carries the pre-check and post-check queries. In one transaction it blocks owner and moderator writes on the control row, removes `amenityIds` from every draft and proposal trip, restores the base validator byte for byte, drops the helper and verifies the result. It is idempotent, and it aborts without changes if the installed validator is neither of the two bodies in this repository.
+`supabase/review-candidates/structured-guide-offerings-amenities-v1-rollback.sql`. Its header carries the pre-check and post-check queries. In one transaction it blocks owner and moderator writes on the control row, removes `amenityIds` from every trip in drafts and in pending and rejected proposals, restores the base validator byte for byte, drops the helper and verifies the result. Approved proposals are left untouched by default. It is idempotent, and it aborts without changes if the installed validator is neither of the two bodies in this repository.
 
 Steps, again in one window:
 
@@ -91,17 +91,45 @@ Steps, again in one window:
 2. Prepare the frontend revert (the build that does not send `amenityIds`) so that only promotion remains.
 3. Run the rollback: `psql -X -v ON_ERROR_STOP=1 -f supabase/review-candidates/structured-guide-offerings-amenities-v1-rollback.sql`. Do not pass `-1`; the file has its own `BEGIN` and `COMMIT`.
 4. Promote the reverted frontend immediately. A frontend that still sends `amenityIds` gets `invalid_input` on owner save against the restored validator.
-5. Run the post-check (B1 to B3 in the file header): fingerprint `e14fc3fc9a13fdc5c5e76e51280821ad`, helper absent, no trip with `amenityIds`.
+5. Run the post-check (B1 to B3 in the file header): fingerprint `e14fc3fc9a13fdc5c5e76e51280821ad`, helper absent, and `amenityIds` remaining only in approved proposals.
+
+### Strip scope
+
+The proposal statuses in the schema are `pending`, `approved` and `rejected` (`structured-guide-offerings-v1.sql:28`).
+
+| Rows | Default | Why |
+|---|---|---|
+| Drafts | stripped | The base validator checks the draft on every save and submit (lines 174, 180) and rejects the unknown key. |
+| Pending proposals | stripped | The base validator checks the payload at approval (line 236). |
+| Rejected proposals | stripped | Not public and never read again; stripped for consistency. |
+| Approved proposals | **left unchanged** | They back live publications. Changing them would change public cards without a moderation decision. |
+
+Leaving approved proposals alone is safe with the unmodified base validator, because that validator is never evaluated against an approved row. Its only callers are `owner_save` on the submitted draft (`structured-guide-offerings-v1.sql:174`), `owner_submit` on the stored draft (line 180) and `moderator_decide` on a proposal that is still pending (line 236, reached only after the status check at line 227). No statement updates the payload of a decided proposal. So an approved row that keeps `amenityIds` cannot cause a later write to fail, and the restored validator text did not have to be altered to tolerate it; the "restored exactly" guarantee holds.
+
+Readers tolerate the extra key as well. The SQL projection passes the payload through, and the pre-amenities `parseTrip` in `lib/public-captain-trips.ts` on main reads named keys and ignores the rest. After a rollback with the pre-amenities frontend, public cards do not show amenities and the approved data stays as moderated. If the amenities frontend is left in place, public cards keep showing the approved amenities.
+
+The script prints a NOTICE with the number of approved proposals that still carry `amenityIds`.
+
+To strip approved proposals too, which changes live published payloads and needs an explicit decision, set this in the same session before running the file:
+
+```sql
+SET rmg.amenities_rollback_strip_approved = 'on';
+\i supabase/review-candidates/structured-guide-offerings-amenities-v1-rollback.sql
+RESET rmg.amenities_rollback_strip_approved;
+```
+
+Only `on` and `off` (or unset) are accepted; any other value aborts without changes.
 
 What the rollback costs:
 
-- Captain-declared amenity selections are removed from drafts and from pending, approved and rejected proposals. Approved proposals back live publications, so public cards lose the amenities line without a moderation decision. Re-applying the forward candidate restores only empty selections.
-- Stripping drafts and pending proposals is required: the base validator would otherwise reject them at the next save, submit or approval. Stripping approved and rejected proposals is a consistency choice and is the part a reviewer should confirm.
+- Captain-declared amenity selections are removed from drafts and from pending and rejected proposals. Re-applying the forward candidate restores only empty selections. Export them first if they may be wanted.
+- An owner whose approved trips carry amenities and who edits after the rollback saves a draft without amenities; once approved, that new version replaces the old one through normal moderation.
+- With the opt-in, approved proposals lose their selections as well and public cards change without a moderation decision.
 
 To pause the feature without losing data, do not roll back: revert only the frontend display, or close the offerings gate with `structured-guide-offerings-disable-v1.sql` (this pauses all structured offerings, not only amenities).
 
 ## What CI proves
 
 - `site-build.yml`: `tests/public-captain-trips.test.mjs`, `tests/public-captain-trip-source-ids.test.mjs` and `tests/backend-launch/structured-guide-offerings.test.mjs` (round trip, legacy payloads, unknown and duplicate IDs, SQL allowlist pinned to the module, rollback validator text pinned to the base candidate).
-- `automatic-review-publication.yml` (PostgreSQL 17 service): installs the base and amenities candidates in sequence, then runs `tests/backend-launch/structured-guide-offerings-amenities-rollback.sql`, which runs the rollback twice and asserts the stripped payloads, the exact restored definition and privileges, and the unchanged gate.
+- `automatic-review-publication.yml` (PostgreSQL 17 service): installs the base and amenities candidates in sequence, then runs `tests/backend-launch/structured-guide-offerings-amenities-rollback.sql`, which runs the default rollback twice and the opt-in rollback twice. It asserts that the default strips drafts, pending and rejected proposals and leaves the approved proposal unchanged, that the opt-in strips it, that second runs rewrite no row, and that the definition and privileges are restored exactly with the gate unchanged.
 - Not in CI: `tests/backend-launch/run-structured-guide-offerings-v1.sh` and the HTTP and race harnesses it calls. They create their own PostgreSQL 17 cluster with `initdb`, which no existing job provides. Run locally as described in `docs/structured-guide-offerings-v1.md`.

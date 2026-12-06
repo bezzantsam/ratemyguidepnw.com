@@ -94,6 +94,7 @@ test('amenities rollback restores the base validator text exactly and guards on 
  assert.doesNotMatch(rollback[2],/amenityIds/);
  assert.ok(rollbackSql.includes(`installed NOT IN ('${md5(amenities[2])}','${md5(base[2])}')`));
  assert.ok(rollbackSql.includes(`IS DISTINCT FROM '${md5(base[2])}'`));
+ assert.match(rollbackSql,/AND \(p\.status<>'approved' OR COALESCE\(current_setting\('rmg\.amenities_rollback_strip_approved',true\),''\)='on'\);/);
  assert.match(rollbackSql,/^BEGIN;$/m);
  assert.match(rollbackSql,/^COMMIT;\n$/m);
  assert.match(rollbackSql,/DROP FUNCTION IF EXISTS rmg_private\.guide_offerings_with_amenities_v1\(jsonb\);/);
