@@ -2,6 +2,7 @@
 
 import {useEffect,useId,useRef,useState} from 'react';
 import speciesCatalog from '@/lib/guide-offerings/species.json';
+import {tripAmenities,tripAmenityLabel} from '@/lib/guide-offerings/amenities.mjs';
 import {canonicalFisheryLabel,normalizeGuideSearch} from '@/lib/directory-query';
 import {fishingOptions} from '@/lib/captain-fishing/catalog.mjs';
 import {FishingChoices} from './CaptainFishingChoices';
@@ -28,14 +29,14 @@ export type Boat = {
 };
 export type Trip = {
   id:string; title:string; jurisdiction:'OR'|'WA'; waterway:string; launchArea:string;
-  species:string[]; months:number[]; methodIds:string[]; gearIds:string[]; vesselId:string|null;
-  bookingStyle:keyof typeof booking; duration:keyof typeof duration;
+  species:string[]; months:number[]; methodIds:string[]; gearIds:string[]; amenityIds:string[];
+  vesselId:string|null; bookingStyle:keyof typeof booking; duration:keyof typeof duration;
 };
 export type TripPayload = {vessels:Boat[];offerings:Trip[]};
 
 export function newTrip(id:string):Trip {
   return {id,title:'',jurisdiction:'OR',waterway:'',launchArea:'',species:[],months:[],
-    methodIds:[],gearIds:[],vesselId:null,bookingStyle:'call_to_confirm',duration:'unspecified'};
+    methodIds:[],gearIds:[],amenityIds:[],vesselId:null,bookingStyle:'call_to_confirm',duration:'unspecified'};
 }
 export function newBoat(id:string):Boat {
   return {id,label:'',type:'Other / varies',covered:false,heated:false,maxAnglers:null,fishCare:[]};
@@ -101,6 +102,15 @@ export function TripFields({trip,boats,onChange,onDone}:{trip:Trip;boats:Boat[];
           onToggle={(value,checked)=>onChange({gearIds:toggle(trip.gearIds,value,checked)})}/>
       </div>
     </details>
+    <fieldset>
+      <legend>Trip amenities</legend>
+      <p>Optional. Mark only what is available on this trip. Availability is not a price promise, and seasickness wristbands are not a medical claim.</p>
+      <div className={styles.choices}>{tripAmenities.map(option=><label key={option.id}>
+        <input type="checkbox" checked={trip.amenityIds.includes(option.id)}
+          onChange={event=>onChange({amenityIds:toggle(trip.amenityIds,option.id,event.target.checked)})}/>
+        {option.label}
+      </label>)}</div>
+    </fieldset>
     <details>
       <summary>Boat, duration and booking</summary>
       <div className={styles.fields}>
@@ -153,6 +163,7 @@ export function tripLocation(trip:Trip){
 
 export function TripPreview({trip,boat}:{trip:Trip;boat?:Boat}){
   const choices=fishingOptions.filter(option=>(option.kind==='method'?trip.methodIds:trip.gearIds).includes(option.id));
+  const amenities=trip.amenityIds.map(tripAmenityLabel).filter(Boolean);
   return <li className={styles.trip}>
     <div>
       <strong>{trip.title}</strong>
@@ -160,6 +171,7 @@ export function TripPreview({trip,boat}:{trip:Trip;boat?:Boat}){
       {trip.species.length>0&&<p>{trip.species.join(', ')}</p>}
       {trip.months.length>0&&<p>{trip.months.map(month=>months[month-1]).join(', ')}</p>}
       {choices.length>0&&<p>{choices.map(option=>option.label).join(' · ')}</p>}
+      {amenities.length>0&&<p>Available on this trip: {amenities.join(', ')}</p>}
       {boat&&<p>{[boat.label,boat.type,boat.maxAnglers&&`${boat.maxAnglers} anglers`,boat.covered&&'Covered',
         boat.heated&&'Heated',...boat.fishCare].filter(Boolean).join(' · ')}</p>}
       <p>{[trip.duration!=='unspecified'&&duration[trip.duration],booking[trip.bookingStyle]].filter(Boolean).join(' · ')}</p>

@@ -51,9 +51,9 @@ SELECT public.fixture_assert(NOT has_function_privilege('authenticated','public.
 SELECT $draft$
 {"vessels":[{"id":"v1","label":"Fixture boat","type":"Ocean charter boat","covered":true,"heated":false,"maxAnglers":6,"fishCare":["Icing"]}],
  "offerings":[
- {"id":"p1","title":"Estuary sturgeon","jurisdiction":"OR","waterway":"Columbia Estuary","launchArea":"Astoria","species":["Sturgeon"],"months":[6],"vesselId":"v1","bookingStyle":"private_boat","duration":"full_day","methodIds":["plunking"],"gearIds":["baitcasting-tackle"]},
- {"id":"p2","title":"Nearshore trips","jurisdiction":"WA","waterway":"Pacific nearshore","launchArea":"Ilwaco","species":[],"months":[7],"vesselId":null,"bookingStyle":"per_seat","duration":"half_day","methodIds":["bottom-fishing"],"gearIds":[]},
- {"id":"p3","title":"Summer crabbing","jurisdiction":"OR","waterway":"Columbia Estuary","launchArea":"Astoria","species":["Crabbing"],"months":[],"vesselId":null,"bookingStyle":"call_to_confirm","duration":"unspecified","methodIds":[],"gearIds":[]}]}
+ {"id":"p1","title":"Estuary sturgeon","jurisdiction":"OR","waterway":"Columbia Estuary","launchArea":"Astoria","species":["Sturgeon"],"months":[6],"vesselId":"v1","bookingStyle":"private_boat","duration":"full_day","methodIds":["plunking"],"gearIds":["baitcasting-tackle"],"amenityIds":["drinking-water","snacks"]},
+ {"id":"p2","title":"Nearshore trips","jurisdiction":"WA","waterway":"Pacific nearshore","launchArea":"Ilwaco","species":[],"months":[7],"vesselId":null,"bookingStyle":"per_seat","duration":"half_day","methodIds":["bottom-fishing"],"gearIds":[],"amenityIds":["loaner-coats","seasickness-wristbands"]},
+ {"id":"p3","title":"Summer crabbing","jurisdiction":"OR","waterway":"Columbia Estuary","launchArea":"Astoria","species":["Crabbing"],"months":[],"vesselId":null,"bookingStyle":"call_to_confirm","duration":"unspecified","methodIds":[],"gearIds":[],"amenityIds":[]}]}
 $draft$::jsonb AS full_draft \gset
 SELECT '{"jurisdiction":"OR","sourceId":"OG.0000001"}'::jsonb AS one,
  '{"jurisdiction":"OR","sourceId":"OG.0001225.F&F"}'::jsonb AS two,
@@ -63,6 +63,13 @@ SELECT public.fixture_assert(
  rmg_private.valid_guide_offerings_v1(:'full_draft'::jsonb,true)
  AND NOT rmg_private.valid_guide_offerings_v1(jsonb_set(:'full_draft'::jsonb,'{offerings,1,methodIds}','[]'),true),
  'mixed bottom fishing is valid without species only with its explicit method and generic Crabbing is separate');
+SELECT public.fixture_assert(
+ NOT rmg_private.valid_guide_offerings_v1(jsonb_set(:'full_draft'::jsonb,'{offerings,0,amenityIds}','["drinking-water","not-an-amenity"]'),false)
+ AND NOT rmg_private.valid_guide_offerings_v1(jsonb_set(:'full_draft'::jsonb,'{offerings,0,amenityIds}','["snacks","snacks"]'),false)
+ AND rmg_private.guide_offerings_with_amenities_v1(
+  '{"vessels":[],"offerings":[{"id":"p1","title":"Legacy","jurisdiction":"OR","waterway":"Columbia","launchArea":"Astoria","species":["Sturgeon"],"months":[],"vesselId":null,"bookingStyle":"call_to_confirm","duration":"unspecified","methodIds":["plunking"],"gearIds":[]}]}'::jsonb
+ )->'offerings'->0->'amenityIds'='[]'::jsonb,
+ 'unknown or duplicate amenity IDs are rejected and older trips backfill an empty amenity selection');
 
 BEGIN;
 UPDATE rmg_private.launch_control SET enabled=false WHERE singleton;
@@ -88,9 +95,16 @@ SELECT public.fixture_offerings_denial(format($q$SELECT public.rmg_guide_offerin
  :'one'::jsonb||jsonb_build_object('expectedRevision',0,'draft',jsonb_set(:'full_draft'::jsonb,'{offerings,0,vesselId}','"v9"'))),'22023');
 SELECT public.fixture_offerings_denial(format($q$SELECT public.rmg_guide_offerings_authorized_v1('owner_save',%L::jsonb)$q$,
  :'one'::jsonb||jsonb_build_object('expectedRevision',0,'draft',jsonb_set(:'full_draft'::jsonb,'{offerings,1,species}','["Canary rockfish"]'))),'22023');
+SELECT public.fixture_offerings_denial(format($q$SELECT public.rmg_guide_offerings_authorized_v1('owner_save',%L::jsonb)$q$,
+ :'one'::jsonb||jsonb_build_object('expectedRevision',0,'draft',jsonb_set(:'full_draft'::jsonb,'{offerings,0,amenityIds}','["free-wifi"]'))),'22023');
 SELECT public.fixture_assert(public.rmg_guide_offerings_authorized_v1('owner_save',
  :'one'::jsonb||jsonb_build_object('expectedRevision',0,'draft',:'full_draft'::jsonb))->'draft'->>'revision'='1',
  'owner saves and reloads three separate offerings including nullable vessel and WA trip geography');
+SELECT public.fixture_assert(
+ (public.rmg_guide_offerings_authorized_v1('owner_get',:'one')->'draft'->'offerings'->0->'amenityIds')='["drinking-water","snacks"]'::jsonb
+ AND (public.rmg_guide_offerings_authorized_v1('owner_get',:'one')->'draft'->'offerings'->1->'amenityIds')='["loaner-coats","seasickness-wristbands"]'::jsonb
+ AND (public.rmg_guide_offerings_authorized_v1('owner_get',:'one')->'draft'->'offerings'->2->'amenityIds')='[]'::jsonb,
+ 'two trips on one guide keep distinct amenity selections after save');
 SELECT public.fixture_offerings_denial(format($q$SELECT public.rmg_guide_offerings_authorized_v1('owner_save',%L::jsonb)$q$,
  :'one'::jsonb||jsonb_build_object('expectedRevision',0,'draft',:'empty_draft'::jsonb)),'P0001');
 SELECT public.fixture_assert(public.rmg_guide_offerings_authorized_v1('owner_get',:'one')->'draft' =
@@ -124,15 +138,44 @@ SET ROLE anon;
 SELECT public.fixture_assert(public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile' =
  :'full_draft'::jsonb||'{"jurisdiction":"OR","sourceId":"OG.0000001","publishedVersion":1,"attribution":"captain_declared"}'::jsonb,
  'approved projection exposes exact distinct trips and attribution without owner/moderator metadata');
+SELECT public.fixture_assert(
+ (public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile'->'offerings'->0->'amenityIds')='["drinking-water","snacks"]'::jsonb
+ AND (public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile'->'offerings'->1->'amenityIds')='["loaner-coats","seasickness-wristbands"]'::jsonb,
+ 'signed-out readers see only approved amenity selections per trip');
 RESET ROLE;
 
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000005',false);
-SELECT public.rmg_guide_offerings_authorized_v1('owner_save',:'one'::jsonb||jsonb_build_object('expectedRevision',1,'draft',:'empty_draft'::jsonb));
-SELECT public.rmg_guide_offerings_authorized_v1('owner_submit',:'one'::jsonb||'{"expectedRevision":2}')->'proposal'->>'id' AS erase \gset
+SELECT jsonb_set(:'full_draft'::jsonb,'{offerings,0,amenityIds}','[]') AS cleared_amenities \gset
+SELECT public.rmg_guide_offerings_authorized_v1('owner_save',
+ :'one'::jsonb||jsonb_build_object('expectedRevision',1,'draft',:'cleared_amenities'::jsonb));
+SELECT public.rmg_guide_offerings_authorized_v1('owner_submit',:'one'::jsonb||'{"expectedRevision":2}')->'proposal'->>'id' AS clear_amenities \gset
 RESET ROLE;
 SET ROLE anon;
-SELECT public.fixture_assert(public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile'->>'publishedVersion'='1'
+SELECT public.fixture_assert(
+ (public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile'->'offerings'->0->'amenityIds')='["drinking-water","snacks"]'::jsonb,
+ 'pending amenity clear stays private until approval');
+RESET ROLE;
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000004',false);
+SELECT public.fixture_assert(public.rmg_guide_offerings_authorized_v1('moderator_decide',
+ jsonb_build_object('proposalId',:'clear_amenities','approve',true,'reason','Synthetic amenity clear verified'))->>'publishedVersion'='2',
+ 'clearing previously approved amenities publishes after approval');
+RESET ROLE;
+SET ROLE anon;
+SELECT public.fixture_assert(
+ (public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile'->'offerings'->0->'amenityIds')='[]'::jsonb
+ AND (public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile'->'offerings'->1->'amenityIds')='["loaner-coats","seasickness-wristbands"]'::jsonb,
+ 'approved amenity clear removes the first trip selection and keeps the second');
+RESET ROLE;
+
+SET ROLE authenticated;
+SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000005',false);
+SELECT public.rmg_guide_offerings_authorized_v1('owner_save',:'one'::jsonb||jsonb_build_object('expectedRevision',2,'draft',:'empty_draft'::jsonb));
+SELECT public.rmg_guide_offerings_authorized_v1('owner_submit',:'one'::jsonb||'{"expectedRevision":3}')->'proposal'->>'id' AS erase \gset
+RESET ROLE;
+SET ROLE anon;
+SELECT public.fixture_assert(public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile'->>'publishedVersion'='2'
  AND jsonb_array_length(public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile'->'offerings')=3,
  'pending empty revision preserves current live publication');
 RESET ROLE;
@@ -182,20 +225,20 @@ SELECT public.fixture_assert(public.rmg_guide_offerings_authorized_v1('moderator
  'moderator can reject orphaned proposal and cannot publish it');
 RESET ROLE;
 SET LOCAL ROLE anon;
-SELECT public.fixture_assert(public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile'->>'publishedVersion'='1',
+SELECT public.fixture_assert(public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile'->>'publishedVersion'='2',
  'rejection retains the prior publication');
 ROLLBACK;
 
 SET ROLE authenticated;
 SELECT set_config('request.jwt.claim.sub','00000000-0000-0000-0000-000000000004',false);
 SELECT public.fixture_assert(public.rmg_guide_offerings_authorized_v1('moderator_decide',
- jsonb_build_object('proposalId',:'erase','approve',true,'reason','Verified owner requested removal'))->>'publishedVersion'='2',
+ jsonb_build_object('proposalId',:'erase','approve',true,'reason','Verified owner requested removal'))->>'publishedVersion'='3',
  'approved empty revision increments publication and removes the old trips');
 RESET ROLE;
 
 SET ROLE anon;
 SELECT public.fixture_assert(public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile' =
- '{"jurisdiction":"OR","sourceId":"OG.0000001","publishedVersion":2,"attribution":"captain_declared","vessels":[],"offerings":[]}',
+ '{"jurisdiction":"OR","sourceId":"OG.0000001","publishedVersion":3,"attribution":"captain_declared","vessels":[],"offerings":[]}',
  'public sees an explicit cleared version');
 RESET ROLE;
 
@@ -230,6 +273,6 @@ SELECT public.fixture_assert(public.rmg_submit_review_v2('OR','OG.0000001',4::sm
 RESET ROLE;
 UPDATE rmg_private.guide_offerings_control_v1 SET enabled=true WHERE singleton;
 SET ROLE anon;
-SELECT public.fixture_assert(public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile'->>'publishedVersion'='2',
+SELECT public.fixture_assert(public.rmg_guide_offerings_public_v1('public_profile',:'one')->'profile'->>'publishedVersion'='3',
  'reopening offers the identical approved version with no republish');
 RESET ROLE;

@@ -71,7 +71,8 @@ try{
  const revision=baseline.draft.revision;
  const draft={vessels:[],offerings:[{id:'p1',title:'Synthetic river trip',jurisdiction:'OR',
   waterway:'Columbia Estuary',launchArea:'Astoria',species:['Sturgeon'],months:[7],vesselId:null,
-  bookingStyle:'call_to_confirm',duration:'half_day',methodIds:['plunking'],gearIds:[]}]};
+  bookingStyle:'call_to_confirm',duration:'half_day',methodIds:['plunking'],gearIds:[],
+  amenityIds:['drinking-water','hot-drinks']}]};
  const saved=await call({operation:'owner_save',...source,expectedRevision:revision,draft},'owner');
  assert.equal(saved.draft.revision,revision+1);
  const submitted=await call({operation:'owner_submit',...source,expectedRevision:saved.draft.revision},'owner');

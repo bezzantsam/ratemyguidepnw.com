@@ -2,6 +2,7 @@
 
 import {useEffect,useState} from 'react';
 import {fishingOptions} from '@/lib/captain-fishing/catalog.mjs';
+import {tripAmenityLabel} from '@/lib/guide-offerings/amenities.mjs';
 import {captainTripKey,captainTripMonths,fetchCaptainTripsForProfile,type CaptainTripSource} from '@/lib/public-captain-trips';
 
 const durations={unspecified:'',half_day:'Half day',full_day:'Full day',multi_day:'Multi-day'};
@@ -37,6 +38,7 @@ export default function CaptainTripCards({jurisdiction,sourceId}:CaptainTripSour
         const season=[...trip.months].sort((a,b)=>a-b).map(month=>captainTripMonths[month-1]);
         const methods=trip.methodIds.map(id=>labels.get(id));
         const gear=trip.gearIds.map(id=>labels.get(id));
+        const amenities=trip.amenityIds.map(tripAmenityLabel).filter(Boolean);
         const booking=[durations[trip.duration],bookingStyles[trip.bookingStyle]].filter(Boolean).join(' · ');
         const location=trip.waterway===trip.launchArea?[trip.waterway]:[trip.waterway,trip.launchArea];
         return <li className="card captain-trip-card" key={trip.id}>
@@ -46,6 +48,7 @@ export default function CaptainTripCards({jurisdiction,sourceId}:CaptainTripSour
           {season.length>0&&<p><strong>Months:</strong> {season.join(', ')}</p>}
           {methods.length>0&&<p><strong>Methods:</strong> {methods.join(', ')}</p>}
           {gear.length>0&&<p><strong>Gear:</strong> {gear.join(', ')}</p>}
+          {amenities.length>0&&<p><strong>Available on this trip:</strong> {amenities.join(', ')}</p>}
           {vessel&&<p><strong>Boat:</strong> {[
             vessel.label,vessel.maxAnglers&&`Up to ${vessel.maxAnglers} anglers`,vessel.covered&&'Covered',vessel.heated&&'Heated',
           ].filter(Boolean).join(' · ')}</p>}

@@ -14,9 +14,9 @@ Offering:
       launchArea:string, species:string[], months:number[], vesselId:string|null,
       bookingStyle:"call_to_confirm"|"per_seat"|"private_boat"|"both",
       duration:"unspecified"|"half_day"|"full_day"|"multi_day",
-      methodIds:string[], gearIds:string[] }
+      methodIds:string[], gearIds:string[], amenityIds:string[] }
 
-Bounds are 0–4 vessels and 0–8 offerings. IDs are v/p plus 1–4 digits without leading zero. Vessel types and fish care choices match CaptainFisheryDraft. Optional months are [], and nullable vesselId supports bank/wade. Owner save supports blank trip text and empty species while editing. Each submitted trip needs a title, waterway, launch area, and a target or the explicit `bottom-fishing` method. A method-only Bottom fishing trip has `species:[]`. The broad `Crabbing` target is distinct from `Dungeness crab`, methods, and gear. A completely empty draft may be submitted after saving. Canonical species options are lib/guide-offerings/species.json (Rockfish is grouped). Existing method and gear IDs come from lib/captain-fishing/catalog.mjs. Labels, titles, water and launch fields max 80 chars with no contact details or URLs. Trip jurisdiction describes geography and does not imply write eligibility.
+Bounds are 0–4 vessels and 0–8 offerings. IDs are v/p plus 1–4 digits without leading zero. Vessel types and fish care choices match CaptainFisheryDraft. Optional months are [], and nullable vesselId supports bank/wade. Owner save supports blank trip text and empty species while editing. Each submitted trip needs a title, waterway, launch area, and a target or the explicit `bottom-fishing` method. A method-only Bottom fishing trip has `species:[]`. The broad `Crabbing` target is distinct from `Dungeness crab`, methods, and gear. Optional `amenityIds` are a deduplicated allowlist from lib/guide-offerings/amenities.mjs (`drinking-water`, `snacks`, `meals`, `hot-drinks`, `loaner-coats`, `seasickness-wristbands`). Missing amenities on older payloads round-trip as `[]`. Unknown amenity IDs are rejected on write. Public cards describe selected amenities as available on the trip, not as price inclusion or medical claims. A completely empty draft may be submitted after saving. Canonical species options are lib/guide-offerings/species.json (Rockfish is grouped). Existing method and gear IDs come from lib/captain-fishing/catalog.mjs. Labels, titles, water and launch fields max 80 chars with no contact details or URLs. Trip jurisdiction describes geography and does not imply write eligibility.
 
 | operation | additional request keys | response |
 |---|---|---|
@@ -41,7 +41,7 @@ Draft revision starts at 0, save compares expectedRevision and returns the incre
 
 ## Database dependency and gates
 
-The additive candidate in `supabase/review-candidates/structured-guide-offerings-v1.sql` requires the Oregon review split and 01's verified claims foundation `10-oregon-claims-v1.sql` from `bb25f3e`. The foundation owns the exact approved claim and published directory mapping check. The SQL candidate has a closed default and the route requires the server-only `RMG_GUIDE_OFFERINGS_ENABLED=true`. Private operations also require the independent claims gate. Public reads use approved snapshots, even if claims are paused. A publication approval replaces the entire previous approved fleet and offering set for one guide in one transaction.
+The additive candidate in `supabase/review-candidates/structured-guide-offerings-v1.sql` requires the Oregon review split and 01's verified claims foundation `10-oregon-claims-v1.sql` from `bb25f3e`. The foundation owns the exact approved claim and published directory mapping check. The SQL candidate has a closed default and the route requires the server-only `RMG_GUIDE_OFFERINGS_ENABLED=true`. Private operations also require the independent claims gate. Public reads use approved snapshots, even if claims are paused. A publication approval replaces the entire previous approved fleet and offering set for one guide in one transaction. Apply `structured-guide-offerings-amenities-v1.sql` after the base offerings candidate; it backfills empty `amenityIds` on older drafts/proposals and replaces the write validator.
 
 The separate `structured-guide-offerings-disable-v1.sql` closes the offerings DB gate and preserves drafts, proposals, publication versions, and core tables. In-flight admitted writes finish before the pause takes effect. Private operations then return unavailable and public reads yield an empty projection. Reopening exposes the same approved versions. Oregon review and rating state is independent.
 
@@ -50,8 +50,8 @@ The separate `structured-guide-offerings-disable-v1.sql` closes the offerings DB
 With PostgreSQL 17, Node 22, and Python 3 on PATH, run:
 
 ```sh
-node --test tests/backend-launch/structured-guide-offerings.test.mjs
+node --test tests/backend-launch/structured-guide-offerings.test.mjs tests/public-captain-trips.test.mjs
 bash tests/backend-launch/run-structured-guide-offerings-v1.sh /path/to/10-oregon-claims-v1.sql
 ```
 
-The runner creates and removes its own database cluster and uses synthetic roles. Its loopback HTTP harness invokes the handler against the disposable database with synthetic Auth. It verifies the prior Oregon review split before installing the two separate candidates, then checks exact source ownership, private revisions, publication, anonymous profile and batch reads, and data-preserving disable.
+The runner creates and removes its own database cluster and uses synthetic roles. Its loopback HTTP harness invokes the handler against the disposable database with synthetic Auth. It verifies the prior Oregon review split before installing the offerings candidate and the amenities backfill, then checks exact source ownership, private revisions, publication, anonymous profile and batch reads, amenity allowlist rejection, and data-preserving disable.

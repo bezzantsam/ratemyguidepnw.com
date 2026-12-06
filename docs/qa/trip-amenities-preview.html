@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Trip amenities preview</title>
+<style>
+:root{color-scheme:light;--ink:#17352c;--line:#648279;--paper:#f7f4ec;--card:#fffdf7}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 Georgia,serif;color:var(--ink);background:linear-gradient(180deg,#e8f0ea,#f7f4ec 40%,#f3efe4)}
+main{max-width:44rem;margin:0 auto;padding:1.25rem}
+h1{font-size:1.35rem;margin:0 0 .35rem}
+.note{margin:0 0 1rem;font-size:.95rem}
+.captain-trip-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:12px}
+.captain-trip-card{min-height:0;padding:16px;overflow-wrap:anywhere;background:var(--card);border:1px solid var(--line);border-radius:.65rem}
+.captain-trip-card h3{font-size:1.125rem;margin:0 0 6px}
+.captain-trip-card p{font-size:.92rem;margin:3px 0}
+.editor{display:grid;gap:.85rem;margin-top:1.5rem;padding:.75rem;border:1px solid var(--line);border-radius:.65rem;background:var(--card)}
+.choices{display:grid;gap:.5rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+label{display:flex;gap:.45rem;align-items:flex-start}
+@media (min-width:680px){.choices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Rate Your Guide — trip amenities preview</h1>
+  <p class="note">Synthetic fixture only. Public cards show approved selections under “Available on this trip.” Empty selections hide the section.</p>
+  <section aria-labelledby="captain-trips-heading">
+    <h2 id="captain-trips-heading">Captain-provided trips</h2>
+    <ul class="captain-trip-list">
+      <li class="captain-trip-card">
+        <h3>Estuary sturgeon</h3>
+        <p>Columbia Estuary · Astoria · Oregon</p>
+        <p><strong>Targets:</strong> Sturgeon</p>
+        <p><strong>Methods:</strong> Plunking</p>
+        <p><strong>Available on this trip:</strong> Drinking water, Snacks</p>
+        <p>Full day · Private boat</p>
+      </li>
+      <li class="captain-trip-card">
+        <h3>Nearshore trips</h3>
+        <p>Pacific nearshore · Ilwaco · Washington</p>
+        <p><strong>Methods:</strong> Bottom fishing</p>
+        <p><strong>Available on this trip:</strong> Loaner coats, Seasickness wristbands</p>
+        <p>Half day · Per seat</p>
+      </li>
+      <li class="captain-trip-card">
+        <h3>Summer crabbing</h3>
+        <p>Columbia Estuary · Astoria · Oregon</p>
+        <p><strong>Targets:</strong> Crabbing</p>
+        <p>Confirm with captain</p>
+      </li>
+    </ul>
+  </section>
+  <section class="editor" aria-labelledby="editor-heading">
+    <h2 id="editor-heading">Captain editor — Trip amenities</h2>
+    <p>Optional. Mark only what is available on this trip. Availability is not a price promise, and seasickness wristbands are not a medical claim.</p>
+    <div class="choices">
+      <label><input type="checkbox" checked/>Drinking water</label>
+      <label><input type="checkbox" checked/>Snacks</label>
+      <label><input type="checkbox"/>Meals</label>
+      <label><input type="checkbox"/>Hot drinks</label>
+      <label><input type="checkbox"/>Loaner coats</label>
+      <label><input type="checkbox"/>Seasickness wristbands</label>
+    </div>
+  </section>
+</main>
+</body>
+</html>

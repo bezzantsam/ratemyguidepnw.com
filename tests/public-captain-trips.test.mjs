@@ -4,6 +4,7 @@ import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import ts from 'typescript';
 import * as catalog from '../lib/captain-fishing/catalog.mjs';
+import * as amenities from '../lib/guide-offerings/amenities.mjs';
 
 function load(path,dependencies={},globals={}) {
   const exports={};
@@ -22,11 +23,13 @@ const estuary={
   id:'p1',title:'Fixture estuary sturgeon',jurisdiction:'OR',waterway:'Columbia River Estuary',
   launchArea:'Astoria',species:['Sturgeon'],months:[5],vesselId:null,
   bookingStyle:'call_to_confirm',duration:'half_day',methodIds:['plunking'],gearIds:['baitcasting-tackle'],
+  amenityIds:['drinking-water','snacks'],
 };
 const nearshore={
   id:'p2',title:'Fixture nearshore bottomfish',jurisdiction:'WA',waterway:'Pacific Ocean',
   launchArea:'Ilwaco',species:['Lingcod','Rockfish'],months:[7],vesselId:null,
   bookingStyle:'per_seat',duration:'full_day',methodIds:['bottom-fishing'],gearIds:['electric-fishing-reels'],
+  amenityIds:['loaner-coats','seasickness-wristbands'],
 };
 const profile=({ ...source, publishedVersion:1, attribution:'captain_declared', vessels:[], offerings:[estuary,nearshore] });
 const listing={
@@ -134,7 +137,10 @@ test('existing URL fields and aliases coexist with trip-only filters',()=>{
 
 function projection(respond) {
   const calls=[];
-  const client=load('lib/public-captain-trips.ts',{'./captain-fishing/catalog.mjs':catalog},{
+  const client=load('lib/public-captain-trips.ts',{
+    './captain-fishing/catalog.mjs':catalog,
+    './guide-offerings/amenities.mjs':amenities,
+  },{
     fetch:async (path,options)=>{
       assert.equal(path,'/api/guide-offerings');
       assert.equal(options.method,'POST');
@@ -241,4 +247,22 @@ test('only Oregon source listings publish, while individual trips may be in Wash
   assert.equal(await client.fetchCaptainTripsForProfile(unexpected,signal),null);
   const wrong=projection(()=>({profile:unexpected}));
   await assert.rejects(wrong.client.fetchCaptainTripsForProfile(unexpected,wrong.signal),/Invalid public trip projection/);
+});
+
+test('trip amenities round-trip, stay private until approved, and reject unknown IDs',async()=>{
+  const {client,signal}=projection(()=>({profile}));
+  const approved=await client.fetchCaptainTripsForProfile(source,signal);
+  assert.deepEqual(approved.offerings.map(trip=>trip.amenityIds),[
+    ['drinking-water','snacks'],['loaner-coats','seasickness-wristbands'],
+  ]);
+  const legacy={...estuary};
+  delete legacy.amenityIds;
+  assert.deepEqual(client.parseSubmittedTrips({vessels:[],offerings:[legacy]}).offerings[0].amenityIds,[]);
+  assert.throws(()=>client.parseSubmittedTrips({vessels:[],offerings:[{...estuary,amenityIds:['free-wifi']}]}),/Invalid trip contents/);
+  assert.throws(()=>client.parseSubmittedTrips({vessels:[],offerings:[{...estuary,amenityIds:['snacks','snacks']}]}),/Invalid trip contents/);
+  const cleared={...profile,publishedVersion:2,offerings:[{...estuary,amenityIds:[]},nearshore]};
+  const afterClear=projection(()=>({profile:cleared}));
+  assert.deepEqual((await afterClear.client.fetchCaptainTripsForProfile(source,afterClear.signal)).offerings[0].amenityIds,[]);
+  assert.equal(amenities.tripAmenityLabel('seasickness-wristbands'),'Seasickness wristbands');
+  assert.ok(amenities.tripAmenities.every(option=>typeof option.id==='string'&&typeof option.label==='string'));
 });

@@ -1,4 +1,5 @@
 import {validFishingSelection} from './captain-fishing/catalog.mjs';
+import {normalizeTripAmenities} from './guide-offerings/amenities.mjs';
 
 type Jurisdiction = 'OR' | 'WA';
 export type CaptainTripSource = {jurisdiction: Jurisdiction; sourceId: string};
@@ -13,6 +14,7 @@ export type CaptainTrip = {
   months: number[];
   methodIds: string[];
   gearIds: string[];
+  amenityIds: string[];
   vesselId: string | null;
   duration: 'unspecified' | 'half_day' | 'full_day' | 'multi_day';
   bookingStyle: 'call_to_confirm' | 'per_seat' | 'private_boat' | 'both';
@@ -51,15 +53,16 @@ function parseVessel(value:unknown):Vessel|null {
 
 function parseTrip(value:unknown):CaptainTrip|null {
   if(!object(value))return null;
-  const {id,title,jurisdiction,waterway,launchArea,species,months,methodIds,gearIds,vesselId:boat,duration,bookingStyle}=value;
+  const {id,title,jurisdiction,waterway,launchArea,species,months,methodIds,gearIds,amenityIds,vesselId:boat,duration,bookingStyle}=value;
+  const amenities=normalizeTripAmenities(amenityIds);
   if(typeof id!=='string'||!/^p[1-9]\d{0,3}$/.test(id)||!text(title)||(jurisdiction!=='OR'&&jurisdiction!=='WA')||
     !text(waterway)||!text(launchArea)||!strings(species)||!Array.isArray(months)||
     !months.every(month=>integer(month)&&month<=12)||!strings(methodIds)||!strings(gearIds)||
-    !validFishingSelection(methodIds,gearIds)||(!species.length&&!methodIds.includes('bottom-fishing'))||
+    !validFishingSelection(methodIds,gearIds)||amenities===null||(!species.length&&!methodIds.includes('bottom-fishing'))||
     !(boat===null||vesselId(boat))||
     (duration!=='unspecified'&&duration!=='half_day'&&duration!=='full_day'&&duration!=='multi_day')||
     (bookingStyle!=='call_to_confirm'&&bookingStyle!=='per_seat'&&bookingStyle!=='private_boat'&&bookingStyle!=='both'))return null;
-  return {id,title,jurisdiction,waterway,launchArea,species,months,methodIds,gearIds,vesselId:boat,duration,bookingStyle};
+  return {id,title,jurisdiction,waterway,launchArea,species,months,methodIds,gearIds,amenityIds:amenities,vesselId:boat,duration,bookingStyle};
 }
 
 /** A moderator must see every submitted trip and its vessel, or reject the payload. */

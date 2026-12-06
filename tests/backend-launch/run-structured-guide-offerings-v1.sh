@@ -41,6 +41,7 @@ printf 'Claim foundation SHA-256 '
 shasum -a 256 "$foundation" | awk '{print $1}'
 "${ps[@]}" -f "$foundation"
 "${ps[@]}" -1 -f "$candidate/structured-guide-offerings-v1.sql"
+"${ps[@]}" -1 -f "$candidate/structured-guide-offerings-amenities-v1.sql"
 "${ps[@]}" -v "disable_sql=$candidate/structured-guide-offerings-disable-v1.sql"  -f "$root/tests/backend-launch/structured-guide-offerings-v1.sql"
 run python3 "$root/tests/backend-launch/structured-guide-offerings-race.py" "$work"
 run node "$root/tests/backend-launch/structured-guide-offerings-http.mjs" "$work"

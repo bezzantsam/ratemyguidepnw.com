@@ -1,4 +1,5 @@
 import * as fishingCatalog from '../lib/captain-fishing/catalog.mjs';
+import * as tripAmenities from '../lib/guide-offerings/amenities.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -273,7 +274,7 @@ test('method catalog stays selectable without coverage and approved fixtures pop
  const recovery=load('lib/directory-recovery.ts',{'./directory-query':query,'./directory-url':url});
  const charters=load('lib/charter-offerings.ts',{'./directory-query':query});
  const canonical=load('lib/canonical-share.ts');
- const publicTrips=load('lib/public-captain-trips.ts',{'./captain-fishing/catalog.mjs':fishingCatalog});
+ const publicTrips=load('lib/public-captain-trips.ts',{'./captain-fishing/catalog.mjs':fishingCatalog,'./guide-offerings/amenities.mjs':tripAmenities});
  const publicRatings=load('lib/public-guide-ratings.ts');
  const emptyState={};
  vm.runInNewContext(ts.transpileModule(read('components/DirectoryEmptyState.tsx'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText,{exports:emptyState,require:name=>name==='@/lib/directory-recovery'?recovery:name.endsWith('.module.css')?{}:requireNode(name)});
