@@ -1,90 +1,6 @@
-diff --git a/app/california/page.tsx b/app/california/page.tsx
---- a/app/california/page.tsx
-+++ b/app/california/page.tsx
-@@ -1,54 +1,27 @@
--import type { Metadata } from 'next';
--
--export const metadata: Metadata = {
--  title: 'San Diego fishing charters | Rate Your Guide',
--  description: 'Fishing charter departure listings in San Diego, California, including Fisherman’s Landing and Point Loma Sportfishing.',
--  alternates: { canonical: '/california' },
--  robots: { index: true, follow: true },
--};
--
--const listings = [
--  {
--    id: 'tomahawk',
--    name: 'Tomahawk Sportfishing',
--    vessel: 'Tomahawk',
--    departure: 'Fisherman’s Landing, San Diego, CA',
--    homepage: 'https://www.tomahawksportfishing.com/',
--  },
--  {
--    id: 'excel',
--    name: 'Excel Long Range Sportfishing',
--    departure: 'Fisherman’s Landing, San Diego, CA',
--    homepage: 'https://www.excelsportfishing.com/',
--  },
--  {
--    id: 'american-angler',
--    name: 'American Angler Sportfishing',
--    departure: 'Point Loma Sportfishing, San Diego, CA',
--    homepage: 'https://americananglersportfishing.com/',
--  },
--  {
--    id: 'vagabond',
--    name: 'Vagabond Sportfishing',
--    departure: 'Point Loma Sportfishing, San Diego, CA',
--    homepage: 'https://www.vagabondsportfishing.com/',
--  },
--];
--
--export default function CaliforniaPage() {
--  return (
--    <main className="home-search">
--      <p className="eyebrow">CALIFORNIA · SAN DIEGO</p>
--      <h1>San Diego fishing charter listings</h1>
--      {listings.map((listing) => (
--        <section key={listing.id} className="directory-panel" aria-labelledby={listing.id}>
--          <h2 id={listing.id}>{listing.name}</h2>
--          {'vessel' in listing && <p>Vessel: {listing.vessel}</p>}
--          <p>Departure point: {listing.departure}</p>
--          <p><a href={listing.homepage} rel="noreferrer">Official homepage</a></p>
--        </section>
--      ))}
--      <p className="muted">Departure points describe where trips begin, not where catches are made.</p>
--    </main>
--  );
--}
-+import type { Metadata } from 'next';
-+import { californiaPublicListings } from './catalog';
-+
-+export const metadata: Metadata = {
-+  title: 'San Diego fishing charters | Rate Your Guide',
-+  description: 'Fishing charter departure listings in San Diego, California, including Fisherman’s Landing and Point Loma Sportfishing.',
-+  alternates: { canonical: '/california' },
-+  robots: { index: true, follow: true },
-+};
-+
-+export default function CaliforniaPage() {
-+  return (
-+    <main className="home-search">
-+      <p className="eyebrow">CALIFORNIA · SAN DIEGO</p>
-+      <h1>San Diego fishing charter listings</h1>
-+      {californiaPublicListings.map((listing) => (
-+        <section key={listing.id} className="directory-panel" aria-labelledby={listing.id}>
-+          <h2 id={listing.id}>{listing.name}</h2>
-+          {'vessel' in listing && <p>Vessel: {listing.vessel}</p>}
-+          <p>Departure point: {listing.departure}</p>
-+          <p><a href={listing.homepage} rel="noreferrer">Official homepage</a></p>
-+        </section>
-+      ))}
-+      <p className="muted">Departure points describe where trips begin, not where catches are made.</p>
-+    </main>
-+  );
-+}
 diff --git a/app/california/catalog.ts b/app/california/catalog.ts
 new file mode 100644
+index 0000000..364a65e
 --- /dev/null
 +++ b/app/california/catalog.ts
 @@ -0,0 +1,37 @@
@@ -125,11 +41,50 @@ new file mode 100644
 +    homepage: 'https://www.vagabondsportfishing.com/',
 +  },
 +] as const satisfies readonly CaliforniaPublicListing[];
+diff --git a/app/california/page.tsx b/app/california/page.tsx
+index 84b836f..24215fa 100644
+--- a/app/california/page.tsx
++++ b/app/california/page.tsx
+@@ -1,0 +2 @@ import type { Metadata } from 'next';
++import { californiaPublicListings } from './catalog';
+@@ -10,28 +10,0 @@ export const metadata: Metadata = {
+-const listings = [
+-  {
+-    id: 'tomahawk',
+-    name: 'Tomahawk Sportfishing',
+-    vessel: 'Tomahawk',
+-    departure: 'Fisherman’s Landing, San Diego, CA',
+-    homepage: 'https://www.tomahawksportfishing.com/',
+-  },
+-  {
+-    id: 'excel',
+-    name: 'Excel Long Range Sportfishing',
+-    departure: 'Fisherman’s Landing, San Diego, CA',
+-    homepage: 'https://www.excelsportfishing.com/',
+-  },
+-  {
+-    id: 'american-angler',
+-    name: 'American Angler Sportfishing',
+-    departure: 'Point Loma Sportfishing, San Diego, CA',
+-    homepage: 'https://americananglersportfishing.com/',
+-  },
+-  {
+-    id: 'vagabond',
+-    name: 'Vagabond Sportfishing',
+-    departure: 'Point Loma Sportfishing, San Diego, CA',
+-    homepage: 'https://www.vagabondsportfishing.com/',
+-  },
+-];
+-
+@@ -43 +16 @@ export default function CaliforniaPage() {
+-      {listings.map((listing) => (
++      {californiaPublicListings.map((listing) => (
 diff --git a/tests/california-public-catalog.test.mjs b/tests/california-public-catalog.test.mjs
 new file mode 100644
+index 0000000..c51b6c0
 --- /dev/null
 +++ b/tests/california-public-catalog.test.mjs
-@@ -0,0 +1,79 @@
+@@ -0,0 +1,78 @@
 +import assert from 'node:assert/strict';
 +import {readFileSync} from 'node:fs';
 +import test from 'node:test';
