@@ -1,0 +1,23 @@
+{
+ "properties": {
+  "forecast": "https://api.weather.gov/gridpoints/PQR/75,109/forecast",
+  "gridId": "PQR",
+  "gridX": 75,
+  "gridY": 109,
+  "timeZone": "America/Los_Angeles",
+  "relativeLocation": {
+   "properties": {
+    "city": "Tillamook",
+    "state": "OR",
+    "distance": {
+     "unitCode": "wmoUnit:m",
+     "value": 0
+    },
+    "bearing": {
+     "unitCode": "wmoUnit:degree_(angle)",
+     "value": 0
+    }
+   }
+  }
+ }
+}

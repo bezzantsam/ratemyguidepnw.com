@@ -1,0 +1,8 @@
+/* Patch 54: exact passages of published angler reviews (search answers and a profile's "What anglers say"). Theme tokens from app/theme.css only. */
+.quotes { display: grid; gap: 10px; margin: 12px 0 0; padding: 0; list-style: none; }
+.quote { padding: 12px 14px; border: 1px solid var(--line-2); border-left: 3px solid var(--accent); border-radius: 12px; background: var(--s2); color: var(--ink); }
+.block { margin: 0; }
+.text { display: block; margin: 0 0 6px; font-size: 15px; line-height: 1.5; quotes: "\201C" "\201D"; }
+.by { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.by a { color: var(--accent); font-weight: 700; display: inline-block; padding: 6px 0; }
+.note { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }

@@ -1,0 +1,3415 @@
+[
+  {
+    "guide_id": "OG.0000053",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://www.fishwaterswest.com/buoy-10-astoria",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Buoy 10 Fishing Guides & Salmon Charters names Casey Weigel and offers guided trips for king and coho salmon."
+    },
+    "evidence_scope": "operator_advertises",
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0000315",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://www.fastactionfishing.com/journal/buoy-10-salmon/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening offer, Where Do Buoy 10 Trips Depart, and Covered and Heated Buoy 10 Guide Boat."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    }
+  },
+  {
+    "guide_id": "OG.0000329",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://pacificcityfishing.com/pricing",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Trip prices list Bottom Fish / Ling Cod. The halibut section expressly excludes dedicated halibut trips."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0000334",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://www.galeforceguides.com/chinook-salmon-fishing/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Billy Davis’s Chinook Salmon Fishing page lists Columbia / Buoy 10 among the waters he guides."
+    },
+    "evidence_scope": "operator_advertises",
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0000395",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://stlaurentguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "World Famous Columbia Buoy 10 booking card and introduction naming Daniel."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    }
+  },
+  {
+    "guide_id": "OG.0000585",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://brookingsfishing.com/lingcod.html",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Half-day ocean bottom fishing trip; operator about page identifies Andy Martin’s light-tackle lingcod guiding."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0000585",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://brookingsfishing.com/contact.html",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Halibut booking option; operator story identifies Andy Martin’s personal role developing the fishery."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0000609",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://astoriafishing.com/bottom/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Astoria bottom fishing charter description."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0000609",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://astoriafishing.com/buoy-10-salmon-fishing/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Buoy 10 Salmon Fishing guided trip out of Astoria."
+    },
+    "evidence_scope": "operator_advertises",
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0000740",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://www.reelluckycharters.com/booking/p/astoria-buoy-10",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Trip title and product description."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0000895",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://www.oregoncoastangling.com/guided-fishing-trips/garibaldi-oregon-tuna-fishing",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Garibaldi guided tuna trip; the operator also labels the offering Albacore Tuna on its home page."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Garibaldi",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0000895",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://www.oregoncoastangling.com/guided-fishing-trips/oregon-halibut-fishing",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Oregon halibut fishing trip description; also listed under All Depth Halibut."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0000989",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://lancefisherfishing.com/buoy-10-salmon-fishing/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening offer, When is the Best Time to Fish, and October 15 2026 update."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0000989",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://lancefisherfishing.com/locations/astoria/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "2026 Astoria Halibut and Lingcod Season; Astoria FAQ on fishing targets"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0000989",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://lancefisherfishing.com/locations/astoria/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Astoria Tuna Fishing"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0000989",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://lancefisherfishing.com/locations/astoria/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Astoria Bottom Fishing; 2026 Astoria Bottom Fishing Season"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0001064",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://pastimefishingadventures.com/newport-oregon-fishing-charter/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Newport trips; Bottom Fishing, Halibut and the owner FAQ describe the seasonal targets."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0001064",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://pastimefishingadventures.com/newport-oregon-fishing-charter/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Newport trips; Bottom Fishing, Halibut and the owner FAQ describe the seasonal targets."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0001064",
+    "kind": "species",
+    "value": "Tuna",
+    "source": {
+      "url": "https://pastimefishingadventures.com/newport-oregon-fishing-charter/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Newport trips; Bottom Fishing, Halibut and the owner FAQ describe the seasonal targets."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0001200",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://reeltimefishing.com/buoy-10-fishing-guides/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Buoy 10 Fishing Guides that Exceed Your Expectations names Toby Wyatt and his guides; title identifies Chinook and Coho."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "OG.0001207",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://columbiariverfishingadventures.com/fishing/buoy-10-fishing-your-ultimate-columbia-river-salmon-adventure/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Buoy 10 trip sections and booking call-to-action."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "OG.0001545",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://columbiariverfishingtrip.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Salmon, Steelhead & Sturgeon Fishing section names operator guide and Buoy 10 trips."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0001623",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://sharkyscharterfishing.com/guided-fishing-trips/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Guided Fishing Trips lists Albacore Tuna and a Halibut Fishing Combo."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0001623",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://sharkyscharterfishing.com/guided-fishing-trips/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Guided Fishing Trips lists Albacore Tuna and a Halibut Fishing Combo."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0002044",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://buoy10fish.com/trips/salmon-fishing-trips/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Experience Columbia River Salmon Fishing explicitly includes Buoy 10 and both runs."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0002505",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://tonyoguidedadventure.com/trips/buoy-10-salmon/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Trip introduction, Tony Owsian caption, and What to Expect sections."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    }
+  },
+  {
+    "guide_id": "OG.0002543",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://www.rtguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Introducing Tom and Rocio Wick: the operator explicitly identifies both captains and their shared bottom fishing specialty."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0002543",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://www.rtguideservice.com/buoy-10-fishing-guides-trips",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Buoy 10 Fishing Guides describes both named captains working together on the same boat and their guided salmon trips."
+    },
+    "evidence_scope": "operator_advertises",
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0002544",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://www.rtguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Introducing Tom and Rocio Wick: the operator explicitly identifies both captains and their shared bottom fishing specialty."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0002544",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://www.rtguideservice.com/buoy-10-fishing-guides-trips",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Buoy 10 Fishing Guides describes both named captains working together on the same boat and their guided salmon trips."
+    },
+    "evidence_scope": "operator_advertises",
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0002656",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://www.tradewindscharters.com/fleet.php",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Mariner vessel section names Captain Dan Zimmerman and lists light-tackle bottom fishing as a specialty."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0002805",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://www.lowercolumbiaguide.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Salmon section explicitly promises fishing Buoy 10 out of Astoria; About section identifies RJ Bennett."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0003047",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://pfacharters.com/fishing-charters/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Guided albacore tuna trip and booking details; charter page identifies Lyle Klenski."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0003047",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://pfacharters.com/fishing-charters/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Guided halibut trip explicitly attributed to Captain Lyle; no black cod target inferred from the limit note."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0003071",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://www.rockbottomfish.com/about",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Captain Neil Bohne and Oregon Destinations sections describe the outfit’s bottom fishing trips."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0003631",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://www.roamaboutoutdoors.com/#BottomFishing",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Bottom Fishing / Lingcod trip section names Captain Pearson; About identifies Russell Pearson."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0003631",
+    "kind": "species",
+    "value": "Sablefish (black cod)",
+    "source": {
+      "url": "https://www.roamaboutoutdoors.com/#BottomFishing",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Operator lists sablefish among the targets on Captain Russell Pearson’s bottom-fishing trip."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Sablefish (black cod)",
+      "method": "Bottom fishing"
+    }
+  },
+  {
+    "guide_id": "OG.0003800",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://albeecoresportfishing.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Bottom Fishing trip in the operator price list; Captain Jon Albee introduction above it."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0003800",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://albeecoresportfishing.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Halibut trip in the operator price list; Captain Jon Albee introduction above it."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0003800",
+    "kind": "species",
+    "value": "Tuna",
+    "source": {
+      "url": "https://albeecoresportfishing.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Tuna trips in the operator price list and Captain Jon Albee’s first-person introduction."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0003904",
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "source": {
+      "url": "https://dgcolumbiaadventures.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Captain Don Gresham section describes guided trips for the Buoy 10 salmon run."
+    },
+    "evidence_scope": "operator_advertises",
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "wa-050",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://allriversguideservice.com/westport-halibut-charters/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "How Our Guided Trips Work"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Westport",
+      "state": "WA"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://allriversguideservice.com/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Ocean Charters has a dedicated Westport trip. The home page names Mark Coleman as team lead. The published offering is made by his company."
+      }
+    ]
+  },
+  {
+    "guide_id": "wa-050",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://allriversguideservice.com/westport-albacore-fishing/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "Westport Albacore describes trolling to locate fish, then switching to live bait. The crew carries live anchovies when available."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Westport",
+      "state": "WA"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://allriversguideservice.com/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Ocean Charters has a dedicated Westport trip. The home page names Mark Coleman as team lead. The published offering is made by his company."
+      }
+    ],
+    "relationship": {
+      "species": "Albacore tuna",
+      "method": "Live-bait fishing"
+    },
+    "trip_note": "The crew trolls to find albacore, then switches to live bait when available."
+  },
+  {
+    "guide_id": "wa-050",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://allriversguideservice.com/westport-bottom-fishing-charters/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Westport Bottom Fishing Charters for Lingcod and Rockfish"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Westport",
+      "state": "WA"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://allriversguideservice.com/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Ocean Charters has a dedicated Westport trip. The home page names Mark Coleman as team lead. The published offering is made by his company."
+      }
+    ]
+  },
+  {
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "guide_id": "wa-052",
+    "source": {
+      "url": "https://gethookednw.com/fishing-rates/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Buoy 10 heading lists Fall Salmon and the 26-foot boat."
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business"
+  },
+  {
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "guide_id": "wa-067",
+    "source": {
+      "url": "https://anglersguideservice.com/the-fishing/salmon/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Fall Salmon paragraph describes starting near Buoy 10 and the Chinook/Silvers targets."
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business"
+  },
+  {
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "guide_id": "wa-113",
+    "source": {
+      "url": "https://columbiariverfishing.com/columbia-river-buoy-10-salmon-fishing-charter/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening charter section, targets and Captain Dan booking line."
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "wa-126",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://www.outlandercharters.com/listpage.asp?Category=Charter~Rates&Category2=Tuna~Trips",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Westport tuna trip names Jason as charter contact; operator-hosted albacore testimonial identifies Captain Jason Noorlander on the Uitlander."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "wa-126",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://www.outlandercharters.com/listpage.asp?Category=Charter~Rates&Category2=Halibut~Trips",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Sekiu halibut trip names Jason as charter contact; about page identifies owner-guide, and operator-hosted testimonial identifies him leading halibut trips."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0002615",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://bettykaycharters.com/deepsea-fishing-charters/12-hour-halibut-fishing/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Dedicated Pacific halibut trip description at Coos Bay/Charleston, with selected dates.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Charleston",
+      "state": "OR",
+      "aliases": [
+        "Coos Bay",
+        "Charleston Harbor",
+        "Charleston Marina"
+      ]
+    },
+    "supporting_sources": [
+      {
+        "url": "https://bettykaycharters.com/deepsea-fishing-charters/half-day-rock-fishing-trip/",
+        "reviewed_on": "2026-11-19",
+        "locator": "Trip description locates the operator at Charleston Harbor, nine miles west of Coos Bay, and describes the trips leaving from there. The halibut and tuna pages also place their trips at Coos Bay/Charleston.",
+        "source_type": "operator_site"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0002615",
+    "kind": "species",
+    "value": "Tuna",
+    "source": {
+      "url": "https://bettykaycharters.com/deepsea-fishing-charters/12-hour-tuna-fishing/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Dedicated summer tuna trolling trip describes fishing 20 to 60 miles from Charleston Harbor.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Charleston",
+      "state": "OR",
+      "aliases": [
+        "Coos Bay",
+        "Charleston Harbor",
+        "Charleston Marina"
+      ]
+    },
+    "supporting_sources": [
+      {
+        "url": "https://bettykaycharters.com/deepsea-fishing-charters/half-day-rock-fishing-trip/",
+        "reviewed_on": "2026-11-19",
+        "locator": "Trip description locates the operator at Charleston Harbor, nine miles west of Coos Bay, and describes the trips leaving from there. The halibut and tuna pages also place their trips at Coos Bay/Charleston.",
+        "source_type": "operator_site"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0002615",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://bettykaycharters.com/deepsea-fishing-charters/half-day-rock-fishing-trip/",
+      "reviewed_on": "2026-11-19",
+      "locator": "The five-hour ocean rockfish trip targets reef and pinnacle habitat at 60 to 130 feet. Rockfish are the advertised target; the additional catch list is not used to create species records.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Charleston",
+      "state": "OR",
+      "aliases": [
+        "Coos Bay",
+        "Charleston Harbor",
+        "Charleston Marina"
+      ]
+    },
+    "supporting_sources": [
+      {
+        "url": "https://bettykaycharters.com/deepsea-fishing-charters/half-day-rock-fishing-trip/",
+        "reviewed_on": "2026-11-19",
+        "locator": "Trip description locates the operator at Charleston Harbor, nine miles west of Coos Bay, and describes the trips leaving from there. The halibut and tuna pages also place their trips at Coos Bay/Charleston.",
+        "source_type": "operator_site"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003225",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://portorfordfishingcharters.com/fishing-trips-%26-fees",
+      "reviewed_on": "2026-11-19",
+      "locator": "What we are currently offering gives a dedicated Lingcod/Rock Fish trip.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Port Orford",
+      "state": "OR"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://portorfordfishingcharters.com/",
+        "reviewed_on": "2026-11-19",
+        "locator": "About us identifies Captain Andrew and his role in the charter. The pinned registry names Andrew Perry for the same business and domain.",
+        "source_type": "operator_site"
+      },
+      {
+        "url": "https://portorfordfishingcharters.com/about-us",
+        "reviewed_on": "2026-11-19",
+        "locator": "Exclusive to Port Orford describes the operator's direct ocean launch in Port Orford.",
+        "source_type": "operator_site"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0002422",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://greasybeaksflyfishing.com/areas/bandon",
+      "reviewed_on": "2026-11-19",
+      "locator": "Fishing Bandon and the ocean-trip FAQ advertise bottom fish as a target on ocean charters out of Bandon.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Bandon",
+      "state": "OR"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://greasybeaksflyfishing.com/",
+        "reviewed_on": "2026-11-19",
+        "locator": "Why Fish with Greasy Beaks names Eliot Jenkins through the captain label, identifies him as operator, and describes other guides. Registry business and domain match.",
+        "source_type": "operator_site"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0000544",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://southcoasttours.net/tours/port-orford-ocean-kayak-fishing-tour/",
+      "reviewed_on": "2026-11-19",
+      "locator": "The named ocean kayak fishing tour lists rockfish, lingcod, cabezon and greenling and gives Port Orford departure.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Port Orford",
+      "state": "OR"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://southcoasttours.net/about-south-coast-tours/",
+        "reviewed_on": "2026-11-19",
+        "locator": "Meet Our Guides names Dave Lacey as Boat Captain, Owner, & Guide. The registry names David Lacey for the same LLC and domain.",
+        "source_type": "operator_site"
+      },
+      {
+        "url": "https://southcoasttours.net/tours/fish-forage-feast/",
+        "reviewed_on": "2026-11-19",
+        "locator": "The named boat trip describes directed rockfish and lingcod fishing before foraging and explicitly gives Port Orford departure.",
+        "source_type": "operator_site",
+        "trip_label": "Fishing and foraging boat trip"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0002254",
+    "kind": "species",
+    "value": "Steelhead",
+    "source": {
+      "url": "https://fishingwithbeck.com/steelhead-fishing/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Dedicated winter steelhead trip page identifies the Wilson, Trask, Kilchis and Nestucca rivers and provides a booking link."
+    },
+    "supporting_sources": [
+      {
+        "url": "https://fishingwithbeck.com/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Ryan Beck identifies himself as guide and lists winter steelhead as one of his guided trips."
+      }
+    ],
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR"
+  },
+  {
+    "guide_id": "OG.0003452",
+    "kind": "species",
+    "value": "Steelhead",
+    "source": {
+      "url": "https://fishingbooker.com/charters/view/36620",
+      "source_type": "third_party_directory",
+      "reviewed_on": "2026-11-19",
+      "locator": "The Newport booking menu offers a seasonal Oregon coast winter steelhead trip. The listing identifies Sean Proulx as the captain of Oregon Adventures Guide Service."
+    },
+    "supporting_sources": [
+      {
+        "url": "https://fishingbooker.com/profile/view/1285226",
+        "source_type": "third_party_directory",
+        "reviewed_on": "2026-11-19",
+        "locator": "Sean Proulx describes his guiding in the first person and lists Oregon Adventures Guide Service – Newport under his charter listings."
+      }
+    ],
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "trip_note": "The Newport booking page offers a winter river trip. The launch location is confirmed with the operator."
+  },
+  {
+    "guide_id": "OG.0002472",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://www.hbdsportfish.com/tuna",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Dedicated offshore albacore tuna charter."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "supporting_sources": [
+      {
+        "url": "https://www.hbdsportfish.com/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "About Us, Captain Mark Hagedorn and offshore albacore; linked Tuna charter page"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0002472",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://www.hbdsportfish.com/bottom-fish",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Trip description, primary lingcod and rockfish targets"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "trip_note": "Rockfish and lingcod are the primary targets. Crabbing may be included when weather permits."
+  },
+  {
+    "guide_id": "OG.0002472",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://www.hbdsportfish.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "About Us, spring charter targets; compare linked Bottom Fish page"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "trip_note": "Seasonal target. A dedicated halibut-only trip was not verified."
+  },
+  {
+    "guide_id": "OG.0002193",
+    "kind": "method",
+    "value": "Crabbing",
+    "source": {
+      "url": "https://fishingbooker.com/charters/view/8049",
+      "source_type": "third_party_directory",
+      "reviewed_on": "2026-11-19",
+      "locator": "Reel Em Up Fishing Adventures–Tillamook, Captain Rod Shulley, Garibaldi and Dungeness crabbing; trip options"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "location": {
+      "city": "Garibaldi",
+      "state": "OR"
+    },
+    "trip_note": "Operator booking page lists dedicated and combination crabbing trips."
+  },
+  {
+    "guide_id": "OG.0000315",
+    "kind": "method",
+    "value": "Crabbing",
+    "source": {
+      "url": "https://www.fastactionfishing.com/crabbing-on-the-oregon-coast/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Astoria Crabbing Charter at a Glance; Guided Dungeness Crabbing From Hammond Marina"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "location": {
+      "city": "Hammond",
+      "state": "OR"
+    },
+    "trip_note": "Dedicated Hammond Marina crabbing near Astoria. Confirm exact launch at booking."
+  },
+  {
+    "guide_id": "OG.0002459",
+    "kind": "method",
+    "value": "Dory fishing",
+    "source": {
+      "url": "https://rochasdorycharter.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Owner/operator identification, Pacific City and family dory charter description"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "location": {
+      "city": "Pacific City",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0002459",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://rochasdorycharter.com/fishingtrips/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Rockfish/Lingcod & Crabbing Combo Trip; Long Leader Rockfish Trip"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "location": {
+      "city": "Pacific City",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0002459",
+    "kind": "method",
+    "value": "Crabbing",
+    "source": {
+      "url": "https://rochasdorycharter.com/fishingtrips/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Rockfish/Lingcod & Crabbing Combo Trip; Bay Crabbing Trips; Crabbing Pacific City"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "location": {
+      "city": "Pacific City",
+      "state": "OR"
+    },
+    "trip_note": "Seasonal trips and conditions vary."
+  },
+  {
+    "guide_id": "OG.0002459",
+    "kind": "method",
+    "value": "Crabbing",
+    "source": {
+      "url": "https://rochasdorycharter.com/fishingtrips/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Rockfish/Lingcod & Crabbing Combo Trip; Bay Crabbing Trips; Crabbing Pacific City"
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "location": {
+      "city": "Garibaldi",
+      "state": "OR"
+    },
+    "relationship": {
+      "method": "Crabbing",
+      "waterway": "Tillamook Bay"
+    },
+    "trip_note": "Dedicated bay crabbing trip."
+  },
+  {
+    "guide_id": "OG.0003297",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=816W7UZXCEw",
+      "source_type": "third_party_directory",
+      "reviewed_on": "2026-11-19",
+      "locator": "Participant identifies the operator on an offshore Newport albacore trip."
+    },
+    "evidence_scope": "participant_reports",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "trip_note": "A participant reported an offshore Newport albacore trip with Reel Time Fishing Adventures."
+  },
+  {
+    "guide_id": "OG.0000607",
+    "kind": "method",
+    "value": "Crabbing",
+    "source": {
+      "url": "https://www.youtube.com/watch?v=ui1ZythuIPE",
+      "source_type": "third_party_directory",
+      "reviewed_on": "2026-11-19",
+      "locator": "Participant reports guided crabbing with Mikey’s Fishing Adventures."
+    },
+    "evidence_scope": "participant_reports",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "trip_note": "A participant reported an Astoria crabbing trip with Mikey’s Fishing Adventures."
+  },
+  {
+    "guide_id": "OG.0001035",
+    "kind": "species",
+    "value": "Tiger muskie",
+    "source": {
+      "url": "https://flyfishportland.com/tigermusky1",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Dedicated operator trip page for tiger muskie."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Tiger muskie",
+      "waterway": "Southwest Washington lakes"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://www.flyshopnw.com/pages/flyfishing-guide-eric-leininger",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Booking partner identifies Eric and the stated target waters."
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0001035",
+    "kind": "species",
+    "value": "Smallmouth bass",
+    "source": {
+      "url": "https://flyfishportland.com/bass",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Dedicated operator trip page for smallmouth bass."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Smallmouth bass",
+      "waterway": "Willamette River"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://www.flyshopnw.com/pages/flyfishing-guide-eric-leininger",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Booking partner identifies Eric and the stated target waters."
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0001035",
+    "kind": "species",
+    "value": "Smallmouth bass",
+    "source": {
+      "url": "https://flyfishportland.com/bass",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Dedicated operator trip page for smallmouth bass."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Smallmouth bass",
+      "waterway": "Columbia River"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://www.flyshopnw.com/pages/flyfishing-guide-eric-leininger",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Booking partner identifies Eric and the stated target waters."
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003166",
+    "kind": "species",
+    "value": "Smallmouth bass",
+    "source": {
+      "url": "https://www.willamettevalleyfishing.com/umpqua-river-smallmouth-bass-fishing",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Umpqua River Smallmouth Bass Fly Fishing Trips describes the outfitter’s guided raft trip. The About page names Will Conable as owner and lead guide, matching the registry operator and website. Individual trip assignments may vary."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Smallmouth bass",
+      "waterway": "Umpqua River"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "OG.0003166",
+    "kind": "species",
+    "value": "Trout",
+    "source": {
+      "url": "https://www.willamettevalleyfishing.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "McKenzie River and Willamette River Trips describes the operator’s guided drift-boat trout program, including native McKenzie redsides and wild cutthroat. The About page names Will Conable as owner and lead guide."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Trout",
+      "waterway": "McKenzie River"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "OG.0003166",
+    "kind": "species",
+    "value": "Trout",
+    "source": {
+      "url": "https://www.willamettevalleyfishing.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "McKenzie River and Willamette River Trips describes the operator’s guided drift-boat trout program, including native McKenzie redsides and wild cutthroat. The About page names Will Conable as owner and lead guide."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Trout",
+      "waterway": "Middle Fork Willamette River"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "OG.0000581",
+    "kind": "species",
+    "value": "Striped bass",
+    "source": {
+      "url": "https://fishoregon.com/striped-bass/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Striped Bass explicitly describes guided striper trips. The homepage identifies the Coquille River striper fishery; the pricing and reservation policy names Fish Oregon and Tim Schlund. The registry operator and website match."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Striped bass",
+      "waterway": "Coquille River"
+    },
+    "trip_note": "Operator lists the Coquille River fishery at Bandon."
+  },
+  {
+    "guide_id": "OG.0000359",
+    "kind": "species",
+    "value": "Smallmouth bass",
+    "source": {
+      "url": "https://www.wolfepackfishing.com/smallMouthBass.php",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Smallmouth Bass Fishing page describes the guided Umpqua River fishery."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Smallmouth bass",
+      "waterway": "Umpqua River"
+    },
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://www.wolfepackfishing.com/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Home page identifies Scott as part of the Wolfe family guide operation and describes its smallmouth trips."
+      }
+    ]
+  },
+  {
+    "guide_id": "wa-152",
+    "kind": "species",
+    "value": "Tiger muskie",
+    "source": {
+      "url": "https://wenatcheeflyco.com/guided-trips/stillwater/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The Stillwater Fishing guided trips page specifically recommends Evergreen Reservoir for customers targeting tiger musky."
+    },
+    "supporting_sources": [
+      {
+        "url": "https://wenatcheeflyco.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Wenatchee Fly Co identifies Mike Sherer as its owner and lead guide."
+      },
+      {
+        "url": "https://wenatcheeflyco.com/blog/what-to-expect-on-a-guided-fly-fishing-trip/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Mike Sherer’s May 6, 2026 trip guide lists tiger musky among the targets of the company’s stillwater trips."
+      }
+    ],
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "relationship": {
+      "species": "Tiger muskie",
+      "waterway": "Evergreen Reservoir"
+    },
+    "fishery_jurisdiction": "WA",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "wa-152",
+    "kind": "species",
+    "value": "Smallmouth bass",
+    "source": {
+      "url": "https://wenatcheeflyco.com/guided-trips/stillwater/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Stillwater Fishing explicitly lists this target and lake on the guided trips page."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Smallmouth bass",
+      "waterway": "Banks Lake"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "wa-152",
+    "kind": "species",
+    "value": "Smallmouth bass",
+    "source": {
+      "url": "https://wenatcheeflyco.com/guided-trips/stillwater/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Stillwater Fishing explicitly lists this target and lake on the guided trips page."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Smallmouth bass",
+      "waterway": "Potholes Reservoir"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "wa-152",
+    "kind": "species",
+    "value": "Largemouth bass",
+    "source": {
+      "url": "https://wenatcheeflyco.com/guided-trips/stillwater/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Stillwater Fishing explicitly lists this target and lake on the guided trips page."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Largemouth bass",
+      "waterway": "Banks Lake"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "wa-152",
+    "kind": "species",
+    "value": "Largemouth bass",
+    "source": {
+      "url": "https://wenatcheeflyco.com/guided-trips/stillwater/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Stillwater Fishing explicitly lists this target and lake on the guided trips page."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Largemouth bass",
+      "waterway": "Potholes Reservoir"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "wa-152",
+    "kind": "species",
+    "value": "Trout",
+    "source": {
+      "url": "https://wenatcheeflyco.com/guided-trips/stillwater/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Stillwater Fishing explicitly lists this target and lake on the guided trips page."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Trout",
+      "waterway": "Lake Lenore"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "wa-152",
+    "kind": "species",
+    "value": "Trout",
+    "source": {
+      "url": "https://wenatcheeflyco.com/guided-trips/stillwater/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Stillwater Fishing explicitly lists this target and lake on the guided trips page."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Trout",
+      "waterway": "Dry Falls Lake"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "wa-152",
+    "kind": "species",
+    "value": "Trout",
+    "source": {
+      "url": "https://wenatcheeflyco.com/guided-trips/stillwater/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Stillwater Fishing explicitly lists this target and lake on the guided trips page."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Trout",
+      "waterway": "Dusty Lake"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "wa-152",
+    "kind": "species",
+    "value": "Trout",
+    "source": {
+      "url": "https://wenatcheeflyco.com/guided-trips/stillwater/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Stillwater Fishing explicitly lists this target and lake on the guided trips page."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Trout",
+      "waterway": "Grimes Lake"
+    },
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "wa-152",
+    "kind": "species",
+    "value": "Rainbow trout",
+    "source": {
+      "url": "https://wenatcheeflyco.com/guided-trips/stillwater/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Stillwater Fishing names Rainbow, Brown and Lahontan Cutthroat trout in the guided Central Washington trout program without matching each species to an individual lake."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "wa-152",
+    "kind": "species",
+    "value": "Brown trout",
+    "source": {
+      "url": "https://wenatcheeflyco.com/guided-trips/stillwater/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Stillwater Fishing names Rainbow, Brown and Lahontan Cutthroat trout in the guided Central Washington trout program without matching each species to an individual lake."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "wa-152",
+    "kind": "species",
+    "value": "Cutthroat trout",
+    "source": {
+      "url": "https://wenatcheeflyco.com/guided-trips/stillwater/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Stillwater Fishing names Rainbow, Brown and Lahontan Cutthroat trout in the guided Central Washington trout program without matching each species to an individual lake."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "OG.0003166",
+    "kind": "species",
+    "value": "Steelhead",
+    "source": {
+      "url": "https://www.willamettevalleyfishing.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "McKenzie River and Willamette River Trips offers guided drift-boat trips targeting McKenzie redsides (rainbow trout), wild cutthroat and summer steelhead. The target is attributed to the operator’s program."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://www.willamettevalleyfishing.com/guided-floats",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Trip Details explicitly offers full-day summer steelhead spey trips."
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003166",
+    "kind": "species",
+    "value": "Cutthroat trout",
+    "source": {
+      "url": "https://www.willamettevalleyfishing.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "McKenzie River and Willamette River Trips offers guided drift-boat trips targeting McKenzie redsides (rainbow trout), wild cutthroat and summer steelhead. The target is attributed to the operator’s program."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "OG.0003166",
+    "kind": "species",
+    "value": "Rainbow trout",
+    "source": {
+      "url": "https://www.willamettevalleyfishing.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "McKenzie River and Willamette River Trips offers guided drift-boat trips targeting McKenzie redsides (rainbow trout), wild cutthroat and summer steelhead. The target is attributed to the operator’s program."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "offering_scope": "operator_business"
+  },
+  {
+    "guide_id": "OG.0000785",
+    "kind": "species",
+    "value": "American shad",
+    "source": {
+      "url": "https://www.jodysmithguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Guide advertises fishing for American shad in the Umpqua."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "American shad",
+      "waterway": "Umpqua River"
+    }
+  },
+  {
+    "guide_id": "OG.0001660",
+    "kind": "species",
+    "value": "American shad",
+    "source": {
+      "url": "https://keystotheoutdoors.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The rates distinguish American shad and smallmouth. Current owner Shane Tyner identifies them as guided targets. The overview lists several rivers collectively."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR"
+  },
+  {
+    "guide_id": "OG.0000315",
+    "kind": "species",
+    "value": "American shad",
+    "source": {
+      "url": "https://www.fastactionfishing.com/journal/shad-fishing-on-the-columbia-river/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The operator invites bookings for shad itself and distinguishes fishing it as a target from its use as sturgeon bait. The Columbia River guide article names American shad."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "American shad",
+      "waterway": "Columbia River"
+    }
+  },
+  {
+    "guide_id": "OG.0000433",
+    "kind": "species",
+    "value": "Redtail surfperch",
+    "source": {
+      "url": "https://ospreyguideadventures.com/walleye-sturgeon-and-surf-perch/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Surf Perch paragraph: red-tailed surf perch"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "OR",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "trip_note": "Targets redtail surfperch from Oregon beaches."
+  },
+  {
+    "guide_id": "OG.0002741",
+    "kind": "species",
+    "value": "Surfperch",
+    "source": {
+      "url": "https://www.izzisbigmouthguideservice.com/trips-rates",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Surf Perch Fishing: Fishing from Pier/Beach and Book Now"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "OR",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "trip_note": "A guided pier or beach outing."
+  },
+  {
+    "guide_id": "OG.0002497",
+    "kind": "species",
+    "value": "Surfperch",
+    "source": {
+      "url": "https://www.nworegonoutfitters.com/charter-fishing-oregon-coast",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening trip menu, guide Ted Jones and Surf Perch section"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "OR",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Winchester Bay",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0000433",
+    "kind": "method",
+    "value": "Clamming",
+    "source": {
+      "url": "https://ospreyguideadventures.com/clamming/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Clamming Guide, Bay Clams & Razor Clams"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "OR",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "trip_note": "Guided razor clamming on beaches and bay clamming for butter and gaper clams."
+  },
+  {
+    "guide_id": "OG.0002741",
+    "kind": "method",
+    "value": "Clamming",
+    "source": {
+      "url": "https://www.izzisbigmouthguideservice.com/trips-rates",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Clamming Trip and Book Now"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "OR",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "wa-051",
+    "kind": "species",
+    "value": "Spot shrimp",
+    "source": {
+      "url": "https://www.cascadefishingguides.com/store/p/spot-prawn-shrimp-charter-4-hr-250",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Spot Shrimp Charter, four-hour product"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "WA",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "trip_note": "Seasonal guided spot shrimp trip. Confirm the outing date with the operator.",
+    "supporting_sources": [
+      {
+        "url": "https://www.cascadefishingguides.com/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Your Charter Captain identifies Mark Maneval. The trip list describes guided spot shrimp trips in western Washington."
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0002741",
+    "kind": "species",
+    "value": "Lingcod",
+    "source": {
+      "url": "https://www.izzisbigmouthguideservice.com/trips-rates",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Ocean Fishing / Bottom Fishing Trip describes Garibaldi target"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "OR",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Garibaldi",
+      "state": "OR"
+    },
+    "relationship": {
+      "species": "Lingcod",
+      "method": "Bottom fishing"
+    }
+  },
+  {
+    "guide_id": "OG.0002497",
+    "kind": "species",
+    "value": "Salmon",
+    "source": {
+      "url": "https://www.nworegonoutfitters.com/charter-fishing-oregon-coast",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening menu and individual target sections; Captain Ted Jones"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "OR",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Winchester Bay",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0002497",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://www.nworegonoutfitters.com/charter-fishing-oregon-coast",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening menu and individual target sections; Captain Ted Jones"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "OR",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Winchester Bay",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0002497",
+    "kind": "species",
+    "value": "Tuna",
+    "source": {
+      "url": "https://www.nworegonoutfitters.com/charter-fishing-oregon-coast",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening menu and individual target sections; Captain Ted Jones"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "OR",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Winchester Bay",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0002497",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://www.nworegonoutfitters.com/charter-fishing-oregon-coast",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening menu and individual target sections; Captain Ted Jones"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "OR",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Winchester Bay",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "OG.0002497",
+    "kind": "method",
+    "value": "Crabbing",
+    "source": {
+      "url": "https://www.nworegonoutfitters.com/charter-fishing-oregon-coast",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening menu and individual target sections; Captain Ted Jones"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "OR",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Winchester Bay",
+      "state": "OR"
+    }
+  },
+  {
+    "guide_id": "wa-051",
+    "kind": "species",
+    "value": "Salmon",
+    "source": {
+      "url": "https://www.cascadefishingguides.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening species list plus Your Charter Captain Mark Maneval"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "WA",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "wa-051",
+    "kind": "species",
+    "value": "Lingcod",
+    "source": {
+      "url": "https://www.cascadefishingguides.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening species list plus Your Charter Captain Mark Maneval"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "WA",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "wa-051",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://www.cascadefishingguides.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening species list plus Your Charter Captain Mark Maneval"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "WA",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "wa-051",
+    "kind": "method",
+    "value": "Crabbing",
+    "source": {
+      "url": "https://www.cascadefishingguides.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening species list plus Your Charter Captain Mark Maneval"
+    },
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "WA",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "trip_note": "The operator lists Dungeness crab among its western Washington offerings."
+  },
+  {
+    "guide_id": "OG.0000785",
+    "kind": "species",
+    "value": "Chinook salmon",
+    "source": {
+      "url": "https://www.jodysmithguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Spring Chinook fishery."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Chinook salmon",
+      "waterway": "Umpqua River"
+    },
+    "trip_note": "Spring Chinook near Elkton."
+  },
+  {
+    "guide_id": "OG.0000785",
+    "kind": "species",
+    "value": "Chinook salmon",
+    "source": {
+      "url": "https://www.jodysmithguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Fall salmon section names the three bays and the fall Chinook target."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Chinook salmon",
+      "waterway": "Umpqua Bay"
+    },
+    "trip_note": "Fall Chinook fishery."
+  },
+  {
+    "guide_id": "OG.0000785",
+    "kind": "species",
+    "value": "Chinook salmon",
+    "source": {
+      "url": "https://www.jodysmithguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Fall salmon section names the three bays and the fall Chinook target."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Chinook salmon",
+      "waterway": "Coos Bay"
+    },
+    "trip_note": "Fall Chinook fishery."
+  },
+  {
+    "guide_id": "OG.0000785",
+    "kind": "species",
+    "value": "Chinook salmon",
+    "source": {
+      "url": "https://www.jodysmithguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Fall salmon section names the three bays and the fall Chinook target."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Chinook salmon",
+      "waterway": "Siuslaw Bay"
+    },
+    "trip_note": "Fall Chinook fishery."
+  },
+  {
+    "guide_id": "OG.0000785",
+    "kind": "species",
+    "value": "Steelhead",
+    "source": {
+      "url": "https://www.jodysmithguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The winter steelhead section and the smallmouth bass section each name the Umpqua."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Steelhead",
+      "waterway": "Umpqua River"
+    }
+  },
+  {
+    "guide_id": "OG.0000785",
+    "kind": "species",
+    "value": "Smallmouth bass",
+    "source": {
+      "url": "https://www.jodysmithguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The winter steelhead section and the smallmouth bass section each name the Umpqua."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Smallmouth bass",
+      "waterway": "Umpqua River"
+    }
+  },
+  {
+    "guide_id": "OG.0000785",
+    "kind": "species",
+    "value": "Sturgeon",
+    "source": {
+      "url": "https://www.jodysmithguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Guide advertises sturgeon trips from Astoria. The source does not specify an exact reach, species or current retention."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "trip_note": "Trips out of Astoria."
+  },
+  {
+    "guide_id": "OG.0001660",
+    "kind": "species",
+    "value": "Smallmouth bass",
+    "source": {
+      "url": "https://keystotheoutdoors.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The rates distinguish American shad and smallmouth. Current owner Shane Tyner identifies them as guided targets. The overview lists several rivers collectively."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR"
+  },
+  {
+    "guide_id": "OG.0000315",
+    "kind": "species",
+    "value": "Walleye",
+    "source": {
+      "url": "https://www.fastactionfishing.com/walleye-fishing-in-oregon-washington/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Marvin identifies himself by full name and offers guided walleye trips along this stretch."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Walleye",
+      "waterway": "Columbia River"
+    },
+    "trip_note": "Columbia River Gorge around The Dalles, Rufus and John Day Dam.",
+    "supporting_sources": [
+      {
+        "url": "https://www.fastactionfishing.com/journal/shad-fishing-on-the-columbia-river/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0000315",
+    "kind": "species",
+    "value": "Sturgeon",
+    "source": {
+      "url": "https://www.fastactionfishing.com/journal/columbia-river-fishing-guide/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Columbia River guide article advertises guided sturgeon fishing."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Sturgeon",
+      "waterway": "Columbia River"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://www.fastactionfishing.com/journal/shad-fishing-on-the-columbia-river/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "wa-007",
+    "kind": "species",
+    "value": "Kokanee",
+    "source": {
+      "url": "https://www.austinsnorthwestadventures.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The owner’s fishing calendar explicitly names all three lake targets."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Kokanee",
+      "waterway": "Lake Roosevelt"
+    }
+  },
+  {
+    "guide_id": "wa-007",
+    "kind": "species",
+    "value": "Rainbow trout",
+    "source": {
+      "url": "https://www.austinsnorthwestadventures.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The owner’s fishing calendar explicitly names all three lake targets."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Rainbow trout",
+      "waterway": "Lake Roosevelt"
+    }
+  },
+  {
+    "guide_id": "wa-007",
+    "kind": "species",
+    "value": "Burbot",
+    "source": {
+      "url": "https://www.austinsnorthwestadventures.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The owner’s fishing calendar explicitly names all three lake targets."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Burbot",
+      "waterway": "Lake Roosevelt"
+    }
+  },
+  {
+    "guide_id": "wa-007",
+    "kind": "species",
+    "value": "Walleye",
+    "source": {
+      "url": "https://www.austinsnorthwestadventures.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The next entry in the same calendar names both waters for walleye."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Walleye",
+      "waterway": "Banks Lake"
+    }
+  },
+  {
+    "guide_id": "wa-007",
+    "kind": "species",
+    "value": "Walleye",
+    "source": {
+      "url": "https://www.austinsnorthwestadventures.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The next entry in the same calendar names both waters for walleye."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Walleye",
+      "waterway": "Potholes Reservoir"
+    }
+  },
+  {
+    "guide_id": "wa-007",
+    "kind": "species",
+    "value": "Sockeye salmon",
+    "source": {
+      "url": "https://www.austinsnorthwestadventures.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The operator pairs these two salmon with Brewster Pool."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Sockeye salmon",
+      "waterway": "Brewster Pool"
+    },
+    "trip_note": "Upper Columbia River."
+  },
+  {
+    "guide_id": "wa-007",
+    "kind": "species",
+    "value": "Chinook salmon",
+    "source": {
+      "url": "https://www.austinsnorthwestadventures.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The operator pairs these two salmon with Brewster Pool."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Chinook salmon",
+      "waterway": "Brewster Pool"
+    },
+    "trip_note": "Upper Columbia River."
+  },
+  {
+    "guide_id": "wa-007",
+    "kind": "species",
+    "value": "Chinook salmon",
+    "source": {
+      "url": "https://www.austinsnorthwestadventures.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The operator describes spring Chinook trips from his drift boat."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Chinook salmon",
+      "waterway": "Icicle River"
+    },
+    "trip_note": "Spring Chinook around Leavenworth."
+  },
+  {
+    "guide_id": "OG.0002988",
+    "kind": "species",
+    "value": "Chinook salmon",
+    "source": {
+      "url": "https://fishstotts.com/about/guides/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The named guide specializes in Hanford Reach kings."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Chinook salmon",
+      "waterway": "Hanford Reach"
+    },
+    "trip_note": "Hanford Reach of the Columbia River."
+  },
+  {
+    "guide_id": "OG.0002988",
+    "kind": "species",
+    "value": "Walleye",
+    "source": {
+      "url": "https://fishstotts.com/about/guides/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The named guide is the Columbia River walleye specialist based in Pasco."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Walleye",
+      "waterway": "Columbia River"
+    },
+    "trip_note": "Columbia River trips from the Pasco area."
+  },
+  {
+    "guide_id": "OG.0002988",
+    "kind": "species",
+    "value": "Panfish",
+    "source": {
+      "url": "https://fishstotts.com/about/guides/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The named guide bio lists generic pan fish. His regional program includes other waters in the Northwest. A narrower water or species for this row is unestablished."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "wa-076",
+    "kind": "species",
+    "value": "Catfish",
+    "source": {
+      "url": "https://reeltimefishing.com/snake-river-fishing-guides/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The guide team explicitly targets both. This is owner Toby Wyatt’s company; the page does not specify an individual captain or catfish species."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "relationship": {
+      "species": "Catfish",
+      "waterway": "Snake River"
+    },
+    "trip_note": "Below Little Goose Dam and at Lyons Ferry.",
+    "supporting_sources": [
+      {
+        "url": "https://reeltimefishing.com/about-us/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "wa-076",
+    "kind": "species",
+    "value": "Walleye",
+    "source": {
+      "url": "https://reeltimefishing.com/snake-river-fishing-guides/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The guide team explicitly targets both. This is owner Toby Wyatt’s company; the page does not specify an individual captain or catfish species."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "relationship": {
+      "species": "Walleye",
+      "waterway": "Snake River"
+    },
+    "trip_note": "Below Little Goose Dam and at Lyons Ferry.",
+    "supporting_sources": [
+      {
+        "url": "https://reeltimefishing.com/about-us/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0001035",
+    "kind": "species",
+    "value": "Carp",
+    "source": {
+      "url": "https://www.flyshopnw.com/pages/flyfishing-guide-eric-leininger",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Named guide’s booking partner advertises carp on the Columbia. The bank and precise species are unspecified."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Carp",
+      "waterway": "Columbia River"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://flyfishportland.com/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0000450",
+    "kind": "species",
+    "value": "Rainbow trout",
+    "source": {
+      "url": "https://flyfishersplace.com/guide-service/guide-trip-options/cascade-lakes-fly-fishing-guide-trips/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Operator offers a priced guided lake trip and describes fishing Crane Prairie rainbows. Its staff page names owner Jeff Perin and Crane Prairie among his guided waters."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Rainbow trout",
+      "waterway": "Crane Prairie Reservoir"
+    },
+    "supporting_sources": [
+      {
+        "url": "https://flyfishersplace.com/guide-service/meet-the-guides/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "species",
+    "value": "Pink salmon",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The operator offers a separate four-hour pink salmon charter."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "trip_note": "The operator advertises a dedicated four-hour pink salmon trip.",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "species",
+    "value": "Chum salmon",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The operator lists these targets in its program. No exact water, date, or dedicated chum charter is asserted. Dan Benowitz is the owner. Match via Oregon directory registration, operator name and website; geographic claim concerns WA offerings."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "species",
+    "value": "Coho salmon",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The operator lists these targets in its program. No exact water, date, or dedicated chum charter is asserted. Dan Benowitz is the owner. Match via Oregon directory registration, operator name and website; geographic claim concerns WA offerings."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "species",
+    "value": "Chinook salmon",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The operator lists these targets in its program. No exact water, date, or dedicated chum charter is asserted. Dan Benowitz is the owner. Match via Oregon directory registration, operator name and website; geographic claim concerns WA offerings."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "species",
+    "value": "Sockeye salmon",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The operator lists these targets in its program. No exact water, date, or dedicated chum charter is asserted. Dan Benowitz is the owner. Match via Oregon directory registration, operator name and website; geographic claim concerns WA offerings."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "species",
+    "value": "Kokanee",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The operator lists these targets in its program. No exact water, date, or dedicated chum charter is asserted. Dan Benowitz is the owner. Match via Oregon directory registration, operator name and website; geographic claim concerns WA offerings."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "wa-030",
+    "kind": "species",
+    "value": "Smallmouth bass",
+    "source": {
+      "url": "https://365charters.com/fishing/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The exact directory business advertises guided fishing for both basses on a selection of lakes. Its sister-brand owner page identifies Doug Saint-Denis."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "trip_note": "Guided trips on western Washington lakes.",
+    "supporting_sources": [
+      {
+        "url": "https://ridgetoriveroutdoors.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "wa-030",
+    "kind": "species",
+    "value": "Largemouth bass",
+    "source": {
+      "url": "https://365charters.com/fishing/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The exact directory business advertises guided fishing for both basses on a selection of lakes. Its sister-brand owner page identifies Doug Saint-Denis."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "trip_note": "Guided trips on western Washington lakes.",
+    "supporting_sources": [
+      {
+        "url": "https://ridgetoriveroutdoors.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "wa-144",
+    "kind": "species",
+    "value": "Largemouth bass",
+    "source": {
+      "url": "https://rossoutdooradventures.com/guided-fishing-trips/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Named owner advertises guided access to private lakes for catch-and-release largemouth bass. The bass trip has no publicly named private lake."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "trip_note": "Catch-and-release trips on private eastern Washington lakes."
+  },
+  {
+    "guide_id": "wa-113",
+    "kind": "species",
+    "value": "White sturgeon",
+    "source": {
+      "url": "https://columbiariverfishing.com/columbia-river-sturgeon-fishing/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Named guide offers a dedicated trophy white sturgeon charter along this stretch and describes his trophy program as catch-and-release."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "White sturgeon",
+      "waterway": "Columbia River"
+    },
+    "trip_note": "Catch-and-release trophy white sturgeon between The Dalles and Astoria."
+  },
+  {
+    "guide_id": "OG.0002472",
+    "kind": "species",
+    "value": "Rockfish",
+    "source": {
+      "url": "https://www.hbdsportfish.com/bottom-fish",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The Bottom Fish booking page lists lingcod and rockfish as the primary targets of the 4–6 hour trip."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Rockfish",
+      "method": "Bottom fishing"
+    }
+  },
+  {
+    "guide_id": "OG.0002472",
+    "kind": "species",
+    "value": "Lingcod",
+    "source": {
+      "url": "https://www.hbdsportfish.com/bottom-fish",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The Bottom Fish booking page lists lingcod and rockfish as the primary targets of the 4–6 hour trip."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "OR",
+    "relationship": {
+      "species": "Lingcod",
+      "method": "Bottom fishing"
+    }
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "species",
+    "value": "Rockfish",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Targets list names rockfish as a group. PHD Fishing Guide Service operator homepage and charter menu."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "species",
+    "value": "Lingcod",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Targets list names lingcod separately. PHD Fishing Guide Service operator homepage and charter menu."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "species",
+    "value": "Shrimping",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Charter menu explicitly offers a four-hour shrimp outing; no species is named. PHD Fishing Guide Service operator homepage and charter menu."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "species",
+    "value": "Steelhead",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Charter menu and target list specify steelhead. PHD Fishing Guide Service operator homepage and charter menu."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "species",
+    "value": "Trout",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The operator lists trout as a target without an exact species. PHD Fishing Guide Service operator homepage and charter menu."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Targets list explicitly names halibut. PHD Fishing Guide Service operator homepage and charter menu."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Charter menu lists bottom fish among the targets for its five-hour outing. PHD Fishing Guide Service operator homepage and charter menu."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0003982",
+    "kind": "method",
+    "value": "Crabbing",
+    "source": {
+      "url": "https://phdguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Charter menu explicitly offers a four-hour crab outing. PHD Fishing Guide Service operator homepage and charter menu."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "fishery_jurisdiction": "WA",
+    "offering_scope": "operator_business",
+    "supporting_sources": [
+      {
+        "url": "https://phdguideservice.com/about/",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-19",
+        "locator": "Operator and guide identification"
+      }
+    ]
+  },
+  {
+    "guide_id": "OG.0004049",
+    "kind": "person_name",
+    "value": "EJ",
+    "source": {
+      "url": "https://bigenergy.fishing/meet-your-guide",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The Big Energy Meet Your Guide page calls the guide Capt. Ej."
+    },
+    "supporting_sources": [
+      {
+        "url": "https://captainexperiences.com/guides/big-energy-guide-service",
+        "source_type": "third_party_directory",
+        "reviewed_on": "2026-11-19",
+        "locator": "The Big Energy guide bio names Edwin Snyder and calls him Captain Ej."
+      }
+    ],
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0003862",
+    "kind": "business_name",
+    "value": "River Wanderer Outdoors",
+    "source": {
+      "url": "https://riverwandereroutdoors.com/about-your-astoria-fishing-guide/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Captain biography names Jerad Sorber, River Wanderer Outdoors and Oregon guide registration OG.0003862."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "OG.0003862",
+    "kind": "species",
+    "value": "Sturgeon",
+    "source": {
+      "url": "https://riverwandereroutdoors.com/astoria-fishing-charter/sturgeon-fishing/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Astoria sturgeon trip description and season identify the Columbia estuary catch-and-release fishery and the June and July peak."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    },
+    "relationship": {
+      "species": "Sturgeon",
+      "waterway": "Columbia River estuary"
+    },
+    "trip_note": "Catch and release. The captain lists June and July as peak months."
+  },
+  {
+    "guide_id": "OG.0003862",
+    "kind": "species",
+    "value": "Lingcod",
+    "source": {
+      "url": "https://riverwandereroutdoors.com/astoria-fishing-charter/astoria-bottom-fishing-charter/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Nearshore Astoria bottom fishing charter lists lingcod and rockfish and describes the weather-dependent ocean trip."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    },
+    "relationship": {
+      "species": "Lingcod",
+      "waterway": "Pacific Ocean",
+      "method": "Bottom fishing"
+    },
+    "trip_note": "Nearshore off Astoria, weather permitting."
+  },
+  {
+    "guide_id": "OG.0003862",
+    "kind": "species",
+    "value": "Rockfish",
+    "source": {
+      "url": "https://riverwandereroutdoors.com/astoria-fishing-charter/astoria-bottom-fishing-charter/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Nearshore Astoria bottom fishing charter lists lingcod and rockfish and describes the weather-dependent ocean trip."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    },
+    "relationship": {
+      "species": "Rockfish",
+      "waterway": "Pacific Ocean",
+      "method": "Bottom fishing"
+    }
+  },
+  {
+    "guide_id": "OG.0003862",
+    "kind": "species",
+    "value": "Chinook salmon",
+    "source": {
+      "url": "https://riverwandereroutdoors.com/astoria-fishing-charter/salmon-fishing-in-astoria-and-the-columbia-river/expert-buoy-10-fishing-char/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Buoy 10 trip description identifies trolling for Chinook and coho near Astoria."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    },
+    "relationship": {
+      "species": "Chinook salmon",
+      "waterway": "Buoy 10",
+      "method": "Trolling"
+    }
+  },
+  {
+    "guide_id": "OG.0003862",
+    "kind": "species",
+    "value": "Coho salmon",
+    "source": {
+      "url": "https://riverwandereroutdoors.com/astoria-fishing-charter/salmon-fishing-in-astoria-and-the-columbia-river/expert-buoy-10-fishing-char/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Buoy 10 trip description identifies trolling for Chinook and coho near Astoria."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    },
+    "relationship": {
+      "species": "Coho salmon",
+      "waterway": "Buoy 10",
+      "method": "Trolling"
+    }
+  },
+  {
+    "guide_id": "OG.0003862",
+    "kind": "method",
+    "value": "Crabbing",
+    "source": {
+      "url": "https://riverwandereroutdoors.com/astoria-fishing-charter/astoria-crab-charter/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Astoria crabbing trip targets Dungeness crab near the mouth of the Columbia."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Astoria",
+      "state": "OR"
+    },
+    "relationship": {
+      "species": "Dungeness crab",
+      "waterway": "Columbia River estuary",
+      "method": "Crabbing"
+    }
+  },
+  {
+    "guide_id": "OG.0003452",
+    "kind": "species",
+    "value": "Chinook Salmon",
+    "source": {
+      "url": "https://fishingbooker.com/charters/view/43778",
+      "source_type": "third_party_directory",
+      "reviewed_on": "2026-11-19",
+      "locator": "Sean Proulx is the named captain for Oregon Adventures Guide Service – Astoria. The Warrenton listing offers an eight-hour seasonal Buoy 10 trip and lists Chinook among its targets."
+    },
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Warrenton",
+      "state": "OR"
+    },
+    "relationship": {
+      "species": "Chinook Salmon",
+      "waterway": "Buoy 10"
+    }
+  },
+  {
+    "guide_id": "OG.0002193",
+    "kind": "species",
+    "value": "Coho Salmon",
+    "source": {
+      "url": "https://captainexperiences.com/trip/3974/salmon-fishing-trip",
+      "source_type": "third_party_directory",
+      "reviewed_on": "2026-11-19",
+      "locator": "Captain Rod's bookable Warrenton salmon trip lists ocean Chinook and coho from July 1 through August 31, separately from its Columbia River season."
+    },
+    "supporting_sources": [
+      {
+        "url": "https://captainexperiences.com/guides/reel-em-up-fishing-adventures",
+        "source_type": "third_party_directory",
+        "reviewed_on": "2026-11-19",
+        "locator": "Reel 'Em Up Fishing Adventures identifies Rod Shulley and links the Warrenton salmon trip under his offerings."
+      }
+    ],
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "location": {
+      "city": "Warrenton",
+      "state": "OR"
+    },
+    "relationship": {
+      "species": "Coho Salmon",
+      "waterway": "Pacific Ocean"
+    },
+    "trip_note": "The booking page lists ocean and Columbia River options separately. Confirm the ocean option and dates when booking."
+  },
+  {
+    "guide_id": "OG.0004087",
+    "kind": "species",
+    "value": "Chinook Salmon",
+    "source": {
+      "url": "https://www.uppercolumbiaguide.com/fishing-chinook-salmon",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-20",
+      "locator": "The spring trip description lists Drano Lake for spring Chinook."
+    },
+    "supporting_sources": [
+      {
+        "url": "https://www.uppercolumbiaguide.com/about-us",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-20",
+        "locator": "The operator identifies Shane Magnuson as founder and operator of Upper Columbia Guide Service."
+      }
+    ],
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Chinook Salmon",
+      "waterway": "Drano Lake"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "wa-026",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://watuna.com/tuna-fishing-westport",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "One-day Westport live-bait tuna charter explains hooking albacore on live bait."
+    },
+    "supporting_sources": [
+      {
+        "url": "https://watuna.com/our-boats",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-21",
+        "locator": "Meet Your Crew identifies Darrell Johnson as the owner and operator of Far Corners Adventures."
+      }
+    ],
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Westport",
+      "state": "WA"
+    },
+    "relationship": {
+      "species": "Albacore tuna",
+      "method": "Live-bait fishing"
+    }
+  }
+]

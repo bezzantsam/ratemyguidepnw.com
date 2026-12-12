@@ -1,0 +1,836 @@
+[
+  {
+    "operator": "Yaquina Bay Charters",
+    "city": "Newport",
+    "state": "OR",
+    "kind": "species",
+    "scope": "charter_operator_only",
+    "source": {
+      "url": "https://yaquinabaycharters.com/black-cod/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Offshore Black Cod Fishing Adventure; the trip description explicitly names sablefish as the target."
+    },
+    "value": "Sablefish (black cod)",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "operator": "Mutineer Charters",
+    "city": "Westport",
+    "state": "WA",
+    "boat": "Reel Electric",
+    "kind": "species",
+    "scope": "named_boat_offering_on_request",
+    "source": {
+      "url": "https://www.mutineercharters.com/our-fleet/reel-electric-charter/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Reel Electric offers targeted black cod by request. Meet Your Skipper names Nick Clayton."
+    },
+    "value": "Sablefish (black cod)",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "operator": "Garibaldi Charters",
+    "city": "Astoria",
+    "state": "OR",
+    "scope": "charter_operator_only",
+    "source": {
+      "url": "https://garibaldicharters.com/astoria/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Astoria ‘Buoy 10’ Salmon card; 6–8 hour trip with up to six passengers."
+    }
+  },
+  {
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "operator": "Roam Yacht Charters",
+    "city": "Ilwaco",
+    "state": "WA",
+    "scope": "charter_operator_only",
+    "source": {
+      "url": "https://roamcharters.com/bouy-10-salmon-fishing-charter/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Ilwaco charter page; distinguish adjacent Pacific ocean trip content."
+    }
+  },
+  {
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "operator": "Columbia River Fishing Guides",
+    "city": "Astoria",
+    "state": "OR",
+    "scope": "charter_operator_only",
+    "source": {
+      "url": "https://columbiariverfishingguide.com/location/buoy-10/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening offer explicitly names Buoy 10 salmon trips in Astoria and both targets."
+    }
+  },
+  {
+    "kind": "trip_type",
+    "value": "Buoy 10 salmon",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Salmon",
+      "waterway": "Buoy 10"
+    },
+    "operator": "Jesse's Guide Service",
+    "city": "Astoria or Hammond",
+    "state": "OR",
+    "scope": "charter_operator_only",
+    "source": {
+      "url": "https://www.jessesguideservice.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Shared Buoy 10 Salmon Fishing Trip card and Meet the Captain section."
+    }
+  },
+  {
+    "operator": "Tradewinds Charters",
+    "business_id": "tradewinds-charters-depoe-bay",
+    "city": "Depoe Bay",
+    "state": "OR",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://www.tradewindscharters.com/fishing.php",
+      "reviewed_on": "2026-11-19",
+      "locator": "Pacific Halibut section describes an offshore trip targeting halibut in deep water.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://www.tradewindscharters.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Boarding notice identifies the private dock or portside pickup. The directions place the office at the north end of the bridge in downtown Depoe Bay with its private dock below.",
+      "source_type": "operator_site"
+    }
+  },
+  {
+    "operator": "Tradewinds Charters",
+    "business_id": "tradewinds-charters-depoe-bay",
+    "city": "Depoe Bay",
+    "state": "OR",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://www.tradewindscharters.com/fishing.php",
+      "reviewed_on": "2026-11-19",
+      "locator": "Albacore Tuna section describes locating and targeting albacore by trolling and fishing on the drift.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://www.tradewindscharters.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Boarding notice identifies the private dock or portside pickup. The directions place the office at the north end of the bridge in downtown Depoe Bay with its private dock below.",
+      "source_type": "operator_site"
+    }
+  },
+  {
+    "operator": "Sea Breeze Charters",
+    "business_id": "sea-breeze-charters-ilwaco",
+    "city": "Ilwaco",
+    "state": "WA",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://washingtoncoastfishing.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Ocean Halibut Trips section offers a dedicated eight-hour or early-limit trip.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://washingtoncoastfishing.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Charter offerings lists its Ilwaco check-in location and departure schedule for bottom fishing, halibut and tuna. About Us says the fleet fishes out of Ilwaco.",
+      "source_type": "operator_site"
+    },
+    "port_aliases": [
+      "Port of Ilwaco"
+    ]
+  },
+  {
+    "operator": "Sea Breeze Charters",
+    "business_id": "sea-breeze-charters-ilwaco",
+    "city": "Ilwaco",
+    "state": "WA",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://washingtoncoastfishing.com/pages/tuna",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "Albacore trips list live bait among the supplies when available. The supplies list does not identify how it is fished."
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://washingtoncoastfishing.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Charter offerings lists its Ilwaco check-in location and departure schedule for bottom fishing, halibut and tuna. About Us says the fleet fishes out of Ilwaco.",
+      "source_type": "operator_site"
+    },
+    "port_aliases": [
+      "Port of Ilwaco"
+    ]
+  },
+  {
+    "operator": "Sea Breeze Charters",
+    "business_id": "sea-breeze-charters-ilwaco",
+    "city": "Ilwaco",
+    "state": "WA",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://washingtoncoastfishing.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Three Bottom Fish Options section advertises nearshore, long-distance and deep-water bottom fishing.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://washingtoncoastfishing.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Charter offerings lists its Ilwaco check-in location and departure schedule for bottom fishing, halibut and tuna. About Us says the fleet fishes out of Ilwaco.",
+      "source_type": "operator_site"
+    },
+    "port_aliases": [
+      "Port of Ilwaco"
+    ]
+  },
+  {
+    "operator": "Fish Neah Bay",
+    "business_id": "fish-neah-bay",
+    "city": "Neah Bay",
+    "state": "WA",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://fishneahbay.com/trips/elsie-louise-halibut-fishing/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Trip page title and halibut booking section.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://fishneahbay.com/faq/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Departure and arrival answers name Makah Marina and direct passengers to meet at the vessel on the dock.",
+      "source_type": "operator_site"
+    },
+    "port_aliases": [
+      "Makah Marina"
+    ]
+  },
+  {
+    "operator": "Fish Neah Bay",
+    "business_id": "fish-neah-bay",
+    "city": "Neah Bay",
+    "state": "WA",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://fishneahbay.com/trips/elsie-louise-off-shore-bottom-fishing/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Title and offshore bottom-fishing trip description.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://fishneahbay.com/faq/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Departure and arrival answers name Makah Marina and direct passengers to meet at the vessel on the dock.",
+      "source_type": "operator_site"
+    },
+    "port_aliases": [
+      "Makah Marina"
+    ]
+  },
+  {
+    "operator": "Excel Fishing Charters",
+    "business_id": "excel-fishing-charters-neah-bay",
+    "city": "Neah Bay",
+    "state": "WA",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://excelfishingcharters.com/services/services-neah-bay/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening paragraph under Services – Neah Bay, also described under Neah Bay Trips Include.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://excelfishingcharters.com/home/welcome/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Year Around Charter Fishing explicitly separates departures and target menus for Neah Bay and Sekiu.",
+      "source_type": "operator_site"
+    }
+  },
+  {
+    "operator": "Excel Fishing Charters",
+    "business_id": "excel-fishing-charters-neah-bay",
+    "city": "Neah Bay",
+    "state": "WA",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://excelfishingcharters.com/services/services-neah-bay/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening trip menu and named Bottom Fish trip targets under Neah Bay Trips Include.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://excelfishingcharters.com/home/welcome/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Year Around Charter Fishing explicitly separates departures and target menus for Neah Bay and Sekiu.",
+      "source_type": "operator_site"
+    }
+  },
+  {
+    "operator": "KYS Outdoor Adventures",
+    "business_id": "kys-outdoor-adventures-la-push",
+    "city": "La Push",
+    "state": "WA",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://kysoutdooradventures.com/fishing-trips",
+      "reviewed_on": "2026-11-19",
+      "locator": "Two booking formats under the respective named headings, corroborated by Pacific halibut trips from La Push on the homepage.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://kysoutdooradventures.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Homepage FAQ says trips depart from La Push Marina and the captain confirms meeting details.",
+      "source_type": "operator_site"
+    },
+    "port_aliases": [
+      "La Push Marina"
+    ]
+  },
+  {
+    "operator": "KYS Outdoor Adventures",
+    "business_id": "kys-outdoor-adventures-la-push",
+    "city": "La Push",
+    "state": "WA",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://kysoutdooradventures.com/fishing-trips",
+      "reviewed_on": "2026-11-19",
+      "locator": "Named trip headings and bottomfish FAQ describe directed rockfish and lingcod trips.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://kysoutdooradventures.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Homepage FAQ says trips depart from La Push Marina and the captain confirms meeting details.",
+      "source_type": "operator_site"
+    },
+    "port_aliases": [
+      "La Push Marina"
+    ]
+  },
+  {
+    "operator": "Top Notch Ocean Charters",
+    "business_id": "top-notch-ocean-charters-la-push",
+    "city": "La Push",
+    "state": "WA",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://www.topnotchoceancharters.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Trip rate entry and Washington Coast Halibut section explicitly tie the dedicated charter to La Push Marina.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://www.topnotchoceancharters.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening text names La Push Marina as the departure, and the halibut section independently describes the run from that marina. The separately listed tuna trip names Westport.",
+      "source_type": "operator_site"
+    },
+    "port_aliases": [
+      "La Push Marina"
+    ]
+  },
+  {
+    "operator": "Top Notch Ocean Charters",
+    "business_id": "top-notch-ocean-charters-la-push",
+    "city": "La Push",
+    "state": "WA",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://www.topnotchoceancharters.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Combo trip line and the dedicated Rockfish and Offshore Lingcod sections above the price list.",
+      "source_type": "operator_site"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://www.topnotchoceancharters.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Opening text names La Push Marina as the departure, and the halibut section independently describes the run from that marina. The separately listed tuna trip names Westport.",
+      "source_type": "operator_site"
+    },
+    "port_aliases": [
+      "La Push Marina"
+    ]
+  },
+  {
+    "operator": "Prowler Charters",
+    "business_id": "prowler-charters-bandon",
+    "city": "Bandon",
+    "state": "OR",
+    "kind": "species",
+    "value": "Halibut",
+    "source": {
+      "url": "https://www.portofbandon.com/prowler-charters",
+      "reviewed_on": "2026-11-19",
+      "locator": "Port authority lists the marina-adjacent charter operator at the east end of the Bandon Boardwalk, names its vessels, and confirms halibut, tuna and bottom fishing.",
+      "source_type": "port_authority"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/prowler-charters/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Charter listing describes the departure from Bandon, the Bandon bar crossing, and trips returning to the dock.",
+      "source_type": "state_tourism"
+    },
+    "operator_source": {
+      "url": "https://prowlercharters.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "About Prowler Charters names the boat and lists the target in its three-item fishing charter menu.",
+      "source_type": "operator_site"
+    }
+  },
+  {
+    "operator": "Prowler Charters",
+    "business_id": "prowler-charters-bandon",
+    "city": "Bandon",
+    "state": "OR",
+    "kind": "species",
+    "value": "Tuna",
+    "source": {
+      "url": "https://www.portofbandon.com/prowler-charters",
+      "reviewed_on": "2026-11-19",
+      "locator": "Port authority lists the marina-adjacent charter operator at the east end of the Bandon Boardwalk, names its vessels, and confirms halibut, tuna and bottom fishing.",
+      "source_type": "port_authority"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/prowler-charters/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Charter listing describes the departure from Bandon, the Bandon bar crossing, and trips returning to the dock.",
+      "source_type": "state_tourism"
+    },
+    "operator_source": {
+      "url": "https://prowlercharters.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "About Prowler Charters names the boat and lists the target in its three-item fishing charter menu.",
+      "source_type": "operator_site"
+    }
+  },
+  {
+    "operator": "Prowler Charters",
+    "business_id": "prowler-charters-bandon",
+    "city": "Bandon",
+    "state": "OR",
+    "kind": "method",
+    "value": "Bottom fishing",
+    "source": {
+      "url": "https://www.portofbandon.com/prowler-charters",
+      "reviewed_on": "2026-11-19",
+      "locator": "Port authority lists the marina-adjacent charter operator at the east end of the Bandon Boardwalk, names its vessels, and confirms halibut, tuna and bottom fishing.",
+      "source_type": "port_authority"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/prowler-charters/",
+      "reviewed_on": "2026-11-19",
+      "locator": "Charter listing describes the departure from Bandon, the Bandon bar crossing, and trips returning to the dock.",
+      "source_type": "state_tourism"
+    },
+    "operator_source": {
+      "url": "https://prowlercharters.com/",
+      "reviewed_on": "2026-11-19",
+      "locator": "About Prowler Charters names the boat and lists the target in its three-item fishing charter menu.",
+      "source_type": "operator_site"
+    }
+  },
+  {
+    "operator": "Lost Creek Fly Shop",
+    "city": "Onalaska",
+    "state": "WA",
+    "value": "Tiger muskie",
+    "kind": "species",
+    "scope": "charter_operator_only",
+    "source": {
+      "url": "https://www.lostcreekflies.com/item/Tiger-Muskie-Fly-Fishing-Guide-Trip-Lake-Mayfield-Merwin-Lake-or-Lake-Tapps-737",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The trip description explicitly names Mike Sturza and offers a guided tiger muskie fly-fishing trip on any of these three lakes. Footer names the operator and its Onalaska, Washington base."
+    },
+    "waters": [
+      "Mayfield Lake",
+      "Lake Merwin",
+      "Lake Tapps"
+    ],
+    "operator_base_only": true,
+    "named_guide": "Mike Sturza",
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "operator": "Tengu Charters",
+    "city": "Edmonds",
+    "state": "WA",
+    "value": "Squid",
+    "kind": "species",
+    "scope": "charter_operator_only",
+    "source": {
+      "url": "https://www.tengucharters.com/seattle-edmonds-fishing-charters",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Squid Fishing Charter (shared or private) and What to Expect describe Captain Kyle’s dedicated squid-jigging charter in the Edmonds area of Puget Sound."
+    },
+    "waters": [
+      "Puget Sound"
+    ],
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "named_guide": "Kyle Hanada"
+  },
+  {
+    "operator": "Seattle Nautic",
+    "city": "Seattle",
+    "state": "WA",
+    "value": "Squid",
+    "kind": "species",
+    "scope": "charter_operator_only",
+    "source": {
+      "url": "https://www.seattlenautic.com/booking.html",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The Seattle booking menu lists the dedicated Squid Jigging Private Group Trip from Shilshole Bay Marina."
+    },
+    "waters": [
+      "Puget Sound"
+    ],
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Squid",
+      "method": "Squid jigging"
+    }
+  },
+  {
+    "operator": "Tengu Charters",
+    "city": "Edmonds",
+    "state": "WA",
+    "value": "Flounder, squid and crab combo",
+    "kind": "trip_type",
+    "scope": "charter_operator_only",
+    "source": {
+      "url": "https://tengucharters.rezdy.com/733918/morning-trio-crab-n-squid-flounder-shared?lang=en",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Morning Trio combines flounder fishing, squid jigging and crabbing on Puget Sound."
+    },
+    "waters": [
+      "Puget Sound"
+    ],
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "named_guide": "Kyle Hanada",
+    "relationship": {
+      "species": "Flounder",
+      "waterway": "Puget Sound"
+    }
+  },
+  {
+    "operator": "Seattle Nautic",
+    "city": "Seattle",
+    "state": "WA",
+    "value": "Flounder",
+    "kind": "species",
+    "scope": "charter_operator_only",
+    "source": {
+      "url": "https://www.seattlenautic.com/booking.html",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The Seattle booking menu offers a dedicated afternoon flounder charter from Shilshole Bay Marina."
+    },
+    "waters": [
+      "Puget Sound"
+    ],
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "operator": "Veteran Fishing Ventures",
+    "city": "East Wenatchee",
+    "state": "WA",
+    "kind": "species",
+    "value": "Kokanee",
+    "scope": "charter_operator_only",
+    "operator_base_only": true,
+    "waters": [
+      "Lake Chelan"
+    ],
+    "source": {
+      "url": "https://www.veteranfishingventures.com/lake-chelan-kokanee-fishing-charter-family-friendly-guides-lake-chelan-fishing-charter-kokanee",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The Lake Chelan booking page advertises a kokanee charter and offers an optional combination with lake trout."
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "operator": "Veteran Fishing Ventures",
+    "city": "East Wenatchee",
+    "state": "WA",
+    "kind": "trip_type",
+    "value": "Lake trout and kokanee combo",
+    "scope": "charter_operator_only",
+    "operator_base_only": true,
+    "waters": [
+      "Lake Chelan"
+    ],
+    "source": {
+      "url": "https://www.veteranfishingventures.com/lake-chelan-kokanee-fishing-charter-family-friendly-guides-lake-chelan-fishing-charter-kokanee",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "The Lake Chelan booking page offers a lake trout and kokanee combination."
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "relationship": {
+      "species": "Lake trout",
+      "waterway": "Lake Chelan"
+    }
+  },
+  {
+    "operator": "Northwest Fly Fishing Outfitters",
+    "city": "Portland",
+    "state": "OR",
+    "kind": "species",
+    "value": "Bull trout",
+    "scope": "charter_operator_only",
+    "operator_base_only": true,
+    "waters": [
+      "Lake Billy Chinook"
+    ],
+    "source": {
+      "url": "https://www.flyshopnw.com/pages/guided-trips",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Guided Trips booking menu lists bull trout on Lake Billy Chinook."
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "operator": "Northwest Fly Fishing Outfitters",
+    "city": "Portland",
+    "state": "OR",
+    "kind": "species",
+    "value": "Kokanee",
+    "scope": "charter_operator_only",
+    "operator_base_only": true,
+    "waters": [
+      "Lake Billy Chinook"
+    ],
+    "source": {
+      "url": "https://www.flyshopnw.com/pages/guided-trips",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Guided Trips booking menu lists kokanee on Lake Billy Chinook."
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "operator": "Northwest Fly Fishing Outfitters",
+    "city": "Portland",
+    "state": "OR",
+    "kind": "species",
+    "value": "Rainbow trout",
+    "scope": "charter_operator_only",
+    "operator_base_only": true,
+    "waters": [
+      "Lake Billy Chinook",
+      "McKenzie River"
+    ],
+    "source": {
+      "url": "https://www.flyshopnw.com/pages/guided-trips",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Guided Trips booking menu lists rainbow trout on Lake Billy Chinook and McKenzie River."
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "operator": "Northwest Fly Fishing Outfitters",
+    "city": "Portland",
+    "state": "OR",
+    "kind": "species",
+    "value": "Redband trout",
+    "scope": "charter_operator_only",
+    "operator_base_only": true,
+    "waters": [
+      "Deschutes River"
+    ],
+    "source": {
+      "url": "https://www.flyshopnw.com/pages/guided-trips",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Guided Trips booking menu lists redband trout on Deschutes River."
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "operator": "Northwest Fly Fishing Outfitters",
+    "city": "Portland",
+    "state": "OR",
+    "kind": "species",
+    "value": "Cutthroat trout",
+    "scope": "charter_operator_only",
+    "operator_base_only": true,
+    "waters": [
+      "McKenzie River"
+    ],
+    "source": {
+      "url": "https://www.flyshopnw.com/pages/guided-trips",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-19",
+      "locator": "Guided Trips booking menu lists cutthroat trout on McKenzie River."
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "operator": "Shake N’ Bake Sportfishing",
+    "business_id": "shake-n-bake-sportfishing-ilwaco",
+    "city": "Ilwaco",
+    "state": "WA",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://www.shakenbakesportfishing.com/rates--trips.html",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "Private trips, Albacore Tuna describes offshore albacore fishing with live bait."
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://www.shakenbakesportfishing.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "The operator describes its tuna trip departures aboard its charter boat in Ilwaco."
+    },
+    "relationship": {
+      "species": "Albacore tuna",
+      "method": "Live-bait fishing"
+    }
+  },
+  {
+    "operator": "Sudsy Sportfishing Charters",
+    "business_id": "sudsy-sportfishing-westport",
+    "city": "Westport",
+    "state": "WA",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://sudsywestport.com/albacore-tuna-fishing/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "Albacore Tuna Fishing describes a one-day live-bait charter and identifies the departure at Float 6 in Westport."
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://sudsywestport.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "The charter describes live-bait albacore trips and lists Float 6 in Westport, Washington."
+    },
+    "relationship": {
+      "species": "Albacore tuna",
+      "method": "Live-bait fishing"
+    }
+  }
+]

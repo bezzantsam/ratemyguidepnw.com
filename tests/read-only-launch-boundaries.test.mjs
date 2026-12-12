@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(p,'utf8');
+test('RMG homepage (patch 14, 46): rating headline, one search box to /search, no secondary links, no promotion of the separate research product',()=>{
+  const source=read('app/page.tsx');
+  assert.match(source,/<h1>Rate your fishing guide\.<\/h1>/);
+  assert.match(source,/action="\/search"/);
+  assert.match(source,/>Search<\/button>/);
+  assert.doesNotMatch(source,/>Find a guide<|>Browse by state<|action="\/write-review"/);
+  assert.match(source,/placeholder="Guide name, river, town or fish"/);
+  assert.match(source,/className=\{styles\.hidden\}>Guide name, river, town or fish<\/label>/);
+  assert.doesNotMatch(source,/UnifiedSearch|next\/image|columbia-gorge|Find your guide|Claim your guide listing|href=\{?["']\/for-guides|How was your trip/);
+  assert.doesNotMatch(source,/href=["']\/intel|home-intel-feature|Buoy 10 Chinook Intel/);
+  assert.doesNotMatch(source,/Review submissions are not open yet|reviewsOpen|closed &&/);
+  assert.doesNotMatch(source,/Ask Guide Finder|guide-finder/);
+});
+test('About uses the approved review-first copy without research promotion',()=>{
+  const source=read('app/about/page.tsx');
+  assert.match(source,/Rate Your Guide helps anglers find fishing guides, read reviews, and share their experiences\. Our goal is to make choosing a fishing guide easier and more transparent\./);
+  assert.doesNotMatch(source,/Chinook|Chrome|Real trips\. Real talk\./i);
+});
+test('main navigation prioritizes reviews and keeps research out of the directory',()=>{
+  const source=read('app/layout.tsx');
+  // Patch 52: no separate "Write a Review" page or link; rating starts from the home search or a profile.
+  assert.doesNotMatch(source,/write-review|Write a Review/i);
+  assert.doesNotMatch(source,/Find your guide|>Oregon and Washington</);
+  assert.match(source,/href="\/states">Browse by state/);
+  assert.doesNotMatch(source,/footer-finder|Oregon and Washington guide directory/);
+  assert.doesNotMatch(source,/href="\/(?:explore|saved)"/);
+  assert.match(source,/href="\/about"/);
+  assert.doesNotMatch(source,/Dock Talk|About the Listings|Real Trips\. Real Talk/);
+  assert.doesNotMatch(source,/href=["']\/intel|Chinook fishing intel/);
+  assert.match(source,/Reviews and profile claims are currently unavailable/);
+});
+test('the shared layout keeps private and unlisted pages out of the index by default',()=>{
+  assert.match(read('app/layout.tsx'),/robots: \{ index: false, follow: false \}/);
+});
+test('automatic deployments are disabled for this work branch, not silently changed globally',()=>{
+  const config=JSON.parse(read('vercel.json'));
+  assert.deepEqual(config.git.deploymentEnabled,{
+    'codex/directory-identity-copy-fix':false,
+    'coordinator/rmg-launch-prep':false,
+    'codex/beta-completion':false,
+    'codex/rmg-mobile-css-08':false,
+    'codex/rmg-guide-search-corrections-20261117':false,
+  });
+});

@@ -1,0 +1,230 @@
+'use client';
+
+// Patch 53: the help bot's panel, loaded only when the "Ask" button is first clicked (GuideFinderLauncher).
+//
+// It is a compact chat on top of the Guide Finder API: the same POST /api/guide-finder, the same request shape
+// ({ question, history }) plus the page it was asked on ({ context: { path } }), so the same limits, budgets, output
+// guard and grounded cards apply. Answers about the site itself come back as site facts (the site's own wording).
+//
+// A modal dialog: focus moves into it, Tab stays inside it, Escape and the close button close it, and the launcher
+// takes focus back. Full-screen sheet on phones (640 px and narrower), a 380 x 560 card above the button otherwise.
+// The conversation lives in React state only, like the Guide Finder panel: gone when the panel closes.
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import type { FormEvent, KeyboardEvent } from 'react';
+import type { CitedCard, FinderLink, FinderMode, FollowupChip, ReviewQuote, SiteFactCard, StreamEvent } from '../lib/guide-finder/types';
+import { MAX_QUESTION_CHARS, SPECIES_FOOTNOTE } from '../lib/guide-finder/types';
+import { Card, renderAnswer, resultSummary } from './GuideFinder';
+import GuideFinderSiteFacts from './GuideFinderSiteFacts';
+import ReviewQuotes from './ReviewQuotes';
+import styles from './GuideFinderHelpPanel.module.css';
+
+interface Turn {
+  id: number;
+  question: string;
+  answer: string;
+  cards: CitedCard[];
+  total: number;
+  facts: SiteFactCard[];
+  /** Patch 54: exact passages of published angler reviews. */
+  quotes?: ReviewQuote[];
+  quotesNote?: string;
+  links: FinderLink[];
+  followups: FollowupChip[];
+  speciesShown: boolean;
+  mode: FinderMode;
+  notice?: string;
+  pending: boolean;
+  error?: string;
+}
+
+export const HELP_PANEL_ID = 'gf-help-panel';
+export const HELP_TITLE = 'Ask Rate Your Guide';
+export const HELP_INTRO = 'Ask about the fishing guides and charters listed here, or about the site itself: rating a guide, claiming a listing, plans and privacy.';
+export const HELP_NOTE = 'Answers come only from what Rate Your Guide publishes. It cannot check prices, dates or licences, and it cannot contact or book a guide for you.';
+const FAILED = 'The assistant could not answer just now. Try again in a moment.';
+const TOO_MANY = 'Too many questions in a short time. Give it a minute and try again.';
+const KEPT_TURNS = 8;
+
+/** The request body: the Guide Finder shape, plus the page the visitor is on. The server works out the state or guide from the path. */
+export function helpRequestBody(question: string, history: readonly { role: string; text: string }[], path: string) {
+  return { question, history, context: { path } };
+}
+
+// First path segments that are site pages, not a state or a profile.
+const SITE_PAGES = new Set(['about', 'privacy', 'terms', 'for-guides', 'states', 'search', 'saved', 'reviews', 'explore', 'claim', 'listings', 'suggest-guide', 'website-checkout', 'write-review', 'intel', 'waterways']);
+
+/** Starting questions for the page: about this listing on a profile, about this state on a state page, about the site elsewhere. */
+export function suggestionsFor(path: string): string[] {
+  const [first, second, third] = path.split('/').filter(Boolean);
+  const site = !first || SITE_PAGES.has(first);
+  if (!site && second && !third) return ['What does this listing publish?', 'Find other guides here', 'How do I rate a guide?'];
+  if (!site && !second) return ['Which guides are listed here?', 'How do I rate a guide?', 'How do I claim my listing?'];
+  return ['How do I rate a guide?', 'How do I claim my listing?', 'What do website plans cost?'];
+}
+
+/** Where Tab goes at the edges of the dialog: wrap around, or undefined to let the browser move focus. */
+export function nextFocus<T>(items: readonly T[], active: T | null, back: boolean): T | undefined {
+  if (items.length === 0) return undefined;
+  const at = active === null ? -1 : items.indexOf(active);
+  if (back) return at <= 0 ? items[items.length - 1] : undefined;
+  return at === -1 || at === items.length - 1 ? items[0] : undefined;
+}
+
+const FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+export interface GuideFinderHelpPanelProps {
+  /** The page the panel was opened on (sent as context). */
+  path: string;
+  onClose: () => void;
+  endpoint?: string;
+}
+
+export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/guide-finder' }: GuideFinderHelpPanelProps) {
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const titleId = `gf-help-${uid}-title`;
+  const introId = `gf-help-${uid}-intro`;
+  const inputId = `gf-help-${uid}-q`;
+  const anchor = (turnId: number, ref: string): string => `gf-help-${uid}-${turnId}-${ref}`;
+  const dialog = useRef<HTMLElement>(null);
+  const input = useRef<HTMLInputElement>(null);
+  const log = useRef<HTMLDivElement>(null);
+  const abort = useRef<AbortController | null>(null);
+  const nextId = useRef(1);
+  const [question, setQuestion] = useState('');
+  const [turns, setTurns] = useState<Turn[]>([]);
+  const [busy, setBusy] = useState(false);
+
+  // Focus moves into the dialog; on a phone the page behind the sheet stops scrolling. Both are undone on close.
+  useEffect(() => {
+    input.current?.focus();
+    const root = document.documentElement;
+    const before = root.style.overflow;
+    if (window.matchMedia('(max-width: 640px)').matches) root.style.overflow = 'hidden';
+    return () => { root.style.overflow = before; abort.current?.abort(); };
+  }, []);
+
+  // Keep the newest answer in view inside the panel (never scrolls the page behind it).
+  useEffect(() => { const box = log.current; if (box) box.scrollTop = box.scrollHeight; }, [turns]);
+
+  const update = useCallback((id: number, change: (turn: Turn) => Turn) => {
+    setTurns((all) => all.map((turn) => (turn.id === id ? change(turn) : turn)));
+  }, []);
+
+  const ask = useCallback(async (asked: string) => {
+    const text = asked.trim();
+    if (text.length < 2 || busy) return;
+    const id = nextId.current++;
+    // Only finished assistant answers go back as history, as plain text, like the Guide Finder panel.
+    const history = turns
+      .filter((turn) => turn.mode === 'assistant' && !turn.pending && !turn.error && turn.answer)
+      .slice(-3)
+      .flatMap((turn) => [{ role: 'user', text: turn.question }, { role: 'assistant', text: turn.answer }]);
+    setTurns((all) => [...all, { id, question: text, answer: '', cards: [], total: 0, facts: [], links: [], followups: [], speciesShown: false, mode: 'search' as FinderMode, pending: true }].slice(-KEPT_TURNS));
+    setQuestion('');
+    setBusy(true);
+    const controller = new AbortController();
+    abort.current = controller;
+    const fail = (message: string) => update(id, (turn) => ({ ...turn, pending: false, error: message }));
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(helpRequestBody(text, history, path)),
+        signal: controller.signal,
+      });
+      if (!response.ok || !response.body) { fail(response.status === 429 ? TOO_MANY : FAILED); return; }
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      const handle = (line: string) => {
+        if (!line.trim()) return;
+        let event: StreamEvent;
+        try { event = JSON.parse(line) as StreamEvent; } catch { return; }
+        if (event.type === 'meta') { const { mode, notice } = event; update(id, (turn) => ({ ...turn, mode, ...(notice ? { notice } : {}) })); }
+        else if (event.type === 'text') { const { delta } = event; update(id, (turn) => ({ ...turn, answer: turn.answer + delta })); }
+        else if (event.type === 'reset') { const { notice } = event; update(id, (turn) => ({ ...turn, answer: '', cards: [], total: 0, facts: [], quotes: [], links: [], followups: [], mode: 'search', notice })); }
+        else if (event.type === 'site') { const { facts } = event; update(id, (turn) => ({ ...turn, facts: facts.slice(0, 3) })); }
+        else if (event.type === 'quotes') { const { quotes, note } = event; update(id, (turn) => ({ ...turn, quotes: quotes.slice(0, 6), ...(note ? { quotesNote: note } : {}) })); }
+        else if (event.type === 'cards') { const { cards, total, links, speciesShown } = event; update(id, (turn) => ({ ...turn, cards: cards.slice(0, 5), total, links, speciesShown })); }
+        else if (event.type === 'extras') { const { followups } = event; update(id, (turn) => ({ ...turn, followups: followups.slice(0, 3) })); }
+        else if (event.type === 'done') update(id, (turn) => ({ ...turn, pending: false }));
+      };
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split('\n');
+        buffer = lines.pop() ?? '';
+        lines.forEach(handle);
+      }
+      handle(buffer);
+      update(id, (turn) => ({ ...turn, pending: false }));
+    } catch {
+      if (!controller.signal.aborted) fail(FAILED);
+    } finally {
+      setBusy(false);
+    }
+  }, [busy, endpoint, path, turns, update]);
+
+  const onSubmit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); void ask(question); };
+
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Escape') { event.stopPropagation(); onClose(); return; }
+    if (event.key !== 'Tab' || !dialog.current) return;
+    const items = [...dialog.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((node) => node.offsetParent !== null || node === document.activeElement);
+    const target = nextFocus(items, document.activeElement as HTMLElement | null, event.shiftKey);
+    if (target) { event.preventDefault(); target.focus(); }
+  };
+
+  const latest = turns[turns.length - 1];
+  return (
+    <section ref={dialog} id={HELP_PANEL_ID} className={styles.panel} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={introId} onKeyDown={onKeyDown}>
+      <header className={styles.header}>
+        <h2 id={titleId} className={styles.title}>{HELP_TITLE}</h2>
+        <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+        </button>
+      </header>
+      <div ref={log} className={styles.log}>
+        <p id={introId} className={styles.intro}>{HELP_INTRO}</p>
+        {turns.length === 0 && (
+          <div className={styles.chips} role="group" aria-label="Suggested questions">
+            {suggestionsFor(path).map((suggestion) => <button key={suggestion} type="button" className={styles.chip} onClick={() => void ask(suggestion)}>{suggestion}</button>)}
+          </div>
+        )}
+        {turns.map((turn, position) => (
+          <article key={turn.id} className={styles.turn} aria-label={`Answer to ${turn.question}`}>
+            <p className={styles.asked}><span className={styles.srOnly}>You asked: </span>{turn.question}</p>
+            {turn.notice && <p className={styles.notice}>{turn.notice}</p>}
+            {turn.error ? <p className={styles.error} role="alert">{turn.error}</p> : (
+              <p className={styles.answer} {...(position === turns.length - 1 ? { 'aria-live': 'polite' as const, 'aria-busy': turn.pending } : {})}>
+                {renderAnswer(turn.answer, turn.cards, (ref) => anchor(turn.id, ref))}
+                {turn.pending && !turn.answer && <span className={styles.typing}>Thinking…</span>}
+              </p>
+            )}
+            {turn.facts.length > 0 && <GuideFinderSiteFacts facts={turn.facts} />}
+            {((turn.quotes?.length ?? 0) > 0 || turn.quotesNote) && <ReviewQuotes quotes={turn.quotes ?? []} {...(turn.quotesNote ? { note: turn.quotesNote } : {})} />}
+            {turn.cards.length > 0 && <ol className={styles.cards}>{turn.cards.map((card) => <Card key={card.key} card={card} id={anchor(turn.id, card.ref)} />)}</ol>}
+            {turn.cards.length > 0 && turn.speciesShown && <p className={styles.footnote}>{SPECIES_FOOTNOTE}</p>}
+            {!turn.pending && turn.links.length > 0 && <ul className={styles.links}>{turn.links.slice(0, 3).map((link) => <li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul>}
+            {!turn.pending && position === turns.length - 1 && turn.followups.length > 0 && (
+              <div className={styles.chips} role="group" aria-label="Ask next">
+                {turn.followups.map((chip) => <button key={chip.question} type="button" className={styles.chip} onClick={() => void ask(chip.question)}>{chip.label}</button>)}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+      <p className={styles.srOnly} role="status" aria-live="polite" aria-atomic="true">{latest ? resultSummary(latest) : ''}</p>
+      <form className={styles.form} onSubmit={onSubmit}>
+        <label htmlFor={inputId} className={styles.label}>Your question</label>
+        <div className={styles.row}>
+          <input id={inputId} ref={input} className={styles.input} type="text" value={question} required minLength={2} maxLength={MAX_QUESTION_CHARS}
+            autoComplete="off" enterKeyHint="send" placeholder="Steelhead guides near here?" onChange={(event) => setQuestion(event.target.value)} />
+          <button type="submit" className={styles.send} disabled={busy}>{busy ? 'Wait…' : 'Send'}</button>
+        </div>
+      </form>
+      <p className={styles.note}>{HELP_NOTE}</p>
+    </section>
+  );
+}

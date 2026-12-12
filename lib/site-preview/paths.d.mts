@@ -1,0 +1,10 @@
+export type PreviewTheme = 'river' | 'coast' | 'classic';
+export type PreviewJurisdiction = 'OR' | 'WA' | 'US';
+export const SITE_PREVIEW_BASE: string;
+export const PREVIEW_THEMES: readonly PreviewTheme[];
+export function oregonSlug(registration: string): string;
+export function parsePreviewParams(segment: string, rawId: string): {jurisdiction: PreviewJurisdiction; id: string} | null;
+export function sitePreviewPath(source: {jurisdiction?: string; sourceId?: string} | undefined, theme?: string): string | null;
+export function sitePreviewPathForProfile(profilePath: string | null | undefined): string | null;
+export function sitePreviewPathForRequestNotes(notes: string | null | undefined): string | null;
+export function websiteRequestHref(businessName: string, state: string | null | undefined): string;

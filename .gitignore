@@ -1,0 +1,10 @@
+node_modules/
+.next/
+.env*
+!.env.example
+.vercel/
+*.tsbuildinfo
+.DS_Store
+
+outputs/editorial-review/
+outputs/editorial-preview/
