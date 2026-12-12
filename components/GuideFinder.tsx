@@ -63,7 +63,7 @@ export interface GuideFinderProps {
 }
 
 const EXAMPLES = ['Tarpon near Islamorada', 'Walleye on Devils Lake', 'Offshore charters in Orange Beach', 'Fly fishing in Montana'] as const;
-const NOTE = 'Guide Finder only knows the listings published on Rate Your Guide. It cannot check prices, dates, licences or reviews, and it cannot contact or book an operator for you. Inclusion is not an endorsement or verification.';
+const NOTE = 'Guide Finder uses published listings, operator websites and angler reviews. Confirm current prices, availability and licensing requirements with the operator.';
 const FAILED = 'Guide Finder could not answer just now.';
 const TOO_MANY = 'Too many searches in a short time. Give it a minute and try again.';
 const KEPT_EXCHANGES = 6;
@@ -110,6 +110,13 @@ export function Card({ card, id }: { card: CitedCard; id: string }) {
         {card.species && card.species.length > 0 && <div><dt>{SPECIES_LINE_LABEL}</dt><dd>{card.species.join(', ')}</dd></div>}
         {card.waterTypes && card.waterTypes.length > 0 && <div><dt>{WATER_LINE_LABEL}</dt><dd>{card.waterTypes.join(', ')}</dd></div>}
       </dl>
+      {card.operatorEvidence && (
+        <details className={styles.operatorEvidence}>
+          <summary>Trip details from the operator</summary>
+          <ul>{card.operatorEvidence.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>
+          <a href={card.operatorEvidence.url} rel="noreferrer">Operator website · checked {card.operatorEvidence.checked}</a>
+        </details>
+      )}
       <ul className={styles.cardLinks}>
         <li><a href={card.href}>{card.origin === 'directory' ? (card.directoryKind === 'charter-offering' ? 'See it in the guide directory' : 'Open the directory profile') : `See it on the ${card.state} page`}</a></li>
         {card.sources.map((source) => (
@@ -162,9 +169,10 @@ export default function GuideFinder({ endpoint = '/api/guide-finder', action = '
     if (asked.length < 2 || busy) return;
     const id = nextId.current++;
     if (options.moveFocus !== false) focusExchange.current = id;
-    // Only prior assistant-mode turns are sent back, as plain text, so a follow-up has context.
+    // Keep successful search answers as context too, including operator facts returned without a model.
     const history = exchanges
-      .filter((exchange) => exchange.mode === 'assistant' && !exchange.pending && !exchange.error && exchange.answer)
+      .slice(options.replace ? 1 : 0)
+      .filter((exchange) => !exchange.pending && !exchange.error && exchange.answer)
       .slice(0, 3)
       .reverse()
       .flatMap((exchange) => [{ role: 'user', text: exchange.question }, { role: 'assistant', text: exchange.answer }]);

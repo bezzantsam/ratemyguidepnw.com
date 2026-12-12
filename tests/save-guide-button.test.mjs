@@ -184,7 +184,8 @@ test('Washington profile: listed guides can be saved; unlisted (suppressed) reco
 });
 
 test('national profile: Save uses the (US, card id) identity, after Rate', () => {
-  const render = load('lib/national-profiles/render.tsx', key => key === '../breadcrumbs' ? {breadcrumbJson: () => ''} : pageImports[key] ?? (key.startsWith('@/') ? anyModule(key) : undefined));
+  const imports = {'../breadcrumbs': {breadcrumbJson: () => ''}, '../guide-finder/operator-facts': {profileWebsiteFacts: () => []}, '../guide-finder/pilot-operator-facts': {operatorFacts: () => undefined}};
+  const render = load('lib/national-profiles/render.tsx', key => imports[key] ?? pageImports[key] ?? (key.startsWith('@/') ? anyModule(key) : undefined));
   const profile = JSON.parse(read('lib/national-profiles/data/alabama.json')).profiles[0];
   const path = `/alabama/${profile.id}`;
   const live = render.ProfileEngagement({profile, path, env: {NEXT_PUBLIC_RMG_LAUNCH_ENABLED: 'true'}});

@@ -2,18 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(p,'utf8');
-test('RMG homepage (patch 14, 46): rating headline, one search box to /search, no secondary links, no promotion of the separate research product',()=>{
+test('RMG homepage (patch 14, 46): default rating headline and search to /search, no promotion of the separate research product',()=>{
   const source=read('app/page.tsx');
   assert.match(source,/<h1>Rate your fishing guide\.<\/h1>/);
   assert.match(source,/action="\/search"/);
   assert.match(source,/>Search<\/button>/);
-  assert.doesNotMatch(source,/>Find a guide<|>Browse by state<|action="\/write-review"/);
+  assert.doesNotMatch(source,/>Find a guide<|action="\/write-review"/);
   assert.match(source,/placeholder="Guide name, river, town or fish"/);
   assert.match(source,/className=\{styles\.hidden\}>Guide name, river, town or fish<\/label>/);
   assert.doesNotMatch(source,/UnifiedSearch|next\/image|columbia-gorge|Find your guide|Claim your guide listing|href=\{?["']\/for-guides|How was your trip/);
   assert.doesNotMatch(source,/href=["']\/intel|home-intel-feature|Buoy 10 Chinook Intel/);
   assert.doesNotMatch(source,/Review submissions are not open yet|reviewsOpen|closed &&/);
-  assert.doesNotMatch(source,/Ask Guide Finder|guide-finder/);
+  assert.match(source,/homeConciergeAvailable\(process\.env\) \? \(/);
 });
 test('About uses the approved review-first copy without research promotion',()=>{
   const source=read('app/about/page.tsx');

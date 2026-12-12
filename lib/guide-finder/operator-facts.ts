@@ -154,6 +154,25 @@ function label(key:string):string {
   return value.replace(/[-_]/g,' ');
 }
 export interface Hit { guide: FactGuide; facts:{key:string; label:string; url:string}[]; day:number }
+
+const profileFacets = ['max_anglers', 'trip_type', 'boat_type', 'amenity', 'month', 'water'];
+const unixEpochOrdinal = 719163;
+
+export function profileWebsiteFacts(path: string, data = getOperatorIndex()) {
+  const index = vocabulary(data).paths.get(path);
+  if (index === undefined) return [];
+  const { e: evidence } = data.guide[index]!;
+  return profileFacets.flatMap(field => Object.entries(evidence)
+    .filter(([key]) => key.startsWith(field + ':')))
+    .slice(0, 8)
+    .flatMap(([key, receipt]) => {
+      const [source, day] = receipt ?? [];
+      if (source === undefined || day === undefined || !data.urls[source]) return [];
+      const checked = new Date((day - unixEpochOrdinal) * 86_400_000).toISOString().slice(0, 10);
+      return [{ key, label: label(key), url: data.urls[source], checked }];
+    });
+}
+
 export function lookupOperatorFacts(question:string,pageState?:string,profile?:string,data=getOperatorIndex()):{plan:Plan;hits:Hit[]} {
   const plan=operatorPlan(question,pageState,data,profile);
   if (plan.unknownPlace || (!profile && !plan.groups.length && !plan.named)) return { plan, hits: [] };

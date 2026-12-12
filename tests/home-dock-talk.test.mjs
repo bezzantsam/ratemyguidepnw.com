@@ -26,13 +26,15 @@ const cssStub = {__esModule: true, default: new Proxy({}, {get: (_, key) => Stri
 
 // ---- the home page has no Dock Talk -------------------------------------------------------------------------------------------
 
-function home(places = () => React.createElement('section', {id: 'browse-by-place'}, 'Browse by place')) {
+function home(places = () => React.createElement('section', {id: 'browse-by-place'}, 'Browse by place'), concierge = false) {
   // Only these imports are allowed: a Dock Talk component or the review feed would fail the load as an unexpected dependency.
   const page = load('app/page.tsx', {
     'react/jsx-runtime': require('react/jsx-runtime'), 'next/headers': {headers: async () => new Headers()}, './home.module.css': cssStub,
     '@/lib/canonical-share': {isProductionApex: () => false, publicPageMetadata: () => ({})},
     '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({searchEnabled: false})},
     '@/components/HomeWaters': {__esModule: true, default: places},
+    '@/components/GuideFinder': {__esModule: true, default: () => React.createElement('section', {'aria-label': 'Guide Finder'})},
+    '@/lib/guide-finder/config': {homeConciergeAvailable: () => concierge},
   });
   return {page, html: renderToStaticMarkup(React.createElement(page.default))};
 }
@@ -48,6 +50,15 @@ test('home (patch 48): no Dock Talk heading, cards or "See all Dock Talk" link; 
   assert.match(html, /<\/p><\/div><section id="browse-by-place">Browse by place<\/section><\/main>$/);
   // With no place tiles the page is the hero alone (no empty Dock Talk placeholder either).
   assert.match(home(() => null).html, /<\/p><\/div><\/main>$/);
+});
+
+test('the enabled homepage renders one Guide Finder with search and state navigation', () => {
+  const {html} = home(undefined, true);
+  assert.equal((html.match(/aria-label="Guide Finder"/g) ?? []).length, 1);
+  assert.doesNotMatch(html, /<form[^>]+action="\/search"/);
+  assert.match(html, /href="\/search"/);
+  assert.match(html, /href="\/states"/);
+  assert.match(html, /Browse by place/);
 });
 
 test('home (patch 48): the page and its styles carry no Dock Talk code; the home-only Dock Talk files are gone', () => {
@@ -106,7 +117,7 @@ test('/reviews feed: lib/dock-talk.ts keeps the patch 45 source parts (every pub
 // ---- layout (patch 45, unchanged by 48) ---------------------------------------------------------------------------------------
 
 test('mobile home: the phone and tablet rules are the release 36 rules plus only the patch 46 trust line (the two links under the box are gone)', () => {
-  const css = read('app/home.module.css');
+  const css = read('app/home.module.css').split('/* Homepage concierge */', 1)[0];
   const marker = '\n\n/* Patch 45: desktop only (>= 1024 px).';
   assert.ok(css.includes(marker));
   const before = css.slice(0, css.indexOf(marker) + 1);

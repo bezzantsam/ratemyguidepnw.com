@@ -1,3 +1,4 @@
+import { operatorFacts as pilotFacts, withPilotEvidence, withPilotOperatorFacts } from './pilot-operator-facts';
 // Tool definitions the model sees, and the only code that runs them.
 //
 //   search_listings    the national state-page catalog (lib/guide-finder-index.json)
@@ -329,6 +330,7 @@ export async function executeTool(call: ToolCall, context: ToolContext): Promise
     if (typeof input.query !== 'string' || input.query.length > 300 || (input.ref !== null && typeof input.ref !== 'string')) return fail('Use a question and an optional guide ref.');
     const known = typeof input.ref === 'string' ? context.registry.get(input.ref) : undefined;
     if (input.ref !== null && !known) return fail('Unknown guide ref');
+    const pilot = known && pilotFacts(known);
     const profile = known && factsForProfile(known);
     const found = lookupOperatorFacts(input.query, known?.state ?? context.pageState, profile, context.operatorFacts);
     const hits = known && !profile ? [] : found.hits;
@@ -341,11 +343,13 @@ export async function executeTool(call: ToolCall, context: ToolContext): Promise
     type RecordRow = { ref: string; name: string; fact_card: string; facts: { value: string; evidence_url: string }[] };
     const records: RecordRow[] = [];
     const quotes: ReviewQuote[] = [];
-    const content = () => JSON.stringify({
-      status: records.length ? 'ok' : 'no_evidence', source: 'per the guide’s website', records,
+    const content = () => withPilotOperatorFacts(JSON.stringify({
+      status: records.length || pilot ? 'ok' : 'no_evidence', source: 'per the guide’s website', records,
+      ...(pilot ? { ref: input.ref } : {}),
       review_quotes: quotes.map(q => ({ ref: q.ref, text: q.text, review_url: q.reviewHref }))
-    });
-    const fits = () => Buffer.byteLength(content(), 'utf8') <= 5000;
+    }), context.registry, 5000);
+    const reservePilot = pilot || choices.some(({ card }) => pilotFacts(card)) ? 1800 : 0;
+    const fits = () => Buffer.byteLength(content(), 'utf8') <= 5000 - reservePilot;
     for (const { card, hit } of choices) {
       // Reserve enough room for a new reference before changing the conversation registry.
       const record: RecordRow = { ref: 'L' + (context.registry.size + 1), name: card.name, fact_card: '', facts: [] };
@@ -371,6 +375,7 @@ export async function executeTool(call: ToolCall, context: ToolContext): Promise
         if (!fits()) quotes.pop();
       }
     }
+    if (known && pilot && typeof input.ref === 'string') context.registry.update(input.ref, withPilotEvidence(context.registry.get(input.ref) ?? known));
     return { callId: call.id, content: content(), isError: false, quotes };
   }
   if (call.name === 'list_coverage') {

@@ -13,6 +13,7 @@ import type { DirectoryParams, DirectorySite, SiteCharter, SiteGuide, SiteRating
 import { DIRECTORY_PARAMS, SiteDirectoryAdapter, StubDirectoryAdapter } from '../../lib/guide-finder/directory-adapter';
 import { mergeResults, plainSearch, searchAnswer } from '../../lib/guide-finder/engine';
 import { scrub } from '../../lib/guide-finder/guard';
+import { PILOT_OPERATOR_RULES } from '../../lib/guide-finder/pilot-operator-facts';
 import { OPERATOR_RULES } from '../../lib/guide-finder/operator-facts';
 import { SYSTEM_PROMPT, composeSystemPrompt } from '../../lib/guide-finder/prompt';
 import type { Provider, StartRequest } from '../../lib/guide-finder/provider';
@@ -458,8 +459,8 @@ test('search capabilities: generated from the index and the adapter, capped, ide
   await h.ask('salmon charter Westport', { ip: '203.0.113.99' });
   assert.equal(systems.length, 2);
   assert.equal(systems[0], systems[1]);
-  assert.equal(systems[0], composeSystemPrompt(await capabilitiesFor(catalog, directory),OPERATOR_RULES));
-  assert.ok(systems[0]?.startsWith(SYSTEM_PROMPT) && systems[0].endsWith(text + '\n\n' + OPERATOR_RULES));
+  assert.equal(systems[0], composeSystemPrompt(await capabilitiesFor(catalog, directory), [OPERATOR_RULES, PILOT_OPERATOR_RULES].join('\n\n')));
+  assert.ok(systems[0]?.startsWith(SYSTEM_PROMPT) && systems[0].endsWith(text + '\n\n' + OPERATOR_RULES + '\n\n' + PILOT_OPERATOR_RULES));
   // Per-turn input stays bounded: the pre-retrieved block of a merged search, and a full 8-row directory result.
   for (const block of retrieved) assert.ok(block.length < 4_000, `${block.length} characters pre-retrieved`);
   const eight = renderForModel(await directory.search({ limit: 8 }), new CardRegistry());

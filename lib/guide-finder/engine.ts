@@ -34,6 +34,8 @@ import type { Card, CitedCard, FinderLink, FinderResult, ReviewQuote, SiteFactCa
 import type { ReviewAnswer, ReviewSource } from './reviews';
 import { ASKS_NATIONAL, MAX_QUOTES, REVIEW_RULES, askLine, attachRefs, findReviewQuotes, profileHrefOf, quotesLead, quotesNote, renderQuotesForModel } from './reviews';
 import { lookupOperatorFacts, operatorCards, operatorLinks, OPERATOR_RULES, type OperatorIndex } from './operator-facts';
+import { PILOT_OPERATOR_RULES, withPilotOperatorFacts, withPilotEvidence } from './pilot-operator-facts';
+import { conversationSearch } from './conversation';
 import type { ConditionsLookup } from './conditions';
 import { CONDITIONS_RULES, conditionsAnswer } from './conditions';
 import type { PlaceConditions } from '../conditions';
@@ -227,6 +229,8 @@ export function needsPlace(catalog: CatalogSearch, question: string, args: Retur
 export async function namedOperators(catalog: CatalogSearch, directory: DirectoryAdapter, question: string, state: string | undefined, limit: number): Promise<SearchResult | undefined> {
   const rows: Card[] = [];
   const listed: string[] = [];
+  const place = catalog.placeNamed(question);
+  const inPlace = (card: Card) => !place || normalize([card.region.title, ...card.locations.map(line => line.value), ...(card.details ?? []).map(line => line.value)].join(' ')).includes(normalize(place));
   let link: FinderLink | undefined;
   for (const candidate of nameCandidates(question)) {
     if (candidate.source !== 'quoted' && (catalog.knowsPlace(candidate.text) || catalog.outsidePlace(candidate.text) !== undefined)) continue;
@@ -241,6 +245,11 @@ export async function namedOperators(catalog: CatalogSearch, directory: Director
     if (!state || DIRECTORY_STATES.includes(state)) {
       const local = await directory.search({ text: normalize(candidate.text), ...(state ? { state } : {}), limit: MAX_LIMIT });
       if (local.status === 'ok') { accept(local.rows); if (matched.some((card) => card.origin === 'directory') && !link) link = local.links?.[0]; }
+    }
+    // Place disambiguates shared names; a unique named listing remains addressable even when it publishes no location detail.
+    if (matched.length > 1 && place) {
+      const local = matched.filter(inPlace);
+      if (local.length) matched.splice(0, matched.length, ...local);
     }
     if (matched.length === 0) continue;
     rows.push(...matched.slice(0, Math.max(0, limit - rows.length)));
@@ -336,14 +345,14 @@ export async function searchAnswer(catalog: CatalogSearch, directory: DirectoryA
     ? lookupOperatorFacts(asked, options.context?.state, profile, options.operatorFacts)
     : undefined;
   if (listing && !profileEvidence?.plan.specialty) {
-    const cards: CitedCard[] = [{ ...listing, ref: 'L1' }];
+    const cards: CitedCard[] = [{ ...withPilotEvidence(listing), ref: 'L1' }];
     return { question: asked, mode: 'search', text: `This is the listing on the page you are reading. Its card shows everything it publishes.`, cards, total: 1, links: linksFor(cards), speciesShown: hasSpeciesLines(cards), ...(notice ? { notice } : {}) };
   }
   // Patch 56: "how's the Wilson running", "tides at Garibaldi today": the agencies' own numbers for that water, then its guides.
   if (options.conditions) {
     const answer = await conditionsAnswer(asked, options.conditions, catalog, directory, scoped);
     if (answer) {
-      const cards = answer.cards.slice(0, SEARCH_CARDS).map((card, position): CitedCard => ({ ...card, ref: `L${position + 1}` }));
+      const cards = answer.cards.slice(0, SEARCH_CARDS).map((card, position): CitedCard => ({ ...withPilotEvidence(card), ref: `L${position + 1}` }));
       const links = [...answer.sources, ...(answer.guidesLink ? [answer.guidesLink] : []), ...linksFor(cards)].filter((link, at, all) => all.findIndex((other) => other.href === link.href) === at);
       return {
         question: asked, mode: 'search', text: answer.text, cards, total: answer.total, links, speciesShown: hasSpeciesLines(cards),
@@ -358,7 +367,7 @@ export async function searchAnswer(catalog: CatalogSearch, directory: DirectoryA
     const review = options.reviews && matches.length ? await findReviewQuotes({ reviews:options.reviews,catalog,directory,question:asked,context:options.context,placeStates:scope }) : undefined;
     const choices = await operatorCards(matches,catalog,directory,review?.quotes);
     if (choices.length) {
-      const cards = choices.map(({card},i)=>({...card,ref:'L'+(i+1)}));
+      const cards = choices.map(({card},i)=>({...withPilotEvidence(card),ref:'L'+(i+1)}));
       const quotes = (review?.quotes ?? []).flatMap(quote=>{
         const item=cards.find(card=>profileHrefOf(card)===quote.profileHref);
         return item ? [{...quote,ref:item.ref}] : [];
@@ -391,7 +400,7 @@ export async function searchAnswer(catalog: CatalogSearch, directory: DirectoryA
   }
   const rows: Card[] = [];
   for (const card of [...(review?.cards ?? []).filter(() => (review?.quotes.length ?? 0) > 0), ...result.rows]) if (!rows.some((known) => known.key === card.key)) rows.push(card);
-  const cards = rows.slice(0, SEARCH_CARDS).map((card, position): CitedCard => ({ ...card, ref: `L${position + 1}` }));
+  const cards = rows.slice(0, SEARCH_CARDS).map((card, position): CitedCard => ({ ...withPilotEvidence(card), ref: `L${position + 1}` }));
   const quotes = (review?.quotes ?? []).map((quote): ReviewQuote => {
     const card = cards.find((candidate) => profileHrefOf(candidate) === quote.profileHref);
     return card ? { ...quote, ref: card.ref } : quote;
@@ -426,6 +435,7 @@ function claimGuardFor(catalog: CatalogSearch): SpeciesClaimGuard | undefined {
 export async function runAssistant(options: AssistantOptions): Promise<AssistantRun> {
   const { provider, catalog, directory, config } = options;
   const registry = new CardRegistry();
+  const conversation = conversationSearch(options.question, options.history, catalog);
   const context = {
     ...(options.operatorFacts ? { operatorFacts: options.operatorFacts } : {}),
     catalog, directory, registry, ...(options.scoped ? { scoped: options.scoped } : {}), ...(options.site ? { site: options.site } : {}),
@@ -449,7 +459,7 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
   // In a follow-up the earlier turns may hold the place, so the model answers.
   const found = !config.preRetrieve || siteMatched.length > 0 ? undefined
     : listing ? { status: 'ok' as const, message: 'The listing on the page the visitor is reading.', total: 1, rows: [listing] }
-      : await plainSearch(catalog, directory, withPageScope(catalog, options.question, options.context), MAX_CARDS, { clarify: options.history.length === 0, ...(options.scoped ? { scoped: options.scoped } : {}) });
+      : await plainSearch(catalog, directory, withPageScope(catalog, conversation.question, options.context), MAX_CARDS, { clarify: options.history.length === 0, ...(options.scoped ? { scoped: options.scoped } : {}) });
   if (found?.scopedLink) deepLink = found.scopedLink;
   if (found?.status === 'needs_place') {
     options.onText(found.message);
@@ -459,7 +469,7 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
   // Patch 54: the review passages for the same words and scope, attached after the listing rows (their guides get refs too).
   let reviewBlock: string | undefined;
   if (found && options.reviews && !found.named && !listing) {
-    const review = await findReviewQuotes({ reviews: options.reviews, catalog, directory, question: withPageScope(catalog, options.question, options.context), ...(options.context ? { context: options.context } : {}), rows: found.rows });
+    const review = await findReviewQuotes({ reviews: options.reviews, catalog, directory, question: withPageScope(catalog, conversation.question, options.context), ...(options.context ? { context: options.context } : {}), rows: found.rows });
     if (review) {
       const quotes = attachRefs(review, (card) => registry.add(card));
       for (const quote of quotes) shownQuotes.set(quote.reviewId, quote);
@@ -476,19 +486,24 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
     allowed.push(ref);
     return true;
   };
-  // An operator the angler named and that is listed always gets its card, whatever the model writes.
-  // Only that operator's rows: when an operator is named, `found.rows` holds nothing else (plainSearch).
-  if (found?.named) for (const ref of registry.refs().slice(0, Math.min(found.rows.length, MAX_CARDS))) isKnownRef(ref);
+  // Explicitly named listings remain visible. On follow-ups, candidates carried from
+  // earlier turns appear only when the answer cites or names them.
+  if (found?.named) {
+    const currentNames = nameCandidates(options.question);
+    const explicitlyNamed = found.rows.filter(card => !options.history.length ||
+      currentNames.some(candidate => sameName(candidate.text, [card.name, card.business, card.vessel])));
+    for (const card of explicitlyNamed.slice(0, MAX_CARDS)) isKnownRef(registry.add(card));
+  }
   if (listing && pageRef) isKnownRef(pageRef);
   const guard = new StreamGuard(isKnownRef, options.onText, claimGuardFor(catalog));
 
   const session = provider.start({
     // Frozen prompt + the generated capabilities section: identical bytes on every request of a deployment, so it is served from the prompt cache.
-    system: composeSystemPrompt(await capabilitiesFor(catalog, directory, options.scoped), [OPERATOR_RULES, options.site ? siteRules(options.site) : '', options.reviews ? REVIEW_RULES : '', options.conditions ? CONDITIONS_RULES : ''].filter(Boolean).join('\n\n') || undefined),
+    system: composeSystemPrompt(await capabilitiesFor(catalog, directory, options.scoped), [OPERATOR_RULES, PILOT_OPERATOR_RULES, options.site ? siteRules(options.site) : '', options.reviews ? REVIEW_RULES : '', options.conditions ? CONDITIONS_RULES : ''].filter(Boolean).join('\n\n') || undefined),
     tools: TOOL_DEFS,
     history: options.history,
     question: options.question,
-    ...(retrieved ? { retrieved } : {}),
+    ...(retrieved ? { retrieved: JSON.stringify({ ...JSON.parse(withPilotOperatorFacts(retrieved, registry)), angler_preferences: conversation.preferences }) } : {}),
     ...(options.context || siteMatched.length > 0 || reviewBlock ? {
       blocks: {
         ...(options.context ? { page: renderPageContext(options.context, pageRef) } : {}),
@@ -526,7 +541,7 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
       for (const fact of outcome.facts ?? []) shownFacts.set(fact.id, fact);
       for (const quote of outcome.quotes ?? []) if (!shownQuotes.has(quote.reviewId)) shownQuotes.set(quote.reviewId, quote);
       if (outcome.conditions) shownConditions.set(outcome.conditions.place.key, outcome.conditions);
-      outcomes.push(outcome);
+      outcomes.push(outcome.isError ? outcome : { ...outcome, content: withPilotOperatorFacts(outcome.content, registry) });
       toolCalls += 1;
     }
     session.addToolResults(outcomes);
@@ -546,9 +561,9 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
   }
   const cards = allowed.flatMap((ref): CitedCard[] => {
     const card = registry.get(ref);
-    return card ? [{ ...card, ref }] : [];
+    return card ? [{ ...withPilotEvidence(card), ref }] : [];
   });
-  const links = [...operatorLinks(cards), ...[...shownConditions.values()].flatMap(conditionsSources), ...(deepLink ? [deepLink] : []), ...(cards.length > 0 ? linksFor(cards) : [])].filter((link, at, all) => all.findIndex((other) => other.href === link.href) === at);
+  const links = [...cards.flatMap(card => card.operatorEvidence ? [{ href: card.operatorEvidence.url, label: card.name + ' · Operator website · checked ' + card.operatorEvidence.checked }] : []), ...operatorLinks(cards), ...[...shownConditions.values()].flatMap(conditionsSources), ...(deepLink ? [deepLink] : []), ...(cards.length > 0 ? linksFor(cards) : [])].filter((link, at, all) => all.findIndex((other) => other.href === link.href) === at);
   // Patch 54: passages are shown only for guides the answer cites, in the order the cards are shown.
   const quotes = [...shownQuotes.values()].filter((quote) => quote.ref && allowed.includes(quote.ref))
     .sort((a, b) => allowed.indexOf(a.ref!) - allowed.indexOf(b.ref!)).slice(0, MAX_QUOTES);

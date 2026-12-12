@@ -145,3 +145,7 @@ export function readConfig(env: Env): GuideFinderConfig {
 export function helpBotAvailable(env: Env): boolean {
   return guideFinderEnabled(env) && readConfig(env).searchOnly === undefined;
 }
+
+export function homeConciergeAvailable(env: Env): boolean {
+  return env.RYG_HOME_CHAT === 'true' && helpBotAvailable(env);
+}

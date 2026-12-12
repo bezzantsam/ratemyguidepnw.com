@@ -47,6 +47,7 @@ export const NO_REVIEWS_TEXT = 'No reviews yet';
  * rows the Oregon / Washington directory search returned), never from model output.
  */
 export interface Card {
+  operatorEvidence?: { url: string; checked: string; details: string[] };
   /** Stable key: "<market slug>/<listing id>", or "directory/<profile id>" for the Oregon / Washington directory. */
   key: string;
   origin: 'market' | 'directory';

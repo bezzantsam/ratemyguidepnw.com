@@ -1,3 +1,4 @@
+import {WEBSITE_PLANS} from '../lib/website-plans/plans.mjs';
 import * as foundingOffer from '../lib/guide-premium/founding-offer.mjs';
 import * as deployment from '../lib/guide-premium/deployment.mjs';
 import test from 'node:test';
@@ -89,6 +90,11 @@ test('the public guide page shows the approved annual terms only when a claim an
     const page=compile('app/for-guides/page.tsx',{
       '@/lib/canonical-share':{publicPageMetadata:()=>({})},
       'next/link':{default:'a'},'@/components/launch/FoundingCaptainOffer':offer,'@/lib/guide-premium/founding-offer.mjs':foundingOffer,
+      '@/lib/national-profiles/search-server':{findNationalProfiles:()=>[]},
+      '@/lib/guide-premium/flags':{premiumPilotEnabled:()=>flags.premiumPilotEnabled(host)},
+      '@/lib/guide-premium/stripe.mjs':stripe,
+      '@/lib/website-plans/plans.mjs':{WEBSITE_PLANS},
+      '@/components/WebsitePlans':{default:()=>React.createElement('section',{id:'websites'})},
       '@/lib/directory':{directoryEntries:[]},'@/lib/directory-query':{findGuideIdentities:()=>[]},
       '@/lib/guide-premium/profile-controls':{premiumProfileControls:supported=>controls(supported,host)},
       '@/lib/guide-claims':compile('lib/guide-claims.ts',{},{process:{env:host}})

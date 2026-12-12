@@ -67,7 +67,8 @@ test('flags: GUIDE_FINDER_ENABLED gates the surface, GUIDE_FINDER_ASSISTANT gate
   assert.match(config, /const assistantRequested = truthy\(env\.GUIDE_FINDER_ASSISTANT\)/);
   assert.match(config, /anthropic: 'claude-haiku-5-5'/);
   assert.match(config, /GUIDE_FINDER_ESCALATE/);
-  // Patch 21: the home page is rating-first and no longer offers Guide Finder; the /guide-finder page itself stays flag-gated (notFound when off).
-  assert.doesNotMatch(read('app/page.tsx'), /guide-finder|GuideAsk|Ask Guide Finder/);
+  assert.match(read('app/page.tsx'), /homeConciergeAvailable\(process\.env\) \? \(/);
+  assert.match(config, /env\.RYG_HOME_CHAT === 'true' && helpBotAvailable\(env\)/);
+  assert.match(read('components/GuideFinderLauncherMount.tsx'), /hideOnHome=\{homeConciergeAvailable\(env\)\}/);
   assert.match(read('app/guide-finder/page.tsx'), /notFound\(\)/);
 });

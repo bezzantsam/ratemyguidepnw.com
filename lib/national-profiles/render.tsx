@@ -22,6 +22,8 @@ import CaptainTripCards from '@/components/CaptainTripCards';
 import GuideAmenitiesLine from '@/components/GuideAmenitiesLine';
 import ProfileConfirmationBadge from '@/components/launch/ProfileConfirmationBadge';
 import SaveGuideButton from '@/components/SaveGuideButton';
+import { profileWebsiteFacts } from '../guide-finder/operator-facts';
+import { operatorFacts } from '../guide-finder/pilot-operator-facts';
 import type { LocationKind, NationalProfile, SourceKind, StateProfiles } from './types';
 
 export const locationLabel: Readonly<Record<LocationKind, string>> = {
@@ -133,6 +135,9 @@ export function ProfilePage({ data, profile, env = process.env }: { data: StateP
   ]);
   const flags = engagementFlags(env);
   const showsPlaceNote = profile.locations.some((location) => location.kind === 'locality' || location.kind === 'service-area');
+  const showWebsiteFacts = env.RYG_PROFILE_OPERATOR_FACTS === 'true' && !profile.thin;
+  const pilot = showWebsiteFacts ? operatorFacts({ origin: 'market', key: path.slice(1) }) : undefined;
+  const websiteFacts = showWebsiteFacts && !pilot ? profileWebsiteFacts(path) : [];
   return (
     <main className="home-search" id="top" data-claimed={profile.claimed ? 'true' : undefined}>
       <nav className="crumbs" aria-label="Breadcrumb"><ol>
@@ -168,6 +173,21 @@ export function ProfilePage({ data, profile, env = process.env }: { data: StateP
           {profile.ownerDetails.map((detail) => <p key={detail.label}>{detail.label}: {detail.value}</p>)}
         </section>
       ) : null}
+      {(pilot || websiteFacts.length > 0) && (
+        <section className="directory-panel" aria-label="Advertised trip details">
+          <h2>Advertised trip details</h2>
+          {pilot ? (
+            <>
+              <ul>{pilot.details.map(detail => <li key={detail}>{detail}</li>)}</ul>
+              <p><a href={pilot.url} rel="noreferrer">Operator website</a> · Checked <time dateTime={pilot.checked}>{pilot.checked}</time></p>
+            </>
+          ) : (
+            <ul>{websiteFacts.map(fact => (
+              <li key={fact.key}>{fact.label} · <a href={fact.url} rel="noreferrer" aria-label={`Operator source for ${fact.label}`}>Operator source</a> · <time dateTime={fact.checked}>{fact.checked}</time></li>
+            ))}</ul>
+          )}
+        </section>
+      )}
       {flags.photos && <GuidePhotos source={profileSource(profile)} name={profile.name} profilePath={path} />}
       {profile.reviewsSummary ? <p className="reviews-summary"><a href={profile.reviewsSummary.href}>{profile.reviewsSummary.text}</a></p> : null}
       {(profile.species || profile.waterTypes) && <p className="muted">{speciesNote}</p>}

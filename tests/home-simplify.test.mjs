@@ -177,9 +177,11 @@ const jsxRuntime = require('react/jsx-runtime');
 const Link = ({href, children, ...rest}) => React.createElement('a', {href, ...rest}, children);
 // Patch 46: the place tiles are their own server component (components/HomeWaters.tsx, tested in home-search-trust-waters.test.mjs).
 // By default it renders nothing here, so the hero checks below see the hero alone. Patch 48: Dock Talk is no longer on the home page.
-function home({finder = false, sponsored = false, places = () => null} = {}) {
+function home({sponsored = false, places = () => null} = {}) {
   const page = load('app/page.tsx', {
     '@/components/HomeWaters': {__esModule: true, default: places},
+    '@/components/GuideFinder': {__esModule: true, default: () => null},
+    '@/lib/guide-finder/config': {homeConciergeAvailable: () => false},
     'react/jsx-runtime': jsxRuntime, 'next/link': {__esModule: true, default: Link}, 'next/headers': {headers: async () => new Headers()},
     './home.module.css': new Proxy({}, {get: (_, key) => String(key)}), '@/lib/canonical-share': {isProductionApex: () => false, publicPageMetadata: () => ({})},
     '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({searchEnabled: sponsored})}
@@ -209,10 +211,10 @@ test('home (patch 21, 46): a rating headline, one box, one "Search" button, no l
 });
 
 test('home (patch 46): the form is a plain GET to the search results /search?q=; no Guide Finder button, no script, no handler', () => {
-  const page = home({finder: true});
+  const page = home();
   assert.match(page, /<form [^>]*method="get"[^>]*action="\/search"|<form [^>]*action="\/search"[^>]*method="get"/);
   assert.doesNotMatch(page, /action="\/write-review"/);
-  assert.doesNotMatch(page, /Ask Guide Finder|formAction|formaction|\/guide-finder/, 'the flag no longer adds anything to the home page');
+  assert.doesNotMatch(page, /Ask Guide Finder|formAction|formaction|\/guide-finder/, 'the default homepage remains plain search');
   assert.doesNotMatch(page, /<script|onsubmit|onclick|onchange|javascript:/i);
   // Patch 52: the header no longer has "Write a Review" and its page is gone (old links redirect to the home search).
   assert.doesNotMatch(read('app/layout.tsx'), /write-review|Write a Review/i);

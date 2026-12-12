@@ -152,7 +152,7 @@ test('optional Search Console ownership metadata appears on the production apex 
   const token = 'synthetic-verification';
   async function homeMetadata(host, environment, value) {
     const env = {VERCEL_ENV:environment, RMG_GOOGLE_SITE_VERIFICATION:value};
-    const deps = Object.fromEntries(['react/jsx-runtime','next/link','./home.module.css','@/lib/guide-finder/config','@/lib/guide-premium/profile-controls','@/lib/review-availability','@/components/HomeWaters'].map(key=>[key,{}]));
+    const deps = Object.fromEntries(['react/jsx-runtime','next/link','./home.module.css','@/lib/guide-finder/config','@/lib/guide-premium/profile-controls','@/lib/review-availability','@/components/HomeWaters','@/components/GuideFinder'].map(key=>[key,{}]));
     const share = load('lib/canonical-share.ts',{},env);
     const home = load('app/page.tsx', {...deps,
       'next/headers':{headers:async()=>new Headers({host})},

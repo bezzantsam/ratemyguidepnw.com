@@ -29,3 +29,10 @@
   .search button { min-height: 60px; padding: 0 28px; font-size: 1.05rem; }
   .trust { margin-top: 14px; font-size: .88rem; }
 }
+
+/* Homepage concierge */
+.concierge { width: min(100%, 46rem); min-width: 0; }
+.concierge > section { margin-block: 0 8px; }
+.conciergeLinks { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.conciergeLinks a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
+.conciergeLinks a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }

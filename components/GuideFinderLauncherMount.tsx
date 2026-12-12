@@ -3,10 +3,10 @@
 // and no help-bot code is sent. Like GuideFinderMount, a statically rendered page reads the environment when it is
 // built, so switching the assistant on or off takes a new deployment.
 import type { Env } from '../lib/guide-finder/config';
-import { helpBotAvailable } from '../lib/guide-finder/config';
+import { helpBotAvailable, homeConciergeAvailable } from '../lib/guide-finder/config';
 import GuideFinderLauncher from './GuideFinderLauncher';
 
 export default function GuideFinderLauncherMount({ env = process.env }: { env?: Env }) {
   if (!helpBotAvailable(env)) return null;
-  return <GuideFinderLauncher />;
+  return <GuideFinderLauncher hideOnHome={homeConciergeAvailable(env)} />;
 }

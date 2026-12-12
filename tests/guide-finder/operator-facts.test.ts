@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lookupOperatorFacts, operatorCards, operatorLinks, operatorPlan, type OperatorIndex } from '../../lib/guide-finder/operator-facts';
+import { lookupOperatorFacts, operatorCards, operatorLinks, operatorPlan, profileWebsiteFacts, type OperatorIndex } from '../../lib/guide-finder/operator-facts';
 import { CardRegistry, executeTool } from '../../lib/guide-finder/tools';
 import { getCatalog, type CatalogSearch } from '../../lib/guide-finder/search';
 import { StubDirectoryAdapter } from '../../lib/guide-finder/directory-adapter';
@@ -10,6 +10,22 @@ const urls=['https://charter.example/trips','https://river.example/boat'];
 const guide=(id:string,state:string,place:string,e:Record<string,number[]>)=>({id,name:id,state,place,path:'/oregon/'+id,summary:'Jet boat trips.',e});
 const jet='boat_type:jet_boat',kids='amenity:family_friendly',fly='trip_type:fly_only';
 const data:OperatorIndex={urls,guide:[guide('first','Oregon','Portland',{[jet]:[0,5],[kids]:[1,10]}),guide('second','Oregon','Salem',{[jet]:[0,5]}),guide('third','Washington','Portland',{[jet]:[1,5],[fly]:[1,5]})],index:{[jet]:[0,1,2],[kids]:[0],[fly]:[2]},words:{'jet boat':[jet],kids:[kids],'fly only':[fly],wheelchair:['amenity:wheelchair_accessible']},placeNames:['Portland','Salem'],names:{first:['first']}};
+
+test('national profile enrichment reads exact profile paths and preserves per-fact sources and dates', () => {
+  const fixture = {
+    ...data,
+    guide: [
+      guide('first', 'Oregon', 'Portland', { [jet]: [0, 719163], [kids]: [1, 719164] }),
+      guide('second', 'Oregon', 'Salem', { [jet]: [0, 719165] }),
+    ],
+  };
+  assert.deepEqual(profileWebsiteFacts('/oregon/first', fixture), [
+    { key: jet, label: 'jet boat', url: urls[0], checked: '1970-01-01' },
+    { key: kids, label: 'family friendly', url: urls[1], checked: '1970-01-02' },
+  ]);
+  assert.deepEqual(profileWebsiteFacts('/washington/first', fixture), []);
+  assert.deepEqual(profileWebsiteFacts('/oregon/second', fixture).map(fact => fact.key), [jet]);
+});
 
 test('site fact retrieval intersects facets, place and state, keeps independent evidence for each reason',async()=>{
   const found=lookupOperatorFacts('jet boat for kids near Portland, OR',undefined,undefined,data);

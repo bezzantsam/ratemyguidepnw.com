@@ -1,7 +1,9 @@
 import {headers} from 'next/headers';
 import {isProductionApex, publicPageMetadata} from '@/lib/canonical-share';
 import {premiumProfileControls} from '@/lib/guide-premium/profile-controls';
+import GuideFinder from '@/components/GuideFinder';
 import HomeWaters from '@/components/HomeWaters';
+import {homeConciergeAvailable} from '@/lib/guide-finder/config';
 import styles from './home.module.css';
 
 const homeMetadata = publicPageMetadata(
@@ -31,13 +33,26 @@ export default function Home() {
           <source media="(max-width: 700px)" srcSet="/locations/yaquina-bridge-400x500.webp" width={400} height={500} />
           <img className="hero-photo" src="/locations/yaquina-bridge-800x450.webp" srcSet="/locations/yaquina-bridge-800x450.webp 800w, /locations/yaquina-bridge-1600x900.webp 1600w" sizes="(min-width: 1136px) 1080px, 100vw" width={1600} height={900} alt="Sunset under the Yaquina Bay Bridge, seen from the back of a fishing boat in Newport, Oregon" fetchPriority="high" decoding="async" />
         </picture>
-        <h1>Rate your fishing guide.</h1>
-        <p className={styles.sub}>Your rating helps other anglers pick a guide.</p>
-        <form className={styles.search} method="get" action="/search" role="search" aria-label="Search fishing guides">
-          <label htmlFor="home-q" className={styles.hidden}>Guide name, river, town or fish</label>
-          <input id="home-q" type="search" name="q" placeholder="Guide name, river, town or fish" maxLength={80} autoComplete="off" enterKeyHint="search" />
-          <button type="submit">Search</button>
-        </form>
+        {homeConciergeAvailable(process.env) ? (
+          <div className={styles.concierge}>
+            <h1>Find your next fishing guide.</h1>
+            <GuideFinder headingLevel="none" />
+            <nav className={styles.conciergeLinks} aria-label="Other ways to find a fishing guide">
+              <a href="/search">Search listings</a>
+              <a href="/states">Browse by state</a>
+            </nav>
+          </div>
+        ) : (
+          <>
+            <h1>Rate your fishing guide.</h1>
+            <p className={styles.sub}>Your rating helps other anglers pick a guide.</p>
+            <form className={styles.search} method="get" action="/search" role="search" aria-label="Search fishing guides">
+              <label htmlFor="home-q" className={styles.hidden}>Guide name, river, town or fish</label>
+              <input id="home-q" type="search" name="q" placeholder="Guide name, river, town or fish" maxLength={80} autoComplete="off" enterKeyHint="search" />
+              <button type="submit">Search</button>
+            </form>
+          </>
+        )}
         {/* Patch 46: the footer's "Independent by design" and the disclaimer, as one line under the box. */}
         <p className={styles.trust}>
           {['Independent by design', 'Ratings come from anglers', 'Listings come from public sources and are not live license checks',

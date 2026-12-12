@@ -111,7 +111,7 @@ test('flag ON: the mount renders the panel as a plain GET form that works before
   assert.match(html, /<a[^>]*href="\/guide-finder\?q=Tarpon%20near%20Islamorada"[^>]*>Tarpon near Islamorada<\/a>/);
   // Live regions exist before any result, so later updates are announced.
   assert.match(html, /<p[^>]*role="status"[^>]*aria-live="polite"[^>]*aria-atomic="true"[^>]*><\/p>/);
-  assert.match(html, /cannot contact or book an operator/);
+  assert.match(html, /Confirm current prices, availability and licensing requirements with the operator/);
   withEnv({ GUIDE_FINDER_ENABLED: 'true' }, () => {
     assert.match(renderToStaticMarkup(<GuideFinderMount />), /^<section/, 'default environment, flag on');
   });

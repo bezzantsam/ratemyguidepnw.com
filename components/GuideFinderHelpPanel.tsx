@@ -116,7 +116,7 @@ export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/g
     const id = nextId.current++;
     // Only finished assistant answers go back as history, as plain text, like the Guide Finder panel.
     const history = turns
-      .filter((turn) => turn.mode === 'assistant' && !turn.pending && !turn.error && turn.answer)
+      .filter((turn) => !turn.pending && !turn.error && turn.answer)
       .slice(-3)
       .flatMap((turn) => [{ role: 'user', text: turn.question }, { role: 'assistant', text: turn.answer }]);
     setTurns((all) => [...all, { id, question: text, answer: '', cards: [], total: 0, facts: [], links: [], followups: [], speciesShown: false, mode: 'search' as FinderMode, pending: true }].slice(-KEPT_TURNS));

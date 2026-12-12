@@ -13,7 +13,7 @@ export const loadHelpPanel = () => import('./GuideFinderHelpPanel');
 const HelpPanel = lazy(loadHelpPanel);
 const AVOID = '[data-help-avoid],.hero [role="search"]';
 
-export default function GuideFinderLauncher() {
+export default function GuideFinderLauncher({ hideOnHome = false }: { hideOnHome?: boolean }) {
   const path = usePathname() || '/';
   const [open, setOpen] = useState(false);
   const [covered, setCovered] = useState(false);
@@ -44,7 +44,7 @@ export default function GuideFinderLauncher() {
     return () => { cancelAnimationFrame(frame); removeEventListener('scroll', schedule); removeEventListener('resize', schedule); };
   }, [path]);
 
-  if (helpHiddenOn(path)) return null;
+  if (helpHiddenOn(path) || (hideOnHome && path === '/')) return null;
   return (
     <>
       <button ref={button} type="button" className={styles.launcher} hidden={open} data-covered={covered ? '' : undefined}

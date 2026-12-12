@@ -48,6 +48,10 @@
   box-sizing: border-box;
 }
 
+.operatorEvidence { margin-block: 8px; }
+.operatorEvidence summary { min-block-size: 44px; padding-block: 10px; cursor: pointer; }
+.operatorEvidence ul { padding-inline-start: 1.25rem; }
+
 /* The panel when a layout renders it outside the page's own <main>. */
 .heading {
   margin: 0 0 12px;

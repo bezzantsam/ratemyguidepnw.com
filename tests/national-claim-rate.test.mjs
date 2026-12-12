@@ -57,6 +57,7 @@ const ownerExtras = {'@/components/SaveGuideButton': {__esModule: true, default:
   '@/lib/guide-premium/flags': {premiumPilotEnabled: env => env.RMG_PREMIUM_BOOKING_ENABLED === 'true'},
   '@/lib/guide-premium/profile-controls': {premiumProfileControls: (replies, env) => ({checkoutEnabled: env.RMG_PREMIUM_CHECKOUT === 'true', portalEnabled: false, repliesEnabled: replies, searchEnabled: false})}};
 const render = load('lib/national-profiles/render.tsx', {
+  '../guide-finder/operator-facts': {profileWebsiteFacts: () => []}, '../guide-finder/pilot-operator-facts': {operatorFacts: () => undefined},
   '../breadcrumbs': load('lib/breadcrumbs.ts', {'./canonical-share': share}), 'react/jsx-runtime': jsx,
   '@/components/launch/ClaimProfile': {ClaimProfile}, '@/components/launch/ClaimCallout': {ClaimCallout}, '@/components/launch/claim-callout-model': calloutModel, '@/components/launch/GuideEngagement': {GuideEngagement}, '@/components/launch/ProfileSharing': {ProfileSharing}, ...ownerExtras,
 });
