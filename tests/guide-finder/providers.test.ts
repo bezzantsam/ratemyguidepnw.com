@@ -312,7 +312,7 @@ test('OpenAI provider: Responses API request body, tool loop and usage split', a
   assert.equal(b.tool_choice, 'none', 'final permitted call has tools switched off');
   assert.deepEqual(a.reasoning, { effort: 'low' });
   const tools = a.tools as Record<string, unknown>[];
-  assert.deepEqual(tools.map((tool) => [tool.type, tool.name, tool.strict]), [['function', 'search_listings', true], ['function', 'search_directory', true], ['function', 'search_scope', true], ['function', 'get_guide', true], ['function', 'site_info', true], ['function', 'search_reviews', true], ['function', 'get_conditions', true], ['function', 'list_coverage', true]]);
+  assert.deepEqual(tools.map((tool) => [tool.type, tool.name, tool.strict]), [['function', 'search_listings', true], ['function', 'search_directory', true], ['function', 'search_scope', true], ['function', 'get_guide', true], ['function', 'site_info', true], ['function', 'search_reviews', true], ['function', 'get_conditions', true], ['function', 'guide_facts', true], ['function', 'list_coverage', true]]);
   const input = b.input as Record<string, unknown>[];
   assert.deepEqual(input.map((item) => item.type ?? item.role), ['user', 'assistant', 'user', 'reasoning', 'function_call', 'function_call_output']);
   assert.deepEqual(input.at(-1), { type: 'function_call_output', call_id: 'call_1', output: '{"status":"ok"}' });

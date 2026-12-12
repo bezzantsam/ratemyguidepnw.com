@@ -12,11 +12,11 @@ const code = path => read(path).replace(/^\s*\/\/.*$/gm, '');
 
 test('/search: a question goes to ask-anything only with q (and a state page scope), read as a question and NOT read cleanly, or about conditions', () => {
   const page = code('app/search/page.tsx');
-  const ask = page.indexOf('(asksConditions(asked) || (isQuestionLike(asked)');
+  const ask = page.indexOf('(asksConditions(asked) || operatorPlan(asked).specialty || (isQuestionLike(asked)');
   const plain = page.indexOf('if (query.q && dropped.length === 0 && Object.keys(raw).every((key) => key === \'q\'))');
   assert.ok(ask > 0 && plain > ask, 'the ask branch runs first and the original phrase branch is still there, unchanged');
   // Patch 56: or a question about conditions at a covered water ("Kenai flows"), which a plain place alone never is.
-  assert.match(page, /Object\.keys\(raw\)\.every\(\(key\) => key === 'q' \|\| key === 'scope'\)\s*&& \(asksConditions\(asked\) \|\| \(isQuestionLike\(asked\) && !interpretPhrase\(query\.q, scopedRecords\(\), scopeGeo, captain\)\.clean\)\)\)/);
+  assert.match(page, /Object\.keys\(raw\)\.every\(\(key\) => key === 'q' \|\| key === 'scope'\)\s*&& \(asksConditions\(asked\) \|\| operatorPlan\(asked\)\.specialty \|\| \(isQuestionLike\(asked\) && !interpretPhrase\(query\.q, scopedRecords\(\), scopeGeo, captain\)\.clean\)\)\)/);
   assert.match(page, /if \(ask\.status === 'ok'\) \{/, 'flag off or rate limited: the ordinary search answers');
   // The original redirect for a clean phrase and the canonical redirect are untouched.
   assert.match(page, /if \(read\.clean\) \{\s*const target = scopedUrl\(read\.query\);\s*if \(target !== scopedUrl\(query\)\) redirect\(target\);/);

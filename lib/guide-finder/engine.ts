@@ -32,7 +32,8 @@ import type { ToolOutcome } from './tools';
 import { CardRegistry, TOOL_DEFS, executeTool, renderForModel } from './tools';
 import type { Card, CitedCard, FinderLink, FinderResult, ReviewQuote, SiteFactCard } from './types';
 import type { ReviewAnswer, ReviewSource } from './reviews';
-import { MAX_QUOTES, REVIEW_RULES, askLine, attachRefs, findReviewQuotes, profileHrefOf, quotesLead, quotesNote, renderQuotesForModel } from './reviews';
+import { ASKS_NATIONAL, MAX_QUOTES, REVIEW_RULES, askLine, attachRefs, findReviewQuotes, profileHrefOf, quotesLead, quotesNote, renderQuotesForModel } from './reviews';
+import { lookupOperatorFacts, operatorCards, operatorLinks, OPERATOR_RULES, type OperatorIndex } from './operator-facts';
 import type { ConditionsLookup } from './conditions';
 import { CONDITIONS_RULES, conditionsAnswer } from './conditions';
 import type { PlaceConditions } from '../conditions';
@@ -67,6 +68,7 @@ export class NoAnswerError extends Error {
 }
 
 export interface AssistantOptions {
+  operatorFacts?: OperatorIndex;
   provider: Provider;
   catalog: CatalogSearch;
   directory: DirectoryAdapter;
@@ -89,6 +91,7 @@ export interface AssistantOptions {
 
 /** Patch 53: what the help bot adds to a search-mode answer. */
 export interface AnswerOptions {
+  operatorFacts?: OperatorIndex;
   context?: PageContext;
   site?: readonly SiteFact[];
   /** Patch 54: published review text to quote from. */
@@ -328,7 +331,11 @@ export async function searchAnswer(catalog: CatalogSearch, directory: DirectoryA
   }
   // Patch 53: "this guide" on a profile page is that page's listing.
   const listing = pageListing(asked, options.context);
-  if (listing) {
+  const profile = listing && profileHrefOf(listing);
+  const profileEvidence = options.operatorFacts && profile
+    ? lookupOperatorFacts(asked, options.context?.state, profile, options.operatorFacts)
+    : undefined;
+  if (listing && !profileEvidence?.plan.specialty) {
     const cards: CitedCard[] = [{ ...listing, ref: 'L1' }];
     return { question: asked, mode: 'search', text: `This is the listing on the page you are reading. Its card shows everything it publishes.`, cards, total: 1, links: linksFor(cards), speciesShown: hasSpeciesLines(cards), ...(notice ? { notice } : {}) };
   }
@@ -343,6 +350,27 @@ export async function searchAnswer(catalog: CatalogSearch, directory: DirectoryA
         ...(answer.conditions ? { conditions: answer.conditions } : {}), ...(answer.guidesQuery ? { guidesQuery: answer.guidesQuery } : {}), ...(notice ? { notice } : {}),
       };
     }
+  }
+  const scope = ASKS_NATIONAL.test(asked) ? undefined : askScope(catalog, asked, options);
+  const operator = profileEvidence ?? (options.operatorFacts && lookupOperatorFacts(asked, scope?.length === 1 ? scope[0] : undefined,undefined,options.operatorFacts));
+  if (operator?.plan.specialty) {
+    const matches = scope?.length ? operator.hits.filter(hit=>scope.includes(hit.guide.state)) : operator.hits;
+    const review = options.reviews && matches.length ? await findReviewQuotes({ reviews:options.reviews,catalog,directory,question:asked,context:options.context,placeStates:scope }) : undefined;
+    const choices = await operatorCards(matches,catalog,directory,review?.quotes);
+    if (choices.length) {
+      const cards = choices.map(({card},i)=>({...card,ref:'L'+(i+1)}));
+      const quotes = (review?.quotes ?? []).flatMap(quote=>{
+        const item=cards.find(card=>profileHrefOf(card)===quote.profileHref);
+        return item ? [{...quote,ref:item.ref}] : [];
+      });
+      const seasonal = operator.plan.groups.some(group => group.some(key => key.startsWith('month:')));
+      const text = 'These listings advertise the details below, per the guide’s website.'
+        + (seasonal ? ' Month evidence describes the advertised season.' : '');
+      return { question:asked,mode:'search',text,
+        cards,total:cards.length,links:operatorLinks(cards),speciesShown:hasSpeciesLines(cards),operatorMatched:true,
+        ...(quotes.length ? { quotes } : {}), ...(notice ? { notice } : {}) };
+    }
+    return {question:asked,mode:'search',text:'I found no operator website in the current evidence set that confirms those details for this search.',cards:[],total:0,links:[],speciesShown:false,operatorMatched:true,...(notice?{notice}:{})};
   }
   const question = withPageScope(catalog, asked, options.context);
   let result = await plainSearch(catalog, directory, question, SEARCH_CARDS, scoped ? { scoped } : {});
@@ -399,6 +427,7 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
   const { provider, catalog, directory, config } = options;
   const registry = new CardRegistry();
   const context = {
+    ...(options.operatorFacts ? { operatorFacts: options.operatorFacts } : {}),
     catalog, directory, registry, ...(options.scoped ? { scoped: options.scoped } : {}), ...(options.site ? { site: options.site } : {}),
     ...(options.reviews ? { reviews: options.reviews } : {}), ...(options.context?.state ? { pageState: options.context.state } : {}),
     ...(options.conditions ? { conditions: options.conditions } : {}),
@@ -455,7 +484,7 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
 
   const session = provider.start({
     // Frozen prompt + the generated capabilities section: identical bytes on every request of a deployment, so it is served from the prompt cache.
-    system: composeSystemPrompt(await capabilitiesFor(catalog, directory, options.scoped), [options.site ? siteRules(options.site) : '', options.reviews ? REVIEW_RULES : '', options.conditions ? CONDITIONS_RULES : ''].filter(Boolean).join('\n\n') || undefined),
+    system: composeSystemPrompt(await capabilitiesFor(catalog, directory, options.scoped), [OPERATOR_RULES, options.site ? siteRules(options.site) : '', options.reviews ? REVIEW_RULES : '', options.conditions ? CONDITIONS_RULES : ''].filter(Boolean).join('\n\n') || undefined),
     tools: TOOL_DEFS,
     history: options.history,
     question: options.question,
@@ -519,7 +548,7 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
     const card = registry.get(ref);
     return card ? [{ ...card, ref }] : [];
   });
-  const links = [...[...shownConditions.values()].flatMap(conditionsSources), ...(deepLink ? [deepLink] : []), ...(cards.length > 0 ? linksFor(cards) : [])].filter((link, at, all) => all.findIndex((other) => other.href === link.href) === at);
+  const links = [...operatorLinks(cards), ...[...shownConditions.values()].flatMap(conditionsSources), ...(deepLink ? [deepLink] : []), ...(cards.length > 0 ? linksFor(cards) : [])].filter((link, at, all) => all.findIndex((other) => other.href === link.href) === at);
   // Patch 54: passages are shown only for guides the answer cites, in the order the cards are shown.
   const quotes = [...shownQuotes.values()].filter((quote) => quote.ref && allowed.includes(quote.ref))
     .sort((a, b) => allowed.indexOf(a.ref!) - allowed.indexOf(b.ref!)).slice(0, MAX_QUOTES);

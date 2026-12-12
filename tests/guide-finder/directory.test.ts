@@ -13,6 +13,7 @@ import type { DirectoryParams, DirectorySite, SiteCharter, SiteGuide, SiteRating
 import { DIRECTORY_PARAMS, SiteDirectoryAdapter, StubDirectoryAdapter } from '../../lib/guide-finder/directory-adapter';
 import { mergeResults, plainSearch, searchAnswer } from '../../lib/guide-finder/engine';
 import { scrub } from '../../lib/guide-finder/guard';
+import { OPERATOR_RULES } from '../../lib/guide-finder/operator-facts';
 import { SYSTEM_PROMPT, composeSystemPrompt } from '../../lib/guide-finder/prompt';
 import type { Provider, StartRequest } from '../../lib/guide-finder/provider';
 import { MockProvider } from '../../lib/guide-finder/provider-mock';
@@ -365,7 +366,7 @@ test('reviews: only the published summary, in the page\'s words, only when the p
 // ---------- tools ----------
 
 test('tools: the four tools, strict schemas, validated arguments, values the directory does not have are refused', async () => {
-  assert.deepEqual(TOOL_DEFS.map((tool) => tool.name), ['search_listings', 'search_directory', 'search_scope', 'get_guide', 'site_info', 'search_reviews', 'get_conditions', 'list_coverage']);
+  assert.deepEqual(TOOL_DEFS.map((tool) => tool.name), ['search_listings', 'search_directory', 'search_scope', 'get_guide', 'site_info', 'search_reviews', 'get_conditions', 'guide_facts', 'list_coverage']);
   for (const tool of TOOL_DEFS) {
     assert.equal(tool.parameters.additionalProperties, false);
     assert.deepEqual([...tool.parameters.required].sort(), Object.keys(tool.parameters.properties).sort());
@@ -457,8 +458,8 @@ test('search capabilities: generated from the index and the adapter, capped, ide
   await h.ask('salmon charter Westport', { ip: '203.0.113.99' });
   assert.equal(systems.length, 2);
   assert.equal(systems[0], systems[1]);
-  assert.equal(systems[0], composeSystemPrompt(await capabilitiesFor(catalog, directory)));
-  assert.ok(systems[0]?.startsWith(SYSTEM_PROMPT) && systems[0].endsWith(text));
+  assert.equal(systems[0], composeSystemPrompt(await capabilitiesFor(catalog, directory),OPERATOR_RULES));
+  assert.ok(systems[0]?.startsWith(SYSTEM_PROMPT) && systems[0].endsWith(text + '\n\n' + OPERATOR_RULES));
   // Per-turn input stays bounded: the pre-retrieved block of a merged search, and a full 8-row directory result.
   for (const block of retrieved) assert.ok(block.length < 4_000, `${block.length} characters pre-retrieved`);
   const eight = renderForModel(await directory.search({ limit: 8 }), new CardRegistry());

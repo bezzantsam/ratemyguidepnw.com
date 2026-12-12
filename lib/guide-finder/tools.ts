@@ -38,6 +38,8 @@ export interface ToolDef {
   };
 }
 
+import { factsForProfile, lookupOperatorFacts, operatorCards, type OperatorIndex } from './operator-facts';
+
 export const TOOL_DEFS: readonly ToolDef[] = [
   {
     name: 'search_listings',
@@ -163,6 +165,11 @@ export const TOOL_DEFS: readonly ToolDef[] = [
       required: ['place'],
       additionalProperties: false,
     },
+  },
+  {
+    name: 'guide_facts',
+    description: 'Find operator website facts by exact guide reference or by requested place, species, month, boat, trip or amenity. Cite the guide ref and say “per the guide’s website”.',
+    parameters: {type:'object',properties:{query:{type:['string'],description:'The angler’s fishing question or requested facts.'},ref:{type:['string','null'],description:'A retrieved guide ref, or null to search guides.'}},required:['query','ref'],additionalProperties:false},
   },
   {
     name: 'list_coverage',
@@ -294,6 +301,7 @@ export interface ToolContext {
   catalog: CatalogSearch;
   directory: DirectoryAdapter;
   registry: CardRegistry;
+  operatorFacts?: OperatorIndex;
   /** Absent: search_scope answers that it cannot be read. */
   scoped?: ScopedSource;
   /** Patch 53: the site facts this deployment publishes. Absent: site_info answers not_published. */
@@ -317,6 +325,54 @@ export async function executeTool(call: ToolCall, context: ToolContext): Promise
     return Math.max(1, Math.min(MAX_LIMIT, Math.floor(input.limit)));
   };
 
+  if (call.name === 'guide_facts') {
+    if (typeof input.query !== 'string' || input.query.length > 300 || (input.ref !== null && typeof input.ref !== 'string')) return fail('Use a question and an optional guide ref.');
+    const known = typeof input.ref === 'string' ? context.registry.get(input.ref) : undefined;
+    if (input.ref !== null && !known) return fail('Unknown guide ref');
+    const profile = known && factsForProfile(known);
+    const found = lookupOperatorFacts(input.query, known?.state ?? context.pageState, profile, context.operatorFacts);
+    const hits = known && !profile ? [] : found.hits;
+    const states = known?.state ?? found.plan.state;
+    const review = hits.length && context.reviews ? await findReviewQuotes({
+      reviews: context.reviews, catalog: context.catalog, directory: context.directory,
+      question: input.query, states: { value: states ? [states] : undefined }
+    }) : undefined;
+    const choices = await operatorCards(hits, context.catalog, context.directory, review?.quotes);
+    type RecordRow = { ref: string; name: string; fact_card: string; facts: { value: string; evidence_url: string }[] };
+    const records: RecordRow[] = [];
+    const quotes: ReviewQuote[] = [];
+    const content = () => JSON.stringify({
+      status: records.length ? 'ok' : 'no_evidence', source: 'per the guide’s website', records,
+      review_quotes: quotes.map(q => ({ ref: q.ref, text: q.text, review_url: q.reviewHref }))
+    });
+    const fits = () => Buffer.byteLength(content(), 'utf8') <= 5000;
+    for (const { card, hit } of choices) {
+      // Reserve enough room for a new reference before changing the conversation registry.
+      const record: RecordRow = { ref: 'L' + (context.registry.size + 1), name: card.name, fact_card: '', facts: [] };
+      records.push(record);
+      for (const fact of hit.facts.slice(0, 6)) {
+        record.facts.push({ value: fact.label, evidence_url: fact.url });
+        const previous = record.fact_card;
+        record.fact_card = record.facts.map(f => f.value).join(' · ');
+        if (record.fact_card.length > 300 || !fits()) {
+          record.facts.pop();
+          record.fact_card = previous;
+        }
+      }
+      if (!record.facts.length) {
+        records.pop();
+        continue;
+      }
+      record.ref = context.registry.add(card);
+      context.registry.update(record.ref, card);
+      for (const quote of review?.quotes ?? []) {
+        if (quotes.length >= 2 || quote.profileHref !== hit.guide.path) continue;
+        quotes.push({ ...quote, ref: record.ref });
+        if (!fits()) quotes.pop();
+      }
+    }
+    return { callId: call.id, content: content(), isError: false, quotes };
+  }
   if (call.name === 'list_coverage') {
     const state = optionalString(input.state, 40);
     if (state instanceof Error) return fail(`state: ${state.message}`);

@@ -39,6 +39,9 @@ export function askResults(answer: FinderResult, read: ScopedQuery, pageScope: S
     const record = href ? index.get(href) ?? fallback.rows.find((row) => row.href === href) : undefined;
     if (record && !named.some((known) => known.id === record.id)) named.push(record);
   }
+  if (answer.operatorMatched) {
+    return { ...fallback, rows:named, ids:named.map(r=>r.id), total:named.length, pages:1, page:1, places:[], speciesChoices:[], waterChoices:[], recovery:[] };
+  }
   const rows = [...named, ...fallback.rows.filter((row) => !named.some((known) => known.id === row.id))].slice(0, PAGE_SIZE);
   const extra = named.filter((record) => !fallback.ids.includes(record.id)).length;
   return { ...fallback, rows, total: fallback.total + extra, ids: [...named.map((record) => record.id), ...fallback.ids.filter((id) => !named.some((known) => known.id === id))] };

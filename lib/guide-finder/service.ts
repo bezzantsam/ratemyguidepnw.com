@@ -15,6 +15,7 @@ import type { ScopedQuery, ScopedResult } from '../scoped-search/core';
 import type { Interpretation } from '../scoped-search/phrase';
 import { interpretPhrase } from '../scoped-search/phrase';
 import macro from '../national-profiles/macro-regions.json';
+import { getOperatorIndex } from './operator-facts';
 import { cleanText, clientIp, createHandler, notFound } from './handler';
 import type { Provider } from './provider';
 import type { PageContext } from './context';
@@ -112,6 +113,7 @@ export async function routePost(request: Request, env: () => Env = liveEnv): Pro
   const handler = createHandler({
     config: () => readConfig(env()),
     catalog: getCatalog(),
+    operatorFacts: getOperatorIndex(),
     directory,
     scoped,
     limiter: (config) => new Limiter(storeFor(config), config),
@@ -149,10 +151,10 @@ export async function searchPage(query: string | undefined, headers: Pick<Header
   } catch {
     // Counter store down: plain search costs nothing, so it is still served.
   }
-  const result = await searchAnswer(getCatalog(), directory, question, undefined, scoped, { site: siteFacts(env()), reviews, conditions });
+  const result = await searchAnswer(getCatalog(), directory, question, undefined, scoped, { site: siteFacts(env()), reviews, conditions, operatorFacts: getOperatorIndex() });
   // Patch 53: a question about the site itself gets no listing search link or listing follow-ups.
   const extras: Awaited<ReturnType<typeof buildExtras>> = result.facts?.length ? { followups: [] } : await buildExtras(question, scoped);
-  return { status: 'ok', assistant: config.searchOnly === undefined, result: { ...result, ...(extras.searchLink ? { searchLink: extras.searchLink } : {}), followups: extras.followups } };
+  return { status: 'ok', assistant: config.searchOnly === undefined && !result.operatorMatched, result: { ...result, ...(extras.searchLink ? { searchLink: extras.searchLink } : {}), followups: extras.followups } };
 }
 
 export { guideFinderEnabled } from './config';
@@ -204,7 +206,7 @@ export async function askSearch(query: string, pageState: string | undefined, he
     } catch { /* no fallback scope */ }
   }
   const options = {
-    site: siteFacts(env()), reviews, conditions, context, announceNoQuotes: true,
+    site: siteFacts(env()), reviews, conditions, operatorFacts: getOperatorIndex(), context, announceNoQuotes: true,
     ...(reviewFallbackStates?.length ? { reviewFallbackStates } : {}), ...(placeState ? { placeStates: [placeState] } : {}),
   };
   // On a state page (or for a town's state) a question that names no state and does not ask for the whole country is asked about
@@ -214,8 +216,8 @@ export async function askSearch(query: string, pageState: string | undefined, he
   const here = placeState ?? state;
   if (here && !named && !national && !conditionsQuestion(question)) {
     const scopedHere = await searchAnswer(catalog, directory, `${question.replace(/[?.!\s]+$/, '')} in ${here}`, undefined, scoped, options);
-    if (scopedHere.cards.length > 0 || scopedHere.quotes?.length) result = { ...scopedHere, question };
+    if (scopedHere.operatorMatched || scopedHere.cards.length > 0 || scopedHere.quotes?.length) result = { ...scopedHere, question };
   }
   result ??= await searchAnswer(catalog, directory, question, undefined, scoped, options);
-  return { status: 'ok', result, assistant: config.searchOnly === undefined, context, ...(placeState ? { placeState } : {}) };
+  return { status: 'ok', result, assistant: config.searchOnly === undefined && !result.operatorMatched, context, ...(placeState ? { placeState } : {}) };
 }

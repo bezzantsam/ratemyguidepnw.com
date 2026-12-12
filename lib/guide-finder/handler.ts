@@ -45,7 +45,10 @@ export const NOTICE = {
   unavailable: 'The assistant is unavailable right now, so this is a search of the published listings.',
 } as const;
 
+import { operatorPlan, type OperatorIndex } from './operator-facts';
+
 export interface HandlerDeps {
+  operatorFacts?: OperatorIndex;
   /** Read on every request, so an environment change applies without new code. */
   config: () => GuideFinderConfig;
   catalog: CatalogSearch;
@@ -173,6 +176,8 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
     let escalated = false;
     if (config.searchOnly) {
       outcome = `search_${config.searchOnly}`;
+    } else if (deps.operatorFacts && history.length === 0 && operatorPlan(question,undefined,deps.operatorFacts).specialty) {
+      outcome = 'search_operator_facts';
     } else if (storeDown) {
       outcome = 'search_limiter_down';
       notice = NOTICE.unavailable;
@@ -231,7 +236,7 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
         if (pagePath) {
           try { page = await resolvePageContext(pagePath, deps.catalog, deps.directory); } catch { page = { path: pagePath }; }
         }
-        const answerOptions = { ...(page ? { context: page } : {}), ...(site.length > 0 ? { site } : {}), ...(deps.reviews ? { reviews: deps.reviews } : {}), ...(deps.conditions ? { conditions: deps.conditions } : {}) };
+        const answerOptions = { ...(deps.operatorFacts ? { operatorFacts:deps.operatorFacts } : {}), ...(page ? { context: page } : {}), ...(site.length > 0 ? { site } : {}), ...(deps.reviews ? { reviews: deps.reviews } : {}), ...(deps.conditions ? { conditions: deps.conditions } : {}) };
         let siteAnswer = false;
         const runSearch = async (): Promise<void> => {
           const answer = await searchAnswer(deps.catalog, deps.directory, question, undefined, deps.scoped, answerOptions);

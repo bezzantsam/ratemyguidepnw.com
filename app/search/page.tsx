@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { operatorPlan } from '@/lib/guide-finder/operator-facts';
 import AskAnswer from '@/components/AskAnswer';
 import { asksConditions, isQuestionLike } from '@/lib/ask-anything/detect';
 import { askResults } from '@/lib/ask-anything/results';
@@ -44,7 +45,7 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
   const asked = typeof raw.q === 'string' ? raw.q.trim() : '';
   // Patch 56: a question about conditions at a covered water ("Kenai flows", "tides at Garibaldi today") is answered here too.
   if (asked && dropped.length === 0 && Object.keys(raw).every((key) => key === 'q' || key === 'scope')
-    && (asksConditions(asked) || (isQuestionLike(asked) && !interpretPhrase(query.q, scopedRecords(), scopeGeo, captain).clean))) {
+    && (asksConditions(asked) || operatorPlan(asked).specialty || (isQuestionLike(asked) && !interpretPhrase(query.q, scopedRecords(), scopeGeo, captain).clean))) {
     const pageState = query.scope.kind === 'state' ? query.scope.name : undefined;
     const ask = await askSearch(asked, pageState, await headers());
     if (ask.status === 'ok') {

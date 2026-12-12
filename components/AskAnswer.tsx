@@ -22,6 +22,7 @@ export default function AskAnswer({ result, assistant, path }: { result: FinderR
       ) : assistant
         ? <AskAssistant question={result.question} path={path} text={result.text} quotes={quotes} {...(result.quotesNote ? { note: result.quotesNote } : {})} />
         : <><p className={styles.text}>{result.text}</p><ReviewQuotes quotes={quotes} {...(result.quotesNote ? { note: result.quotesNote } : {})} /></>}
+      {result.operatorMatched && <ul aria-label="Guide website evidence">{result.links.map(link=><li key={link.href + link.label}><a href={link.href} rel="noreferrer">{link.label}</a></li>)}</ul>}
       {/* Patch 56: nothing found at all -> where to browse instead. */}
       {result.browse && <p className={styles.browse}><a href={result.browse.href}>{result.browse.label}</a></p>}
       {/* Patch 56: a conditions answer names each agency and time in its text; these are the pages the numbers come from. */}

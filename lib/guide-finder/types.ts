@@ -125,6 +125,7 @@ export interface FinderResult {
   total: number;
   links: FinderLink[];
   speciesShown: boolean;
+  operatorMatched?: boolean;
   notice?: string;
   searchLink?: FinderLink;
   followups?: FollowupChip[];
