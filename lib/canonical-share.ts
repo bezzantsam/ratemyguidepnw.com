@@ -76,7 +76,7 @@ export function guideAuthRestoredPath(pathname:string, search:string, hash:strin
 // number of cards in app/<slug>/catalog.ts (tests/states-index.test.mjs checks it).
 export type UsRegion = 'West' | 'Gulf Coast' | 'Southeast' | 'Mid-Atlantic' | 'Northeast' | 'Midwest' | 'Plains and Mountain West';
 export const LIVE_MARKETS = [
-  { slug: 'alabama', state: 'Alabama', usRegion: 'Gulf Coast', cards: 223 },
+  { slug: 'alabama', state: 'Alabama', usRegion: 'Gulf Coast', cards: 231 },
   { slug: 'alaska', state: 'Alaska', usRegion: 'West', cards: 255 },
   { slug: 'arizona', state: 'Arizona', usRegion: 'West', cards: 51 },
   { slug: 'arkansas', state: 'Arkansas', usRegion: 'Southeast', cards: 89 },

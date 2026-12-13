@@ -5,7 +5,7 @@ export type AlabamaLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type AlabamaLocation = Readonly<{ kind: AlabamaLocationKind; value: string }>;
 export type AlabamaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type AlabamaSource = Readonly<{ kind: AlabamaSourceKind; url: `https://${string}`; label?: string }>;
-export type AlabamaSpeciesId = 'red-snapper' | 'king-mackerel' | 'redfish' | 'spanish-mackerel' | 'amberjack' | 'cobia' | 'sheepshead' | 'flounder' | 'mangrove-snapper' | 'speckled-trout' | 'grouper' | 'mahi-mahi' | 'triggerfish' | 'snapper-other' | 'shark' | 'jack-crevalle' | 'black-drum' | 'wahoo' | 'tripletail' | 'pompano' | 'x-african-pompano' | 'x-albacore-tuna' | 'x-alligator-gar' | 'x-atlantic-croaker' | 'x-atlantic-spadefish' | 'x-barracuda' | 'x-barrelfish' | 'x-bass' | 'x-blackfin-tuna' | 'x-blue-catfish' | 'x-blue-crab' | 'x-blue-marlin' | 'x-bluefin-tuna' | 'x-bluefish' | 'x-bonito' | 'x-catfish' | 'x-channel-catfish' | 'x-crappie' | 'x-croaker' | 'x-flathead-catfish' | 'x-freshwater-drum' | 'x-gafftopsail-catfish' | 'x-golden-tilefish' | 'x-gray-tilefish' | 'x-great-barracuda' | 'x-hybrid-striped-bass' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-longnose-gar' | 'x-marlin' | 'x-permit' | 'x-ray' | 'x-red-porgy' | 'x-sailfish' | 'x-sand-seatrout' | 'x-sauger' | 'x-shrimp' | 'x-skipjack-tuna' | 'x-smallmouth-bass' | 'x-spotted-bass' | 'x-stingray' | 'x-striped-bass' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tarpon' | 'x-tilefish' | 'x-trout' | 'x-tuna' | 'x-weakfish' | 'x-white-bass' | 'x-white-marlin' | 'x-whiting-kingfish-sea-mullet' | 'x-yellowfin-tuna';
+export type AlabamaSpeciesId = 'red-snapper' | 'king-mackerel' | 'redfish' | 'spanish-mackerel' | 'amberjack' | 'cobia' | 'sheepshead' | 'flounder' | 'mangrove-snapper' | 'grouper' | 'speckled-trout' | 'mahi-mahi' | 'triggerfish' | 'snapper-other' | 'shark' | 'jack-crevalle' | 'wahoo' | 'black-drum' | 'tripletail' | 'pompano' | 'x-african-pompano' | 'x-albacore-tuna' | 'x-alligator-gar' | 'x-atlantic-croaker' | 'x-atlantic-spadefish' | 'x-barracuda' | 'x-barrelfish' | 'x-bass' | 'x-blackfin-tuna' | 'x-blue-catfish' | 'x-blue-crab' | 'x-blue-marlin' | 'x-bluefin-tuna' | 'x-bluefish' | 'x-bonito' | 'x-catfish' | 'x-channel-catfish' | 'x-crappie' | 'x-croaker' | 'x-flathead-catfish' | 'x-freshwater-drum' | 'x-gafftopsail-catfish' | 'x-golden-tilefish' | 'x-gray-tilefish' | 'x-great-barracuda' | 'x-hybrid-striped-bass' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-longnose-gar' | 'x-mackerel' | 'x-mahi-mahi' | 'x-marlin' | 'x-permit' | 'x-ray' | 'x-red-porgy' | 'x-redear-sunfish-shellcracker' | 'x-sailfish' | 'x-sand-seatrout' | 'x-sauger' | 'x-shrimp' | 'x-skipjack-tuna' | 'x-smallmouth-bass' | 'x-spotted-bass' | 'x-spotted-seatrout' | 'x-stingray' | 'x-striped-bass' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tarpon' | 'x-tilefish' | 'x-trout' | 'x-tuna' | 'x-weakfish' | 'x-white-bass' | 'x-white-marlin' | 'x-whiting-kingfish-sea-mullet' | 'x-yellowfin-tuna';
 export type AlabamaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type AlabamaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type AlabamaPublicListing = Readonly<{
@@ -126,7 +126,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "orange-beach-and-gulf-shores",
     locations: [{"kind":"locality","value":"Orange Beach, AL"}],
     sources: [{"kind":"official","url":"https://bluewatercharters.biz/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/11902"}],
-    species: ["red-snapper","king-mackerel","redfish","amberjack","cobia","flounder","mangrove-snapper","speckled-trout","grouper","mahi-mahi","black-drum","pompano","x-great-barracuda","x-ladyfish","x-little-tunny-false-albacore"],
+    species: ["red-snapper","king-mackerel","redfish","amberjack","cobia","flounder","mangrove-snapper","grouper","speckled-trout","mahi-mahi","black-drum","pompano","x-great-barracuda","x-ladyfish","x-little-tunny-false-albacore"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -321,7 +321,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "orange-beach-and-gulf-shores",
     locations: [{"kind":"locality","value":"Orange Beach, AL"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/6474"}],
-    species: ["red-snapper","king-mackerel","redfish","spanish-mackerel","cobia","sheepshead","flounder","mangrove-snapper","speckled-trout","grouper","mahi-mahi","shark","jack-crevalle"],
+    species: ["red-snapper","king-mackerel","redfish","spanish-mackerel","cobia","sheepshead","flounder","mangrove-snapper","grouper","speckled-trout","mahi-mahi","shark","jack-crevalle"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -420,7 +420,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "orange-beach-and-gulf-shores",
     locations: [{"kind":"service-area","value":"Gulf Shores, AL"}],
     sources: [{"kind":"official","url":"https://circlehookcharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/15885"}],
-    species: ["red-snapper","redfish","spanish-mackerel","amberjack","cobia","sheepshead","speckled-trout","grouper","mahi-mahi","wahoo","pompano","x-yellowfin-tuna"],
+    species: ["red-snapper","redfish","spanish-mackerel","amberjack","cobia","sheepshead","grouper","speckled-trout","mahi-mahi","wahoo","pompano","x-yellowfin-tuna"],
     waterTypes: ["offshore"],
   },
   {
@@ -630,7 +630,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "orange-beach-and-gulf-shores",
     locations: [{"kind":"locality","value":"Orange Beach, AL"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/3101"}],
-    species: ["red-snapper","king-mackerel","redfish","spanish-mackerel","amberjack","cobia","mangrove-snapper","grouper","mahi-mahi","triggerfish","shark","black-drum","wahoo","x-blue-marlin","x-bonito","x-catfish","x-great-barracuda","x-little-tunny-false-albacore","x-ray","x-sailfish","x-swordfish","x-tilefish","x-tuna","x-white-marlin","x-whiting-kingfish-sea-mullet"],
+    species: ["red-snapper","king-mackerel","redfish","spanish-mackerel","amberjack","cobia","mangrove-snapper","grouper","mahi-mahi","triggerfish","shark","wahoo","black-drum","x-blue-marlin","x-bonito","x-catfish","x-great-barracuda","x-little-tunny-false-albacore","x-ray","x-sailfish","x-swordfish","x-tilefish","x-tuna","x-white-marlin","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -1200,6 +1200,22 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     waterTypes: ["offshore"],
   },
   {
+    id: "al-fins-and-family-fishing",
+    name: "Fins and Family Fishing",
+    region: "orange-beach-and-gulf-shores",
+    locations: [{"kind":"base","value":"Orange Beach, AL"}],
+    sources: [{"kind":"official","url":"https://www.finsandfamilyfishing.com/"}],
+    species: ["red-snapper","redfish","sheepshead","triggerfish","snapper-other","black-drum","pompano","x-sand-seatrout","x-spotted-seatrout"],
+  },
+  {
+    id: "al-getaway-charters",
+    name: "Getaway Charters",
+    region: "orange-beach-and-gulf-shores",
+    locations: [{"kind":"base","value":"Orange Beach, AL"}],
+    sources: [{"kind":"official","url":"https://getawaygulffishing.com/"}],
+    species: ["red-snapper","amberjack","grouper","triggerfish","snapper-other","wahoo","x-mackerel","x-mahi-mahi"],
+  },
+  {
     id: "al-red-eye-fishing-charters",
     name: "Red Eye Fishing Charters",
     region: "orange-beach-and-gulf-shores",
@@ -1358,7 +1374,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "dauphin-island-and-mobile-bay",
     locations: [{"kind":"departure","value":"Dauphin Island or Fort Morgan, AL"}],
     sources: [{"kind":"official","url":"https://deepseafishingdi.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/33622"}],
-    species: ["red-snapper","king-mackerel","redfish","spanish-mackerel","amberjack","cobia","sheepshead","flounder","mangrove-snapper","speckled-trout","grouper","shark","x-great-barracuda"],
+    species: ["red-snapper","king-mackerel","redfish","spanish-mackerel","amberjack","cobia","sheepshead","flounder","mangrove-snapper","grouper","speckled-trout","shark","x-great-barracuda"],
   },
   {
     id: "al-american-gulf-guide-service",
@@ -1366,7 +1382,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "dauphin-island-and-mobile-bay",
     locations: [{"kind":"locality","value":"Dauphin Island, AL"}],
     sources: [{"kind":"official","url":"https://americangulfguideservice.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/48073"}],
-    species: ["red-snapper","redfish","amberjack","sheepshead","flounder","mangrove-snapper","speckled-trout","grouper","tripletail"],
+    species: ["red-snapper","redfish","amberjack","sheepshead","flounder","mangrove-snapper","grouper","speckled-trout","tripletail"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -1952,6 +1968,54 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     waterTypes: ["reservoir"],
   },
   {
+    id: "al-6deep-fishing-charters",
+    name: "6Deep Fishing Charters",
+    region: "other-alabama-waters",
+    locations: [{"kind":"departure","value":"Gulf Shores, AL"}],
+    sources: [{"kind":"official","url":"https://www.6deepfishing.com/"}],
+    species: ["red-snapper"],
+  },
+  {
+    id: "al-boat-day-cruises",
+    name: "Boat Day Cruises",
+    region: "other-alabama-waters",
+    locations: [{"kind":"service-area","value":"Orange Beach, AL"}],
+    sources: [{"kind":"official","url":"https://www.boatdaycruises.com/"}],
+    species: ["redfish","flounder","x-spotted-seatrout"],
+  },
+  {
+    id: "al-jtfishing-charters-llc",
+    name: "JTfishing Charters LLC",
+    region: "other-alabama-waters",
+    locations: [{"kind":"departure","value":"Foley, AL"}],
+    sources: [{"kind":"official","url":"https://www.jtfishingchartersllc.com/"}],
+    species: ["redfish","grouper","snapper-other","x-trout"],
+  },
+  {
+    id: "al-lake-eufaula-fishing-guides",
+    name: "Lake Eufaula Fishing Guides",
+    region: "other-alabama-waters",
+    locations: [{"kind":"service-area","value":"Lake Eufaula, AL"}],
+    sources: [{"kind":"official","url":"https://www.eufaulalakeguides.com/"}],
+    species: ["x-channel-catfish","x-crappie","x-largemouth-bass","x-redear-sunfish-shellcracker","x-sunfish-bream"],
+  },
+  {
+    id: "al-minutes-of-use-charters",
+    name: "Minutes of Use Charters",
+    region: "other-alabama-waters",
+    locations: [{"kind":"departure","value":"Dauphin Island Marina, AL"}],
+    sources: [{"kind":"official","url":"https://minutesofuse.com/"}],
+    species: ["red-snapper","king-mackerel","amberjack","cobia","grouper","wahoo","x-tuna"],
+  },
+  {
+    id: "al-unbound-angling",
+    name: "Unbound Angling",
+    region: "other-alabama-waters",
+    locations: [{"kind":"service-area","value":"Coosa River, AL"}],
+    sources: [{"kind":"official","url":"https://www.unbound-angling.com/"}],
+    species: ["x-freshwater-drum","x-longnose-gar","x-striped-bass"],
+  },
+  {
     id: "al-hawks-fishing-guide-service",
     name: "Hawk's Fishing Guide Service",
     region: "other-alabama-waters",
@@ -1991,15 +2055,15 @@ export const alabamaSpeciesLabels: Readonly<Record<AlabamaSpeciesId, string>> = 
   'sheepshead': 'Sheepshead',
   'flounder': 'Flounder',
   'mangrove-snapper': 'Mangrove snapper',
-  'speckled-trout': 'Speckled trout',
   'grouper': 'Grouper',
+  'speckled-trout': 'Speckled trout',
   'mahi-mahi': 'Mahi-mahi',
   'triggerfish': 'Triggerfish',
   'snapper-other': 'Snapper (other)',
   'shark': 'Shark',
   'jack-crevalle': 'Jack crevalle',
-  'black-drum': 'Black drum',
   'wahoo': 'Wahoo',
+  'black-drum': 'Black drum',
   'tripletail': 'Tripletail',
   'pompano': 'Pompano',
   'x-african-pompano': 'African pompano',
@@ -2032,10 +2096,13 @@ export const alabamaSpeciesLabels: Readonly<Record<AlabamaSpeciesId, string>> = 
   'x-largemouth-bass': 'Largemouth bass',
   'x-little-tunny-false-albacore': 'Little tunny (false albacore)',
   'x-longnose-gar': 'Longnose gar',
+  'x-mackerel': 'Mackerel',
+  'x-mahi-mahi': 'Mahi-mahi',
   'x-marlin': 'Marlin',
   'x-permit': 'Permit',
   'x-ray': 'Ray',
   'x-red-porgy': 'Red porgy',
+  'x-redear-sunfish-shellcracker': 'Redear sunfish (shellcracker)',
   'x-sailfish': 'Sailfish',
   'x-sand-seatrout': 'Sand seatrout',
   'x-sauger': 'Sauger',
@@ -2043,6 +2110,7 @@ export const alabamaSpeciesLabels: Readonly<Record<AlabamaSpeciesId, string>> = 
   'x-skipjack-tuna': 'Skipjack tuna',
   'x-smallmouth-bass': 'Smallmouth bass',
   'x-spotted-bass': 'Spotted bass',
+  'x-spotted-seatrout': 'Spotted seatrout',
   'x-stingray': 'Stingray',
   'x-striped-bass': 'Striped bass',
   'x-sunfish-bream': 'Sunfish (bream)',
@@ -2068,18 +2136,18 @@ export const alabamaSpeciesOptions: readonly AlabamaFilterOption<AlabamaSpeciesI
   { id: 'sheepshead', label: 'Sheepshead', members: ['sheepshead'] },
   { id: 'flounder', label: 'Flounder', members: ['flounder'] },
   { id: 'mangrove-snapper', label: 'Mangrove snapper', members: ['mangrove-snapper'] },
-  { id: 'speckled-trout', label: 'Speckled trout', members: ['speckled-trout'] },
   { id: 'grouper', label: 'Grouper', members: ['grouper'] },
+  { id: 'speckled-trout', label: 'Speckled trout', members: ['speckled-trout'] },
   { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
   { id: 'triggerfish', label: 'Triggerfish', members: ['triggerfish'] },
   { id: 'snapper-other', label: 'Snapper (other)', members: ['snapper-other'] },
   { id: 'shark', label: 'Shark', members: ['shark'] },
   { id: 'jack-crevalle', label: 'Jack crevalle', members: ['jack-crevalle'] },
-  { id: 'black-drum', label: 'Black drum', members: ['black-drum'] },
   { id: 'wahoo', label: 'Wahoo', members: ['wahoo'] },
+  { id: 'black-drum', label: 'Black drum', members: ['black-drum'] },
   { id: 'tripletail', label: 'Tripletail', members: ['tripletail'] },
   { id: 'pompano', label: 'Pompano', members: ['pompano'] },
-  { id: 'other-species', label: 'Other species', members: ['x-african-pompano', 'x-albacore-tuna', 'x-alligator-gar', 'x-atlantic-croaker', 'x-atlantic-spadefish', 'x-barracuda', 'x-barrelfish', 'x-bass', 'x-blackfin-tuna', 'x-blue-catfish', 'x-blue-crab', 'x-blue-marlin', 'x-bluefin-tuna', 'x-bluefish', 'x-bonito', 'x-catfish', 'x-channel-catfish', 'x-crappie', 'x-croaker', 'x-flathead-catfish', 'x-freshwater-drum', 'x-gafftopsail-catfish', 'x-golden-tilefish', 'x-gray-tilefish', 'x-great-barracuda', 'x-hybrid-striped-bass', 'x-ladyfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-longnose-gar', 'x-marlin', 'x-permit', 'x-ray', 'x-red-porgy', 'x-sailfish', 'x-sand-seatrout', 'x-sauger', 'x-shrimp', 'x-skipjack-tuna', 'x-smallmouth-bass', 'x-spotted-bass', 'x-stingray', 'x-striped-bass', 'x-sunfish-bream', 'x-swordfish', 'x-tarpon', 'x-tilefish', 'x-trout', 'x-tuna', 'x-weakfish', 'x-white-bass', 'x-white-marlin', 'x-whiting-kingfish-sea-mullet', 'x-yellowfin-tuna'] },
+  { id: 'other-species', label: 'Other species', members: ['x-african-pompano', 'x-albacore-tuna', 'x-alligator-gar', 'x-atlantic-croaker', 'x-atlantic-spadefish', 'x-barracuda', 'x-barrelfish', 'x-bass', 'x-blackfin-tuna', 'x-blue-catfish', 'x-blue-crab', 'x-blue-marlin', 'x-bluefin-tuna', 'x-bluefish', 'x-bonito', 'x-catfish', 'x-channel-catfish', 'x-crappie', 'x-croaker', 'x-flathead-catfish', 'x-freshwater-drum', 'x-gafftopsail-catfish', 'x-golden-tilefish', 'x-gray-tilefish', 'x-great-barracuda', 'x-hybrid-striped-bass', 'x-ladyfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-longnose-gar', 'x-mackerel', 'x-mahi-mahi', 'x-marlin', 'x-permit', 'x-ray', 'x-red-porgy', 'x-redear-sunfish-shellcracker', 'x-sailfish', 'x-sand-seatrout', 'x-sauger', 'x-shrimp', 'x-skipjack-tuna', 'x-smallmouth-bass', 'x-spotted-bass', 'x-spotted-seatrout', 'x-stingray', 'x-striped-bass', 'x-sunfish-bream', 'x-swordfish', 'x-tarpon', 'x-tilefish', 'x-trout', 'x-tuna', 'x-weakfish', 'x-white-bass', 'x-white-marlin', 'x-whiting-kingfish-sea-mullet', 'x-yellowfin-tuna'] },
 ];
 
 export const alabamaWaterTypeLabels: Readonly<Record<AlabamaWaterTypeId, string>> = {
