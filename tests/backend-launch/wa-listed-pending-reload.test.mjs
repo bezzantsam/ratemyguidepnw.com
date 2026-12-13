@@ -4,6 +4,7 @@ import {createRequire} from 'node:module';
 import test from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
+import * as ratingBreakdown from '../../lib/backend-launch/rating-breakdown.mjs';
 import * as waterCatalog from '../../lib/trip-features/waters.mjs';
 import * as tripFeatures from '../../lib/trip-features/model.mjs';
 
@@ -38,6 +39,7 @@ test('actual PG pending revision survives WA profile mount and reload', {skip:!p
  assert.equal(review?.status,'published');
  const source={jurisdiction:'WA',sourceId:'wa-001'};
  const clientModule=compile(readFileSync('lib/launch-client.ts','utf8'),{
+  './backend-launch/rating-breakdown.mjs':ratingBreakdown,
   './trip-features/waters.mjs':waterCatalog,'./trip-features/model.mjs':tripFeatures,
   '@/components/launch/submission-model':{},'@/components/launch/trip-responses':{},
  });
@@ -86,7 +88,8 @@ test('actual PG pending revision survives WA profile mount and reload', {skip:!p
    '@/lib/launch-client':{createLaunchClient:()=>api,LaunchClientError:clientModule.LaunchClientError},
    '@/components/ReturnToResults':{__esModule:true,default:()=>null},
    '@/lib/public-guide-ratings':{notifyGuideRatingChange(){}},
-   './review-draft-storage':{clearReviewDraft(){},clearReviewDraftsForAccount(){}},
+   './OverallRating':{default:()=>null},'./RatingBreakdown':{default:()=>null},
+   './review-draft-storage':{readStarterRating:()=>'',clearStarterRating(){},rememberStarterRating(){},clearReviewDraft(){},clearReviewDraftsForAccount(){}},
    './WashingtonReviewStatus':{WashingtonReviewStatus:()=>null},
    '@/lib/canonical-share':{publishedReviewIdFromHash:()=>null},'./CatchPhoto':{},'./ProfileSharing':{ProfileSharing},
    './HelpfulVotes':{useHelpfulVotes:()=>({})},'./GuideReviewReply':{GuideReviewReplies:({children})=>children},'./PublishedReviews':{PublishedReviews,ReviewCard,validReviewPage:()=>true},
@@ -104,7 +107,7 @@ test('actual PG pending revision survives WA profile mount and reload', {skip:!p
  }
  for(let load=0;load<2;load++){
   const tree=await freshMount();
-  assert.equal(hasText(tree,'Your earlier edit is private. The published review is unchanged.'),true);
+  assert.equal(hasText(tree,'This older edit is private. The published review is unchanged.'),true);
   assert.equal(hasText(tree,'Edit your review'),false);
  }
 });
