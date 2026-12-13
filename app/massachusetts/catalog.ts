@@ -1181,6 +1181,22 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     sources: [{"kind":"official","url":"https://www.easternambitions.com/"}],
   },
   {
+    id: "ma-mass-bay-guides",
+    name: "Mass Bay Guides",
+    region: "other-massachusetts-waters",
+    locations: [{"kind":"departure","value":"Scituate, MA"}],
+    sources: [{"kind":"official","url":"https://massbayguides.com/"}],
+    species: ["striped-bass","bluefin-tuna","haddock","shark","cod","pollock"],
+  },
+  {
+    id: "ma-pointe-n-shoot-sport-fishing",
+    name: "Pointe N Shoot Sport Fishing",
+    region: "other-massachusetts-waters",
+    locations: [{"kind":"service-area","value":"Boston Harbor, MA"}],
+    sources: [{"kind":"official","url":"https://pointenshootsportfishing.com/"}],
+    species: ["striped-bass"],
+  },
+  {
     id: "ma-endeavor-fishing",
     name: "Endeavor Fishing",
     region: "other-massachusetts-waters",

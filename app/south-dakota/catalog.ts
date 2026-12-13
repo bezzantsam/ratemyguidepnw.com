@@ -456,6 +456,14 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     waterTypes: ["lake","reservoir"],
   },
   {
+    id: "sd-walleye-assassins-guide-service",
+    name: "Walleye Assassins Guide Service",
+    region: "other-south-dakota-waters",
+    locations: [{"kind":"service-area","value":"Lewis & Clark Lake, SD"}],
+    sources: [{"kind":"official","url":"https://walleyeassassinsguideservice.com/"}],
+    species: ["walleye"],
+  },
+  {
     id: "sd-wagon-wheel-ranch",
     name: "Wagon Wheel Ranch",
     region: "other-south-dakota-waters",

@@ -362,8 +362,14 @@ export async function searchAnswer(catalog: CatalogSearch, directory: DirectoryA
   }
   const scope = ASKS_NATIONAL.test(asked) ? undefined : askScope(catalog, asked, options);
   const operator = profileEvidence ?? (options.operatorFacts && lookupOperatorFacts(asked, scope?.length === 1 ? scope[0] : undefined,undefined,options.operatorFacts));
+  let named: SearchResult | undefined;
   if (operator?.plan.specialty) {
-    const matches = scope?.length ? operator.hits.filter(hit=>scope.includes(hit.guide.state)) : operator.hits;
+    if (!profileEvidence && nameCandidates(asked).length > 0) {
+      named = await namedOperators(catalog, directory, asked, scope?.length === 1 ? scope[0] : undefined, SEARCH_CARDS);
+    }
+    const namedPaths = named && new Set(named.rows.map(profileHrefOf));
+    const matches = operator.hits.filter(({guide}) =>
+      (!scope?.length || scope.includes(guide.state)) && (!namedPaths || namedPaths.has(guide.path)));
     const review = options.reviews && matches.length ? await findReviewQuotes({ reviews:options.reviews,catalog,directory,question:asked,context:options.context,placeStates:scope }) : undefined;
     const choices = await operatorCards(matches,catalog,directory,review?.quotes);
     if (choices.length) {
@@ -379,10 +385,12 @@ export async function searchAnswer(catalog: CatalogSearch, directory: DirectoryA
         cards,total:cards.length,links:operatorLinks(cards),speciesShown:hasSpeciesLines(cards),operatorMatched:true,
         ...(quotes.length ? { quotes } : {}), ...(notice ? { notice } : {}) };
     }
-    return {question:asked,mode:'search',text:'I found no operator website in the current evidence set that confirms those details for this search.',cards:[],total:0,links:[],speciesShown:false,operatorMatched:true,...(notice?{notice}:{})};
+    if (!named) {
+      return {question:asked,mode:'search',text:'I found no operator website in the current evidence set that confirms those details for this search.',cards:[],total:0,links:[],speciesShown:false,operatorMatched:true,...(notice?{notice}:{})};
+    }
   }
   const question = withPageScope(catalog, asked, options.context);
-  let result = await plainSearch(catalog, directory, question, SEARCH_CARDS, scoped ? { scoped } : {});
+  let result = named ?? await plainSearch(catalog, directory, question, SEARCH_CARDS, scoped ? { scoped } : {});
   // Patch 18: a request to book, contact or price a trip cannot be done here. Say so first, in one plain sentence, then show the guides
   // that match what is left of the question (the booking words are not search words), each with its link to its own site.
   const action = asksForAction(question);

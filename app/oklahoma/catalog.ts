@@ -5,7 +5,7 @@ export type OklahomaLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type OklahomaLocation = Readonly<{ kind: OklahomaLocationKind; value: string }>;
 export type OklahomaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type OklahomaSource = Readonly<{ kind: OklahomaSourceKind; url: `https://${string}`; label?: string }>;
-export type OklahomaSpeciesId = 'striped-bass' | 'crappie' | 'catfish' | 'white-bass' | 'paddlefish' | 'smallmouth-bass' | 'bass-other' | 'hybrid-striped-bass' | 'largemouth-bass' | 'trout-general' | 'x-alligator-gar' | 'x-bluegill' | 'x-carp' | 'x-drum' | 'x-freshwater-drum' | 'x-gar' | 'x-rainbow-trout' | 'x-sunfish-bream' | 'x-walleye';
+export type OklahomaSpeciesId = 'striped-bass' | 'catfish' | 'crappie' | 'white-bass' | 'paddlefish' | 'smallmouth-bass' | 'bass-other' | 'hybrid-striped-bass' | 'largemouth-bass' | 'trout-general' | 'x-alligator-gar' | 'x-bluegill' | 'x-carp' | 'x-drum' | 'x-freshwater-drum' | 'x-gar' | 'x-rainbow-trout' | 'x-sunfish-bream' | 'x-walleye';
 export type OklahomaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type OklahomaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type OklahomaPublicListing = Readonly<{
@@ -39,7 +39,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma"}],
     sources: [{"kind":"official","url":"https://bigfishtexoma.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/30852"}],
-    species: ["striped-bass","crappie","catfish","white-bass","largemouth-bass"],
+    species: ["striped-bass","catfish","crappie","white-bass","largemouth-bass"],
   },
   {
     id: "ok-gone-fishin-guide-service",
@@ -81,7 +81,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"base","value":"Kingston, OK"}],
     sources: [{"kind":"official","url":"https://www.troysguideservice.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/23715"}],
-    species: ["striped-bass","crappie","catfish","white-bass","smallmouth-bass"],
+    species: ["striped-bass","catfish","crappie","white-bass","smallmouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -310,6 +310,14 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
+    id: "ok-fredneck-outdoors-llc",
+    name: "Fredneck Outdoors LLC",
+    region: "southern-and-central-oklahoma",
+    locations: [{"kind":"departure","value":"Norman, OK"}],
+    sources: [{"kind":"official","url":"https://www.fredneckoutdoorsllc.com/"}],
+    species: ["catfish"],
+  },
+  {
     id: "ok-beavers-bend-fly-shop",
     name: "Beavers Bend Fly Shop",
     region: "southern-and-central-oklahoma",
@@ -414,7 +422,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "southern-and-central-oklahoma",
     locations: [{"kind":"service-area","value":"Broken Bow Lake and Hugo Lake, OK"}],
     sources: [{"kind":"official","url":"https://www.bobsguideservices.com/"}],
-    species: ["crappie","catfish","bass-other","trout-general","x-walleye"],
+    species: ["catfish","crappie","bass-other","trout-general","x-walleye"],
     waterTypes: ["reservoir"],
   },
   {
@@ -423,7 +431,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "keystone-lake-tulsa-and-north-central-oklahoma",
     locations: [{"kind":"base","value":"Skiatook, OK"}],
     sources: [{"kind":"official","url":"https://www.mcbrideoutside.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/34564"}],
-    species: ["crappie","catfish","white-bass","hybrid-striped-bass"],
+    species: ["catfish","crappie","white-bass","hybrid-striped-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -432,7 +440,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "keystone-lake-tulsa-and-north-central-oklahoma",
     locations: [{"kind":"locality","value":"Tulsa, OK"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/42060"}],
-    species: ["striped-bass","crappie","catfish","paddlefish","hybrid-striped-bass","x-alligator-gar","x-carp","x-freshwater-drum","x-gar"],
+    species: ["striped-bass","catfish","crappie","paddlefish","hybrid-striped-bass","x-alligator-gar","x-carp","x-freshwater-drum","x-gar"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -441,7 +449,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "keystone-lake-tulsa-and-north-central-oklahoma",
     locations: [{"kind":"locality","value":"Mannford, OK"}],
     sources: [{"kind":"official","url":"https://rgtguideservice.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/30915"}],
-    species: ["crappie","catfish","paddlefish"],
+    species: ["catfish","crappie","paddlefish"],
     waterTypes: ["lake"],
   },
   {
@@ -546,7 +554,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-eufaula-and-eastern-oklahoma",
     locations: [{"kind":"base","value":"Eufaula, OK"}],
     sources: [{"kind":"tourism-directory","url":"https://www.travelok.com/listings/view.profile/id.30338"}],
-    species: ["crappie","catfish","white-bass"],
+    species: ["catfish","crappie","white-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -564,7 +572,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-eufaula-and-eastern-oklahoma",
     locations: [{"kind":"base","value":"Eufaula, OK"}],
     sources: [{"kind":"official","url":"https://crappiekillerdave.com/"}],
-    species: ["striped-bass","crappie","catfish","white-bass"],
+    species: ["striped-bass","catfish","crappie","white-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -573,7 +581,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-eufaula-and-eastern-oklahoma",
     locations: [{"kind":"service-area","value":"Lake Eufaula, OK"}],
     sources: [{"kind":"official","url":"https://www.billsfishingservice.com/"}],
-    species: ["crappie","catfish","white-bass"],
+    species: ["catfish","crappie","white-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -600,7 +608,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "grand-lake-and-northeast-oklahoma",
     locations: [{"kind":"base","value":"Grove, OK"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/17788"}],
-    species: ["crappie","catfish","paddlefish","hybrid-striped-bass"],
+    species: ["catfish","crappie","paddlefish","hybrid-striped-bass"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -627,7 +635,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "grand-lake-and-northeast-oklahoma",
     locations: [{"kind":"service-area","value":"Oologah Lake and Grand Lake"}],
     sources: [{"kind":"official","url":"https://www.slabbinmikesguideservice.com/"}],
-    species: ["crappie","catfish","white-bass"],
+    species: ["catfish","crappie","white-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -636,7 +644,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "grand-lake-and-northeast-oklahoma",
     locations: [{"kind":"service-area","value":"Northeast Oklahoma"}],
     sources: [{"kind":"official","url":"https://lancesguideservice.com/"}],
-    species: ["striped-bass","crappie","catfish","white-bass","paddlefish","hybrid-striped-bass"],
+    species: ["striped-bass","catfish","crappie","white-bass","paddlefish","hybrid-striped-bass"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -645,7 +653,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "grand-lake-and-northeast-oklahoma",
     locations: [{"kind":"base","value":"Grove, OK"}],
     sources: [{"kind":"tourism-directory","url":"https://www.travelok.com/listings/view.profile/id.30806"}],
-    species: ["crappie","catfish","white-bass","paddlefish"],
+    species: ["catfish","crappie","white-bass","paddlefish"],
     waterTypes: ["lake"],
   },
   {
@@ -688,7 +696,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "grand-lake-and-northeast-oklahoma",
     locations: [{"kind":"service-area","value":"Grand Lake"}],
     sources: [{"kind":"official","url":"https://nowakeguideservice.com/"}],
-    species: ["crappie","catfish","white-bass","paddlefish"],
+    species: ["catfish","crappie","white-bass","paddlefish"],
     waterTypes: ["reservoir"],
   },
   {
@@ -697,7 +705,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "grand-lake-and-northeast-oklahoma",
     locations: [{"kind":"service-area","value":"Fort Gibson Lake, OK"}],
     sources: [{"kind":"official","url":"https://www.dnasguideservice.com/"}],
-    species: ["striped-bass","crappie","catfish","white-bass","paddlefish","bass-other","x-carp","x-drum","x-sunfish-bream","x-walleye"],
+    species: ["striped-bass","catfish","crappie","white-bass","paddlefish","bass-other","x-carp","x-drum","x-sunfish-bream","x-walleye"],
     waterTypes: ["reservoir"],
   },
 ];
@@ -706,8 +714,8 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
 // option covers a whole family. Counts are computed from the listings above when the page renders.
 export const oklahomaSpeciesLabels: Readonly<Record<OklahomaSpeciesId, string>> = {
   'striped-bass': 'Striped bass',
-  'crappie': 'Crappie',
   'catfish': 'Catfish',
+  'crappie': 'Crappie',
   'white-bass': 'White bass',
   'paddlefish': 'Paddlefish',
   'smallmouth-bass': 'Smallmouth bass',
@@ -728,8 +736,8 @@ export const oklahomaSpeciesLabels: Readonly<Record<OklahomaSpeciesId, string>> 
 
 export const oklahomaSpeciesOptions: readonly OklahomaFilterOption<OklahomaSpeciesId>[] = [
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
-  { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
+  { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
   { id: 'paddlefish', label: 'Paddlefish', members: ['paddlefish'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },

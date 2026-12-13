@@ -5,7 +5,7 @@ export type MarylandLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type MarylandLocation = Readonly<{ kind: MarylandLocationKind; value: string }>;
 export type MarylandSourceKind = 'official' | 'tourism-directory';
 export type MarylandSource = Readonly<{ kind: MarylandSourceKind; url: `https://${string}`; label?: string }>;
-export type MarylandSpeciesId = 'striped-bass' | 'bluefish' | 'spanish-mackerel' | 'cobia' | 'perch' | 'catfish' | 'flounder' | 'redfish' | 'speckled-trout' | 'mahi-mahi' | 'trout-general' | 'black-sea-bass' | 'shark' | 'tuna-other' | 'black-drum' | 'marlin' | 'tautog' | 'tilefish' | 'wahoo' | 'bluefin-tuna' | 'x-albacore-tuna' | 'x-atlantic-croaker' | 'x-atlantic-spadefish' | 'x-bonito' | 'x-brook-trout' | 'x-brown-trout' | 'x-chain-pickerel' | 'x-crab' | 'x-croaker' | 'x-drum' | 'x-king-mackerel-kingfish' | 'x-largemouth-bass' | 'x-mackerel' | 'x-northern-pike' | 'x-rainbow-trout' | 'x-shad' | 'x-sheepshead' | 'x-smallmouth-bass' | 'x-spot' | 'x-stingray' | 'x-swordfish' | 'x-triggerfish' | 'x-walleye' | 'x-weakfish' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-yellowfin-tuna';
+export type MarylandSpeciesId = 'striped-bass' | 'bluefish' | 'spanish-mackerel' | 'cobia' | 'perch' | 'catfish' | 'flounder' | 'redfish' | 'speckled-trout' | 'mahi-mahi' | 'trout-general' | 'tuna-other' | 'black-sea-bass' | 'shark' | 'marlin' | 'black-drum' | 'bluefin-tuna' | 'tautog' | 'tilefish' | 'wahoo' | 'x-albacore-tuna' | 'x-atlantic-croaker' | 'x-atlantic-spadefish' | 'x-bonito' | 'x-brook-trout' | 'x-brown-trout' | 'x-chain-pickerel' | 'x-crab' | 'x-croaker' | 'x-drum' | 'x-king-mackerel-kingfish' | 'x-largemouth-bass' | 'x-mackerel' | 'x-northern-pike' | 'x-rainbow-trout' | 'x-shad' | 'x-sheepshead' | 'x-smallmouth-bass' | 'x-snakehead' | 'x-spot' | 'x-stingray' | 'x-swordfish' | 'x-triggerfish' | 'x-walleye' | 'x-weakfish' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-yellowfin-tuna';
 export type MarylandWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'river-or-stream' | 'fly-and-wade-water';
 export type MarylandFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MarylandPublicListing = Readonly<{
@@ -526,7 +526,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"service-area","value":"Chesapeake Beach and Ocean City, MD"}],
     sources: [{"kind":"official","url":"https://woundtightcharters.com/"}],
-    species: ["striped-bass","bluefish","spanish-mackerel","cobia","flounder","redfish","mahi-mahi","black-sea-bass","shark","tuna-other","marlin","tilefish","wahoo","bluefin-tuna","x-croaker","x-mackerel","x-spot","x-swordfish","x-white-perch","x-yellowfin-tuna"],
+    species: ["striped-bass","bluefish","spanish-mackerel","cobia","flounder","redfish","mahi-mahi","tuna-other","black-sea-bass","shark","marlin","bluefin-tuna","tilefish","wahoo","x-croaker","x-mackerel","x-spot","x-swordfish","x-white-perch","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -806,7 +806,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "ocean-city-and-the-atlantic-coast",
     locations: [{"kind":"base","value":"Ocean City, MD"}],
     sources: [{"kind":"official","url":"https://fishboundcharters.com/"}],
-    species: ["flounder","mahi-mahi","black-sea-bass","shark","tuna-other","tautog","tilefish","x-atlantic-spadefish","x-sheepshead","x-triggerfish"],
+    species: ["flounder","mahi-mahi","tuna-other","black-sea-bass","shark","tautog","tilefish","x-atlantic-spadefish","x-sheepshead","x-triggerfish"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -815,7 +815,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "ocean-city-and-the-atlantic-coast",
     locations: [{"kind":"base","value":"West Ocean City, MD"}],
     sources: [{"kind":"official","url":"https://www.finaticsportfishing.com/"}],
-    species: ["flounder","mahi-mahi","black-sea-bass","shark","tuna-other","marlin","tilefish","wahoo","bluefin-tuna","x-swordfish","x-yellowfin-tuna"],
+    species: ["flounder","mahi-mahi","tuna-other","black-sea-bass","shark","marlin","bluefin-tuna","tilefish","wahoo","x-swordfish","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -824,7 +824,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "ocean-city-and-the-atlantic-coast",
     locations: [{"kind":"base","value":"Ocean City, MD"}],
     sources: [{"kind":"official","url":"https://oceancityfishing.com/"}],
-    species: ["bluefish","spanish-mackerel","flounder","mahi-mahi","black-sea-bass","shark","tuna-other","tautog","tilefish","bluefin-tuna","x-king-mackerel-kingfish","x-yellowfin-tuna"],
+    species: ["bluefish","spanish-mackerel","flounder","mahi-mahi","tuna-other","black-sea-bass","shark","bluefin-tuna","tautog","tilefish","x-king-mackerel-kingfish","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -840,7 +840,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "ocean-city-and-the-atlantic-coast",
     locations: [{"kind":"departure","value":"Ocean City Fishing Center, West Ocean City, MD"}],
     sources: [{"kind":"official","url":"https://www.30deepsportfishing.com/"}],
-    species: ["mahi-mahi","tuna-other","marlin","tilefish","wahoo","bluefin-tuna","x-yellowfin-tuna"],
+    species: ["mahi-mahi","tuna-other","marlin","bluefin-tuna","tilefish","wahoo","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -883,7 +883,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "ocean-city-and-the-atlantic-coast",
     locations: [{"kind":"locality","value":"Ocean City, MD"}],
     sources: [{"kind":"official","url":"https://www.overboardsportfishing.com/"},{"kind":"tourism-directory","url":"https://www.visitmaryland.org/listing/boating-sailing/over-board-sport-fishing-charters"}],
-    species: ["flounder","mahi-mahi","shark","tuna-other"],
+    species: ["flounder","mahi-mahi","tuna-other","shark"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -899,7 +899,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "ocean-city-and-the-atlantic-coast",
     locations: [{"kind":"locality","value":"Ocean City, MD"}],
     sources: [{"kind":"official","url":"https://ocgirl.com/"},{"kind":"tourism-directory","url":"https://www.visitmaryland.org/listing/fishing-charters/ocean-city-girl-fishing-charters"}],
-    species: ["bluefish","spanish-mackerel","flounder","mahi-mahi","black-sea-bass","shark","marlin","tautog","wahoo","bluefin-tuna","x-albacore-tuna","x-bonito","x-king-mackerel-kingfish","x-yellowfin-tuna"],
+    species: ["bluefish","spanish-mackerel","flounder","mahi-mahi","black-sea-bass","shark","marlin","bluefin-tuna","tautog","wahoo","x-albacore-tuna","x-bonito","x-king-mackerel-kingfish","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -938,7 +938,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "ocean-city-and-the-atlantic-coast",
     locations: [{"kind":"locality","value":"Ocean City, MD"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitmaryland.org/listing/fishing/blunt-sportfishing-group"}],
-    species: ["striped-bass","mahi-mahi","shark","tuna-other","marlin","wahoo"],
+    species: ["striped-bass","mahi-mahi","tuna-other","shark","marlin","wahoo"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -958,6 +958,62 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     sources: [{"kind":"official","url":"https://backwaterangler.com/"}],
     species: ["trout-general"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
+  },
+  {
+    id: "md-bayside-guide-service",
+    name: "Bayside Guide Service",
+    region: "other-maryland-waters",
+    locations: [{"kind":"base","value":"Ocean City, MD"}],
+    sources: [{"kind":"official","url":"https://ocbaysideguideservice.com/"}],
+    species: ["striped-bass","bluefish","flounder"],
+  },
+  {
+    id: "md-ditch-hag-sportfishing-charters",
+    name: "Ditch Hag Sportfishing Charters",
+    region: "other-maryland-waters",
+    locations: [{"kind":"departure","value":"Sparrows Point, MD"}],
+    sources: [{"kind":"official","url":"https://www.ditchhagsportfishingcharters.com/"}],
+    species: ["striped-bass","catfish","x-white-perch"],
+  },
+  {
+    id: "md-lowland-outfitters",
+    name: "Lowland Outfitters",
+    region: "other-maryland-waters",
+    locations: [{"kind":"service-area","value":"Dorchester County, MD"}],
+    sources: [{"kind":"official","url":"https://www.lowlandoutfitters.com/"}],
+    species: ["x-snakehead"],
+  },
+  {
+    id: "md-restless-lady-fishing-charters",
+    name: "Restless Lady Fishing Charters",
+    region: "other-maryland-waters",
+    locations: [{"kind":"departure","value":"Talbot Street Pier, Ocean City, MD"}],
+    sources: [{"kind":"official","url":"https://restlesslady.com/"}],
+    species: ["tuna-other","marlin","x-yellowfin-tuna"],
+  },
+  {
+    id: "md-savage-river-outfitters",
+    name: "Savage River Outfitters",
+    region: "other-maryland-waters",
+    locations: [{"kind":"base","value":"Swanton, MD"}],
+    sources: [{"kind":"official","url":"https://www.savageriveroutfitters.com/guide-services/"}],
+    species: ["x-brook-trout"],
+  },
+  {
+    id: "md-the-natural",
+    name: "The Natural",
+    region: "other-maryland-waters",
+    locations: [{"kind":"departure","value":"Sunset Marina, Ocean City, MD"}],
+    sources: [{"kind":"official","url":"https://naturalcharters.com/"}],
+    species: ["bluefin-tuna"],
+  },
+  {
+    id: "md-tight-lining-md",
+    name: "Tight Lining MD",
+    region: "other-maryland-waters",
+    locations: [{"kind":"service-area","value":"Gunpowder River, MD"}],
+    sources: [{"kind":"official","url":"https://www.tightliningmd.com/"}],
+    species: ["x-brook-trout","x-brown-trout","x-rainbow-trout"],
   },
   {
     id: "md-lazy-minnow",
@@ -1009,15 +1065,15 @@ export const marylandSpeciesLabels: Readonly<Record<MarylandSpeciesId, string>> 
   'speckled-trout': 'Speckled trout',
   'mahi-mahi': 'Mahi-mahi',
   'trout-general': 'Trout (general)',
+  'tuna-other': 'Tuna (other)',
   'black-sea-bass': 'Black sea bass',
   'shark': 'Shark',
-  'tuna-other': 'Tuna (other)',
-  'black-drum': 'Black drum',
   'marlin': 'Marlin',
+  'black-drum': 'Black drum',
+  'bluefin-tuna': 'Bluefin tuna',
   'tautog': 'Tautog',
   'tilefish': 'Tilefish',
   'wahoo': 'Wahoo',
-  'bluefin-tuna': 'Bluefin tuna',
   'x-albacore-tuna': 'Albacore tuna',
   'x-atlantic-croaker': 'Atlantic croaker',
   'x-atlantic-spadefish': 'Atlantic spadefish',
@@ -1036,6 +1092,7 @@ export const marylandSpeciesLabels: Readonly<Record<MarylandSpeciesId, string>> 
   'x-shad': 'Shad',
   'x-sheepshead': 'Sheepshead',
   'x-smallmouth-bass': 'Smallmouth bass',
+  'x-snakehead': 'Snakehead',
   'x-spot': 'Spot',
   'x-stingray': 'Stingray',
   'x-swordfish': 'Swordfish',
@@ -1059,16 +1116,16 @@ export const marylandSpeciesOptions: readonly MarylandFilterOption<MarylandSpeci
   { id: 'speckled-trout', label: 'Speckled trout', members: ['speckled-trout'] },
   { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
+  { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
   { id: 'black-sea-bass', label: 'Black sea bass', members: ['black-sea-bass'] },
   { id: 'shark', label: 'Shark', members: ['shark'] },
-  { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
-  { id: 'black-drum', label: 'Black drum', members: ['black-drum'] },
   { id: 'marlin', label: 'Marlin', members: ['marlin'] },
+  { id: 'black-drum', label: 'Black drum', members: ['black-drum'] },
+  { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
   { id: 'tautog', label: 'Tautog', members: ['tautog'] },
   { id: 'tilefish', label: 'Tilefish', members: ['tilefish'] },
   { id: 'wahoo', label: 'Wahoo', members: ['wahoo'] },
-  { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-atlantic-croaker', 'x-atlantic-spadefish', 'x-bonito', 'x-brook-trout', 'x-brown-trout', 'x-chain-pickerel', 'x-crab', 'x-croaker', 'x-drum', 'x-king-mackerel-kingfish', 'x-largemouth-bass', 'x-mackerel', 'x-northern-pike', 'x-rainbow-trout', 'x-shad', 'x-sheepshead', 'x-smallmouth-bass', 'x-spot', 'x-stingray', 'x-swordfish', 'x-triggerfish', 'x-walleye', 'x-weakfish', 'x-white-perch', 'x-whiting-kingfish-sea-mullet', 'x-yellowfin-tuna'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-atlantic-croaker', 'x-atlantic-spadefish', 'x-bonito', 'x-brook-trout', 'x-brown-trout', 'x-chain-pickerel', 'x-crab', 'x-croaker', 'x-drum', 'x-king-mackerel-kingfish', 'x-largemouth-bass', 'x-mackerel', 'x-northern-pike', 'x-rainbow-trout', 'x-shad', 'x-sheepshead', 'x-smallmouth-bass', 'x-snakehead', 'x-spot', 'x-stingray', 'x-swordfish', 'x-triggerfish', 'x-walleye', 'x-weakfish', 'x-white-perch', 'x-whiting-kingfish-sea-mullet', 'x-yellowfin-tuna'] },
 ];
 
 export const marylandWaterTypeLabels: Readonly<Record<MarylandWaterTypeId, string>> = {

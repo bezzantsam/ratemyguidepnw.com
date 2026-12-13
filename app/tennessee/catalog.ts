@@ -5,7 +5,7 @@ export type TennesseeLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type TennesseeLocation = Readonly<{ kind: TennesseeLocationKind; value: string }>;
 export type TennesseeSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type TennesseeSource = Readonly<{ kind: TennesseeSourceKind; url: `https://${string}`; label?: string }>;
-export type TennesseeSpeciesId = 'striped-bass' | 'smallmouth-bass' | 'trout-general' | 'catfish' | 'crappie' | 'largemouth-bass' | 'bass-other' | 'brown-trout' | 'rainbow-trout' | 'hybrid-striped-bass' | 'walleye' | 'panfish' | 'musky' | 'white-bass' | 'brook-trout' | 'x-carp' | 'x-freshwater-drum' | 'x-gar' | 'x-lake-trout' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-sauger';
+export type TennesseeSpeciesId = 'striped-bass' | 'smallmouth-bass' | 'trout-general' | 'catfish' | 'crappie' | 'brown-trout' | 'largemouth-bass' | 'bass-other' | 'rainbow-trout' | 'hybrid-striped-bass' | 'walleye' | 'panfish' | 'musky' | 'white-bass' | 'brook-trout' | 'x-carp' | 'x-freshwater-drum' | 'x-gar' | 'x-lake-trout' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-sauger';
 export type TennesseeWaterTypeId = 'inshore-and-flats' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type TennesseeFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type TennesseePublicListing = Readonly<{
@@ -351,7 +351,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "chattanooga-and-lake-chickamauga",
     locations: [{"kind":"service-area","value":"Chattanooga, TN"}],
     sources: [{"kind":"official","url":"https://chattanoogaflyfish.com/"}],
-    species: ["smallmouth-bass","largemouth-bass","brown-trout","rainbow-trout","x-rock-bass"],
+    species: ["smallmouth-bass","brown-trout","largemouth-bass","rainbow-trout","x-rock-bass"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -506,7 +506,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "knoxville-and-east-tennessee",
     locations: [{"kind":"base","value":"Knoxville, TN"}],
     sources: [{"kind":"official","url":"https://fishontours.com/"}],
-    species: ["striped-bass","smallmouth-bass","catfish","crappie","largemouth-bass","brown-trout","rainbow-trout","panfish","musky","x-sauger"],
+    species: ["striped-bass","smallmouth-bass","catfish","crappie","brown-trout","largemouth-bass","rainbow-trout","panfish","musky","x-sauger"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -834,6 +834,22 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     waterTypes: ["river-or-stream"],
   },
   {
+    id: "tn-holston-river-fishing-guides",
+    name: "Holston River Fishing Guides",
+    region: "other-tennessee-waters",
+    locations: [{"kind":"service-area","value":"South Holston River, TN"}],
+    sources: [{"kind":"official","url":"https://holstonriverflyfishing.com/"}],
+    species: ["brown-trout"],
+  },
+  {
+    id: "tn-tennessee-river-monsters",
+    name: "Tennessee River Monsters",
+    region: "other-tennessee-waters",
+    locations: [{"kind":"base","value":"Knoxville, TN"}],
+    sources: [{"kind":"official","url":"https://www.tennesseerivermonsters.com/"}],
+    species: ["catfish"],
+  },
+  {
     id: "tn-cedar-ridge-guide-service",
     name: "Cedar Ridge Guide Service",
     region: "other-tennessee-waters",
@@ -852,9 +868,9 @@ export const tennesseeSpeciesLabels: Readonly<Record<TennesseeSpeciesId, string>
   'trout-general': 'Trout (general)',
   'catfish': 'Catfish',
   'crappie': 'Crappie',
+  'brown-trout': 'Brown trout',
   'largemouth-bass': 'Largemouth bass',
   'bass-other': 'Bass (other)',
-  'brown-trout': 'Brown trout',
   'rainbow-trout': 'Rainbow trout',
   'hybrid-striped-bass': 'Hybrid striped bass',
   'walleye': 'Walleye',
@@ -877,9 +893,9 @@ export const tennesseeSpeciesOptions: readonly TennesseeFilterOption<TennesseeSp
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
+  { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
-  { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'hybrid-striped-bass', label: 'Hybrid striped bass', members: ['hybrid-striped-bass'] },
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },

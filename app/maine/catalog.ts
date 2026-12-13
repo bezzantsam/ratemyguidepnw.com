@@ -5,7 +5,7 @@ export type MaineLocationKind = 'departure' | 'base' | 'service-area' | 'localit
 export type MaineLocation = Readonly<{ kind: MaineLocationKind; value: string }>;
 export type MaineSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type MaineSource = Readonly<{ kind: MaineSourceKind; url: `https://${string}`; label?: string }>;
-export type MaineSpeciesId = 'striped-bass' | 'mackerel-other' | 'smallmouth-bass' | 'brook-trout' | 'bluefish' | 'pollock' | 'atlantic-salmon' | 'lake-trout' | 'cod' | 'haddock' | 'shark' | 'brown-trout' | 'bluefin-tuna' | 'northern-pike' | 'salmon-other' | 'rainbow-trout' | 'halibut' | 'largemouth-bass' | 'tuna-other' | 'x-acadian-redfish' | 'x-arctic-char' | 'x-bass' | 'x-black-crappie' | 'x-black-sea-bass' | 'x-carp' | 'x-chain-pickerel' | 'x-char' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-cusk' | 'x-dogfish' | 'x-flounder' | 'x-hake' | 'x-herring' | 'x-lobster' | 'x-muskellunge-muskie' | 'x-perch' | 'x-shad' | 'x-trout' | 'x-white-perch' | 'x-whitefish' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-perch';
+export type MaineSpeciesId = 'striped-bass' | 'mackerel-other' | 'brook-trout' | 'smallmouth-bass' | 'bluefish' | 'pollock' | 'atlantic-salmon' | 'lake-trout' | 'cod' | 'haddock' | 'shark' | 'brown-trout' | 'bluefin-tuna' | 'salmon-other' | 'northern-pike' | 'rainbow-trout' | 'halibut' | 'largemouth-bass' | 'tuna-other' | 'x-acadian-redfish' | 'x-arctic-char' | 'x-bass' | 'x-black-crappie' | 'x-black-sea-bass' | 'x-carp' | 'x-chain-pickerel' | 'x-char' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-cusk' | 'x-dogfish' | 'x-flounder' | 'x-hake' | 'x-herring' | 'x-lobster' | 'x-muskellunge-muskie' | 'x-perch' | 'x-shad' | 'x-trout' | 'x-white-perch' | 'x-whitefish' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-perch';
 export type MaineWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MaineFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MainePublicListing = Readonly<{
@@ -555,7 +555,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "mount-desert-island-and-downeast-maine",
     locations: [{"kind":"locality","value":"Hancock, ME"}],
     sources: [{"kind":"official","url":"https://www.tenpointguide.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/41691"}],
-    species: ["smallmouth-bass","brook-trout","lake-trout","brown-trout","salmon-other","rainbow-trout","largemouth-bass","x-trout","x-white-perch","x-yellow-perch"],
+    species: ["brook-trout","smallmouth-bass","lake-trout","brown-trout","salmon-other","rainbow-trout","largemouth-bass","x-trout","x-white-perch","x-yellow-perch"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -589,7 +589,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "mount-desert-island-and-downeast-maine",
     locations: [{"kind":"locality","value":"Orland, ME"}],
     sources: [{"kind":"official","url":"https://www.northernapproachguideservice.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/45344"}],
-    species: ["smallmouth-bass","brook-trout","lake-trout","salmon-other","largemouth-bass","x-chain-pickerel","x-crappie","x-white-perch","x-yellow-perch"],
+    species: ["brook-trout","smallmouth-bass","lake-trout","salmon-other","largemouth-bass","x-chain-pickerel","x-crappie","x-white-perch","x-yellow-perch"],
     waterTypes: ["lake"],
   },
   {
@@ -607,7 +607,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "mount-desert-island-and-downeast-maine",
     locations: [{"kind":"service-area","value":"Grand Lake Stream, ME"}],
     sources: [{"kind":"official","url":"https://canalsidecabins.com/guide-service/guided-fishing-trips/"}],
-    species: ["smallmouth-bass","brook-trout","atlantic-salmon","lake-trout","x-white-perch"],
+    species: ["brook-trout","smallmouth-bass","atlantic-salmon","lake-trout","x-white-perch"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -641,7 +641,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "mount-desert-island-and-downeast-maine",
     locations: [{"kind":"base","value":"Grand Lake Stream, ME"}],
     sources: [{"kind":"official","url":"https://grandlakelodgemaine.com/"}],
-    species: ["smallmouth-bass","brook-trout","atlantic-salmon","lake-trout"],
+    species: ["brook-trout","smallmouth-bass","atlantic-salmon","lake-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -702,7 +702,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "inland-maine-lakes",
     locations: [{"kind":"departure","value":"Tony Kariotis Guide Service, New Gloucester, ME"}],
     sources: [{"kind":"official","url":"https://www.guidesofmaine.com/"}],
-    species: ["smallmouth-bass","brook-trout","atlantic-salmon","lake-trout","brown-trout","rainbow-trout"],
+    species: ["brook-trout","smallmouth-bass","atlantic-salmon","lake-trout","brown-trout","rainbow-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -729,7 +729,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "inland-maine-lakes",
     locations: [{"kind":"base","value":"The Forks, ME"}],
     sources: [{"kind":"official","url":"https://www.ironboundoutdoors.com/"}],
-    species: ["smallmouth-bass","brook-trout","atlantic-salmon","x-trout"],
+    species: ["brook-trout","smallmouth-bass","atlantic-salmon","x-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -772,7 +772,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "inland-maine-lakes",
     locations: [{"kind":"base","value":"Greenville, ME"}],
     sources: [{"kind":"official","url":"https://youngsguideservice.com/"}],
-    species: ["smallmouth-bass","brook-trout","lake-trout","salmon-other"],
+    species: ["brook-trout","smallmouth-bass","lake-trout","salmon-other"],
     waterTypes: ["lake"],
   },
   {
@@ -790,7 +790,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "inland-maine-lakes",
     locations: [{"kind":"base","value":"Greenville Junction, ME"}],
     sources: [{"kind":"official","url":"https://wilsonsonmooseheadlake.com/"}],
-    species: ["smallmouth-bass","brook-trout","atlantic-salmon","lake-trout"],
+    species: ["brook-trout","smallmouth-bass","atlantic-salmon","lake-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -799,7 +799,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "inland-maine-lakes",
     locations: [{"kind":"service-area","value":"Northern Maine"}],
     sources: [{"kind":"official","url":"https://www.moosehornguideservice.com/"}],
-    species: ["smallmouth-bass","brook-trout","brown-trout","rainbow-trout","x-chinook-salmon-king-salmon","x-coho-salmon-silver-salmon"],
+    species: ["brook-trout","smallmouth-bass","brown-trout","rainbow-trout","x-chinook-salmon-king-salmon","x-coho-salmon-silver-salmon"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -835,7 +835,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "inland-maine-lakes",
     locations: [{"kind":"base","value":"West Rockport, ME"}],
     sources: [{"kind":"official","url":"https://www.tenmileguideservice.com/"}],
-    species: ["smallmouth-bass","brook-trout","brown-trout","salmon-other","rainbow-trout","largemouth-bass","x-chain-pickerel","x-perch"],
+    species: ["brook-trout","smallmouth-bass","brown-trout","salmon-other","rainbow-trout","largemouth-bass","x-chain-pickerel","x-perch"],
   },
   {
     id: "me-william-apgar-maine-guide",
@@ -861,7 +861,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "inland-maine-lakes",
     locations: [{"kind":"base","value":"South Portland, ME"}],
     sources: [{"kind":"official","url":"https://petersonguideme.com/"}],
-    species: ["striped-bass","mackerel-other","smallmouth-bass","brook-trout","pollock","atlantic-salmon","lake-trout","brown-trout","northern-pike","x-chain-pickerel"],
+    species: ["striped-bass","mackerel-other","brook-trout","smallmouth-bass","pollock","atlantic-salmon","lake-trout","brown-trout","northern-pike","x-chain-pickerel"],
     waterTypes: ["bay","lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -870,7 +870,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "inland-maine-lakes",
     locations: [{"kind":"base","value":"South China, ME"}],
     sources: [{"kind":"official","url":"https://meadowbrookguide.com/"}],
-    species: ["striped-bass","smallmouth-bass","brook-trout","bluefish","brown-trout","northern-pike","salmon-other","largemouth-bass","x-shad"],
+    species: ["striped-bass","brook-trout","smallmouth-bass","bluefish","brown-trout","salmon-other","northern-pike","largemouth-bass","x-shad"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -906,7 +906,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "penobscot-river",
     locations: [{"kind":"service-area","value":"Penobscot River and Bangor area, ME"}],
     sources: [{"kind":"official","url":"https://www.mainestreamguideservice.com/"}],
-    species: ["smallmouth-bass","brook-trout","lake-trout","northern-pike"],
+    species: ["brook-trout","smallmouth-bass","lake-trout","northern-pike"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -935,12 +935,28 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
+    id: "me-baxters-guide-service",
+    name: "Baxter’s Guide Service",
+    region: "other-maine-waters",
+    locations: [{"kind":"departure","value":"Rangeley, ME"}],
+    sources: [{"kind":"official","url":"https://baxterguides.com/"}],
+    species: ["salmon-other","x-trout"],
+  },
+  {
+    id: "me-bradford-camps",
+    name: "Bradford Camps",
+    region: "other-maine-waters",
+    locations: [{"kind":"base","value":"Munsungan Lake, ME"}],
+    sources: [{"kind":"official","url":"https://www.bradfordcamps.com/fishing"}],
+    species: ["brook-trout","atlantic-salmon","lake-trout"],
+  },
+  {
     id: "me-northern-outdoors",
     name: "Northern Outdoors",
     region: "other-maine-waters",
     locations: [{"kind":"departure","value":"Northern Outdoors Adventure Resort, The Forks, ME"}],
     sources: [{"kind":"official","url":"https://www.northernoutdoors.com/"}],
-    species: ["smallmouth-bass","brook-trout","atlantic-salmon","brown-trout","rainbow-trout"],
+    species: ["brook-trout","smallmouth-bass","atlantic-salmon","brown-trout","rainbow-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -949,7 +965,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "other-maine-waters",
     locations: [{"kind":"service-area","value":"Kennebec, Dead, Penobscot, and Androscoggin river regions, ME"}],
     sources: [{"kind":"official","url":"https://kennebecriverangler.com/"}],
-    species: ["smallmouth-bass","brook-trout","atlantic-salmon","brown-trout","rainbow-trout"],
+    species: ["brook-trout","smallmouth-bass","atlantic-salmon","brown-trout","rainbow-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -958,7 +974,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "other-maine-waters",
     locations: [{"kind":"base","value":"Bethel, ME"}],
     sources: [{"kind":"official","url":"https://www.westernmaineguideservice.com/"}],
-    species: ["smallmouth-bass","brook-trout","brown-trout","rainbow-trout"],
+    species: ["brook-trout","smallmouth-bass","brown-trout","rainbow-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -976,7 +992,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "other-maine-waters",
     locations: [{"kind":"service-area","value":"Kennebec River, West Branch Penobscot River, and Allagash Wilderness Waterway"}],
     sources: [{"kind":"official","url":"https://www.maineiacoutfitter.com/"}],
-    species: ["smallmouth-bass","brook-trout","atlantic-salmon","brown-trout","rainbow-trout","x-arctic-char"],
+    species: ["brook-trout","smallmouth-bass","atlantic-salmon","brown-trout","rainbow-trout","x-arctic-char"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -995,8 +1011,8 @@ export const mainePublicListings: readonly MainePublicListing[] = [
 export const maineSpeciesLabels: Readonly<Record<MaineSpeciesId, string>> = {
   'striped-bass': 'Striped bass',
   'mackerel-other': 'Mackerel (other)',
-  'smallmouth-bass': 'Smallmouth bass',
   'brook-trout': 'Brook trout',
+  'smallmouth-bass': 'Smallmouth bass',
   'bluefish': 'Bluefish',
   'pollock': 'Pollock',
   'atlantic-salmon': 'Atlantic salmon',
@@ -1006,8 +1022,8 @@ export const maineSpeciesLabels: Readonly<Record<MaineSpeciesId, string>> = {
   'shark': 'Shark',
   'brown-trout': 'Brown trout',
   'bluefin-tuna': 'Bluefin tuna',
-  'northern-pike': 'Northern pike',
   'salmon-other': 'Salmon (other)',
+  'northern-pike': 'Northern pike',
   'rainbow-trout': 'Rainbow trout',
   'halibut': 'Halibut',
   'largemouth-bass': 'Largemouth bass',
@@ -1042,8 +1058,8 @@ export const maineSpeciesLabels: Readonly<Record<MaineSpeciesId, string>> = {
 export const maineSpeciesOptions: readonly MaineFilterOption<MaineSpeciesId>[] = [
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
   { id: 'mackerel-other', label: 'Mackerel (other)', members: ['mackerel-other'] },
-  { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
+  { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'bluefish', label: 'Bluefish', members: ['bluefish'] },
   { id: 'pollock', label: 'Pollock', members: ['pollock'] },
   { id: 'atlantic-salmon', label: 'Atlantic salmon', members: ['atlantic-salmon'] },
@@ -1053,8 +1069,8 @@ export const maineSpeciesOptions: readonly MaineFilterOption<MaineSpeciesId>[] =
   { id: 'shark', label: 'Shark', members: ['shark'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
-  { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
+  { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'halibut', label: 'Halibut', members: ['halibut'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },

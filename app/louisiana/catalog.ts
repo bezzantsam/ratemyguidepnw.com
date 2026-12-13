@@ -5,7 +5,7 @@ export type LouisianaLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type LouisianaLocation = Readonly<{ kind: LouisianaLocationKind; value: string }>;
 export type LouisianaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type LouisianaSource = Readonly<{ kind: LouisianaSourceKind; url: `https://${string}`; label?: string }>;
-export type LouisianaSpeciesId = 'redfish' | 'speckled-trout' | 'flounder' | 'black-drum' | 'sheepshead' | 'red-snapper' | 'cobia' | 'yellowfin-tuna' | 'wahoo' | 'grouper' | 'mahi-mahi' | 'mangrove-snapper' | 'snapper-other' | 'amberjack' | 'tuna-other' | 'marlin' | 'tripletail' | 'shark' | 'swordfish' | 'jack-crevalle' | 'x-alligator-gar' | 'x-barrelfish' | 'x-bass' | 'x-black-sea-bass' | 'x-bonito' | 'x-catfish' | 'x-crappie' | 'x-crevalle-jack-jack-crevalle' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-pompano-florida-pompano' | 'x-sand-seatrout' | 'x-spanish-mackerel' | 'x-spotted-bass' | 'x-spotted-seatrout' | 'x-sunfish-bream' | 'x-tarpon' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-weakfish';
+export type LouisianaSpeciesId = 'redfish' | 'speckled-trout' | 'flounder' | 'black-drum' | 'sheepshead' | 'red-snapper' | 'cobia' | 'yellowfin-tuna' | 'wahoo' | 'grouper' | 'mahi-mahi' | 'amberjack' | 'mangrove-snapper' | 'snapper-other' | 'tripletail' | 'tuna-other' | 'marlin' | 'shark' | 'swordfish' | 'jack-crevalle' | 'x-alligator-gar' | 'x-barrelfish' | 'x-bass' | 'x-black-sea-bass' | 'x-bonito' | 'x-catfish' | 'x-crappie' | 'x-crevalle-jack-jack-crevalle' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-pompano-florida-pompano' | 'x-sand-seatrout' | 'x-spanish-mackerel' | 'x-spotted-bass' | 'x-spotted-seatrout' | 'x-sunfish-bream' | 'x-tarpon' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-weakfish';
 export type LouisianaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'river-or-stream' | 'fly-and-wade-water';
 export type LouisianaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type LouisianaPublicListing = Readonly<{
@@ -367,7 +367,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "grand-isle-and-bayou-lafourche",
     locations: [{"kind":"departure","value":"Fourchon Marina, Golden Meadow, LA"}],
     sources: [{"kind":"official","url":"https://americangulffishcharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/45626"}],
-    species: ["red-snapper","cobia","yellowfin-tuna","wahoo","grouper","mahi-mahi","mangrove-snapper","snapper-other","amberjack","tuna-other","shark"],
+    species: ["red-snapper","cobia","yellowfin-tuna","wahoo","grouper","mahi-mahi","amberjack","mangrove-snapper","snapper-other","tuna-other","shark"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -376,7 +376,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "grand-isle-and-bayou-lafourche",
     locations: [{"kind":"service-area","value":"Port Fourchon and Grand Isle, LA"}],
     sources: [{"kind":"official","url":"https://www.pureadrenalinfishingcharters.com/Public"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/2118"}],
-    species: ["sheepshead","red-snapper","cobia","yellowfin-tuna","grouper","mahi-mahi","mangrove-snapper","snapper-other","amberjack","tuna-other","shark","swordfish"],
+    species: ["sheepshead","red-snapper","cobia","yellowfin-tuna","grouper","mahi-mahi","amberjack","mangrove-snapper","snapper-other","tuna-other","shark","swordfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -430,7 +430,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "grand-isle-and-bayou-lafourche",
     locations: [{"kind":"base","value":"Grand Isle, LA"}],
     sources: [{"kind":"official","url":"https://www.geauxfishing.co/"}],
-    species: ["redfish","speckled-trout","flounder","sheepshead","red-snapper","cobia","grouper","mangrove-snapper","amberjack","tuna-other","tripletail","shark","x-bonito","x-king-mackerel-kingfish","x-pompano-florida-pompano","x-spanish-mackerel","x-triggerfish"],
+    species: ["redfish","speckled-trout","flounder","sheepshead","red-snapper","cobia","grouper","amberjack","mangrove-snapper","tripletail","tuna-other","shark","x-bonito","x-king-mackerel-kingfish","x-pompano-florida-pompano","x-spanish-mackerel","x-triggerfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -541,7 +541,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "grand-isle-and-bayou-lafourche",
     locations: [{"kind":"locality","value":"Grand Isle, LA"}],
     sources: [{"kind":"tourism-directory","url":"https://www.explorelouisiana.com/fishing/hot-rods-guide-service"}],
-    species: ["redfish","speckled-trout","snapper-other","amberjack","tuna-other"],
+    species: ["redfish","speckled-trout","amberjack","snapper-other","tuna-other"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -550,7 +550,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "grand-isle-and-bayou-lafourche",
     locations: [{"kind":"locality","value":"Grand Isle, LA"}],
     sources: [{"kind":"tourism-directory","url":"https://www.explorelouisiana.com/fishing/pure-pleasure-offshore-charter-fishing"}],
-    species: ["red-snapper","cobia","wahoo","grouper","mahi-mahi","mangrove-snapper","amberjack","tuna-other","shark","x-king-mackerel-kingfish"],
+    species: ["red-snapper","cobia","wahoo","grouper","mahi-mahi","amberjack","mangrove-snapper","tuna-other","shark","x-king-mackerel-kingfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -833,7 +833,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "venice-and-the-mississippi-river-delta",
     locations: [{"kind":"base","value":"Venice, LA"}],
     sources: [{"kind":"official","url":"https://golongcharters.com/"}],
-    species: ["redfish","red-snapper","cobia","yellowfin-tuna","wahoo","grouper","mahi-mahi","mangrove-snapper","amberjack","x-spotted-seatrout"],
+    species: ["redfish","red-snapper","cobia","yellowfin-tuna","wahoo","grouper","mahi-mahi","amberjack","mangrove-snapper","x-spotted-seatrout"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -950,7 +950,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "venice-and-the-mississippi-river-delta",
     locations: [{"kind":"base","value":"Metairie, LA"}],
     sources: [{"kind":"official","url":"https://ruffsfishingcharters.com/"}],
-    species: ["redfish","speckled-trout","flounder","black-drum","sheepshead","red-snapper","cobia","yellowfin-tuna","wahoo","grouper","mahi-mahi","mangrove-snapper","amberjack","tuna-other","marlin"],
+    species: ["redfish","speckled-trout","flounder","black-drum","sheepshead","red-snapper","cobia","yellowfin-tuna","wahoo","grouper","mahi-mahi","amberjack","mangrove-snapper","tuna-other","marlin"],
     waterTypes: ["offshore","inshore-and-flats","lake"],
   },
   {
@@ -977,7 +977,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "venice-and-the-mississippi-river-delta",
     locations: [{"kind":"service-area","value":"Gulf of Mexico; Biloxi Marsh"}],
     sources: [{"kind":"official","url":"https://southernwaycharters.com/"}],
-    species: ["redfish","speckled-trout","cobia","yellowfin-tuna","wahoo","grouper","mahi-mahi","snapper-other","amberjack","tuna-other","marlin"],
+    species: ["redfish","speckled-trout","cobia","yellowfin-tuna","wahoo","grouper","mahi-mahi","amberjack","snapper-other","tuna-other","marlin"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -1055,7 +1055,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "venice-and-the-mississippi-river-delta",
     locations: [{"kind":"departure","value":"Venice Marina fuel dock, Venice, LA"}],
     sources: [{"kind":"official","url":"https://fishnla.com/"}],
-    species: ["redfish","speckled-trout","flounder","black-drum","sheepshead","red-snapper","cobia","yellowfin-tuna","wahoo","grouper","mahi-mahi","amberjack","marlin","tripletail","swordfish"],
+    species: ["redfish","speckled-trout","flounder","black-drum","sheepshead","red-snapper","cobia","yellowfin-tuna","wahoo","grouper","mahi-mahi","amberjack","tripletail","marlin","swordfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -1105,7 +1105,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "venice-and-the-mississippi-river-delta",
     locations: [{"kind":"locality","value":"Venice, LA"}],
     sources: [{"kind":"tourism-directory","url":"https://www.explorelouisiana.com/fishing/gringo-fishing-services"}],
-    species: ["redfish","speckled-trout","flounder","wahoo","mahi-mahi","tuna-other","marlin","tripletail"],
+    species: ["redfish","speckled-trout","flounder","wahoo","mahi-mahi","tripletail","tuna-other","marlin"],
     waterTypes: ["offshore","inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -1404,7 +1404,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "delacroix-and-st-bernard-parish",
     locations: [{"kind":"base","value":"Delacroix, LA"}],
     sources: [{"kind":"official","url":"https://fishaholicfishingcharters.com/"}],
-    species: ["redfish","speckled-trout","flounder","black-drum","sheepshead","wahoo","grouper","snapper-other","amberjack","tuna-other"],
+    species: ["redfish","speckled-trout","flounder","black-drum","sheepshead","wahoo","grouper","amberjack","snapper-other","tuna-other"],
     waterTypes: ["offshore","inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -1507,6 +1507,22 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     waterTypes: ["inshore-and-flats","lake"],
   },
   {
+    id: "la-hook-dat-fishing-charters",
+    name: "Hook Dat Fishing Charters",
+    region: "other-louisiana-waters",
+    locations: [{"kind":"base","value":"Shell Beach, LA"}],
+    sources: [{"kind":"official","url":"https://www.hookdatfishing.com/"}],
+    species: ["redfish","flounder","black-drum","sheepshead","cobia","amberjack","tripletail","x-spotted-seatrout"],
+  },
+  {
+    id: "la-south-louisiana-redfishing",
+    name: "South Louisiana Redfishing",
+    region: "other-louisiana-waters",
+    locations: [{"kind":"departure","value":"Cypremort Point, LA"}],
+    sources: [{"kind":"official","url":"https://www.southlouisianaredfishing.com/"}],
+    species: ["redfish","flounder","black-drum","sheepshead","cobia","tripletail","x-spotted-seatrout"],
+  },
+  {
     id: "la-fish-licker-guide-service",
     name: "Fish Licker Guide Service",
     region: "other-louisiana-waters",
@@ -1540,12 +1556,12 @@ export const louisianaSpeciesLabels: Readonly<Record<LouisianaSpeciesId, string>
   'wahoo': 'Wahoo',
   'grouper': 'Grouper',
   'mahi-mahi': 'Mahi-mahi',
+  'amberjack': 'Amberjack',
   'mangrove-snapper': 'Mangrove snapper',
   'snapper-other': 'Snapper (other)',
-  'amberjack': 'Amberjack',
+  'tripletail': 'Tripletail',
   'tuna-other': 'Tuna (other)',
   'marlin': 'Marlin',
-  'tripletail': 'Tripletail',
   'shark': 'Shark',
   'swordfish': 'Swordfish',
   'jack-crevalle': 'Jack crevalle',
@@ -1585,12 +1601,12 @@ export const louisianaSpeciesOptions: readonly LouisianaFilterOption<LouisianaSp
   { id: 'wahoo', label: 'Wahoo', members: ['wahoo'] },
   { id: 'grouper', label: 'Grouper', members: ['grouper'] },
   { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
+  { id: 'amberjack', label: 'Amberjack', members: ['amberjack'] },
   { id: 'mangrove-snapper', label: 'Mangrove snapper', members: ['mangrove-snapper'] },
   { id: 'snapper-other', label: 'Snapper (other)', members: ['snapper-other'] },
-  { id: 'amberjack', label: 'Amberjack', members: ['amberjack'] },
+  { id: 'tripletail', label: 'Tripletail', members: ['tripletail'] },
   { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
   { id: 'marlin', label: 'Marlin', members: ['marlin'] },
-  { id: 'tripletail', label: 'Tripletail', members: ['tripletail'] },
   { id: 'shark', label: 'Shark', members: ['shark'] },
   { id: 'swordfish', label: 'Swordfish', members: ['swordfish'] },
   { id: 'jack-crevalle', label: 'Jack crevalle', members: ['jack-crevalle'] },

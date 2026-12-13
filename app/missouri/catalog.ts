@@ -5,7 +5,7 @@ export type MissouriLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type MissouriLocation = Readonly<{ kind: MissouriLocationKind; value: string }>;
 export type MissouriSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type MissouriSource = Readonly<{ kind: MissouriSourceKind; url: `https://${string}`; label?: string }>;
-export type MissouriSpeciesId = 'crappie' | 'largemouth-bass' | 'bass-other' | 'smallmouth-bass' | 'walleye' | 'rainbow-trout' | 'brown-trout' | 'catfish' | 'white-bass' | 'trout-general' | 'paddlefish' | 'panfish' | 'x-alligator-gar' | 'x-bighead-carp' | 'x-buffalo-buffalofish' | 'x-carp' | 'x-grass-carp' | 'x-hybrid-striped-bass' | 'x-longnose-gar' | 'x-shortnose-gar' | 'x-silver-carp' | 'x-steelhead' | 'x-striped-bass';
+export type MissouriSpeciesId = 'crappie' | 'largemouth-bass' | 'bass-other' | 'smallmouth-bass' | 'walleye' | 'rainbow-trout' | 'brown-trout' | 'catfish' | 'trout-general' | 'white-bass' | 'paddlefish' | 'panfish' | 'x-alligator-gar' | 'x-bighead-carp' | 'x-buffalo-buffalofish' | 'x-carp' | 'x-grass-carp' | 'x-hybrid-striped-bass' | 'x-longnose-gar' | 'x-shortnose-gar' | 'x-silver-carp' | 'x-steelhead' | 'x-striped-bass';
 export type MissouriWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MissouriFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MissouriPublicListing = Readonly<{
@@ -404,7 +404,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"locality","value":"Kimberling City, MO"}],
     sources: [{"kind":"marketplace","url":"https://guidesly.com/book-a-guide/guide-details/Branson-Champion-Guide-Service"}],
-    species: ["crappie","bass-other","walleye","white-bass","trout-general"],
+    species: ["crappie","bass-other","walleye","trout-general","white-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -510,7 +510,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"service-area","value":"Branson area, MO"}],
     sources: [{"kind":"official","url":"https://fishbigr.com/"}],
-    species: ["crappie","bass-other","catfish","white-bass","trout-general","paddlefish"],
+    species: ["crappie","bass-other","catfish","trout-general","white-bass","paddlefish"],
     waterTypes: ["reservoir"],
   },
   {
@@ -728,7 +728,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "lake-of-the-ozarks",
     locations: [{"kind":"departure","value":"Maramec Spring Park, St. James, MO"}],
     sources: [{"kind":"official","url":"https://www.missourionthefly.com/"}],
-    species: ["smallmouth-bass","white-bass","trout-general"],
+    species: ["smallmouth-bass","trout-general","white-bass"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -795,6 +795,22 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     waterTypes: ["river-or-stream"],
   },
   {
+    id: "mo-lilleys-landing-resort-marina",
+    name: "Lilleys' Landing Resort & Marina",
+    region: "other-missouri-waters",
+    locations: [{"kind":"base","value":"Branson, MO"}],
+    sources: [{"kind":"official","url":"https://lilleyslanding.com/fishing-guides/"}],
+    species: ["trout-general"],
+  },
+  {
+    id: "mo-misty-mountains-guiding-service",
+    name: "Misty Mountains Guiding Service",
+    region: "other-missouri-waters",
+    locations: [{"kind":"base","value":"Jefferson City, MO"}],
+    sources: [{"kind":"official","url":"https://www.mistymountainsguidingservice.com/"}],
+    species: ["smallmouth-bass","trout-general","x-grass-carp"],
+  },
+  {
     id: "mo-scotts-guide-service",
     name: "Scott’s Guide Service",
     region: "other-missouri-waters",
@@ -841,8 +857,8 @@ export const missouriSpeciesLabels: Readonly<Record<MissouriSpeciesId, string>> 
   'rainbow-trout': 'Rainbow trout',
   'brown-trout': 'Brown trout',
   'catfish': 'Catfish',
-  'white-bass': 'White bass',
   'trout-general': 'Trout (general)',
+  'white-bass': 'White bass',
   'paddlefish': 'Paddlefish',
   'panfish': 'Panfish',
   'x-alligator-gar': 'Alligator gar',
@@ -867,8 +883,8 @@ export const missouriSpeciesOptions: readonly MissouriFilterOption<MissouriSpeci
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
-  { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
+  { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
   { id: 'paddlefish', label: 'Paddlefish', members: ['paddlefish'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
   { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-bighead-carp', 'x-buffalo-buffalofish', 'x-carp', 'x-grass-carp', 'x-hybrid-striped-bass', 'x-longnose-gar', 'x-shortnose-gar', 'x-silver-carp', 'x-steelhead', 'x-striped-bass'] },

@@ -5,7 +5,7 @@ export type ConnecticutLocationKind = 'departure' | 'base' | 'service-area' | 'l
 export type ConnecticutLocation = Readonly<{ kind: ConnecticutLocationKind; value: string }>;
 export type ConnecticutSourceKind = 'official' | 'marketplace';
 export type ConnecticutSource = Readonly<{ kind: ConnecticutSourceKind; url: `https://${string}`; label?: string }>;
-export type ConnecticutSpeciesId = 'striped-bass' | 'bluefish' | 'flounder' | 'black-sea-bass' | 'tautog' | 'scup' | 'shark' | 'tuna-other' | 'false-albacore' | 'smallmouth-bass' | 'bonito' | 'northern-pike' | 'bluefin-tuna' | 'largemouth-bass' | 'brown-trout' | 'trout-general' | 'weakfish' | 'brook-trout' | 'crappie' | 'marlin' | 'x-albacore-tuna' | 'x-american-eel' | 'x-atlantic-salmon' | 'x-bass' | 'x-bluegill' | 'x-bullhead' | 'x-carp' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-cod' | 'x-dogfish' | 'x-kokanee-salmon' | 'x-lake-trout' | 'x-mahi-mahi' | 'x-muskellunge-muskie' | 'x-rainbow-smelt' | 'x-rainbow-trout' | 'x-rock-bass' | 'x-sea-robin' | 'x-shad' | 'x-smooth-dogfish' | 'x-spanish-mackerel' | 'x-sunfish-bream' | 'x-swordfish' | 'x-wahoo' | 'x-walleye' | 'x-white-perch' | 'x-yellow-perch' | 'x-yellowfin-tuna';
+export type ConnecticutSpeciesId = 'striped-bass' | 'bluefish' | 'flounder' | 'black-sea-bass' | 'tautog' | 'scup' | 'shark' | 'smallmouth-bass' | 'tuna-other' | 'false-albacore' | 'northern-pike' | 'bonito' | 'bluefin-tuna' | 'largemouth-bass' | 'trout-general' | 'brown-trout' | 'weakfish' | 'brook-trout' | 'crappie' | 'marlin' | 'x-albacore-tuna' | 'x-american-eel' | 'x-atlantic-salmon' | 'x-bass' | 'x-bluegill' | 'x-bullhead' | 'x-carp' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-cod' | 'x-dogfish' | 'x-kokanee-salmon' | 'x-lake-trout' | 'x-mahi-mahi' | 'x-muskellunge-muskie' | 'x-rainbow-smelt' | 'x-rainbow-trout' | 'x-rock-bass' | 'x-sea-robin' | 'x-shad' | 'x-smooth-dogfish' | 'x-spanish-mackerel' | 'x-sunfish-bream' | 'x-swordfish' | 'x-wahoo' | 'x-walleye' | 'x-white-perch' | 'x-yellow-perch' | 'x-yellowfin-tuna';
 export type ConnecticutWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type ConnecticutFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type ConnecticutPublicListing = Readonly<{
@@ -605,7 +605,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "farmington-river-and-western-connecticut",
     locations: [{"kind":"service-area","value":"Housatonic River, CT"}],
     sources: [{"kind":"official","url":"https://www.housatonicfishingguide.com/"}],
-    species: ["smallmouth-bass","northern-pike","brown-trout","trout-general","brook-trout","x-carp","x-rainbow-trout"],
+    species: ["smallmouth-bass","northern-pike","trout-general","brown-trout","brook-trout","x-carp","x-rainbow-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -684,7 +684,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "farmington-river-and-western-connecticut",
     locations: [{"kind":"service-area","value":"Farmington River near New Hartford, CT"}],
     sources: [{"kind":"official","url":"https://farmington-river-trading.squarespace.com/"}],
-    species: ["striped-bass","bluefish","false-albacore","smallmouth-bass","northern-pike","largemouth-bass","brown-trout","x-atlantic-salmon","x-shad"],
+    species: ["striped-bass","bluefish","smallmouth-bass","false-albacore","northern-pike","largemouth-bass","brown-trout","x-atlantic-salmon","x-shad"],
     waterTypes: ["inshore-and-flats","bay","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -722,12 +722,20 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
+    id: "ct-sportsmens-connection",
+    name: "Sportsmen’s Connection",
+    region: "other-connecticut-waters",
+    locations: [{"kind":"base","value":"Kent, CT"}],
+    sources: [{"kind":"official","url":"https://housatonicfishing.com/housatonic-river-fly-spin-fishing-trips/"}],
+    species: ["smallmouth-bass","northern-pike","trout-general"],
+  },
+  {
     id: "ct-ct-fishing-company",
     name: "CT Fishing Company",
     region: "other-connecticut-waters",
     locations: [{"kind":"service-area","value":"Connecticut lakes and rivers; Long Island Sound"}],
     sources: [{"kind":"official","url":"https://ctfishingcompany.com/"}],
-    species: ["striped-bass","bluefish","tautog","false-albacore","smallmouth-bass","northern-pike","largemouth-bass","brown-trout","trout-general","x-muskellunge-muskie","x-walleye"],
+    species: ["striped-bass","bluefish","tautog","smallmouth-bass","false-albacore","northern-pike","largemouth-bass","trout-general","brown-trout","x-muskellunge-muskie","x-walleye"],
     waterTypes: ["inshore-and-flats","lake","river-or-stream"],
   },
   {
@@ -736,7 +744,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "other-connecticut-waters",
     locations: [{"kind":"service-area","value":"Connecticut coast and inland waters"}],
     sources: [{"kind":"official","url":"https://www.ctfishnerd.com/"}],
-    species: ["striped-bass","tautog","false-albacore","smallmouth-bass","northern-pike","weakfish","crappie"],
+    species: ["striped-bass","tautog","smallmouth-bass","false-albacore","northern-pike","weakfish","crappie"],
     waterTypes: ["inshore-and-flats","lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -769,15 +777,15 @@ export const connecticutSpeciesLabels: Readonly<Record<ConnecticutSpeciesId, str
   'tautog': 'Tautog',
   'scup': 'Scup',
   'shark': 'Shark',
+  'smallmouth-bass': 'Smallmouth bass',
   'tuna-other': 'Tuna (other)',
   'false-albacore': 'False albacore',
-  'smallmouth-bass': 'Smallmouth bass',
-  'bonito': 'Bonito',
   'northern-pike': 'Northern pike',
+  'bonito': 'Bonito',
   'bluefin-tuna': 'Bluefin tuna',
   'largemouth-bass': 'Largemouth bass',
-  'brown-trout': 'Brown trout',
   'trout-general': 'Trout (general)',
+  'brown-trout': 'Brown trout',
   'weakfish': 'Weakfish',
   'brook-trout': 'Brook trout',
   'crappie': 'Crappie',
@@ -821,15 +829,15 @@ export const connecticutSpeciesOptions: readonly ConnecticutFilterOption<Connect
   { id: 'tautog', label: 'Tautog', members: ['tautog'] },
   { id: 'scup', label: 'Scup', members: ['scup'] },
   { id: 'shark', label: 'Shark', members: ['shark'] },
+  { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
   { id: 'false-albacore', label: 'False albacore', members: ['false-albacore'] },
-  { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
-  { id: 'bonito', label: 'Bonito', members: ['bonito'] },
   { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
+  { id: 'bonito', label: 'Bonito', members: ['bonito'] },
   { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
-  { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
+  { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'weakfish', label: 'Weakfish', members: ['weakfish'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },

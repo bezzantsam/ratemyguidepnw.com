@@ -5,7 +5,7 @@ export type WisconsinLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type WisconsinLocation = Readonly<{ kind: WisconsinLocationKind; value: string }>;
 export type WisconsinSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type WisconsinSource = Readonly<{ kind: WisconsinSourceKind; url: `https://${string}`; label?: string }>;
-export type WisconsinSpeciesId = 'walleye' | 'chinook-salmon' | 'salmon-other' | 'trout-general' | 'brown-trout' | 'lake-trout' | 'coho-salmon' | 'musky' | 'smallmouth-bass' | 'northern-pike' | 'rainbow-trout' | 'perch' | 'panfish' | 'crappie' | 'steelhead' | 'largemouth-bass' | 'bass-other' | 'x-brook-trout' | 'x-catfish' | 'x-channel-catfish' | 'x-cisco' | 'x-flathead-catfish' | 'x-lake-sturgeon' | 'x-muskellunge-muskie' | 'x-white-bass' | 'x-whitefish';
+export type WisconsinSpeciesId = 'walleye' | 'chinook-salmon' | 'salmon-other' | 'brown-trout' | 'trout-general' | 'lake-trout' | 'coho-salmon' | 'musky' | 'smallmouth-bass' | 'northern-pike' | 'rainbow-trout' | 'perch' | 'panfish' | 'crappie' | 'steelhead' | 'largemouth-bass' | 'bass-other' | 'x-brook-trout' | 'x-catfish' | 'x-channel-catfish' | 'x-cisco' | 'x-flathead-catfish' | 'x-lake-sturgeon' | 'x-muskellunge-muskie' | 'x-white-bass' | 'x-whitefish';
 export type WisconsinWaterTypeId = 'offshore' | 'nearshore' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type WisconsinFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type WisconsinPublicListing = Readonly<{
@@ -37,6 +37,14 @@ export const wisconsinRegions = [
 // Species and water types are the ones listed on each card's linked page, as read for the
 // reviewed species files. Rate Your Guide has not verified them; the page says so.
 export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
+  {
+    id: "wi-all-action-charter-fishing-inc",
+    name: "All Action Charter Fishing, Inc.",
+    region: "kenosha-and-racine",
+    locations: [{"kind":"departure","value":"Kenosha, WI"}],
+    sources: [{"kind":"official","url":"https://www.allactioncharterfishing.com/"}],
+    species: ["chinook-salmon","brown-trout","lake-trout","coho-salmon","steelhead"],
+  },
   {
     id: "wi-resolute-sport-fishing-charters",
     name: "Resolute Sport Fishing Charters",
@@ -539,7 +547,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "algoma-and-kewaunee",
     locations: [{"kind":"locality","value":"Algoma, WI"}],
     sources: [{"kind":"official","url":"https://fishinmagiciancharters.com/"}],
-    species: ["salmon-other","trout-general","brown-trout","lake-trout","steelhead"],
+    species: ["salmon-other","brown-trout","trout-general","lake-trout","steelhead"],
     waterTypes: ["lake"],
   },
   {
@@ -828,6 +836,14 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "door-county",
     locations: [{"kind":"locality","value":"Baileys Harbor, WI"}],
     sources: [{"kind":"tourism-directory","url":"https://www.travelwisconsin.com/outdoors/fishing/first-choice-charter-fishing"}],
+  },
+  {
+    id: "wi-doug-wegner-fishing",
+    name: "Doug Wegner Fishing",
+    region: "green-bay-and-inland-waters",
+    locations: [{"kind":"service-area","value":"Green Bay, WI"}],
+    sources: [{"kind":"official","url":"https://dougwegnerfishing.com/"}],
+    species: ["walleye","x-muskellunge-muskie"],
   },
   {
     id: "wi-walleye-waypoint",
@@ -1171,7 +1187,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "other-wisconsin-waters",
     locations: [{"kind":"departure","value":"Red Cliff, WI"}],
     sources: [{"kind":"official","url":"https://superiorsportfishing.com/"}],
-    species: ["chinook-salmon","trout-general","brown-trout","lake-trout","coho-salmon","x-brook-trout"],
+    species: ["chinook-salmon","brown-trout","trout-general","lake-trout","coho-salmon","x-brook-trout"],
     waterTypes: ["nearshore","lake"],
   },
   {
@@ -1227,6 +1243,30 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     sources: [{"kind":"official","url":"https://www.blackearthangling.com/"}],
     species: ["brown-trout","smallmouth-bass","northern-pike","x-muskellunge-muskie"],
     waterTypes: ["river-or-stream"],
+  },
+  {
+    id: "wi-heindls-fishtails-guide-service",
+    name: "Heindls Fishtails Guide Service",
+    region: "other-wisconsin-waters",
+    locations: [{"kind":"base","value":"Rhinelander, WI"}],
+    sources: [{"kind":"official","url":"https://www.heindlsfishtails.com/"}],
+    species: ["walleye","northern-pike","perch","panfish","crappie","bass-other","x-muskellunge-muskie"],
+  },
+  {
+    id: "wi-mike-mladenik-guide-service",
+    name: "Mike Mladenik Guide Service",
+    region: "other-wisconsin-waters",
+    locations: [{"kind":"service-area","value":"Menominee River, WI"}],
+    sources: [{"kind":"official","url":"https://www.mikemladenik.com/"}],
+    species: ["walleye","smallmouth-bass","x-muskellunge-muskie"],
+  },
+  {
+    id: "wi-steve-herbeck-guide-service",
+    name: "Steve Herbeck Guide Service",
+    region: "other-wisconsin-waters",
+    locations: [{"kind":"service-area","value":"Lake Mendota, WI"}],
+    sources: [{"kind":"official","url":"https://steveherbeckfishing.com/"}],
+    species: ["x-muskellunge-muskie"],
   },
   {
     id: "wi-jg-outdoors",
@@ -1353,8 +1393,8 @@ export const wisconsinSpeciesLabels: Readonly<Record<WisconsinSpeciesId, string>
   'walleye': 'Walleye',
   'chinook-salmon': 'Chinook salmon',
   'salmon-other': 'Salmon (other)',
-  'trout-general': 'Trout (general)',
   'brown-trout': 'Brown trout',
+  'trout-general': 'Trout (general)',
   'lake-trout': 'Lake trout',
   'coho-salmon': 'Coho salmon',
   'musky': 'Musky',
@@ -1382,8 +1422,8 @@ export const wisconsinSpeciesOptions: readonly WisconsinFilterOption<WisconsinSp
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'chinook-salmon', label: 'Chinook salmon', members: ['chinook-salmon'] },
   { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
-  { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
+  { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'coho-salmon', label: 'Coho salmon', members: ['coho-salmon'] },
   { id: 'musky', label: 'Musky', members: ['musky'] },

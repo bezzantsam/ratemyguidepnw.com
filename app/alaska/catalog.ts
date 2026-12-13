@@ -5,7 +5,7 @@ export type AlaskaLocationKind = 'departure' | 'base' | 'service-area' | 'locali
 export type AlaskaLocation = Readonly<{ kind: AlaskaLocationKind; value: string }>;
 export type AlaskaSourceKind = 'official' | 'tourism-directory';
 export type AlaskaSource = Readonly<{ kind: AlaskaSourceKind; url: `https://${string}`; label?: string }>;
-export type AlaskaSpeciesId = 'coho-salmon' | 'chinook-salmon' | 'halibut' | 'salmon-other' | 'rockfish-cabezon' | 'sockeye-salmon' | 'rainbow-trout' | 'lingcod' | 'char' | 'grayling' | 'cod' | 'steelhead' | 'northern-pike' | 'trout-general' | 'lake-trout' | 'cutthroat-trout' | 'shark' | 'x-bass' | 'x-black-sea-bass' | 'x-burbot' | 'x-dogfish' | 'x-flounder' | 'x-herring' | 'x-irish-lord' | 'x-kokanee-salmon' | 'x-pollock' | 'x-red-snapper' | 'x-sablefish-black-cod' | 'x-sculpin' | 'x-sheefish-inconnu' | 'x-skate' | 'x-snapper' | 'x-sockeye-salmon' | 'x-sole' | 'x-starry-flounder';
+export type AlaskaSpeciesId = 'coho-salmon' | 'chinook-salmon' | 'halibut' | 'salmon-other' | 'rockfish-cabezon' | 'sockeye-salmon' | 'rainbow-trout' | 'lingcod' | 'char' | 'grayling' | 'cod' | 'steelhead' | 'northern-pike' | 'lake-trout' | 'trout-general' | 'cutthroat-trout' | 'shark' | 'x-bass' | 'x-black-sea-bass' | 'x-burbot' | 'x-dogfish' | 'x-flounder' | 'x-herring' | 'x-irish-lord' | 'x-kokanee-salmon' | 'x-pollock' | 'x-red-snapper' | 'x-sablefish-black-cod' | 'x-sculpin' | 'x-sheefish-inconnu' | 'x-skate' | 'x-snapper' | 'x-sockeye-salmon' | 'x-sole' | 'x-starry-flounder';
 export type AlaskaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'river-or-stream' | 'fly-and-wade-water';
 export type AlaskaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type AlaskaPublicListing = Readonly<{
@@ -468,6 +468,14 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     sources: [{"kind":"official","url":"https://www.fishingwithlarry.com/alaska-liveaboard-fishing-charter.html"}],
     species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","rainbow-trout","lingcod","char","steelhead"],
     waterTypes: ["nearshore","river-or-stream"],
+  },
+  {
+    id: "ak-islandview-resort-charters",
+    name: "IslandView Resort & Charters",
+    region: "petersburg-and-sitka",
+    locations: [{"kind":"base","value":"Sitka, AK"}],
+    sources: [{"kind":"official","url":"https://islandviewcharters.com/"}],
+    species: ["coho-salmon","chinook-salmon","halibut"],
   },
   {
     id: "ak-khaz-charters",
@@ -999,7 +1007,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai and Kasilof Rivers"}],
     sources: [{"kind":"official","url":"https://www.akkenaifff.com/float-trips"}],
-    species: ["coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","steelhead","trout-general","lake-trout"],
+    species: ["coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","steelhead","lake-trout","trout-general"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1195,6 +1203,14 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     sources: [{"kind":"official","url":"https://outdoors-international.com/kenai-wildlife-refuge-fishing/"}],
     species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout","char","steelhead"],
     waterTypes: ["river-or-stream"],
+  },
+  {
+    id: "ak-marlow-s-on-the-kenai",
+    name: "Marlow's on the Kenai",
+    region: "kenai-and-kasilof-rivers",
+    locations: [{"kind":"departure","value":"Sterling, AK"}],
+    sources: [{"kind":"official","url":"https://marlowsonthekenai.com/"}],
+    species: ["sockeye-salmon"],
   },
   {
     id: "ak-kenai-fly-fish",
@@ -1769,6 +1785,22 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     waterTypes: ["lake","river-or-stream"],
   },
   {
+    id: "ak-katmai-sky-lodge",
+    name: "Katmai Sky Lodge",
+    region: "kodiak-and-bristol-bay",
+    locations: [{"kind":"service-area","value":"Katmai National Park, AK"}],
+    sources: [{"kind":"official","url":"https://www.katmaiskylodge.com/home"}],
+    species: ["rainbow-trout","char","grayling","northern-pike","lake-trout"],
+  },
+  {
+    id: "ak-kodiak-kings",
+    name: "Kodiak Kings",
+    region: "kodiak-and-bristol-bay",
+    locations: [{"kind":"departure","value":"Kodiak, AK"}],
+    sources: [{"kind":"official","url":"https://www.kodiakkings.com/"}],
+    species: ["coho-salmon","chinook-salmon","salmon-other","rockfish-cabezon","lingcod","cod"],
+  },
+  {
     id: "ak-jakes-nushagak-salmon-camp",
     name: "Jake’s Nushagak Salmon Camp",
     region: "kodiak-and-bristol-bay",
@@ -2247,6 +2279,62 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     waterTypes: ["lake","river-or-stream"],
   },
   {
+    id: "ak-aniak-river-lodge",
+    name: "Aniak River Lodge",
+    region: "other-alaska-waters",
+    locations: [{"kind":"service-area","value":"Aniak River, AK"}],
+    sources: [{"kind":"official","url":"https://aniakriverlodge.com/"}],
+    species: ["salmon-other","rainbow-trout","char","grayling","northern-pike","x-sheefish-inconnu"],
+  },
+  {
+    id: "ak-glacier-bay-country-inn",
+    name: "Glacier Bay Country Inn",
+    region: "other-alaska-waters",
+    locations: [{"kind":"base","value":"Gustavus, AK"}],
+    sources: [{"kind":"official","url":"https://glacierbayalaska.com/"}],
+    species: ["halibut","salmon-other"],
+  },
+  {
+    id: "ak-j-and-j-smart-charters",
+    name: "J&J Smart Charters",
+    region: "other-alaska-waters",
+    locations: [{"kind":"base","value":"Ninilchik, AK"}],
+    sources: [{"kind":"official","url":"https://www.smartcharters.com/"}],
+    species: ["halibut"],
+  },
+  {
+    id: "ak-reel-action-alaska-lodge",
+    name: "Reel Action Alaska Lodge",
+    region: "other-alaska-waters",
+    locations: [{"kind":"service-area","value":"Kanektok River, AK"}],
+    sources: [{"kind":"official","url":"https://www.reelactionfly.com/"}],
+    species: ["salmon-other","rainbow-trout"],
+  },
+  {
+    id: "ak-seldovia-fishing-adventures",
+    name: "Seldovia Fishing Adventures",
+    region: "other-alaska-waters",
+    locations: [{"kind":"base","value":"Seldovia, AK"}],
+    sources: [{"kind":"official","url":"https://www.fishhalibut.com/"}],
+    species: ["halibut"],
+  },
+  {
+    id: "ak-talaheim-fishing-lodge",
+    name: "Talaheim Fishing Lodge",
+    region: "other-alaska-waters",
+    locations: [{"kind":"service-area","value":"Talachulitna River, AK"}],
+    sources: [{"kind":"official","url":"https://alaskatalaheimlodge.com/"}],
+    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout"],
+  },
+  {
+    id: "ak-wilderness-place-lodge",
+    name: "Wilderness Place Lodge",
+    region: "other-alaska-waters",
+    locations: [{"kind":"service-area","value":"Lake Creek, AK"}],
+    sources: [{"kind":"official","url":"https://www.wildernessplacelodge.com/"}],
+    species: ["salmon-other","rainbow-trout","northern-pike"],
+  },
+  {
     id: "ak-alaska-rainbow-adventures",
     name: "Alaska Rainbow Adventures",
     region: "other-alaska-waters",
@@ -2300,8 +2388,8 @@ export const alaskaSpeciesLabels: Readonly<Record<AlaskaSpeciesId, string>> = {
   'cod': 'Cod',
   'steelhead': 'Steelhead',
   'northern-pike': 'Northern pike',
-  'trout-general': 'Trout (general)',
   'lake-trout': 'Lake trout',
+  'trout-general': 'Trout (general)',
   'cutthroat-trout': 'Cutthroat trout',
   'shark': 'Shark',
   'x-bass': 'Bass',
@@ -2338,8 +2426,8 @@ export const alaskaSpeciesOptions: readonly AlaskaFilterOption<AlaskaSpeciesId>[
   { id: 'cod', label: 'Cod', members: ['cod'] },
   { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
   { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
-  { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
+  { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'cutthroat-trout', label: 'Cutthroat trout', members: ['cutthroat-trout'] },
   { id: 'shark', label: 'Shark', members: ['shark'] },
   { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-black-sea-bass', 'x-burbot', 'x-dogfish', 'x-flounder', 'x-herring', 'x-irish-lord', 'x-kokanee-salmon', 'x-pollock', 'x-red-snapper', 'x-sablefish-black-cod', 'x-sculpin', 'x-sheefish-inconnu', 'x-skate', 'x-snapper', 'x-sockeye-salmon', 'x-sole', 'x-starry-flounder'] },

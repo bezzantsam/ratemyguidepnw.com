@@ -5,7 +5,7 @@ export type NewHampshireLocationKind = 'departure' | 'base' | 'service-area' | '
 export type NewHampshireLocation = Readonly<{ kind: NewHampshireLocationKind; value: string }>;
 export type NewHampshireSourceKind = 'official' | 'marketplace';
 export type NewHampshireSource = Readonly<{ kind: NewHampshireSourceKind; url: `https://${string}`; label?: string }>;
-export type NewHampshireSpeciesId = 'striped-bass' | 'haddock' | 'bluefin-tuna' | 'smallmouth-bass' | 'brook-trout' | 'trout-general' | 'mackerel-other' | 'pollock' | 'cod' | 'rainbow-trout' | 'shark' | 'bluefish' | 'atlantic-salmon' | 'lake-trout' | 'northern-pike' | 'tuna-other' | 'brown-trout' | 'largemouth-bass' | 'salmon-other' | 'x-acadian-redfish' | 'x-atlantic-halibut' | 'x-bass' | 'x-bluegill' | 'x-chain-pickerel' | 'x-crappie' | 'x-cusk' | 'x-flounder' | 'x-lingcod' | 'x-panfish' | 'x-red-drum-redfish' | 'x-spanish-mackerel' | 'x-squid' | 'x-sunfish-bream' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-winter-flounder' | 'x-wolffish' | 'x-yellow-perch';
+export type NewHampshireSpeciesId = 'striped-bass' | 'haddock' | 'bluefin-tuna' | 'brook-trout' | 'smallmouth-bass' | 'rainbow-trout' | 'trout-general' | 'mackerel-other' | 'pollock' | 'cod' | 'shark' | 'atlantic-salmon' | 'bluefish' | 'lake-trout' | 'northern-pike' | 'tuna-other' | 'brown-trout' | 'largemouth-bass' | 'salmon-other' | 'x-acadian-redfish' | 'x-atlantic-halibut' | 'x-bass' | 'x-bluegill' | 'x-chain-pickerel' | 'x-crappie' | 'x-cusk' | 'x-flounder' | 'x-lingcod' | 'x-panfish' | 'x-red-drum-redfish' | 'x-spanish-mackerel' | 'x-squid' | 'x-sunfish-bream' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-winter-flounder' | 'x-wolffish' | 'x-yellow-perch';
 export type NewHampshireWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NewHampshireFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NewHampshirePublicListing = Readonly<{
@@ -196,7 +196,7 @@ export const newHampshirePublicListings: readonly NewHampshirePublicListing[] = 
     region: "hampton-and-seabrook",
     locations: [{"kind":"service-area","value":"Hampton coastal waters, NH"}],
     sources: [{"kind":"official","url":"https://www.centralnhguides.com/"}],
-    species: ["striped-bass","haddock","bluefin-tuna","smallmouth-bass","brook-trout","mackerel-other","pollock","cod","shark","bluefish","lake-trout","northern-pike","largemouth-bass","x-cusk","x-winter-flounder"],
+    species: ["striped-bass","haddock","bluefin-tuna","brook-trout","smallmouth-bass","mackerel-other","pollock","cod","shark","bluefish","lake-trout","northern-pike","largemouth-bass","x-cusk","x-winter-flounder"],
     waterTypes: ["offshore","inshore-and-flats","lake"],
   },
   {
@@ -298,7 +298,7 @@ export const newHampshirePublicListings: readonly NewHampshirePublicListing[] = 
     region: "lakes-region-and-southern-new-hampshire",
     locations: [{"kind":"service-area","value":"New Hampshire Lakes Region"}],
     sources: [{"kind":"official","url":"https://timmooreoutdoors.com/"}],
-    species: ["smallmouth-bass","trout-general","rainbow-trout","atlantic-salmon","lake-trout","salmon-other","x-crappie","x-white-perch"],
+    species: ["smallmouth-bass","rainbow-trout","trout-general","atlantic-salmon","lake-trout","salmon-other","x-crappie","x-white-perch"],
     waterTypes: ["lake"],
   },
   {
@@ -472,7 +472,7 @@ export const newHampshirePublicListings: readonly NewHampshirePublicListing[] = 
     region: "white-mountains-and-great-north-woods",
     locations: [{"kind":"service-area","value":"Mount Washington Valley, NH"}],
     sources: [{"kind":"official","url":"https://whitemountainflyfishing.com/"}],
-    species: ["smallmouth-bass","brook-trout","trout-general","rainbow-trout","atlantic-salmon","brown-trout"],
+    species: ["brook-trout","smallmouth-bass","rainbow-trout","trout-general","atlantic-salmon","brown-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -481,7 +481,7 @@ export const newHampshirePublicListings: readonly NewHampshirePublicListing[] = 
     region: "white-mountains-and-great-north-woods",
     locations: [{"kind":"base","value":"Bethlehem, NH"}],
     sources: [{"kind":"official","url":"https://www.freestoneguideservice.com/about"}],
-    species: ["smallmouth-bass","brook-trout","rainbow-trout","northern-pike","brown-trout"],
+    species: ["brook-trout","smallmouth-bass","rainbow-trout","northern-pike","brown-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -517,7 +517,7 @@ export const newHampshirePublicListings: readonly NewHampshirePublicListing[] = 
     region: "white-mountains-and-great-north-woods",
     locations: [{"kind":"service-area","value":"Pemigewasset and Ammonoosuc rivers"}],
     sources: [{"kind":"official","url":"https://nhriversguide.com/"}],
-    species: ["smallmouth-bass","brook-trout","trout-general","atlantic-salmon","brown-trout"],
+    species: ["brook-trout","smallmouth-bass","trout-general","atlantic-salmon","brown-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -544,7 +544,7 @@ export const newHampshirePublicListings: readonly NewHampshirePublicListing[] = 
     region: "white-mountains-and-great-north-woods",
     locations: [{"kind":"base","value":"Gorham, NH"}],
     sources: [{"kind":"official","url":"https://www.dansflyshop.net/"}],
-    species: ["smallmouth-bass","brook-trout","rainbow-trout"],
+    species: ["brook-trout","smallmouth-bass","rainbow-trout"],
     waterTypes: ["lake","reservoir","river-or-stream"],
   },
   {
@@ -555,6 +555,22 @@ export const newHampshirePublicListings: readonly NewHampshirePublicListing[] = 
     sources: [{"kind":"official","url":"https://northernwaterguide.squarespace.com/"}],
     species: ["brook-trout","trout-general"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
+  },
+  {
+    id: "nh-fish-story-guide-service-llc",
+    name: "Fish Story Guide Service, LLC",
+    region: "other-new-hampshire-waters",
+    locations: [{"kind":"service-area","value":"Connecticut River at Pittsburg, NH"}],
+    sources: [{"kind":"official","url":"https://fishstoryguideservice.blogspot.com/"}],
+    species: ["brook-trout","rainbow-trout","brown-trout"],
+  },
+  {
+    id: "nh-wanna-fish",
+    name: "Wanna Fish",
+    region: "other-new-hampshire-waters",
+    locations: [{"kind":"departure","value":"Moultonborough, NH"}],
+    sources: [{"kind":"official","url":"https://www.cairnsandcrags.com/home/wanna-fish-charter"}],
+    species: ["rainbow-trout","atlantic-salmon","lake-trout"],
   },
   {
     id: "nh-tbc-guides",
@@ -571,16 +587,16 @@ export const newHampshireSpeciesLabels: Readonly<Record<NewHampshireSpeciesId, s
   'striped-bass': 'Striped bass',
   'haddock': 'Haddock',
   'bluefin-tuna': 'Bluefin tuna',
-  'smallmouth-bass': 'Smallmouth bass',
   'brook-trout': 'Brook trout',
+  'smallmouth-bass': 'Smallmouth bass',
+  'rainbow-trout': 'Rainbow trout',
   'trout-general': 'Trout (general)',
   'mackerel-other': 'Mackerel (other)',
   'pollock': 'Pollock',
   'cod': 'Cod',
-  'rainbow-trout': 'Rainbow trout',
   'shark': 'Shark',
-  'bluefish': 'Bluefish',
   'atlantic-salmon': 'Atlantic salmon',
+  'bluefish': 'Bluefish',
   'lake-trout': 'Lake trout',
   'northern-pike': 'Northern pike',
   'tuna-other': 'Tuna (other)',
@@ -612,16 +628,16 @@ export const newHampshireSpeciesOptions: readonly NewHampshireFilterOption<NewHa
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
   { id: 'haddock', label: 'Haddock', members: ['haddock'] },
   { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
-  { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
+  { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
+  { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'mackerel-other', label: 'Mackerel (other)', members: ['mackerel-other'] },
   { id: 'pollock', label: 'Pollock', members: ['pollock'] },
   { id: 'cod', label: 'Cod', members: ['cod'] },
-  { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'shark', label: 'Shark', members: ['shark'] },
-  { id: 'bluefish', label: 'Bluefish', members: ['bluefish'] },
   { id: 'atlantic-salmon', label: 'Atlantic salmon', members: ['atlantic-salmon'] },
+  { id: 'bluefish', label: 'Bluefish', members: ['bluefish'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },

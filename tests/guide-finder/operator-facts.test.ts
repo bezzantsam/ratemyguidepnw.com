@@ -120,6 +120,17 @@ test('explicit national scope, named guides, and unknown towns preserve the visi
   assert.equal(answer.cards.length, 3);
 });
 
+test('a named catalog operator remains visible when its name triggers an unconfirmed website facet', async () => {
+  const catalog = getCatalog();
+  const question = 'Around The Bend Fly Fishing in New York';
+  const operatorFacts: OperatorIndex = { ...data, words: { ...data.words, 'fly fishing': [fly] } };
+  assert.equal(operatorPlan(question, undefined, operatorFacts).specialty, true);
+  const answer = await searchAnswer(catalog, new StubDirectoryAdapter(), question, undefined, undefined, { operatorFacts });
+  assert.deepEqual(answer.cards.map(card => card.key), ['new-york/ny-around-the-bend-fly-fishing']);
+  assert.match(answer.text, /Listed under the name asked for/);
+  assert.doesNotMatch(answer.text, /advertise the details/);
+});
+
 test('guide_facts quotes only its returned guides and fits a 5 KB UTF-8 budget without breaking a source URL', async () => {
   const catalog = { cardByKey: (key: string) => ({ key, name: key, state: 'Oregon', origin: 'market',
     href: '/' + key, sources: [] }) } as unknown as CatalogSearch;
