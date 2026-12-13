@@ -190,7 +190,7 @@ test('directory profiles stay richer than they claim: no water type, grouped spe
 const React = require('react');
 const {renderToStaticMarkup} = require('react-dom/server');
 const jsxRuntime = require('react/jsx-runtime');
-const view = load('components/ScopedSearchView.tsx', {'react/jsx-runtime': jsxRuntime, '@/lib/scoped-search/core': core});
+const view = load('components/ScopedSearchView.tsx', {'@/lib/national-profiles/pending-engagement': load('lib/national-profiles/pending-engagement.ts'), 'react/jsx-runtime': jsxRuntime, '@/lib/scoped-search/core': core});
 const html = (query, extra = {}) => renderToStaticMarkup(React.createElement(view.ScopedSearchView, {result: run(query), geo, ...extra}));
 
 test('no-JavaScript form: one GET form to /search, native selects, labelled in plain words, no script or handler', () => {
@@ -335,4 +335,13 @@ test('the one-row state picker rule stays in the stylesheet; the home page no lo
   const css = read('app/globals.css');
   assert.match(css, /@media \(max-width: 680px\) \{ \.state-picker h2 \{[^}]*\} \.state-picker > ul li:nth-child\(n\+3\):not\(:last-child\) \{ display: none; \}/);
   assert.doesNotMatch(read('app/page.tsx'), /state-picker|PUBLISHED_STATE_COUNT/, 'patch 14: the home page no longer carries the picker (it lives on /states and in the footer)');
+});
+
+test('national search keeps new profiles browsable and offers ratings only for registered guides', () => {
+  const waiting = load('lib/national-profiles/pending-engagement.ts').pendingEngagementPaths;
+  for (const record of records.filter(r => r.source === 'national')) {
+    const card = renderToStaticMarkup(React.createElement(view.ResultCard, {record}));
+    assert.ok(card.includes('href="' + record.href + '"'), record.href);
+    assert.equal(card.includes('?intent=review#write-review'), !waiting.has(record.href), record.href);
+  }
 });

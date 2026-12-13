@@ -1,3 +1,4 @@
+import { pendingEngagementPaths } from '@/lib/national-profiles/pending-engagement';
 // Profile page for one national card, at /<state-slug>/<card-id>. Server-rendered facts: every line comes from the card's own
 // public fields; empty fields render nothing.
 // Patch 22: the card can be rated and claimed. It is the review and claim identity (jurisdiction 'US', sourceId = card id), wired
@@ -91,7 +92,7 @@ export function profileListing(profile: NationalProfile) {
 /** The claim section with the approved owner's editors (photos, Premium, founding offer), as on an Oregon profile. */
 export function claimSection(profile: NationalProfile, path: string, env: EngagementEnv) {
   const flags = engagementFlags(env);
-  if (!flags.claims) return false;
+  if (!flags.claims || pendingEngagementPaths.has(path)) return false;
   const source = profileSource(profile);
   const premiumControls = premiumProfileControls(flags.reviews, env as NodeJS.ProcessEnv);
   return <ClaimProfile key={`claim:${profile.id}`} jurisdiction="US" sourceId={profile.id} profilePath={path}
@@ -105,6 +106,9 @@ export function claimSection(profile: NationalProfile, path: string, env: Engage
 
 /** Rate (summary, primary "Rate <name>" action, reviews, form) and claim, for one national card. */
 export function ProfileEngagement({ profile, path, env }: { profile: NationalProfile; path: string; env: EngagementEnv }) {
+  if (pendingEngagementPaths.has(path)) {
+    return <p className="muted">Reviews and claims are unavailable for this listing.</p>;
+  }
   const flags = engagementFlags(env);
   const source = profileSource(profile);
   const claim = claimSection(profile, path, env);
@@ -133,7 +137,7 @@ export function ProfilePage({ data, profile, env = process.env }: { data: StateP
     { name: 'Home', path: '/' }, { name: 'States', path: '/states' },
     { name: data.state, path: `/${data.slug}` }, { name: profile.name, path },
   ]);
-  const flags = engagementFlags(env);
+  const flags = engagementFlags(pendingEngagementPaths.has(path) ? {} : env);
   const showsPlaceNote = profile.locations.some((location) => location.kind === 'locality' || location.kind === 'service-area');
   const showWebsiteFacts = env.RYG_PROFILE_OPERATOR_FACTS === 'true' && !profile.thin;
   const pilot = showWebsiteFacts ? operatorFacts({ origin: 'market', key: path.slice(1) }) : undefined;
@@ -147,7 +151,7 @@ export function ProfilePage({ data, profile, env = process.env }: { data: StateP
       <div className="profile-hero profile-hero-flow surface-glow">
         <p className="eyebrow">{data.state.toUpperCase()} FISHING GUIDE LISTING</p>
         <h1>{profile.name}</h1>
-        {engagementFlags(env).reviews && <ProfileConfirmationBadge key={profile.id} jurisdiction="US" sourceId={profile.id} />}
+        {flags.reviews && <ProfileConfirmationBadge key={profile.id} jurisdiction="US" sourceId={profile.id} />}
         {profile.captain && <p className="lead">Captain: {profile.captain}</p>}
         {flags.claims && <ClaimCallout key={`callout:${profile.id}`} jurisdiction="US" sourceId={profile.id} profilePath={path}
           {...nationalClaimName(profile)} claimed={profile.claimed === true} />}
@@ -167,7 +171,7 @@ export function ProfilePage({ data, profile, env = process.env }: { data: StateP
         ))}</p>
       </article>
       {flags.amenities && <GuideAmenitiesLine jurisdiction="US" sourceId={profile.id} listing={profileListing(profile)} />}
-      {engagementFlags(env).trips && <CaptainTripCards jurisdiction="US" sourceId={profile.id} />}
+      {flags.trips && <CaptainTripCards jurisdiction="US" sourceId={profile.id} />}
       {profile.ownerDetails?.length ? (
         <section aria-label="Details from the operator">
           {profile.ownerDetails.map((detail) => <p key={detail.label}>{detail.label}: {detail.value}</p>)}

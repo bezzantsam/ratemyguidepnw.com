@@ -1,3 +1,4 @@
+import { pendingEngagementPaths } from '@/lib/national-profiles/pending-engagement';
 import {publicPageMetadata} from '@/lib/canonical-share';
 import Link from 'next/link';
 import FoundingCaptainOffer, {FoundingCaptainBenefits} from '@/components/launch/FoundingCaptainOffer';
@@ -54,7 +55,7 @@ export default async function ForGuides({searchParams}:{searchParams:Promise<{q?
             <Link href={'/claim/'+encodeURIComponent(guide.id)}>{guide.name}{guide.business ? ' · '+guide.business : ''}</Link>
             {' · '}{guide.states.join(' and ')}
           </li>)}{national.map(card=><li key={card.path}>
-            <Link href={nationalClaims ? `${card.path}?intent=claim#claim-profile` : card.path}>{card.name}{card.captain ? ' · Captain '+card.captain : ''}</Link>
+            <Link href={nationalClaims && !pendingEngagementPaths.has(card.path) ? `${card.path}?intent=claim#claim-profile` : card.path}>{card.name}{card.captain ? ' · Captain '+card.captain : ''}</Link>
             {' · '}{card.region}, {card.state}
           </li>)}</ul> : <p>No listings matched your search.</p>}
           {(matches.length>12 || national.length>=12) && <p>Showing the first 12 matches. Enter your full name or business to narrow the list.</p>}

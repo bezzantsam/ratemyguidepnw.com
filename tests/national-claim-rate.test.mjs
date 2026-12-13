@@ -8,6 +8,7 @@ import * as search from '../lib/national-profiles/search.mjs';
 import {validate} from '../lib/backend-launch/validation.mjs';
 import {handleLaunch} from '../lib/backend-launch/handler.mjs';
 import test from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
@@ -49,7 +50,8 @@ function CaptainTripCards() { return null; }
 function GuideAmenitiesLine() { return null; }
 function ProfileConfirmationBadge() { return null; }
 function SaveGuideButton() { return null; }
-const ownerExtras = {'@/components/SaveGuideButton': {__esModule: true, default: SaveGuideButton}, '@/components/launch/CaptainTripsEditor': {CaptainTripsEditor}, '@/components/CaptainTripCards': {__esModule: true, default: CaptainTripCards},
+const pending = load('lib/national-profiles/pending-engagement.ts');
+const ownerExtras = {'@/lib/national-profiles/pending-engagement': pending, '@/components/SaveGuideButton': {__esModule: true, default: SaveGuideButton}, '@/components/launch/CaptainTripsEditor': {CaptainTripsEditor}, '@/components/CaptainTripCards': {__esModule: true, default: CaptainTripCards},
   '@/components/GuideAmenitiesLine': {__esModule: true, default: GuideAmenitiesLine},
   '@/components/launch/ProfileConfirmationBadge': {__esModule: true, default: ProfileConfirmationBadge},
   '@/components/launch/PremiumBooking': {PublicBookingLink, PremiumBookingEditor},
@@ -228,7 +230,7 @@ test('the launch API accepts US identities only for published card ids', async (
 
 // National card search for the claim finder (/for-guides).
 const searchServer = load('lib/national-profiles/search-server.ts', {'./profiles-index.json': index, './search.mjs': search});
-const profilePaths = load('lib/national-profiles/profile-paths.ts', {'./profile-ids.json': registry});
+const profilePaths = load('lib/national-profiles/profile-paths.ts', {'./profile-ids.json': registry, './pending-engagement': pending});
 
 test('the server search finds national cards by name, business, captain, with an optional state', () => {
   assert.equal(searchServer.findNationalProfiles('Sea Hunter')[0].id, 'al-sea-hunter');
@@ -259,7 +261,7 @@ test('/for-guides finds a national card and leads to its claim section', async (
     '@/lib/canonical-share': share, 'next/link': {default: Link, __esModule: true},
     '@/components/launch/FoundingCaptainOffer': {default: () => null, FoundingCaptainBenefits: () => null, __esModule: true},
     '@/lib/directory': {directoryEntries: []}, '@/lib/directory-query': {findGuideIdentities: () => []},
-    '@/lib/national-profiles/search-server': searchServer,
+    '@/lib/national-profiles/search-server': searchServer, '@/lib/national-profiles/pending-engagement': pending,
     '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({checkoutEnabled: false})},
     '@/lib/guide-premium/founding-offer.mjs': {FOUNDING_PREMIUM_OFFER: {priceLabel: '$0'}}, '@/lib/guide-claims': {claimAvailability: () => ({open: true, washington: false})},
     '@/lib/guide-premium/flags': {premiumPilotEnabled: () => false}, '@/lib/guide-premium/stripe.mjs': {portalLoginUrl: () => null}, '@/components/WebsitePlans': {__esModule: true, default: () => null},
@@ -269,6 +271,10 @@ test('/for-guides finds a national card and leads to its claim section', async (
   const nodes = collect(await page.default({searchParams: Promise.resolve({q: 'Homer Halibut Hunters'})}));
   const links = nodes.filter(node => node.type === Link).map(node => node.props.href);
   assert.ok(links.includes('/alaska/ak-homer-halibut-hunters?intent=claim#claim-profile'), links.join(' '));
+  const waiting = collect(await page.default({searchParams: Promise.resolve({q: 'Aniak River Lodge'})}));
+  const waitingLinks = waiting.filter(node => node.type === Link).map(node => node.props.href);
+  assert.ok(waitingLinks.includes('/alaska/ak-aniak-river-lodge'));
+  assert.ok(!waitingLinks.some(link => link.includes('ak-aniak-river-lodge?intent=claim')));
   const none = collect(await page.default({searchParams: Promise.resolve({q: 'zzzz qqqq'})}));
   assert.ok(none.some(node => node.type === 'p' && flat(node.props.children) === 'No listings matched your search.'));
 });
@@ -320,4 +326,28 @@ test('patch 23: trips editor, trip cards and the confirmation badge are wired fo
   const off = {...on, RMG_GUIDE_OFFERINGS_ENABLED: 'false'};
   assert.equal(engagement(off).props.children.props.approvedEditor, undefined);
   assert.equal(collect(render.ProfilePage({data: alabama, profile: seaHunter, env: off})).some(node => node.type === CaptainTripCards), false);
+});
+
+test('publication retains the registered launch identities and withholds unregistered actions', () => {
+  const active = profilePaths.engagementProfilePaths();
+  // Hash of the sorted release-46 paths. Advance only after verifying database registration.
+  assert.equal(createHash('sha256').update([...active.values()].sort().join('\n')).digest('hex'),
+    '3a7f568ee63c8ca420f343b1ee1e1dcab58d6a89b635069df1273c6e4e97449c');
+  assert.equal(active.size + pending.pendingEngagementPaths.size, index.length);
+  const env = {NEXT_PUBLIC_RMG_LAUNCH_ENABLED: 'true', NEXT_PUBLIC_RMG_CLAIMS_ENABLED: 'true',
+    RMG_CLAIMS_ENABLED: 'true', RMG_GUIDE_AMENITIES_ENABLED: 'true', RMG_GUIDE_OFFERINGS_ENABLED: 'true'};
+  const states = new Map();
+  for (const path of pending.pendingEngagementPaths) {
+    const [, slug, id] = path.split('/');
+    assert.equal(profilePaths.nationalProfilePaths().get(id), path);
+    assert.equal(active.has(id), false);
+    if (!states.has(slug)) states.set(slug, json('lib/national-profiles/data/' + slug + '.json'));
+    const data = states.get(slug);
+    const profile = data.profiles.find(row => row.id === id);
+    const page = collect(render.ProfilePage({profile, data, env}));
+    assert.ok(!page.some(n => [ClaimCallout, ProfileConfirmationBadge, GuideAmenitiesLine, CaptainTripCards].includes(n.type)), id);
+    assert.ok(profile.sources.every(source => page.some(n => n.type === 'a' && n.props.href === source.url)), id);
+    assert.equal(render.claimSection(profile, path, env), false);
+    assert.equal(flat(render.ProfileEngagement({profile, path, env})), 'Reviews and claims are unavailable for this listing.');
+  }
 });

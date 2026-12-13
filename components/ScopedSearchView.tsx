@@ -1,3 +1,4 @@
+import { pendingEngagementPaths } from '@/lib/national-profiles/pending-engagement';
 // The scoped search page (patch 12): one GET form, then the result list. Server-rendered, no script:
 // the form works without JavaScript, every state of it is a link, and nothing here reads a position.
 // Pure view over a ScopedResult (lib/scoped-search/core.ts); the page and the tests render the same thing.
@@ -23,8 +24,12 @@ export function ResultCard({ record }: { record: ScopedRecord }) {
       {record.captain ? <p className="scoped-captain"><strong>From the captain:</strong> {record.captain}</p> : null}
       {shown.length > 0 ? <p>Species listed: {shown.join(', ')}{more > 0 ? ` and ${more} more` : ''}</p> : null}
       {record.review ? <p>{record.review.text}</p> : null}
-      {/* Patch 46: the home box lands here, so every result offers both: the profile, and its rating form (the same #write-review anchor every profile rating link uses). */}
-      <p className="scoped-actions"><a href={record.href}>View profile</a><a className="scoped-rate" href={rateHref(record.href)} aria-label={`Rate ${record.name}`}>Rate</a></p>
+      <p className="scoped-actions">
+        <a href={record.href}>View profile</a>
+        {!pendingEngagementPaths.has(record.href) && (
+          <a className="scoped-rate" href={rateHref(record.href)} aria-label={`Rate ${record.name}`}>Rate</a>
+        )}
+      </p>
     </li>
   );
 }

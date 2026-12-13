@@ -88,6 +88,7 @@ test('the public guide page shows the approved annual terms only when a claim an
   assert.match(terms,/cancel in Manage billing before your next renewal/);
   async function guidePage(host) {
     const page=compile('app/for-guides/page.tsx',{
+      '@/lib/national-profiles/pending-engagement': compile('lib/national-profiles/pending-engagement.ts'),
       '@/lib/canonical-share':{publicPageMetadata:()=>({})},
       'next/link':{default:'a'},'@/components/launch/FoundingCaptainOffer':offer,'@/lib/guide-premium/founding-offer.mjs':foundingOffer,
       '@/lib/national-profiles/search-server':{findNationalProfiles:()=>[]},
