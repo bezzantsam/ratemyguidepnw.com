@@ -84,7 +84,7 @@ export const LIVE_MARKETS = [
   { slug: 'colorado', state: 'Colorado', usRegion: 'Plains and Mountain West', cards: 104 },
   { slug: 'connecticut', state: 'Connecticut', usRegion: 'Northeast', cards: 82 },
   { slug: 'delaware', state: 'Delaware', usRegion: 'Mid-Atlantic', cards: 43 },
-  { slug: 'florida', state: 'Florida', usRegion: 'Gulf Coast', cards: 785 },
+  { slug: 'florida', state: 'Florida', usRegion: 'Gulf Coast', cards: 810 },
   { slug: 'georgia', state: 'Georgia', usRegion: 'Southeast', cards: 97 },
   { slug: 'hawaii', state: 'Hawaii', usRegion: 'West', cards: 110 },
   { slug: 'idaho', state: 'Idaho', usRegion: 'Plains and Mountain West', cards: 65 },
