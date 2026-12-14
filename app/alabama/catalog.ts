@@ -1216,6 +1216,14 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     species: ["red-snapper","amberjack","grouper","triggerfish","snapper-other","wahoo","x-mackerel","x-mahi-mahi"],
   },
   {
+    id: "al-reel-surprise-charters",
+    name: "Reel Surprise Charters",
+    region: "orange-beach-and-gulf-shores",
+    locations: [{"kind":"base","value":"Orange Beach, AL"}],
+    sources: [{"kind":"official","url":"https://reelsurprisecharters.com/"}],
+    species: ["redfish","spanish-mackerel","cobia","x-spotted-seatrout"],
+  },
+  {
     id: "al-red-eye-fishing-charters",
     name: "Red Eye Fishing Charters",
     region: "orange-beach-and-gulf-shores",

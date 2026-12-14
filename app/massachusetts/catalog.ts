@@ -1197,6 +1197,14 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     species: ["striped-bass"],
   },
   {
+    id: "ma-stickman-charters",
+    name: "Stickman Charters",
+    region: "other-massachusetts-waters",
+    locations: [{"kind":"base","value":"Duxbury, MA"}],
+    sources: [{"kind":"official","url":"https://stickmancharters.com/"}],
+    species: ["striped-bass","bluefish"],
+  },
+  {
     id: "ma-endeavor-fishing",
     name: "Endeavor Fishing",
     region: "other-massachusetts-waters",

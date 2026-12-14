@@ -628,6 +628,14 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     waterTypes: ["offshore","nearshore"],
   },
   {
+    id: "ri-carol-j-charters",
+    name: "Carol J Charters",
+    region: "other-rhode-island-waters",
+    locations: [{"kind":"departure","value":"Galilee, RI"}],
+    sources: [{"kind":"official","url":"https://www.caroljcharters.com/Carol_J_Charters.html"}],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","scup"],
+  },
+  {
     id: "ri-charter-boat-mako-ii",
     name: "Charter Boat MAKO II",
     region: "other-rhode-island-waters",

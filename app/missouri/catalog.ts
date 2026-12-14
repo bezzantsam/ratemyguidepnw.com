@@ -5,7 +5,7 @@ export type MissouriLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type MissouriLocation = Readonly<{ kind: MissouriLocationKind; value: string }>;
 export type MissouriSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type MissouriSource = Readonly<{ kind: MissouriSourceKind; url: `https://${string}`; label?: string }>;
-export type MissouriSpeciesId = 'crappie' | 'largemouth-bass' | 'bass-other' | 'smallmouth-bass' | 'walleye' | 'rainbow-trout' | 'brown-trout' | 'catfish' | 'trout-general' | 'white-bass' | 'paddlefish' | 'panfish' | 'x-alligator-gar' | 'x-bighead-carp' | 'x-buffalo-buffalofish' | 'x-carp' | 'x-grass-carp' | 'x-hybrid-striped-bass' | 'x-longnose-gar' | 'x-shortnose-gar' | 'x-silver-carp' | 'x-steelhead' | 'x-striped-bass';
+export type MissouriSpeciesId = 'crappie' | 'largemouth-bass' | 'bass-other' | 'smallmouth-bass' | 'rainbow-trout' | 'walleye' | 'brown-trout' | 'catfish' | 'trout-general' | 'white-bass' | 'paddlefish' | 'panfish' | 'x-alligator-gar' | 'x-bighead-carp' | 'x-buffalo-buffalofish' | 'x-carp' | 'x-grass-carp' | 'x-hybrid-striped-bass' | 'x-longnose-gar' | 'x-shortnose-gar' | 'x-silver-carp' | 'x-steelhead' | 'x-striped-bass';
 export type MissouriWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MissouriFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MissouriPublicListing = Readonly<{
@@ -48,7 +48,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"base","value":"Branson, MO"}],
     sources: [{"kind":"official","url":"https://www.breakingbassguideservice.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/35270"}],
-    species: ["crappie","largemouth-bass","bass-other","smallmouth-bass","walleye","rainbow-trout","brown-trout"],
+    species: ["crappie","largemouth-bass","bass-other","smallmouth-bass","rainbow-trout","walleye","brown-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -57,7 +57,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"locality","value":"Branson, MO"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/37259"}],
-    species: ["largemouth-bass","bass-other","smallmouth-bass","walleye","rainbow-trout","brown-trout","catfish"],
+    species: ["largemouth-bass","bass-other","smallmouth-bass","rainbow-trout","walleye","brown-trout","catfish"],
   },
   {
     id: "mo-wages-fishing-guide-service-llc",
@@ -83,7 +83,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"locality","value":"Branson, MO"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/44656"}],
-    species: ["crappie","largemouth-bass","bass-other","smallmouth-bass","walleye","rainbow-trout","brown-trout","panfish"],
+    species: ["crappie","largemouth-bass","bass-other","smallmouth-bass","rainbow-trout","walleye","brown-trout","panfish"],
     waterTypes: ["lake"],
   },
   {
@@ -92,7 +92,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"locality","value":"Branson, MO"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/20619"}],
-    species: ["crappie","largemouth-bass","bass-other","smallmouth-bass","walleye","rainbow-trout","brown-trout"],
+    species: ["crappie","largemouth-bass","bass-other","smallmouth-bass","rainbow-trout","walleye","brown-trout"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -101,7 +101,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"locality","value":"Branson, MO"}],
     sources: [{"kind":"official","url":"https://hookedonbransonfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/30441"}],
-    species: ["crappie","largemouth-bass","walleye","rainbow-trout"],
+    species: ["crappie","largemouth-bass","rainbow-trout","walleye"],
     waterTypes: ["lake"],
   },
   {
@@ -119,7 +119,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"base","value":"Branson, MO"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38610"}],
-    species: ["crappie","largemouth-bass","bass-other","smallmouth-bass","walleye","rainbow-trout","brown-trout"],
+    species: ["crappie","largemouth-bass","bass-other","smallmouth-bass","rainbow-trout","walleye","brown-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -153,7 +153,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"locality","value":"Branson, MO"}],
     sources: [{"kind":"official","url":"https://fishtablerocklake.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/29768"}],
-    species: ["crappie","largemouth-bass","bass-other","smallmouth-bass","walleye","rainbow-trout","brown-trout","catfish","white-bass","panfish"],
+    species: ["crappie","largemouth-bass","bass-other","smallmouth-bass","rainbow-trout","walleye","brown-trout","catfish","white-bass","panfish"],
     waterTypes: ["lake"],
   },
   {
@@ -162,7 +162,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"locality","value":"Branson, MO"}],
     sources: [{"kind":"official","url":"https://bransonsportfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/14506"}],
-    species: ["crappie","largemouth-bass","walleye","rainbow-trout","brown-trout","white-bass"],
+    species: ["crappie","largemouth-bass","rainbow-trout","walleye","brown-trout","white-bass"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -171,7 +171,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"base","value":"Branson, MO"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/29728"}],
-    species: ["crappie","largemouth-bass","smallmouth-bass","walleye","rainbow-trout","brown-trout","panfish"],
+    species: ["crappie","largemouth-bass","smallmouth-bass","rainbow-trout","walleye","brown-trout","panfish"],
   },
   {
     id: "mo-maloneys-fishing-guide-service",
@@ -249,7 +249,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"locality","value":"Branson, MO"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/37799"}],
-    species: ["crappie","largemouth-bass","walleye","rainbow-trout"],
+    species: ["crappie","largemouth-bass","rainbow-trout","walleye"],
   },
   {
     id: "mo-8erbaits-guide-service",
@@ -257,7 +257,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"locality","value":"Branson, MO"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/34434"}],
-    species: ["crappie","largemouth-bass","walleye","rainbow-trout"],
+    species: ["crappie","largemouth-bass","rainbow-trout","walleye"],
   },
   {
     id: "mo-last-cast-guide-service",
@@ -274,7 +274,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"base","value":"Branson, MO"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/35467"}],
-    species: ["crappie","largemouth-bass","walleye","rainbow-trout","catfish"],
+    species: ["crappie","largemouth-bass","rainbow-trout","walleye","catfish"],
   },
   {
     id: "mo-mid-american-anglers-guide-service",
@@ -325,7 +325,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"locality","value":"Branson, MO"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/49256"}],
-    species: ["crappie","largemouth-bass","walleye","rainbow-trout","brown-trout"],
+    species: ["crappie","largemouth-bass","rainbow-trout","walleye","brown-trout"],
     waterTypes: ["fly-and-wade-water"],
   },
   {
@@ -342,7 +342,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"locality","value":"Cape Fair, MO"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/36423"}],
-    species: ["crappie","largemouth-bass","bass-other","smallmouth-bass","walleye","rainbow-trout","brown-trout"],
+    species: ["crappie","largemouth-bass","bass-other","smallmouth-bass","rainbow-trout","walleye","brown-trout"],
   },
   {
     id: "mo-rainbow-chasers-guide-service",
@@ -351,6 +351,14 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     locations: [{"kind":"locality","value":"Branson, MO"}],
     sources: [{"kind":"official","url":"https://bransonfishingguide.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/32864"}],
     species: ["largemouth-bass","brown-trout"],
+  },
+  {
+    id: "mo-greenoughs-guide-service",
+    name: "Greenough's Guide Service",
+    region: "branson-and-table-rock-lake",
+    locations: [{"kind":"base","value":"Branson, MO"}],
+    sources: [{"kind":"official","url":"https://greenoughsguideservice.com/"}],
+    species: ["crappie","largemouth-bass","smallmouth-bass","rainbow-trout","brown-trout","panfish"],
   },
   {
     id: "mo-focused-fishing-guide-service",
@@ -795,6 +803,14 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     waterTypes: ["river-or-stream"],
   },
   {
+    id: "mo-elite-ozark-guide-service",
+    name: "Elite Ozark Guide Service",
+    region: "other-missouri-waters",
+    locations: [{"kind":"service-area","value":"Lake of the Ozarks, MO"}],
+    sources: [{"kind":"official","url":"https://caseyscanlonfishing.com/"}],
+    species: ["crappie","bass-other"],
+  },
+  {
     id: "mo-lilleys-landing-resort-marina",
     name: "Lilleys' Landing Resort & Marina",
     region: "other-missouri-waters",
@@ -809,6 +825,14 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     locations: [{"kind":"base","value":"Jefferson City, MO"}],
     sources: [{"kind":"official","url":"https://www.mistymountainsguidingservice.com/"}],
     species: ["smallmouth-bass","trout-general","x-grass-carp"],
+  },
+  {
+    id: "mo-on-the-fly-adventures",
+    name: "On the Fly Adventures",
+    region: "other-missouri-waters",
+    locations: [{"kind":"base","value":"Branson, MO"}],
+    sources: [{"kind":"official","url":"https://ontheflyadventures.com/taneycomo.html"}],
+    species: ["rainbow-trout","brown-trout"],
   },
   {
     id: "mo-scotts-guide-service",
@@ -853,8 +877,8 @@ export const missouriSpeciesLabels: Readonly<Record<MissouriSpeciesId, string>> 
   'largemouth-bass': 'Largemouth bass',
   'bass-other': 'Bass (other)',
   'smallmouth-bass': 'Smallmouth bass',
-  'walleye': 'Walleye',
   'rainbow-trout': 'Rainbow trout',
+  'walleye': 'Walleye',
   'brown-trout': 'Brown trout',
   'catfish': 'Catfish',
   'trout-general': 'Trout (general)',
@@ -879,8 +903,8 @@ export const missouriSpeciesOptions: readonly MissouriFilterOption<MissouriSpeci
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
-  { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
+  { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },

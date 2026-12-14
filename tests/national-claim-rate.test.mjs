@@ -352,10 +352,10 @@ test('publication retains the registered launch identities and withholds unregis
   }
 });
 
-test('all 199 newly registered listings offer claim and rating; none is withheld', () => {
+test('the 199 registered listings offer claim and rating; the new batch is withheld until its migration is applied', () => {
   const active = profilePaths.engagementProfilePaths();
-  assert.equal(pending.pendingEngagementPaths.size, 0);
   assert.equal(active.size, 6154);
+  assert.equal(pending.pendingEngagementPaths.size, index.length - 6154);
   const env = {NEXT_PUBLIC_RMG_LAUNCH_ENABLED: 'true', NEXT_PUBLIC_RMG_CLAIMS_ENABLED: 'true', RMG_CLAIMS_ENABLED: 'true'};
   const added = ['ak-aniak-river-lodge', 'ca-apollo-charters', 'ca-horizon-charters', 'ca-tribute-sportfishing', 'fl-always-late-charters', 'wi-steve-herbeck-guide-service', 'oh-trolling-eye-fishing-charters'];
   for (const id of added) {
@@ -367,4 +367,7 @@ test('all 199 newly registered listings offer claim and rating; none is withheld
     assert.notEqual(render.claimSection(profile, path, env), false, id);
     assert.notEqual(flat(render.ProfileEngagement({profile, path, env})), 'Reviews and claims are unavailable for this listing.', id);
   }
+  // None of the pending listings is a registered one.
+  const registered = new Set(active.values());
+  for (const path of pending.pendingEngagementPaths) assert.equal(registered.has(path), false, path);
 });

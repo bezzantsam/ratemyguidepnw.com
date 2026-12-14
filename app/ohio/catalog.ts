@@ -956,6 +956,14 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     species: ["walleye","perch","smallmouth-bass"],
   },
   {
+    id: "oh-dayton-fly-fishing-company",
+    name: "Dayton Fly Fishing Company",
+    region: "other-ohio-waters",
+    locations: [{"kind":"service-area","value":"Mad River, OH"}],
+    sources: [{"kind":"official","url":"https://daytonflyfishing.com/"}],
+    species: ["smallmouth-bass","x-brown-trout"],
+  },
+  {
     id: "oh-fishin-boat-charters",
     name: "Fishin' Boat Charters",
     region: "other-ohio-waters",
@@ -972,6 +980,14 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     species: ["walleye","perch","smallmouth-bass"],
   },
   {
+    id: "oh-huckeye-charters",
+    name: "Huckeye Charters",
+    region: "other-ohio-waters",
+    locations: [{"kind":"departure","value":"Lorain, OH"}],
+    sources: [{"kind":"official","url":"https://huckeyecharters.com/"}],
+    species: ["walleye"],
+  },
+  {
     id: "oh-juls-walleye-fishing-adventures",
     name: "Juls Walleye Fishing Adventures",
     region: "other-ohio-waters",
@@ -986,6 +1002,14 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     locations: [{"kind":"departure","value":"Geneva-on-the-Lake, OH"}],
     sources: [{"kind":"official","url":"https://kokimojoesportfishing.com/"}],
     species: ["walleye"],
+  },
+  {
+    id: "oh-mohican-fly-fishing-guide-services-llc",
+    name: "Mohican Fly Fishing Guide Services LLC",
+    region: "other-ohio-waters",
+    locations: [{"kind":"service-area","value":"Clear Fork of the Mohican River, OH"}],
+    sources: [{"kind":"official","url":"https://www.mohicanflyfishing.com/"}],
+    species: ["x-brown-trout"],
   },
   {
     id: "oh-trolling-eye-fishing-charters",

@@ -5,7 +5,7 @@ export type UtahLocationKind = 'departure' | 'base' | 'service-area' | 'locality
 export type UtahLocation = Readonly<{ kind: UtahLocationKind; value: string }>;
 export type UtahSourceKind = 'official' | 'tourism-directory';
 export type UtahSource = Readonly<{ kind: UtahSourceKind; url: `https://${string}`; label?: string }>;
-export type UtahSpeciesId = 'rainbow-trout' | 'trout-general' | 'brown-trout' | 'cutthroat-trout' | 'kokanee' | 'lake-trout' | 'x-arctic-grayling' | 'x-bass' | 'x-black-crappie' | 'x-bonefish' | 'x-brook-trout' | 'x-burbot' | 'x-carp' | 'x-catfish' | 'x-giant-trevally-ulua' | 'x-hybrid-striped-bass' | 'x-largemouth-bass' | 'x-milkfish' | 'x-mountain-whitefish' | 'x-muskellunge-muskie' | 'x-perch' | 'x-red-drum-redfish' | 'x-salmon' | 'x-smallmouth-bass' | 'x-sunfish-bream' | 'x-triggerfish' | 'x-walleye' | 'x-white-crappie' | 'x-whitefish' | 'x-yellow-perch';
+export type UtahSpeciesId = 'rainbow-trout' | 'trout-general' | 'brown-trout' | 'cutthroat-trout' | 'kokanee' | 'lake-trout' | 'brook-trout' | 'x-arctic-grayling' | 'x-bass' | 'x-black-crappie' | 'x-bonefish' | 'x-burbot' | 'x-carp' | 'x-catfish' | 'x-giant-trevally-ulua' | 'x-hybrid-striped-bass' | 'x-largemouth-bass' | 'x-milkfish' | 'x-mountain-whitefish' | 'x-muskellunge-muskie' | 'x-perch' | 'x-red-drum-redfish' | 'x-salmon' | 'x-smallmouth-bass' | 'x-sunfish-bream' | 'x-triggerfish' | 'x-walleye' | 'x-white-crappie' | 'x-whitefish' | 'x-yellow-perch';
 export type UtahWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type UtahFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type UtahPublicListing = Readonly<{
@@ -133,7 +133,7 @@ export const utahPublicListings: readonly UtahPublicListing[] = [
     region: "wasatch-front-park-city-and-heber-valley",
     locations: [{"kind":"service-area","value":"Provo River near Park City, Utah"}],
     sources: [{"kind":"official","url":"https://www.parkcityonthefly.com/our-guides"}],
-    species: ["rainbow-trout","brown-trout","cutthroat-trout","x-brook-trout","x-whitefish"],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","brook-trout","x-whitefish"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -289,7 +289,7 @@ export const utahPublicListings: readonly UtahPublicListing[] = [
     region: "wasatch-front-park-city-and-heber-valley",
     locations: [{"kind":"base","value":"Talmage, UT"}],
     sources: [{"kind":"official","url":"https://www.falconsledge.com/"}],
-    species: ["rainbow-trout","trout-general","brown-trout","cutthroat-trout","x-brook-trout"],
+    species: ["rainbow-trout","trout-general","brown-trout","cutthroat-trout","brook-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -504,7 +504,7 @@ export const utahPublicListings: readonly UtahPublicListing[] = [
     region: "central-and-southern-utah",
     locations: [{"kind":"service-area","value":"Boulder Mountain and Fish Lake"}],
     sources: [{"kind":"official","url":"https://quietflyfisher.com/"}],
-    species: ["rainbow-trout","trout-general","brown-trout","cutthroat-trout","x-brook-trout"],
+    species: ["rainbow-trout","trout-general","brown-trout","cutthroat-trout","brook-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -522,7 +522,7 @@ export const utahPublicListings: readonly UtahPublicListing[] = [
     region: "central-and-southern-utah",
     locations: [{"kind":"service-area","value":"Fremont River and Fish Lake near Torrey"}],
     sources: [{"kind":"official","url":"https://flyfishingsouthernutah.com/"}],
-    species: ["rainbow-trout","trout-general","brown-trout","cutthroat-trout","x-brook-trout"],
+    species: ["rainbow-trout","trout-general","brown-trout","cutthroat-trout","brook-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -531,6 +531,30 @@ export const utahPublicListings: readonly UtahPublicListing[] = [
     region: "other-utah-waters",
     locations: [{"kind":"service-area","value":"Strawberry, Scofield, Deer Creek and Jordanelle reservoirs, Utah"}],
     sources: [{"kind":"official","url":"https://hookedreelgood.com/"}],
+  },
+  {
+    id: "ut-all-seasons-adventures",
+    name: "All Seasons Adventures",
+    region: "other-utah-waters",
+    locations: [{"kind":"departure","value":"Park City, UT"}],
+    sources: [{"kind":"official","url":"https://allseasonsadventures.com/adventures/fly-fishing/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","brook-trout","x-arctic-grayling"],
+  },
+  {
+    id: "ut-sundance-mountain-resort",
+    name: "Sundance Mountain Resort",
+    region: "other-utah-waters",
+    locations: [{"kind":"base","value":"Sundance, UT"}],
+    sources: [{"kind":"official","url":"https://www.sundanceresort.com/activities/fly-fishing/"}],
+    species: ["brown-trout"],
+  },
+  {
+    id: "ut-trout-creek-flies",
+    name: "Trout Creek Flies",
+    region: "other-utah-waters",
+    locations: [{"kind":"base","value":"Dutch John, UT"}],
+    sources: [{"kind":"official","url":"https://troutcreekflies.com/guided-fishing/"}],
+    species: ["trout-general"],
   },
   {
     id: "ut-gone-fishin-outfitters",
@@ -552,11 +576,11 @@ export const utahSpeciesLabels: Readonly<Record<UtahSpeciesId, string>> = {
   'cutthroat-trout': 'Cutthroat trout',
   'kokanee': 'Kokanee',
   'lake-trout': 'Lake trout',
+  'brook-trout': 'Brook trout',
   'x-arctic-grayling': 'Arctic grayling',
   'x-bass': 'Bass',
   'x-black-crappie': 'Black crappie',
   'x-bonefish': 'Bonefish',
-  'x-brook-trout': 'Brook trout',
   'x-burbot': 'Burbot',
   'x-carp': 'Carp',
   'x-catfish': 'Catfish',
@@ -585,7 +609,8 @@ export const utahSpeciesOptions: readonly UtahFilterOption<UtahSpeciesId>[] = [
   { id: 'cutthroat-trout', label: 'Cutthroat trout', members: ['cutthroat-trout'] },
   { id: 'kokanee', label: 'Kokanee', members: ['kokanee'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
-  { id: 'other-species', label: 'Other species', members: ['x-arctic-grayling', 'x-bass', 'x-black-crappie', 'x-bonefish', 'x-brook-trout', 'x-burbot', 'x-carp', 'x-catfish', 'x-giant-trevally-ulua', 'x-hybrid-striped-bass', 'x-largemouth-bass', 'x-milkfish', 'x-mountain-whitefish', 'x-muskellunge-muskie', 'x-perch', 'x-red-drum-redfish', 'x-salmon', 'x-smallmouth-bass', 'x-sunfish-bream', 'x-triggerfish', 'x-walleye', 'x-white-crappie', 'x-whitefish', 'x-yellow-perch'] },
+  { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
+  { id: 'other-species', label: 'Other species', members: ['x-arctic-grayling', 'x-bass', 'x-black-crappie', 'x-bonefish', 'x-burbot', 'x-carp', 'x-catfish', 'x-giant-trevally-ulua', 'x-hybrid-striped-bass', 'x-largemouth-bass', 'x-milkfish', 'x-mountain-whitefish', 'x-muskellunge-muskie', 'x-perch', 'x-red-drum-redfish', 'x-salmon', 'x-smallmouth-bass', 'x-sunfish-bream', 'x-triggerfish', 'x-walleye', 'x-white-crappie', 'x-whitefish', 'x-yellow-perch'] },
 ];
 
 export const utahWaterTypeLabels: Readonly<Record<UtahWaterTypeId, string>> = {

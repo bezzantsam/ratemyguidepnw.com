@@ -5,7 +5,7 @@ export type WisconsinLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type WisconsinLocation = Readonly<{ kind: WisconsinLocationKind; value: string }>;
 export type WisconsinSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type WisconsinSource = Readonly<{ kind: WisconsinSourceKind; url: `https://${string}`; label?: string }>;
-export type WisconsinSpeciesId = 'walleye' | 'chinook-salmon' | 'salmon-other' | 'brown-trout' | 'trout-general' | 'lake-trout' | 'coho-salmon' | 'musky' | 'smallmouth-bass' | 'northern-pike' | 'rainbow-trout' | 'perch' | 'panfish' | 'crappie' | 'steelhead' | 'largemouth-bass' | 'bass-other' | 'x-brook-trout' | 'x-catfish' | 'x-channel-catfish' | 'x-cisco' | 'x-flathead-catfish' | 'x-lake-sturgeon' | 'x-muskellunge-muskie' | 'x-white-bass' | 'x-whitefish';
+export type WisconsinSpeciesId = 'walleye' | 'chinook-salmon' | 'brown-trout' | 'salmon-other' | 'lake-trout' | 'trout-general' | 'coho-salmon' | 'musky' | 'northern-pike' | 'smallmouth-bass' | 'rainbow-trout' | 'panfish' | 'perch' | 'crappie' | 'steelhead' | 'largemouth-bass' | 'bass-other' | 'x-brook-trout' | 'x-catfish' | 'x-channel-catfish' | 'x-cisco' | 'x-flathead-catfish' | 'x-lake-sturgeon' | 'x-muskellunge-muskie' | 'x-sauger' | 'x-white-bass' | 'x-whitefish';
 export type WisconsinWaterTypeId = 'offshore' | 'nearshore' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type WisconsinFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type WisconsinPublicListing = Readonly<{
@@ -140,6 +140,14 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
+    id: "wi-silver-king-charters",
+    name: "Silver King Charters",
+    region: "milwaukee-and-port-washington",
+    locations: [{"kind":"service-area","value":"Milwaukee, WI"}],
+    sources: [{"kind":"official","url":"https://www.silverkingfishon.com/"}],
+    species: ["chinook-salmon","brown-trout","lake-trout","coho-salmon"],
+  },
+  {
     id: "wi-leisure-time-charters",
     name: "Leisure Time Charters",
     region: "milwaukee-and-port-washington",
@@ -163,7 +171,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "milwaukee-and-port-washington",
     locations: [{"kind":"base","value":"Milwaukee, WI"}],
     sources: [{"kind":"official","url":"https://www.crabbycharters.com/"}],
-    species: ["chinook-salmon","salmon-other","brown-trout","lake-trout","coho-salmon","rainbow-trout"],
+    species: ["chinook-salmon","brown-trout","salmon-other","lake-trout","coho-salmon","rainbow-trout"],
     waterTypes: ["offshore","lake"],
   },
   {
@@ -338,7 +346,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "milwaukee-and-port-washington",
     locations: [{"kind":"service-area","value":"Port Washington, WI"}],
     sources: [{"kind":"tourism-directory","url":"https://visitportwashington.com/business-directory/fish-on-guide-services-of-wisconsin/"}],
-    species: ["chinook-salmon","salmon-other","brown-trout","lake-trout","coho-salmon","steelhead"],
+    species: ["chinook-salmon","brown-trout","salmon-other","lake-trout","coho-salmon","steelhead"],
     waterTypes: ["lake"],
   },
   {
@@ -547,7 +555,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "algoma-and-kewaunee",
     locations: [{"kind":"locality","value":"Algoma, WI"}],
     sources: [{"kind":"official","url":"https://fishinmagiciancharters.com/"}],
-    species: ["salmon-other","brown-trout","trout-general","lake-trout","steelhead"],
+    species: ["brown-trout","salmon-other","lake-trout","trout-general","steelhead"],
     waterTypes: ["lake"],
   },
   {
@@ -599,7 +607,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "algoma-and-kewaunee",
     locations: [{"kind":"locality","value":"Kewaunee, WI"}],
     sources: [{"kind":"official","url":"https://www.jaws2charters.com/"}],
-    species: ["walleye","salmon-other","brown-trout","lake-trout","rainbow-trout","x-whitefish"],
+    species: ["walleye","brown-trout","salmon-other","lake-trout","rainbow-trout","x-whitefish"],
     waterTypes: ["bay","lake"],
   },
   {
@@ -675,7 +683,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "algoma-and-kewaunee",
     locations: [{"kind":"base","value":"Kewaunee, WI"}],
     sources: [{"kind":"official","url":"https://www.wetdreamsportfishing.com/"}],
-    species: ["salmon-other","brown-trout","coho-salmon","northern-pike","steelhead"],
+    species: ["brown-trout","salmon-other","coho-salmon","northern-pike","steelhead"],
     waterTypes: ["lake"],
   },
   {
@@ -702,7 +710,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "door-county",
     locations: [{"kind":"service-area","value":"Door County, WI"}],
     sources: [{"kind":"official","url":"https://www.doorcountyoutdoors.com/"}],
-    species: ["walleye","musky","smallmouth-bass","northern-pike","perch"],
+    species: ["walleye","musky","northern-pike","smallmouth-bass","perch"],
     waterTypes: ["bay","lake"],
   },
   {
@@ -711,7 +719,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "door-county",
     locations: [{"kind":"base","value":"Sturgeon Bay, WI"}],
     sources: [{"kind":"official","url":"https://jefishing.com/"}],
-    species: ["walleye","chinook-salmon","brown-trout","lake-trout","coho-salmon","musky","smallmouth-bass","northern-pike","rainbow-trout","perch"],
+    species: ["walleye","chinook-salmon","brown-trout","lake-trout","coho-salmon","musky","northern-pike","smallmouth-bass","rainbow-trout","perch"],
     waterTypes: ["offshore","nearshore","bay","lake"],
   },
   {
@@ -738,7 +746,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "door-county",
     locations: [{"kind":"base","value":"Sturgeon Bay, WI"}],
     sources: [{"kind":"official","url":"https://www.lureinfishingguide.com/"}],
-    species: ["walleye","chinook-salmon","brown-trout","coho-salmon","musky","smallmouth-bass","northern-pike","rainbow-trout","perch"],
+    species: ["walleye","chinook-salmon","brown-trout","coho-salmon","musky","northern-pike","smallmouth-bass","rainbow-trout","perch"],
     waterTypes: ["bay","lake","river-or-stream"],
   },
   {
@@ -878,7 +886,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "green-bay-and-inland-waters",
     locations: [{"kind":"base","value":"Oshkosh, WI"}],
     sources: [{"kind":"official","url":"https://burnsiesguideservice.com/"}],
-    species: ["walleye","perch","panfish","x-white-bass"],
+    species: ["walleye","panfish","perch","x-white-bass"],
     waterTypes: ["bay","lake"],
   },
   {
@@ -905,7 +913,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "green-bay-and-inland-waters",
     locations: [{"kind":"base","value":"Oshkosh, WI"}],
     sources: [{"kind":"official","url":"https://www.larrysmithoutdoors.com/"}],
-    species: ["walleye","musky","northern-pike","perch","panfish","crappie","x-catfish"],
+    species: ["walleye","musky","northern-pike","panfish","perch","crappie","x-catfish"],
     waterTypes: ["bay","lake","river-or-stream"],
   },
   {
@@ -932,7 +940,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "green-bay-and-inland-waters",
     locations: [{"kind":"base","value":"Eagle River, WI"}],
     sources: [{"kind":"official","url":"https://pertileguideservice.com/"}],
-    species: ["walleye","musky","northern-pike","perch","panfish","crappie","bass-other"],
+    species: ["walleye","musky","northern-pike","panfish","perch","crappie","bass-other"],
     waterTypes: ["bay","lake","reservoir"],
   },
   {
@@ -948,7 +956,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "green-bay-and-inland-waters",
     locations: [{"kind":"service-area","value":"Lake Winnebago System, Green Bay, and central and northeastern Wisconsin lakes"}],
     sources: [{"kind":"official","url":"https://www.mrbluegill.com/"}],
-    species: ["walleye","salmon-other","trout-general","musky","perch","panfish","crappie","bass-other","x-white-bass"],
+    species: ["walleye","salmon-other","trout-general","musky","panfish","perch","crappie","bass-other","x-white-bass"],
     waterTypes: ["bay","lake","river-or-stream"],
   },
   {
@@ -975,7 +983,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "green-bay-and-inland-waters",
     locations: [{"kind":"service-area","value":"Green Bay and Central Wisconsin"}],
     sources: [{"kind":"official","url":"https://www.kingsreeltimefishing.com/"}],
-    species: ["walleye","musky","smallmouth-bass","northern-pike","x-catfish"],
+    species: ["walleye","musky","northern-pike","smallmouth-bass","x-catfish"],
     waterTypes: ["bay","lake","river-or-stream"],
   },
   {
@@ -1001,7 +1009,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "green-bay-and-inland-waters",
     locations: [{"kind":"base","value":"Big Flats, WI"}],
     sources: [{"kind":"official","url":"https://j-matafishing.com/"}],
-    species: ["walleye","chinook-salmon","coho-salmon","smallmouth-bass","rainbow-trout","perch","panfish","largemouth-bass"],
+    species: ["walleye","chinook-salmon","coho-salmon","smallmouth-bass","rainbow-trout","panfish","perch","largemouth-bass"],
     waterTypes: ["bay","lake","reservoir"],
   },
   {
@@ -1026,7 +1034,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "wisconsin-northwoods",
     locations: [{"kind":"base","value":"Minocqua, WI"}],
     sources: [{"kind":"official","url":"https://deweycatchemandhow.com/pages/northwoods-fishing-guide-service"}],
-    species: ["walleye","trout-general","smallmouth-bass","northern-pike","perch","panfish","crappie","largemouth-bass","x-muskellunge-muskie"],
+    species: ["walleye","trout-general","northern-pike","smallmouth-bass","panfish","perch","crappie","largemouth-bass","x-muskellunge-muskie"],
     waterTypes: ["lake"],
   },
   {
@@ -1044,7 +1052,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "wisconsin-northwoods",
     locations: [{"kind":"service-area","value":"Minocqua, WI"}],
     sources: [{"kind":"official","url":"https://spencersadventures.org/"}],
-    species: ["walleye","northern-pike","perch","panfish","crappie","x-cisco","x-whitefish"],
+    species: ["walleye","northern-pike","panfish","perch","crappie","x-cisco","x-whitefish"],
     waterTypes: ["lake"],
   },
   {
@@ -1062,7 +1070,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "wisconsin-northwoods",
     locations: [{"kind":"service-area","value":"Eagle River, WI"}],
     sources: [{"kind":"official","url":"https://www.mattebertguideservice.com/"}],
-    species: ["walleye","smallmouth-bass","northern-pike","panfish","largemouth-bass","x-muskellunge-muskie"],
+    species: ["walleye","northern-pike","smallmouth-bass","panfish","largemouth-bass","x-muskellunge-muskie"],
     waterTypes: ["lake"],
   },
   {
@@ -1071,7 +1079,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "wisconsin-northwoods",
     locations: [{"kind":"base","value":"Boulder Junction, WI"}],
     sources: [{"kind":"official","url":"https://wetieit.com/pages/guide-services"}],
-    species: ["walleye","salmon-other","trout-general","smallmouth-bass","northern-pike","steelhead","largemouth-bass","x-muskellunge-muskie"],
+    species: ["walleye","salmon-other","trout-general","northern-pike","smallmouth-bass","steelhead","largemouth-bass","x-muskellunge-muskie"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1089,7 +1097,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "wisconsin-northwoods",
     locations: [{"kind":"base","value":"Minocqua, WI"}],
     sources: [{"kind":"official","url":"https://minocquamusky.com/"}],
-    species: ["walleye","musky","smallmouth-bass","northern-pike","perch","panfish","crappie","largemouth-bass"],
+    species: ["walleye","musky","northern-pike","smallmouth-bass","panfish","perch","crappie","largemouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -1098,7 +1106,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "wisconsin-northwoods",
     locations: [{"kind":"base","value":"Minocqua, WI"}],
     sources: [{"kind":"official","url":"https://www.gbiggsmuskywalleyeminocquaguide.com/"}],
-    species: ["walleye","musky","smallmouth-bass","northern-pike","crappie","largemouth-bass"],
+    species: ["walleye","musky","northern-pike","smallmouth-bass","crappie","largemouth-bass"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -1107,7 +1115,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "wisconsin-northwoods",
     locations: [{"kind":"base","value":"Minocqua, WI"}],
     sources: [{"kind":"official","url":"https://northwoodsanglingedge.com/"}],
-    species: ["walleye","musky","smallmouth-bass","northern-pike","perch","panfish","largemouth-bass"],
+    species: ["walleye","musky","northern-pike","smallmouth-bass","panfish","perch","largemouth-bass"],
   },
   {
     id: "wi-anglers-choice-guide-service",
@@ -1115,7 +1123,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "wisconsin-northwoods",
     locations: [{"kind":"service-area","value":"Vilas, Oneida, and Iron counties, WI"}],
     sources: [{"kind":"official","url":"https://theanglerschoiceguideservice.com/"}],
-    species: ["walleye","musky","smallmouth-bass","northern-pike","perch","panfish","crappie","largemouth-bass"],
+    species: ["walleye","musky","northern-pike","smallmouth-bass","panfish","perch","crappie","largemouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -1133,7 +1141,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "wisconsin-northwoods",
     locations: [{"kind":"base","value":"Presque Isle, WI"}],
     sources: [{"kind":"official","url":"https://foxvalleyoutdoors.com/"}],
-    species: ["walleye","musky","smallmouth-bass","northern-pike","panfish","crappie","largemouth-bass"],
+    species: ["walleye","musky","northern-pike","smallmouth-bass","panfish","crappie","largemouth-bass"],
     waterTypes: ["bay","lake"],
   },
   {
@@ -1187,7 +1195,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "other-wisconsin-waters",
     locations: [{"kind":"departure","value":"Red Cliff, WI"}],
     sources: [{"kind":"official","url":"https://superiorsportfishing.com/"}],
-    species: ["chinook-salmon","brown-trout","trout-general","lake-trout","coho-salmon","x-brook-trout"],
+    species: ["chinook-salmon","brown-trout","lake-trout","trout-general","coho-salmon","x-brook-trout"],
     waterTypes: ["nearshore","lake"],
   },
   {
@@ -1196,7 +1204,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "other-wisconsin-waters",
     locations: [{"kind":"base","value":"Westby, WI"}],
     sources: [{"kind":"official","url":"https://pjguideservice.com/"}],
-    species: ["trout-general","smallmouth-bass","northern-pike","largemouth-bass","x-muskellunge-muskie"],
+    species: ["trout-general","northern-pike","smallmouth-bass","largemouth-bass","x-muskellunge-muskie"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1232,7 +1240,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "other-wisconsin-waters",
     locations: [{"kind":"departure","value":"Washburn, WI"}],
     sources: [{"kind":"official","url":"https://www.wehrmansfishing.com/"}],
-    species: ["walleye","salmon-other","brown-trout","lake-trout","steelhead","x-brook-trout"],
+    species: ["walleye","brown-trout","salmon-other","lake-trout","steelhead","x-brook-trout"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1241,8 +1249,16 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "other-wisconsin-waters",
     locations: [{"kind":"service-area","value":"Lower Wisconsin River, WI"}],
     sources: [{"kind":"official","url":"https://www.blackearthangling.com/"}],
-    species: ["brown-trout","smallmouth-bass","northern-pike","x-muskellunge-muskie"],
+    species: ["brown-trout","northern-pike","smallmouth-bass","x-muskellunge-muskie"],
     waterTypes: ["river-or-stream"],
+  },
+  {
+    id: "wi-croixsippi-guide-service",
+    name: "Croixsippi Guide Service",
+    region: "other-wisconsin-waters",
+    locations: [{"kind":"service-area","value":"St. Croix River, WI"}],
+    sources: [{"kind":"official","url":"https://www.croixsippi.com/"}],
+    species: ["walleye","bass-other","x-sauger"],
   },
   {
     id: "wi-heindls-fishtails-guide-service",
@@ -1250,7 +1266,15 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "other-wisconsin-waters",
     locations: [{"kind":"base","value":"Rhinelander, WI"}],
     sources: [{"kind":"official","url":"https://www.heindlsfishtails.com/"}],
-    species: ["walleye","northern-pike","perch","panfish","crappie","bass-other","x-muskellunge-muskie"],
+    species: ["walleye","northern-pike","panfish","perch","crappie","bass-other","x-muskellunge-muskie"],
+  },
+  {
+    id: "wi-hendos-angling-expeditions",
+    name: "Hendo’s Angling Expeditions",
+    region: "other-wisconsin-waters",
+    locations: [{"kind":"base","value":"Rhinelander, WI"}],
+    sources: [{"kind":"official","url":"https://www.hendosangling.com/"}],
+    species: ["walleye","northern-pike","panfish","perch","crappie","bass-other","x-muskellunge-muskie"],
   },
   {
     id: "wi-mike-mladenik-guide-service",
@@ -1261,6 +1285,22 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     species: ["walleye","smallmouth-bass","x-muskellunge-muskie"],
   },
   {
+    id: "wi-mike-norris-outdoors-llc",
+    name: "Mike Norris Outdoors, LLC",
+    region: "other-wisconsin-waters",
+    locations: [{"kind":"service-area","value":"Big Green Lake, WI"}],
+    sources: [{"kind":"official","url":"https://www.comecatchsmallmouth.com/"}],
+    species: ["walleye","northern-pike","smallmouth-bass","panfish"],
+  },
+  {
+    id: "wi-milwaukee-offshore-fishing-charters",
+    name: "Milwaukee Offshore Fishing Charters",
+    region: "other-wisconsin-waters",
+    locations: [{"kind":"departure","value":"Milwaukee, WI"}],
+    sources: [{"kind":"official","url":"https://milwaukeeoffshorefishing.com/"}],
+    species: ["chinook-salmon","brown-trout","steelhead"],
+  },
+  {
     id: "wi-steve-herbeck-guide-service",
     name: "Steve Herbeck Guide Service",
     region: "other-wisconsin-waters",
@@ -1269,12 +1309,20 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     species: ["x-muskellunge-muskie"],
   },
   {
+    id: "wi-z-leaders-fishing-rigs",
+    name: "Z LEADERS Fishing Rigs",
+    region: "other-wisconsin-waters",
+    locations: [{"kind":"service-area","value":"Three Lakes Chain, WI"}],
+    sources: [{"kind":"official","url":"https://www.zleadersfishing.com/guided-fall-musky-trips.html"}],
+    species: ["x-muskellunge-muskie"],
+  },
+  {
     id: "wi-jg-outdoors",
     name: "JG Outdoors",
     region: "other-wisconsin-waters",
     locations: [{"kind":"base","value":"Eagle River, WI"}],
     sources: [{"kind":"official","url":"https://jgoutdoorswi.com/"}],
-    species: ["walleye","musky","smallmouth-bass","northern-pike","perch","panfish","crappie","largemouth-bass"],
+    species: ["walleye","musky","northern-pike","smallmouth-bass","panfish","perch","crappie","largemouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -1337,7 +1385,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "other-wisconsin-waters",
     locations: [{"kind":"service-area","value":"Lake Redstone, Castle Rock Lake, Lake Petenwell Flowage and the Wisconsin River"}],
     sources: [{"kind":"official","url":"https://muskiemarks.com/"}],
-    species: ["walleye","musky","northern-pike","perch","panfish","crappie"],
+    species: ["walleye","musky","northern-pike","panfish","perch","crappie"],
     waterTypes: ["lake","reservoir","river-or-stream"],
   },
   {
@@ -1346,7 +1394,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "other-wisconsin-waters",
     locations: [{"kind":"service-area","value":"Wisconsin River"}],
     sources: [{"kind":"official","url":"https://teamwalleyeguys.com/"}],
-    species: ["walleye","perch","panfish","crappie","bass-other"],
+    species: ["walleye","panfish","perch","crappie","bass-other"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1373,7 +1421,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "other-wisconsin-waters",
     locations: [{"kind":"service-area","value":"Mississippi River Pools 5–8, including Lake Onalaska and the Trempealeau area, WI"}],
     sources: [{"kind":"official","url":"https://www.blownawayfishing.com/"}],
-    species: ["walleye","northern-pike","perch","panfish"],
+    species: ["walleye","northern-pike","panfish","perch"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1382,7 +1430,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "other-wisconsin-waters",
     locations: [{"kind":"base","value":"La Crosse, WI"}],
     sources: [{"kind":"official","url":"https://riverbentoutfitters.com/"}],
-    species: ["smallmouth-bass","northern-pike","perch","panfish","crappie","largemouth-bass","x-channel-catfish","x-flathead-catfish","x-lake-sturgeon"],
+    species: ["northern-pike","smallmouth-bass","panfish","perch","crappie","largemouth-bass","x-channel-catfish","x-flathead-catfish","x-lake-sturgeon"],
     waterTypes: ["river-or-stream"],
   },
 ];
@@ -1392,17 +1440,17 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
 export const wisconsinSpeciesLabels: Readonly<Record<WisconsinSpeciesId, string>> = {
   'walleye': 'Walleye',
   'chinook-salmon': 'Chinook salmon',
-  'salmon-other': 'Salmon (other)',
   'brown-trout': 'Brown trout',
-  'trout-general': 'Trout (general)',
+  'salmon-other': 'Salmon (other)',
   'lake-trout': 'Lake trout',
+  'trout-general': 'Trout (general)',
   'coho-salmon': 'Coho salmon',
   'musky': 'Musky',
-  'smallmouth-bass': 'Smallmouth bass',
   'northern-pike': 'Northern pike',
+  'smallmouth-bass': 'Smallmouth bass',
   'rainbow-trout': 'Rainbow trout',
-  'perch': 'Perch',
   'panfish': 'Panfish',
+  'perch': 'Perch',
   'crappie': 'Crappie',
   'steelhead': 'Steelhead',
   'largemouth-bass': 'Largemouth bass',
@@ -1414,6 +1462,7 @@ export const wisconsinSpeciesLabels: Readonly<Record<WisconsinSpeciesId, string>
   'x-flathead-catfish': 'Flathead catfish',
   'x-lake-sturgeon': 'Lake sturgeon',
   'x-muskellunge-muskie': 'Muskellunge (muskie)',
+  'x-sauger': 'Sauger',
   'x-white-bass': 'White bass',
   'x-whitefish': 'Whitefish',
 };
@@ -1421,22 +1470,22 @@ export const wisconsinSpeciesLabels: Readonly<Record<WisconsinSpeciesId, string>
 export const wisconsinSpeciesOptions: readonly WisconsinFilterOption<WisconsinSpeciesId>[] = [
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'chinook-salmon', label: 'Chinook salmon', members: ['chinook-salmon'] },
-  { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
-  { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
+  { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
+  { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'coho-salmon', label: 'Coho salmon', members: ['coho-salmon'] },
   { id: 'musky', label: 'Musky', members: ['musky'] },
-  { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
+  { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
-  { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
+  { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
-  { id: 'other-species', label: 'Other species', members: ['x-brook-trout', 'x-catfish', 'x-channel-catfish', 'x-cisco', 'x-flathead-catfish', 'x-lake-sturgeon', 'x-muskellunge-muskie', 'x-white-bass', 'x-whitefish'] },
+  { id: 'other-species', label: 'Other species', members: ['x-brook-trout', 'x-catfish', 'x-channel-catfish', 'x-cisco', 'x-flathead-catfish', 'x-lake-sturgeon', 'x-muskellunge-muskie', 'x-sauger', 'x-white-bass', 'x-whitefish'] },
 ];
 
 export const wisconsinWaterTypeLabels: Readonly<Record<WisconsinWaterTypeId, string>> = {

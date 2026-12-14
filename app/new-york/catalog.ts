@@ -156,6 +156,14 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
+    id: "ny-captain-ken-golub",
+    name: "Captain Ken Golub",
+    region: "lake-ontario-and-thousand-islands",
+    locations: [{"kind":"base","value":"Pittsford, NY"}],
+    sources: [{"kind":"official","url":"https://kengolub.com/"}],
+    species: ["x-largemouth-bass"],
+  },
+  {
     id: "ny-ridge-runner-fishing-charters",
     name: "Ridge Runner Fishing Charters",
     region: "lake-ontario-and-thousand-islands",
@@ -2221,6 +2229,13 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     species: ["brown-trout","lake-trout","chinook-salmon","x-coho-salmon-silver-salmon"],
   },
   {
+    id: "ny-esopus-creel",
+    name: "Esopus Creel",
+    region: "other-new-york-waters",
+    locations: [{"kind":"base","value":"Phoenicia, NY"}],
+    sources: [{"kind":"official","url":"https://www.esopuscreel.com/"}],
+  },
+  {
     id: "ny-finhooker-charters",
     name: "Finhooker Charters",
     region: "other-new-york-waters",
@@ -2285,6 +2300,14 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     species: ["lake-trout"],
   },
   {
+    id: "ny-lucky-buck-fishing-charters",
+    name: "Lucky Buck Fishing Charters",
+    region: "other-new-york-waters",
+    locations: [{"kind":"departure","value":"Skaneateles Lake, NY"}],
+    sources: [{"kind":"official","url":"https://luckybuckfishing.com/"}],
+    species: ["lake-trout","walleye","smallmouth-bass","x-atlantic-salmon","x-perch","x-rainbow-trout"],
+  },
+  {
     id: "ny-north-fork-light-tackle-charters",
     name: "North Fork Light Tackle Charters",
     region: "other-new-york-waters",
@@ -2315,6 +2338,14 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     locations: [{"kind":"service-area","value":"Oneida Lake, NY"}],
     sources: [{"kind":"official","url":"https://upstateguideservice.com/"}],
     species: ["x-carp","x-freshwater-drum"],
+  },
+  {
+    id: "ny-west-branch-angler-resort",
+    name: "West Branch Angler Resort",
+    region: "other-new-york-waters",
+    locations: [{"kind":"base","value":"Hancock, NY"}],
+    sources: [{"kind":"official","url":"https://www.westbranchresort.com/guidedflyfishing"}],
+    species: ["brown-trout","x-rainbow-trout"],
   },
   {
     id: "ny-saratoga-lake-fishing-charters-boat-tours",

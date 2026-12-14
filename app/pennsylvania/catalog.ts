@@ -5,7 +5,7 @@ export type PennsylvaniaLocationKind = 'departure' | 'base' | 'service-area' | '
 export type PennsylvaniaLocation = Readonly<{ kind: PennsylvaniaLocationKind; value: string }>;
 export type PennsylvaniaSourceKind = 'official' | 'marketplace';
 export type PennsylvaniaSource = Readonly<{ kind: PennsylvaniaSourceKind; url: `https://${string}`; label?: string }>;
-export type PennsylvaniaSpeciesId = 'walleye' | 'smallmouth-bass' | 'lake-trout' | 'steelhead' | 'brown-trout' | 'perch' | 'rainbow-trout' | 'trout-general' | 'musky' | 'striped-bass' | 'brook-trout' | 'catfish' | 'bass-other' | 'largemouth-bass' | 'x-american-shad' | 'x-bluefish' | 'x-bluegill' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-hybrid-striped-bass' | 'x-northern-pike' | 'x-panfish' | 'x-redhorse-sucker' | 'x-shad' | 'x-weakfish' | 'x-white-bass' | 'x-white-perch';
+export type PennsylvaniaSpeciesId = 'smallmouth-bass' | 'walleye' | 'lake-trout' | 'steelhead' | 'brown-trout' | 'perch' | 'rainbow-trout' | 'trout-general' | 'musky' | 'striped-bass' | 'brook-trout' | 'catfish' | 'bass-other' | 'largemouth-bass' | 'x-american-shad' | 'x-bluefish' | 'x-bluegill' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-hybrid-striped-bass' | 'x-northern-pike' | 'x-panfish' | 'x-redhorse-sucker' | 'x-shad' | 'x-weakfish' | 'x-white-bass' | 'x-white-perch';
 export type PennsylvaniaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type PennsylvaniaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type PennsylvaniaPublicListing = Readonly<{
@@ -67,7 +67,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.tellnotalescharters1.com/"}],
-    species: ["walleye","smallmouth-bass","lake-trout","steelhead","perch","catfish","x-white-bass"],
+    species: ["smallmouth-bass","walleye","lake-trout","steelhead","perch","catfish","x-white-bass"],
     waterTypes: ["offshore","lake"],
   },
   {
@@ -112,7 +112,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://ltcharterseriepa.com/"}],
-    species: ["walleye","smallmouth-bass","lake-trout","steelhead","perch"],
+    species: ["smallmouth-bass","walleye","lake-trout","steelhead","perch"],
     waterTypes: ["offshore","nearshore","lake"],
   },
   {
@@ -121,7 +121,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://xtrfishingcharters.com/"}],
-    species: ["walleye","smallmouth-bass","lake-trout","steelhead"],
+    species: ["smallmouth-bass","walleye","lake-trout","steelhead"],
     waterTypes: ["bay","lake"],
   },
   {
@@ -130,7 +130,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"service-area","value":"Lake Erie and Presque Isle Bay"}],
     sources: [{"kind":"official","url":"https://jpolancofishing.com/"}],
-    species: ["walleye","smallmouth-bass","lake-trout","perch","largemouth-bass","x-bluegill","x-crappie"],
+    species: ["smallmouth-bass","walleye","lake-trout","perch","largemouth-bass","x-bluegill","x-crappie"],
     waterTypes: ["bay","lake"],
   },
   {
@@ -139,7 +139,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"departure","value":"Chestnut Street Boat Launch, Erie, PA"}],
     sources: [{"kind":"official","url":"https://destindemarion.com/"}],
-    species: ["walleye","smallmouth-bass","lake-trout","perch","largemouth-bass"],
+    species: ["smallmouth-bass","walleye","lake-trout","perch","largemouth-bass"],
     waterTypes: ["nearshore","bay","lake"],
   },
   {
@@ -175,7 +175,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"departure","value":"Buckets Charters private marina, Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.bucketscharters.com/"}],
-    species: ["walleye","smallmouth-bass","lake-trout","steelhead","perch"],
+    species: ["smallmouth-bass","walleye","lake-trout","steelhead","perch"],
     waterTypes: ["lake"],
   },
   {
@@ -184,7 +184,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"service-area","value":"Lake Erie near Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.lakeerieslayerguideservices.com/"}],
-    species: ["walleye","smallmouth-bass","steelhead"],
+    species: ["smallmouth-bass","walleye","steelhead"],
     waterTypes: ["lake","fly-and-wade-water"],
   },
   {
@@ -382,7 +382,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "western-pennsylvania",
     locations: [{"kind":"departure","value":"Franklin launch, Franklin, PA"}],
     sources: [{"kind":"official","url":"https://rippleeffect.fish/"}],
-    species: ["walleye","smallmouth-bass","lake-trout"],
+    species: ["smallmouth-bass","walleye","lake-trout"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -391,7 +391,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "western-pennsylvania",
     locations: [{"kind":"service-area","value":"Middle Allegheny River, PA"}],
     sources: [{"kind":"official","url":"https://www.keystoneconnection.com/"}],
-    species: ["walleye","smallmouth-bass","x-crappie"],
+    species: ["smallmouth-bass","walleye","x-crappie"],
     waterTypes: ["lake","reservoir","river-or-stream"],
   },
   {
@@ -696,7 +696,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "susquehanna-river-and-the-endless-mountains",
     locations: [{"kind":"base","value":"Harrisburg, PA"}],
     sources: [{"kind":"official","url":"https://www.susquehannaflyandspin.com/"}],
-    species: ["walleye","smallmouth-bass","musky","striped-bass","catfish","largemouth-bass","x-carp"],
+    species: ["smallmouth-bass","walleye","musky","striped-bass","catfish","largemouth-bass","x-carp"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -746,7 +746,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "poconos-lehigh-valley-and-the-delaware-river",
     locations: [{"kind":"base","value":"Tyler Hill, PA"}],
     sources: [{"kind":"official","url":"https://www.sweetwaterguide.com/"}],
-    species: ["walleye","smallmouth-bass","brown-trout","rainbow-trout","x-american-shad"],
+    species: ["smallmouth-bass","walleye","brown-trout","rainbow-trout","x-american-shad"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -818,7 +818,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "poconos-lehigh-valley-and-the-delaware-river",
     locations: [{"kind":"base","value":"Forest Inn, PA"}],
     sources: [{"kind":"official","url":"https://www.letsgofishingadventurellc.com/"}],
-    species: ["walleye","smallmouth-bass","perch","striped-bass","x-hybrid-striped-bass","x-shad"],
+    species: ["smallmouth-bass","walleye","perch","striped-bass","x-hybrid-striped-bass","x-shad"],
     waterTypes: ["reservoir","river-or-stream"],
   },
   {
@@ -903,7 +903,15 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"service-area","value":"Lake Erie, PA"}],
     sources: [{"kind":"official","url":"https://oneeyeatatimefishing.com/"}],
-    species: ["walleye","smallmouth-bass","lake-trout","steelhead"],
+    species: ["smallmouth-bass","walleye","lake-trout","steelhead"],
+  },
+  {
+    id: "pa-tackle-shack",
+    name: "Tackle Shack",
+    region: "other-pennsylvania-waters",
+    locations: [{"kind":"base","value":"Wellsboro, PA"}],
+    sources: [{"kind":"official","url":"https://shoptackleshack.com/pages/guide-trip-information-rates"}],
+    species: ["smallmouth-bass","trout-general"],
   },
   {
     id: "pa-tightline-productions",
@@ -936,8 +944,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
 // Filter options. An option matches a card that lists any of its members; an "(any kind)"
 // option covers a whole family. Counts are computed from the listings above when the page renders.
 export const pennsylvaniaSpeciesLabels: Readonly<Record<PennsylvaniaSpeciesId, string>> = {
-  'walleye': 'Walleye',
   'smallmouth-bass': 'Smallmouth bass',
+  'walleye': 'Walleye',
   'lake-trout': 'Lake trout',
   'steelhead': 'Steelhead',
   'brown-trout': 'Brown trout',
@@ -968,8 +976,8 @@ export const pennsylvaniaSpeciesLabels: Readonly<Record<PennsylvaniaSpeciesId, s
 };
 
 export const pennsylvaniaSpeciesOptions: readonly PennsylvaniaFilterOption<PennsylvaniaSpeciesId>[] = [
-  { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
+  { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },

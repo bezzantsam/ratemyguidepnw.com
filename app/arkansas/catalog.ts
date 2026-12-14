@@ -231,6 +231,14 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/55704"}],
   },
   {
+    id: "ar-arkansas-on-the-fly",
+    name: "Arkansas On The Fly",
+    region: "white-river-and-bull-shoals",
+    locations: [{"kind":"service-area","value":"White River, AR"}],
+    sources: [{"kind":"official","url":"https://www.arkansasonthefly.com/"}],
+    species: ["brown-trout","rainbow-trout"],
+  },
+  {
     id: "ar-hurst-fishing-service",
     name: "Hurst Fishing Service",
     region: "white-river-and-bull-shoals",
@@ -720,6 +728,22 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     locations: [{"kind":"locality","value":"Dardanelle, AR"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/47358"}],
     species: ["crappie","striped-bass","largemouth-bass","catfish"],
+  },
+  {
+    id: "ar-rouse-fly-fishing",
+    name: "Rouse Fly Fishing",
+    region: "other-arkansas-waters",
+    locations: [{"kind":"service-area","value":"Little Red River, AR"}],
+    sources: [{"kind":"official","url":"https://www.rouseflyfishing.com/trip-info-rates"}],
+    species: ["brown-trout","rainbow-trout"],
+  },
+  {
+    id: "ar-white-hole-resort",
+    name: "White Hole Resort",
+    region: "other-arkansas-waters",
+    locations: [{"kind":"departure","value":"White Hole Resort dock, Flippin, AR"}],
+    sources: [{"kind":"official","url":"https://whiteholeresort.com/fishing/guided-fishing/"}],
+    species: ["brown-trout"],
   },
   {
     id: "ar-binks-fintastic-guide-service",

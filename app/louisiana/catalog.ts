@@ -46,6 +46,14 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     waterTypes: ["bay","lake"],
   },
   {
+    id: "la-fishing-toms-guide-service",
+    name: "Fishing Tom’s Guide Service",
+    region: "lake-charles-and-calcasieu-lake",
+    locations: [{"kind":"base","value":"Sulphur, LA"}],
+    sources: [{"kind":"official","url":"https://www.fishingtom.net/"}],
+    species: ["redfish","flounder","x-spotted-seatrout"],
+  },
+  {
     id: "la-hackberry-guide-service",
     name: "Hackberry Guide Service",
     region: "lake-charles-and-calcasieu-lake",

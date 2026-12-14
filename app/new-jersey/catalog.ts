@@ -1065,6 +1065,14 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     species: ["flounder"],
   },
   {
+    id: "nj-teacher-s-pet-sport-fishing",
+    name: "Teacher’s Pet Sport Fishing",
+    region: "other-new-jersey-waters",
+    locations: [{"kind":"departure","value":"Marina on the Bay, Highlands, NJ"}],
+    sources: [{"kind":"official","url":"https://charterfishnj.com/wp/"}],
+    species: ["striped-bass","black-sea-bass"],
+  },
+  {
     id: "nj-lake-hopatcong-guide-service",
     name: "Lake Hopatcong Guide Service",
     region: "other-new-jersey-waters",

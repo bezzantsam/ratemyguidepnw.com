@@ -5,7 +5,7 @@ export type VirginiaLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type VirginiaLocation = Readonly<{ kind: VirginiaLocationKind; value: string }>;
 export type VirginiaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type VirginiaSource = Readonly<{ kind: VirginiaSourceKind; url: `https://${string}`; label?: string }>;
-export type VirginiaSpeciesId = 'cobia' | 'redfish' | 'striped-bass' | 'spanish-mackerel' | 'bluefish' | 'flounder' | 'black-drum' | 'spadefish' | 'black-sea-bass' | 'mahi-mahi' | 'speckled-trout' | 'shark' | 'sheepshead' | 'tautog' | 'marlin' | 'smallmouth-bass' | 'bluefin-tuna' | 'king-mackerel' | 'catfish' | 'trout-general' | 'x-albacore-tuna' | 'x-amberjack' | 'x-american-shad' | 'x-atlantic-croaker' | 'x-atlantic-mackerel' | 'x-barracuda' | 'x-bass' | 'x-bigeye-tuna' | 'x-blackfin-tuna' | 'x-blueline-tilefish' | 'x-brook-trout' | 'x-brown-trout' | 'x-carp' | 'x-chain-pickerel' | 'x-clam' | 'x-crab' | 'x-crappie' | 'x-croaker' | 'x-dogfish' | 'x-drum' | 'x-freshwater-drum' | 'x-golden-tilefish' | 'x-gray-triggerfish' | 'x-horse-eye-jack' | 'x-hybrid-striped-bass' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-mullet' | 'x-muskellunge-muskie' | 'x-rainbow-trout' | 'x-ray' | 'x-ribbonfish-cutlassfish' | 'x-sailfish' | 'x-scup' | 'x-shad' | 'x-skate' | 'x-snakehead' | 'x-snowy-grouper' | 'x-spot' | 'x-spotted-bass' | 'x-sturgeon' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tilefish' | 'x-triggerfish' | 'x-tuna' | 'x-wahoo' | 'x-walleye' | 'x-weakfish' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-perch' | 'x-yellowfin-tuna';
+export type VirginiaSpeciesId = 'cobia' | 'redfish' | 'striped-bass' | 'spanish-mackerel' | 'bluefish' | 'flounder' | 'black-drum' | 'spadefish' | 'black-sea-bass' | 'mahi-mahi' | 'speckled-trout' | 'shark' | 'sheepshead' | 'tautog' | 'smallmouth-bass' | 'marlin' | 'bluefin-tuna' | 'king-mackerel' | 'catfish' | 'trout-general' | 'x-albacore-tuna' | 'x-amberjack' | 'x-american-shad' | 'x-atlantic-croaker' | 'x-atlantic-mackerel' | 'x-barracuda' | 'x-bass' | 'x-bigeye-tuna' | 'x-blackfin-tuna' | 'x-bluegill' | 'x-blueline-tilefish' | 'x-brook-trout' | 'x-brown-trout' | 'x-carp' | 'x-chain-pickerel' | 'x-clam' | 'x-crab' | 'x-crappie' | 'x-croaker' | 'x-dogfish' | 'x-drum' | 'x-freshwater-drum' | 'x-golden-tilefish' | 'x-gray-triggerfish' | 'x-horse-eye-jack' | 'x-hybrid-striped-bass' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-mullet' | 'x-muskellunge-muskie' | 'x-rainbow-trout' | 'x-ray' | 'x-ribbonfish-cutlassfish' | 'x-sailfish' | 'x-scup' | 'x-shad' | 'x-skate' | 'x-snakehead' | 'x-snowy-grouper' | 'x-spot' | 'x-spotted-bass' | 'x-sturgeon' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tilefish' | 'x-triggerfish' | 'x-tuna' | 'x-wahoo' | 'x-walleye' | 'x-weakfish' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-perch' | 'x-yellowfin-tuna';
 export type VirginiaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type VirginiaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type VirginiaPublicListing = Readonly<{
@@ -1255,12 +1255,28 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     species: ["smallmouth-bass","x-brown-trout","x-muskellunge-muskie","x-rainbow-trout"],
   },
   {
+    id: "va-midnight-sun-charters",
+    name: "Midnight Sun Charters",
+    region: "other-virginia-waters",
+    locations: [{"kind":"departure","value":"Reedville, VA"}],
+    sources: [{"kind":"official","url":"https://www.fishmidnightsun.com/"}],
+    species: ["striped-bass"],
+  },
+  {
     id: "va-slack-tide-kayak-fishing",
     name: "Slack Tide Kayak Fishing",
     region: "other-virginia-waters",
     locations: [{"kind":"service-area","value":"Kiptopeke, VA"}],
     sources: [{"kind":"official","url":"https://www.slacktidekayakfishing.com/"}],
     species: ["redfish","flounder","black-drum","sheepshead"],
+  },
+  {
+    id: "va-smith-mountain-lake-fishing",
+    name: "Smith Mountain Lake Fishing",
+    region: "other-virginia-waters",
+    locations: [{"kind":"base","value":"Huddleston, VA"}],
+    sources: [{"kind":"official","url":"https://www.smithmountainlakefishing.com/"}],
+    species: ["smallmouth-bass","x-bluegill","x-largemouth-bass"],
   },
   {
     id: "va-new-river-fly-fishing",
@@ -1315,8 +1331,8 @@ export const virginiaSpeciesLabels: Readonly<Record<VirginiaSpeciesId, string>> 
   'shark': 'Shark',
   'sheepshead': 'Sheepshead',
   'tautog': 'Tautog',
-  'marlin': 'Marlin',
   'smallmouth-bass': 'Smallmouth bass',
+  'marlin': 'Marlin',
   'bluefin-tuna': 'Bluefin tuna',
   'king-mackerel': 'King mackerel',
   'catfish': 'Catfish',
@@ -1330,6 +1346,7 @@ export const virginiaSpeciesLabels: Readonly<Record<VirginiaSpeciesId, string>> 
   'x-bass': 'Bass',
   'x-bigeye-tuna': 'Bigeye tuna',
   'x-blackfin-tuna': 'Blackfin tuna',
+  'x-bluegill': 'Bluegill',
   'x-blueline-tilefish': 'Blueline tilefish',
   'x-brook-trout': 'Brook trout',
   'x-brown-trout': 'Brown trout',
@@ -1392,13 +1409,13 @@ export const virginiaSpeciesOptions: readonly VirginiaFilterOption<VirginiaSpeci
   { id: 'shark', label: 'Shark', members: ['shark'] },
   { id: 'sheepshead', label: 'Sheepshead', members: ['sheepshead'] },
   { id: 'tautog', label: 'Tautog', members: ['tautog'] },
-  { id: 'marlin', label: 'Marlin', members: ['marlin'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
+  { id: 'marlin', label: 'Marlin', members: ['marlin'] },
   { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
   { id: 'king-mackerel', label: 'King mackerel', members: ['king-mackerel'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-amberjack', 'x-american-shad', 'x-atlantic-croaker', 'x-atlantic-mackerel', 'x-barracuda', 'x-bass', 'x-bigeye-tuna', 'x-blackfin-tuna', 'x-blueline-tilefish', 'x-brook-trout', 'x-brown-trout', 'x-carp', 'x-chain-pickerel', 'x-clam', 'x-crab', 'x-crappie', 'x-croaker', 'x-dogfish', 'x-drum', 'x-freshwater-drum', 'x-golden-tilefish', 'x-gray-triggerfish', 'x-horse-eye-jack', 'x-hybrid-striped-bass', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-mullet', 'x-muskellunge-muskie', 'x-rainbow-trout', 'x-ray', 'x-ribbonfish-cutlassfish', 'x-sailfish', 'x-scup', 'x-shad', 'x-skate', 'x-snakehead', 'x-snowy-grouper', 'x-spot', 'x-spotted-bass', 'x-sturgeon', 'x-sunfish-bream', 'x-swordfish', 'x-tilefish', 'x-triggerfish', 'x-tuna', 'x-wahoo', 'x-walleye', 'x-weakfish', 'x-white-perch', 'x-whiting-kingfish-sea-mullet', 'x-yellow-perch', 'x-yellowfin-tuna'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-amberjack', 'x-american-shad', 'x-atlantic-croaker', 'x-atlantic-mackerel', 'x-barracuda', 'x-bass', 'x-bigeye-tuna', 'x-blackfin-tuna', 'x-bluegill', 'x-blueline-tilefish', 'x-brook-trout', 'x-brown-trout', 'x-carp', 'x-chain-pickerel', 'x-clam', 'x-crab', 'x-crappie', 'x-croaker', 'x-dogfish', 'x-drum', 'x-freshwater-drum', 'x-golden-tilefish', 'x-gray-triggerfish', 'x-horse-eye-jack', 'x-hybrid-striped-bass', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-mullet', 'x-muskellunge-muskie', 'x-rainbow-trout', 'x-ray', 'x-ribbonfish-cutlassfish', 'x-sailfish', 'x-scup', 'x-shad', 'x-skate', 'x-snakehead', 'x-snowy-grouper', 'x-spot', 'x-spotted-bass', 'x-sturgeon', 'x-sunfish-bream', 'x-swordfish', 'x-tilefish', 'x-triggerfish', 'x-tuna', 'x-wahoo', 'x-walleye', 'x-weakfish', 'x-white-perch', 'x-whiting-kingfish-sea-mullet', 'x-yellow-perch', 'x-yellowfin-tuna'] },
 ];
 
 export const virginiaWaterTypeLabels: Readonly<Record<VirginiaWaterTypeId, string>> = {

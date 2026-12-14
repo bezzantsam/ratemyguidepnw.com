@@ -896,6 +896,14 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     waterTypes: ["offshore"],
   },
   {
+    id: "hi-kona-cowboy-sport-fishing",
+    name: "Kona Cowboy Sport Fishing",
+    region: "kona-coast",
+    locations: [{"kind":"base","value":"Kona, HI"}],
+    sources: [{"kind":"official","url":"https://konacowboysportfishing.com/"}],
+    species: ["mahi-mahi","marlin"],
+  },
+  {
     id: "hi-night-runner-sportfishing",
     name: "Night Runner Sportfishing",
     region: "kona-coast",

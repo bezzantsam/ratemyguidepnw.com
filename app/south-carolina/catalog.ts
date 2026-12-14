@@ -5,7 +5,7 @@ export type SouthCarolinaLocationKind = 'departure' | 'base' | 'service-area' | 
 export type SouthCarolinaLocation = Readonly<{ kind: SouthCarolinaLocationKind; value: string }>;
 export type SouthCarolinaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type SouthCarolinaSource = Readonly<{ kind: SouthCarolinaSourceKind; url: `https://${string}`; label?: string }>;
-export type SouthCarolinaSpeciesId = 'redfish' | 'flounder' | 'shark' | 'cobia' | 'speckled-trout' | 'black-drum' | 'sheepshead' | 'tarpon' | 'king-mackerel' | 'spanish-mackerel' | 'trout-general' | 'black-sea-bass' | 'grouper' | 'mahi-mahi' | 'amberjack' | 'jack-crevalle' | 'snapper-other' | 'striped-bass' | 'tuna-other' | 'spadefish' | 'x-albacore-tuna' | 'x-barracuda' | 'x-bass' | 'x-billfish' | 'x-black-bass' | 'x-blue-catfish' | 'x-bluefish' | 'x-bonito' | 'x-brown-trout' | 'x-bullhead' | 'x-catfish' | 'x-channel-catfish' | 'x-crappie' | 'x-flathead-catfish' | 'x-gray-triggerfish' | 'x-great-barracuda' | 'x-grunt' | 'x-hogfish' | 'x-hybrid-striped-bass' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-marlin' | 'x-pompano-florida-pompano' | 'x-rainbow-trout' | 'x-red-porgy' | 'x-red-snapper' | 'x-sailfish' | 'x-scup' | 'x-shrimp' | 'x-smallmouth-bass' | 'x-spotted-bass' | 'x-stingray' | 'x-sunfish-bream' | 'x-tautog-blackfish' | 'x-tilefish' | 'x-triggerfish' | 'x-tripletail' | 'x-wahoo' | 'x-weakfish' | 'x-whiting-kingfish-sea-mullet' | 'x-wreckfish' | 'x-yellowfin-tuna';
+export type SouthCarolinaSpeciesId = 'redfish' | 'flounder' | 'shark' | 'cobia' | 'speckled-trout' | 'black-drum' | 'tarpon' | 'sheepshead' | 'king-mackerel' | 'spanish-mackerel' | 'trout-general' | 'black-sea-bass' | 'grouper' | 'mahi-mahi' | 'striped-bass' | 'amberjack' | 'jack-crevalle' | 'snapper-other' | 'tuna-other' | 'spadefish' | 'x-albacore-tuna' | 'x-barracuda' | 'x-bass' | 'x-billfish' | 'x-black-bass' | 'x-blue-catfish' | 'x-bluefish' | 'x-bonito' | 'x-brown-trout' | 'x-bullhead' | 'x-catfish' | 'x-channel-catfish' | 'x-crappie' | 'x-crevalle-jack-jack-crevalle' | 'x-flathead-catfish' | 'x-gray-triggerfish' | 'x-great-barracuda' | 'x-grunt' | 'x-hogfish' | 'x-hybrid-striped-bass' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-marlin' | 'x-pompano-florida-pompano' | 'x-rainbow-trout' | 'x-red-porgy' | 'x-red-snapper' | 'x-sailfish' | 'x-scup' | 'x-shrimp' | 'x-smallmouth-bass' | 'x-spotted-bass' | 'x-stingray' | 'x-sunfish-bream' | 'x-tautog-blackfish' | 'x-tilefish' | 'x-triggerfish' | 'x-tripletail' | 'x-wahoo' | 'x-weakfish' | 'x-whiting-kingfish-sea-mullet' | 'x-wreckfish' | 'x-yellowfin-tuna';
 export type SouthCarolinaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type SouthCarolinaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type SouthCarolinaPublicListing = Readonly<{
@@ -259,7 +259,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "myrtle-beach-and-the-grand-strand",
     locations: [{"kind":"service-area","value":"Pawleys Island and Georgetown"}],
     sources: [{"kind":"official","url":"https://carolinaguideservice.com/"}],
-    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","sheepshead","tarpon"],
+    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","tarpon","sheepshead"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -320,7 +320,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "myrtle-beach-and-the-grand-strand",
     locations: [{"kind":"departure","value":"Crazy Sister Marina, Murrells Inlet, SC"}],
     sources: [{"kind":"official","url":"https://www.fishingchartermurrellsinlet.com/"}],
-    species: ["redfish","flounder","shark","cobia","black-drum","sheepshead","tarpon","king-mackerel","trout-general","grouper","mahi-mahi","jack-crevalle","snapper-other","tuna-other","spadefish","x-bass","x-hogfish","x-marlin","x-sailfish","x-triggerfish","x-wahoo"],
+    species: ["redfish","flounder","shark","cobia","black-drum","tarpon","sheepshead","king-mackerel","trout-general","grouper","mahi-mahi","jack-crevalle","snapper-other","tuna-other","spadefish","x-bass","x-hogfish","x-marlin","x-sailfish","x-triggerfish","x-wahoo"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -372,7 +372,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "myrtle-beach-and-the-grand-strand",
     locations: [{"kind":"service-area","value":"Winyah Bay and Georgetown, SC"}],
     sources: [{"kind":"official","url":"https://bigmarshguides.com/"}],
-    species: ["redfish","flounder","shark","sheepshead","tarpon","trout-general"],
+    species: ["redfish","flounder","shark","tarpon","sheepshead","trout-general"],
     waterTypes: ["nearshore","inshore-and-flats","bay"],
   },
   {
@@ -408,7 +408,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "charleston",
     locations: [{"kind":"departure","value":"Downtown Charleston, SC"}],
     sources: [{"kind":"official","url":"https://inshorefishingcharters.com/charters/"}],
-    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","sheepshead","tarpon","king-mackerel","spanish-mackerel","black-sea-bass","grouper","mahi-mahi","amberjack","snapper-other","spadefish","x-scup","x-triggerfish"],
+    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","tarpon","sheepshead","king-mackerel","spanish-mackerel","black-sea-bass","grouper","mahi-mahi","amberjack","snapper-other","spadefish","x-scup","x-triggerfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -426,7 +426,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "charleston",
     locations: [{"kind":"service-area","value":"Folly Beach"}],
     sources: [{"kind":"official","url":"https://follybeachfishingcharters.com/"}],
-    species: ["redfish","flounder","shark","speckled-trout","sheepshead","tarpon","king-mackerel","spanish-mackerel","black-sea-bass","jack-crevalle","x-bluefish","x-ladyfish"],
+    species: ["redfish","flounder","shark","speckled-trout","tarpon","sheepshead","king-mackerel","spanish-mackerel","black-sea-bass","jack-crevalle","x-bluefish","x-ladyfish"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -627,7 +627,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "charleston",
     locations: [{"kind":"base","value":"Charleston, SC"}],
     sources: [{"kind":"official","url":"https://www.charlestownecoastalchartersllc.com/"}],
-    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","sheepshead","tarpon","king-mackerel","spanish-mackerel","black-sea-bass","grouper","mahi-mahi","amberjack","jack-crevalle","x-bluefish","x-ladyfish"],
+    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","tarpon","sheepshead","king-mackerel","spanish-mackerel","black-sea-bass","grouper","mahi-mahi","amberjack","jack-crevalle","x-bluefish","x-ladyfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -636,7 +636,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "charleston",
     locations: [{"kind":"service-area","value":"Charleston Harbor"}],
     sources: [{"kind":"official","url":"https://www.palmettotidecharters.com/"}],
-    species: ["redfish","flounder","shark","speckled-trout","black-drum","sheepshead","tarpon"],
+    species: ["redfish","flounder","shark","speckled-trout","black-drum","tarpon","sheepshead"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -645,7 +645,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "charleston",
     locations: [{"kind":"departure","value":"Red’s Ice House, Shem Creek, Mount Pleasant, SC"}],
     sources: [{"kind":"official","url":"https://charlestonfishingexperience.com/"}],
-    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","sheepshead","tarpon","king-mackerel","spanish-mackerel","black-sea-bass","grouper","mahi-mahi","amberjack","snapper-other","striped-bass","tuna-other","spadefish","x-barracuda","x-marlin","x-sailfish","x-triggerfish","x-wahoo","x-wreckfish"],
+    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","tarpon","sheepshead","king-mackerel","spanish-mackerel","black-sea-bass","grouper","mahi-mahi","striped-bass","amberjack","snapper-other","tuna-other","spadefish","x-barracuda","x-marlin","x-sailfish","x-triggerfish","x-wahoo","x-wreckfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -672,7 +672,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "charleston",
     locations: [{"kind":"base","value":"Charleston, SC"}],
     sources: [{"kind":"official","url":"https://www.portcitycharterschs.com/"}],
-    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","sheepshead","tarpon"],
+    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","tarpon","sheepshead"],
     waterTypes: ["nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -774,7 +774,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "beaufort-and-port-royal",
     locations: [{"kind":"locality","value":"Beaufort, SC"}],
     sources: [{"kind":"official","url":"https://www.indigofishingcharters.com/"}],
-    species: ["redfish","cobia","speckled-trout","sheepshead","tarpon","jack-crevalle"],
+    species: ["redfish","cobia","speckled-trout","tarpon","sheepshead","jack-crevalle"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -792,7 +792,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "beaufort-and-port-royal",
     locations: [{"kind":"locality","value":"Beaufort, SC"}],
     sources: [{"kind":"official","url":"https://www.mattsoncharterservice.com/"}],
-    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","sheepshead","tarpon","spanish-mackerel","grouper","snapper-other","x-wreckfish"],
+    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","tarpon","sheepshead","spanish-mackerel","grouper","snapper-other","x-wreckfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -850,7 +850,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     vessel: "Miss Sadie; Miss Oakley Mae",
     locations: [{"kind":"departure","value":"Beaufort, Port Royal and Sea Islands pickup landings, SC"}],
     sources: [{"kind":"official","url":"https://www.seaislandadventure.com/"}],
-    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","sheepshead","tarpon","king-mackerel","spanish-mackerel","grouper","mahi-mahi","amberjack","jack-crevalle","snapper-other","tuna-other","x-bonito","x-wahoo"],
+    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","tarpon","sheepshead","king-mackerel","spanish-mackerel","grouper","mahi-mahi","amberjack","jack-crevalle","snapper-other","tuna-other","x-bonito","x-wahoo"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -875,7 +875,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "beaufort-and-port-royal",
     locations: [{"kind":"base","value":"Beaufort, SC"}],
     sources: [{"kind":"official","url":"https://finsandflies.com/"}],
-    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","sheepshead","tarpon","spadefish"],
+    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","tarpon","sheepshead","spadefish"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -884,7 +884,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "beaufort-and-port-royal",
     locations: [{"kind":"base","value":"Beaufort, SC"}],
     sources: [{"kind":"official","url":"https://fishhoundguideservices.com/"}],
-    species: ["redfish","flounder","cobia","speckled-trout","black-drum","sheepshead","tarpon"],
+    species: ["redfish","flounder","cobia","speckled-trout","black-drum","tarpon","sheepshead"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -911,7 +911,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "hilton-head-island",
     locations: [{"kind":"locality","value":"Hilton Head Island, Shelter Cove, SC"}],
     sources: [{"kind":"official","url":"https://www.captainhookhiltonhead.com/"}],
-    species: ["redfish","shark","cobia","speckled-trout","black-drum","sheepshead","tarpon","spanish-mackerel","black-sea-bass","jack-crevalle","spadefish","x-bluefish","x-ladyfish","x-weakfish","x-whiting-kingfish-sea-mullet"],
+    species: ["redfish","shark","cobia","speckled-trout","black-drum","tarpon","sheepshead","spanish-mackerel","black-sea-bass","jack-crevalle","spadefish","x-bluefish","x-ladyfish","x-weakfish","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -927,7 +927,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "hilton-head-island",
     locations: [{"kind":"departure","value":"Shelter Cove Harbour, Hilton Head Island, SC"}],
     sources: [{"kind":"official","url":"https://hiltonheadislandcharterfishing.com/"}],
-    species: ["redfish","flounder","shark","cobia","black-drum","sheepshead","tarpon","king-mackerel","spanish-mackerel","black-sea-bass","grouper","amberjack","jack-crevalle","x-barracuda","x-bluefish","x-ladyfish","x-red-snapper","x-stingray","x-triggerfish","x-weakfish","x-whiting-kingfish-sea-mullet"],
+    species: ["redfish","flounder","shark","cobia","black-drum","tarpon","sheepshead","king-mackerel","spanish-mackerel","black-sea-bass","grouper","amberjack","jack-crevalle","x-barracuda","x-bluefish","x-ladyfish","x-red-snapper","x-stingray","x-triggerfish","x-weakfish","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -945,7 +945,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "hilton-head-island",
     locations: [{"kind":"locality","value":"Hilton Head Island, SC"}],
     sources: [{"kind":"official","url":"https://outofthebluefishingcharters.com/"}],
-    species: ["redfish","flounder","shark","cobia","sheepshead","tarpon","trout-general","jack-crevalle","x-tripletail"],
+    species: ["redfish","flounder","shark","cobia","tarpon","sheepshead","trout-general","jack-crevalle","x-tripletail"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -977,7 +977,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "hilton-head-island",
     locations: [{"kind":"departure","value":"Hilton Head Island, SC"}],
     sources: [{"kind":"official","url":"https://palmettolagooncharters.com/"}],
-    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","tarpon","king-mackerel","jack-crevalle","striped-bass","x-bluefish","x-ladyfish","x-tripletail"],
+    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","tarpon","king-mackerel","striped-bass","jack-crevalle","x-bluefish","x-ladyfish","x-tripletail"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -1002,7 +1002,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     region: "hilton-head-island",
     locations: [{"kind":"base","value":"Bluffton, SC"}],
     sources: [{"kind":"official","url":"https://www.blufftonfishingco.com/"}],
-    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","sheepshead","tarpon","spanish-mackerel","black-sea-bass","jack-crevalle"],
+    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","tarpon","sheepshead","spanish-mackerel","black-sea-bass","jack-crevalle"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -1205,12 +1205,36 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     waterTypes: ["reservoir"],
   },
   {
+    id: "sc-bay-street-outfitters",
+    name: "Bay Street Outfitters",
+    region: "other-south-carolina-waters",
+    locations: [{"kind":"base","value":"Beaufort, SC"}],
+    sources: [{"kind":"official","url":"https://baystreetoutfitters.com/fishing-charters/"}],
+    species: ["redfish","cobia","spanish-mackerel","trout-general","x-ladyfish"],
+  },
+  {
+    id: "sc-lake-greenwood-fishing",
+    name: "Lake Greenwood Fishing",
+    region: "other-south-carolina-waters",
+    locations: [{"kind":"base","value":"Cross Hill, SC"}],
+    sources: [{"kind":"official","url":"https://www.lakegreenwoodfishing.com/"}],
+    species: ["striped-bass","x-crappie","x-largemouth-bass"],
+  },
+  {
     id: "sc-myrtle-beach-sport-fishing",
     name: "Myrtle Beach Sport Fishing",
     region: "other-south-carolina-waters",
     locations: [{"kind":"departure","value":"Murrells Inlet, SC"}],
     sources: [{"kind":"official","url":"https://myrtlebeachsportfishing.com/"}],
     species: ["redfish","flounder","cobia","black-drum","sheepshead","king-mackerel","spanish-mackerel","black-sea-bass","amberjack","x-barracuda"],
+  },
+  {
+    id: "sc-southern-roots-fishing-charters",
+    name: "Southern Roots Fishing Charters",
+    region: "other-south-carolina-waters",
+    locations: [{"kind":"departure","value":"Harbour Town, Hilton Head Island, SC"}],
+    sources: [{"kind":"official","url":"https://www.southernrootsfishingcharters.com/"}],
+    species: ["redfish","flounder","cobia","black-drum","tarpon","x-crevalle-jack-jack-crevalle"],
   },
   {
     id: "sc-lake-hartwell-bass-experience",
@@ -1248,18 +1272,18 @@ export const southCarolinaSpeciesLabels: Readonly<Record<SouthCarolinaSpeciesId,
   'cobia': 'Cobia',
   'speckled-trout': 'Speckled trout',
   'black-drum': 'Black drum',
-  'sheepshead': 'Sheepshead',
   'tarpon': 'Tarpon',
+  'sheepshead': 'Sheepshead',
   'king-mackerel': 'King mackerel',
   'spanish-mackerel': 'Spanish mackerel',
   'trout-general': 'Trout (general)',
   'black-sea-bass': 'Black sea bass',
   'grouper': 'Grouper',
   'mahi-mahi': 'Mahi-mahi',
+  'striped-bass': 'Striped bass',
   'amberjack': 'Amberjack',
   'jack-crevalle': 'Jack crevalle',
   'snapper-other': 'Snapper (other)',
-  'striped-bass': 'Striped bass',
   'tuna-other': 'Tuna (other)',
   'spadefish': 'Spadefish',
   'x-albacore-tuna': 'Albacore tuna',
@@ -1275,6 +1299,7 @@ export const southCarolinaSpeciesLabels: Readonly<Record<SouthCarolinaSpeciesId,
   'x-catfish': 'Catfish',
   'x-channel-catfish': 'Channel catfish',
   'x-crappie': 'Crappie',
+  'x-crevalle-jack-jack-crevalle': 'Crevalle jack (jack crevalle)',
   'x-flathead-catfish': 'Flathead catfish',
   'x-gray-triggerfish': 'Gray triggerfish',
   'x-great-barracuda': 'Great barracuda',
@@ -1315,21 +1340,21 @@ export const southCarolinaSpeciesOptions: readonly SouthCarolinaFilterOption<Sou
   { id: 'cobia', label: 'Cobia', members: ['cobia'] },
   { id: 'speckled-trout', label: 'Speckled trout', members: ['speckled-trout'] },
   { id: 'black-drum', label: 'Black drum', members: ['black-drum'] },
-  { id: 'sheepshead', label: 'Sheepshead', members: ['sheepshead'] },
   { id: 'tarpon', label: 'Tarpon', members: ['tarpon'] },
+  { id: 'sheepshead', label: 'Sheepshead', members: ['sheepshead'] },
   { id: 'king-mackerel', label: 'King mackerel', members: ['king-mackerel'] },
   { id: 'spanish-mackerel', label: 'Spanish mackerel', members: ['spanish-mackerel'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'black-sea-bass', label: 'Black sea bass', members: ['black-sea-bass'] },
   { id: 'grouper', label: 'Grouper', members: ['grouper'] },
   { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
+  { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
   { id: 'amberjack', label: 'Amberjack', members: ['amberjack'] },
   { id: 'jack-crevalle', label: 'Jack crevalle', members: ['jack-crevalle'] },
   { id: 'snapper-other', label: 'Snapper (other)', members: ['snapper-other'] },
-  { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
   { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
   { id: 'spadefish', label: 'Spadefish', members: ['spadefish'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-barracuda', 'x-bass', 'x-billfish', 'x-black-bass', 'x-blue-catfish', 'x-bluefish', 'x-bonito', 'x-brown-trout', 'x-bullhead', 'x-catfish', 'x-channel-catfish', 'x-crappie', 'x-flathead-catfish', 'x-gray-triggerfish', 'x-great-barracuda', 'x-grunt', 'x-hogfish', 'x-hybrid-striped-bass', 'x-ladyfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-marlin', 'x-pompano-florida-pompano', 'x-rainbow-trout', 'x-red-porgy', 'x-red-snapper', 'x-sailfish', 'x-scup', 'x-shrimp', 'x-smallmouth-bass', 'x-spotted-bass', 'x-stingray', 'x-sunfish-bream', 'x-tautog-blackfish', 'x-tilefish', 'x-triggerfish', 'x-tripletail', 'x-wahoo', 'x-weakfish', 'x-whiting-kingfish-sea-mullet', 'x-wreckfish', 'x-yellowfin-tuna'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-barracuda', 'x-bass', 'x-billfish', 'x-black-bass', 'x-blue-catfish', 'x-bluefish', 'x-bonito', 'x-brown-trout', 'x-bullhead', 'x-catfish', 'x-channel-catfish', 'x-crappie', 'x-crevalle-jack-jack-crevalle', 'x-flathead-catfish', 'x-gray-triggerfish', 'x-great-barracuda', 'x-grunt', 'x-hogfish', 'x-hybrid-striped-bass', 'x-ladyfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-marlin', 'x-pompano-florida-pompano', 'x-rainbow-trout', 'x-red-porgy', 'x-red-snapper', 'x-sailfish', 'x-scup', 'x-shrimp', 'x-smallmouth-bass', 'x-spotted-bass', 'x-stingray', 'x-sunfish-bream', 'x-tautog-blackfish', 'x-tilefish', 'x-triggerfish', 'x-tripletail', 'x-wahoo', 'x-weakfish', 'x-whiting-kingfish-sea-mullet', 'x-wreckfish', 'x-yellowfin-tuna'] },
 ];
 
 export const southCarolinaWaterTypeLabels: Readonly<Record<SouthCarolinaWaterTypeId, string>> = {
