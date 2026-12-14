@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { lookupOperatorFacts, operatorCards, operatorLinks, operatorPlan, profileWebsiteFacts, type OperatorIndex } from '../../lib/guide-finder/operator-facts';
+import { asksVerification, lookupOperatorFacts, NOT_VERIFIED, operatorCards, operatorLinks, operatorPlan, profileWebsiteFacts, type OperatorIndex } from '../../lib/guide-finder/operator-facts';
 import { CardRegistry, executeTool } from '../../lib/guide-finder/tools';
 import { getCatalog, type CatalogSearch } from '../../lib/guide-finder/search';
 import { StubDirectoryAdapter } from '../../lib/guide-finder/directory-adapter';
@@ -248,7 +248,9 @@ test('direct species questions cite only the named operator and the requested fi
   assert.equal(find(question, undefined, '/oregon/second').hits.length, 0);
   assert.equal(find('Does Jack Hayes target salmon?').plan.specialty, false);
   assert.equal(find('Does Jack Hayes target salmon?').hits.length, 0);
-  assert.equal(find('Does Salmon Bay Charters run salmon trips?').hits.length, 0);
+  // A shared business name lists every listing that has it, and each carries only its own evidence: the salmon claim of one is never shown on the other.
+  const shared = find('Does Salmon Bay Charters run salmon trips?');
+  assert.deepEqual(shared.hits.map(h => [h.guide.id, h.facts.map(f => f.key)]), [['second', [salmon]], ['first', []]]);
   assert.equal(find('Does Jack Hayes of Unknown Charters target striped bass?').hits.length, 0);
   assert.equal(find('Does this guide target salmon?', 'Oregon', '/oregon/first').hits.length, 0);
   assert.equal(find('Does this guide target salmon?', 'Oregon', '/oregon/second').hits[0]?.guide.id, 'second');
@@ -269,4 +271,64 @@ test('a local species alias uses the operator state and only indexed words', () 
   assert.deepEqual(result.hits[0]?.facts.map(f => f.key), ['species:chinook']);
   assert.equal(operatorPlan('Does First target constructor?', 'Oregon', fixture).specialty, false);
   assert.equal(operatorPlan('Constructor', 'Oregon', fixture).named, undefined);
+});
+
+// ---------- named-operator questions: shared business names and "has Rate Your Guide verified ..." ----------
+
+const halibut = 'species:halibut', flounder = 'species:flounder', kokanee = 'species:kokanee';
+const wa = (id: string, e: Record<string, number[]>) => ({ id, name: id, state: 'Oregon', place: 'Westport', path: '/oregon/' + id, summary: '', e });
+const named: OperatorIndex = {
+  urls,
+  guide: [wa('amy', { [flounder]: [0, 5] }), wa('bob', { [halibut]: [1, 6] }), wa('cat', { [kokanee]: [0, 7] }), wa('dee', {})],
+  index: { [flounder]: [0], [halibut]: [1], [kokanee]: [2] },
+  words: { halibut: [halibut], kokanee: [kokanee], flounder: [flounder] },
+  placeNames: ['Westport'],
+  names: { 'all star fishing charters': ['amy', 'bob'], 'torrey banes': ['cat'], 'torrey s sportfishing adventures': ['cat'], 'amodeo fishing': ['dee'], 'mike amodeo': ['dee'] },
+};
+const namedCatalog = { parseQuery: () => ({}), listingsNamed: () => [], placeNamed: () => undefined, knowsPlace: () => false, outsidePlace: () => undefined,
+  cardByKey: (key: string) => ({ key, name: key, origin: 'market', state: 'Oregon', href: '/' + key, region: { title: 'Oregon', href: '/oregon' }, locations: [], sources: [] }) } as unknown as CatalogSearch;
+
+test('a business name shared by several listings returns every one of them, not a search that ignores the name', async () => {
+  const plan = operatorPlan('Does All Star Fishing Charters target halibut?', undefined, named);
+  assert.deepEqual([...plan.ambiguous ?? []].sort(), ['amy', 'bob']);
+  assert.equal(plan.specialty, true);
+  const found = lookupOperatorFacts('Does All Star Fishing Charters target halibut?', undefined, undefined, named);
+  // The one that lists halibut first, then the other; neither is picked for the visitor, and a listing without the species carries no evidence.
+  assert.deepEqual(found.hits.map(hit => hit.guide.id), ['bob', 'amy']);
+  assert.deepEqual(found.hits.map(hit => hit.facts.length), [1, 0]);
+  const answer = await searchAnswer(namedCatalog, new StubDirectoryAdapter(), 'Does All Star Fishing Charters target halibut?', undefined, undefined, { operatorFacts: named });
+  assert.equal(answer.cards.length, 2);
+  assert.match(answer.text, /2 listings share that business name/);
+  assert.ok(!answer.cards[1]?.details?.some(line => line.label === 'Per the guide’s website'), 'no evidence is shown for a listing that has none');
+  // A name that is unique is never treated as shared.
+  assert.equal(operatorPlan('Does Torrey Banes target kokanee?', undefined, named).ambiguous, undefined);
+});
+
+test('"has Rate Your Guide verified ..." is read as the same species question and answered with an honest not-verified lead', async () => {
+  for (const question of [
+    'Has Rate Your Guide verified that Torrey Banes of Torrey’s Sportfishing Adventures fishes for kokanee?',
+    'Is it verified that Torrey Banes targets kokanee?',
+    'Did Rate Your Guide verify that Torrey Banes fishes for kokanee?',
+  ]) {
+    assert.equal(asksVerification(question), true, question);
+    assert.deepEqual(lookupOperatorFacts(question, undefined, undefined, named).hits.map(hit => hit.guide.id), ['cat'], question);
+    const answer = await searchAnswer(namedCatalog, new StubDirectoryAdapter(), question, undefined, undefined, { operatorFacts: named });
+    assert.ok(answer.text.startsWith(NOT_VERIFIED), question);
+    assert.match(answer.text, /per the guide’s website/);
+  }
+  assert.match(NOT_VERIFIED, /has not verified this/);
+  assert.match(NOT_VERIFIED, /unless the guide has claimed the listing/);
+  // An ordinary species question is not a verification question, and its answer does not open with the notice.
+  assert.equal(asksVerification('Does Torrey Banes fish for kokanee?'), false);
+  const plain = await searchAnswer(namedCatalog, new StubDirectoryAdapter(), 'Does Torrey Banes fish for kokanee?', undefined, undefined, { operatorFacts: named });
+  assert.ok(!plain.text.includes('has not verified'));
+  // Listings are not verified by the site: the same notice leads when nothing at all is found for a verification question.
+  const none = await searchAnswer(getCatalog(), new StubDirectoryAdapter(), 'Has Rate Your Guide verified that Mike Amodeo of Amodeo Fishing fishes for halibut?', undefined, undefined, { operatorFacts: named });
+  assert.ok(none.text.startsWith(NOT_VERIFIED));
+});
+
+test('a named operator without website evidence for the species stays on the ordinary lookup (not a fabricated confirmation)', () => {
+  const found = lookupOperatorFacts('Does Mike Amodeo of Amodeo Fishing fish for halibut?', undefined, undefined, named);
+  assert.equal(operatorPlan('Does Mike Amodeo of Amodeo Fishing fish for halibut?', undefined, named).specialty, false);
+  assert.deepEqual(found.hits, []);
 });

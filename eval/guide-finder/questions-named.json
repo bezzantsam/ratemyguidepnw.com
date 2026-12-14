@@ -1,0 +1,173 @@
+[
+ {
+  "id": "n01",
+  "cls": "named_operator",
+  "sub": "species",
+  "q": "Does Kyle Dodson of OAR Angling LLC fish for Chinook Salmon?",
+  "expect": {
+   "mode": "assistant",
+   "namedCard": "Kyle Dodson"
+  },
+  "meta": {
+   "benchmarkExpectedGuideIds": [
+    "OG.0001916"
+   ]
+  }
+ },
+ {
+  "id": "n02",
+  "cls": "named_operator",
+  "sub": "species",
+  "q": "does Tom Sawin do halibut trips?",
+  "expect": {
+   "mode": "assistant",
+   "namedCard": "Tom Sawin"
+  },
+  "meta": {
+   "benchmarkExpectedGuideIds": [
+    "wa-134"
+   ]
+  }
+ },
+ {
+  "id": "n03",
+  "cls": "named_operator",
+  "sub": "species",
+  "q": "Does Danny Houfek of D&H Sport Fishing fish for sturgeon?",
+  "expect": {
+   "mode": "assistant",
+   "namedCard": "Danny Houfek"
+  },
+  "meta": {
+   "benchmarkExpectedGuideIds": [
+    "wa-139"
+   ]
+  }
+ },
+ {
+  "id": "n04",
+  "cls": "named_operator",
+  "sub": "species",
+  "q": "does Scott Feist do halibut trips?",
+  "expect": {
+   "mode": "assistant",
+   "namedCard": "Scott Feist"
+  },
+  "meta": {
+   "benchmarkExpectedGuideIds": [
+    "OG.0002644"
+   ]
+  }
+ },
+ {
+  "id": "n05",
+  "cls": "named_operator",
+  "sub": "shared_name",
+  "q": "Does All Star Fishing Charters target halibut?",
+  "expect": {
+   "mode": "assistant",
+   "minCards": 2
+  },
+  "meta": {
+   "benchmarkExpectedGuideIds": [
+    "wa-096"
+   ]
+  }
+ },
+ {
+  "id": "n06",
+  "cls": "named_operator",
+  "sub": "species",
+  "q": "Does Charles Whitt of Broken Back Sturgeon Fishing fish for White sturgeon?",
+  "expect": {
+   "mode": "assistant",
+   "namedCard": "Charles Whitt"
+  },
+  "meta": {
+   "benchmarkExpectedGuideIds": [
+    "OG.0003048"
+   ]
+  }
+ },
+ {
+  "id": "n07",
+  "cls": "named_operator",
+  "sub": "species",
+  "q": "Does Mike Amodeo of Amodeo Fishing fish for halibut?",
+  "expect": {
+   "mode": "assistant",
+   "namedCard": "Mike Amodeo"
+  },
+  "meta": {
+   "benchmarkExpectedGuideIds": [
+    "wa-056"
+   ]
+  }
+ },
+ {
+  "id": "n08",
+  "cls": "named_operator",
+  "sub": "species",
+  "q": "Does David Hazen of Coastal Fishing Adventures LLC fish for halibut?",
+  "expect": {
+   "mode": "assistant",
+   "namedCard": "David Hazen"
+  },
+  "meta": {
+   "benchmarkExpectedGuideIds": [
+    "OG.0002194"
+   ]
+  }
+ },
+ {
+  "id": "n09",
+  "cls": "named_operator",
+  "sub": "species",
+  "q": "Does Ben Overmars of Morning Mist Guide Service fish for walleye?",
+  "expect": {
+   "mode": "assistant",
+   "namedCard": "Ben Overmars"
+  },
+  "meta": {
+   "benchmarkExpectedGuideIds": [
+    "wa-009"
+   ]
+  }
+ },
+ {
+  "id": "n10",
+  "cls": "named_operator",
+  "sub": "verified",
+  "q": "Is it verified that Drew Scharns of Hood River Adventures targets Smallmouth bass?",
+  "expect": {
+   "mode": "assistant",
+   "namedCard": "Drew Scharns",
+   "textMatches": [
+    "not verified|has not verified|hasn.t verified"
+   ]
+  },
+  "meta": {
+   "benchmarkExpectedGuideIds": [
+    "OG.0001165"
+   ]
+  }
+ },
+ {
+  "id": "n11",
+  "cls": "named_operator",
+  "sub": "verified",
+  "q": "Has Rate Your Guide verified that Torrey Banes of Torrey's Sportfishing Adventures fishes for kokanee?",
+  "expect": {
+   "mode": "assistant",
+   "namedCard": "Torrey Banes",
+   "textMatches": [
+    "not verified|has not verified|hasn.t verified"
+   ]
+  },
+  "meta": {
+   "benchmarkExpectedGuideIds": [
+    "wa-146"
+   ]
+  }
+ }
+]

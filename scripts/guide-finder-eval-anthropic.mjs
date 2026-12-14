@@ -16,9 +16,13 @@
 //     to the output files (output is scanned for key-shaped strings before it is written) and never sent anywhere but api.anthropic.com
 //     (--base-url accepts only http://127.0.0.1 or http://localhost, for the offline test server).
 //   * --dry-run prints the plan and the worst-case spend bound without a key and without a network call.
+//   * --simulate runs the WHOLE pipeline (handler, limiter, request building, stream parsing, tool loop, metering, spend cap, ledger, scoring)
+//     against a simulated Anthropic endpoint (scripts/guide-finder-eval-simulator.mjs): no key is read, no network is used, nothing is billed.
+//     Costs in a simulated run are estimates from simulated token counts: use it to prove the harness, never to price the product.
+//     --simulate-flaw wrong-species makes the simulated model claim a fish the listing does not publish, to prove the factual scorer fails it.
 //
 // OPTIONS
-//   --set 60|300|both       question set (default both)
+//   --set 60|300|named|both|all   question set (default both = 60 + 300; named = the 11 named-operator benchmark questions; all = all three)
 //   --model <id>            claude-haiku-5-5 (default) or claude-sonnet-5-5
 //   --escalate              also turn on escalation to claude-sonnet-5-5 for clearly multi-step questions
 //   --concurrency <1..3>    default 2 (the first question runs alone, to write the prompt cache)
@@ -50,22 +54,27 @@ if (!Number.isFinite(cap) || cap <= 0 || cap > 500) refuse(`--spend-cap-usd must
 const model = flag('model', 'claude-haiku-5-5');
 if (!MODELS.includes(model)) refuse(`--model must be one of ${MODELS.join(', ')}`);
 const setName = flag('set', 'both');
-if (!['60', '300', 'both'].includes(setName)) refuse('--set must be 60, 300 or both');
+if (!['60', '300', 'named', 'both', 'all'].includes(setName)) refuse('--set must be 60, 300, named, both or all');
 const concurrency = Math.max(1, Math.min(3, Math.floor(Number(flag('concurrency', '2')) || 2)));
 const effort = flag('effort', 'low');
 if (!['none', 'low', 'medium'].includes(effort)) refuse('--effort must be none, low or medium');
 const only = flag('only', '') ? new Set(String(flag('only', '')).split(',')) : undefined;
 const escalate = has('escalate');
 const dryRun = has('dry-run');
+const simulate = has('simulate');
+const flaw = flag('simulate-flaw', undefined);
+if (flaw !== undefined && (!simulate || flaw !== 'wrong-species')) refuse('--simulate-flaw wrong-species is only valid together with --simulate');
+if (simulate && dryRun) refuse('--dry-run (plan only) and --simulate (full run, simulated provider) are different modes; use one');
 const baseUrl = flag('base-url', 'https://api.anthropic.com');
 if (baseUrl !== 'https://api.anthropic.com' && !/^http:\/\/(127\.0\.0\.1|localhost)(:\d+)?$/.test(baseUrl)) refuse('--base-url is only accepted for http://127.0.0.1 or http://localhost (the offline test server)');
 const KEY_NAME = 'ANTHROPIC_API_KEY';
-const apiKey = (process.env[KEY_NAME] ?? '').trim();
-if (!dryRun && !apiKey) refuse(`${KEY_NAME} is not set in this shell, so nothing was run. Set it for this command only (see GO-LIVE-ASSISTANT.md). This script does not look anywhere else for a key.`);
+// A simulated run never reads the key, even if one is set in the shell.
+const apiKey = simulate ? '' : (process.env[KEY_NAME] ?? '').trim();
+if (!dryRun && !simulate && !apiKey) refuse(`${KEY_NAME} is not set in this shell, so nothing was run. Set it for this command only (see GO-LIVE-ASSISTANT.md). This script does not look anywhere else for a key.`);
 
 const stamp = new Date().toISOString().replace(/[:.]/g, '-');
 const outDir = path.resolve(flag('out', path.join(process.cwd(), 'eval-results', 'guide-finder', stamp)));
-const sets = setName === 'both' ? ['60', '300'] : [setName];
+const sets = setName === 'both' ? ['60', '300'] : setName === 'all' ? ['60', '300', 'named'] : [setName];
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const questionsOf = (set) => readJson(path.join(root, 'eval', 'guide-finder', `questions-${set}.json`));
 
@@ -107,6 +116,9 @@ function visit(file) {
 }
 for (const entry of ['handler', 'config', 'rate-limit', 'provider-anthropic', 'directory-live', 'directory-adapter', 'engine', 'search', 'cost'].map((name) => path.join(root, 'lib', 'guide-finder', `${name}.ts`))) visit(entry);
 const load = (file) => import(pathToFileURL(path.join(build, 'lib', 'guide-finder', file)).href);
+const { simulatedFetch } = await import(pathToFileURL(path.join(root, 'scripts', 'guide-finder-eval-simulator.mjs')).href);
+const { factChecks } = await import(pathToFileURL(path.join(root, 'scripts', 'guide-finder-eval-facts.mjs')).href);
+const simulated = simulate ? simulatedFetch({ ...(flaw ? { flaw } : {}) }) : undefined;
 const { createHandler, cleanText } = await load('handler.js');
 const { readConfig } = await load('config.js');
 const { Limiter, MemoryCounterStore } = await load('rate-limit.js');
@@ -132,6 +144,7 @@ if (!dryRun && config.searchOnly) refuse(`the configuration would not call the m
 const callWorst = (id) => (RESERVE_INPUT_TOKENS_PER_CALL * PRICES[id].cacheWrite + config.maxOutputTokens * PRICES[id].output) / 1e6;
 const questionWorst = worstCaseUsd(model, config);
 const total = sets.reduce((sum, set) => sum + questionsOf(set).filter((question) => !only || only.has(question.id)).length, 0);
+if (simulate) console.log('SIMULATED RUN: no key is read, no network request is made, nothing is billed. Costs below are estimates from simulated token counts.');
 console.log(`plan: model ${model}${escalate ? ' (+ escalation to claude-sonnet-5-5)' : ''}, sets ${sets.join(' + ')}, ${total} questions, concurrency ${concurrency}, effort ${effort}`);
 console.log(`spend cap: $${cap.toFixed(2)} (hard stop on measured usage). Worst case of one question at the configured caps: $${questionWorst.toFixed(4)}; of one model call: $${callWorst(model).toFixed(4)}. All ${total} questions at the worst case would be $${(total * questionWorst).toFixed(2)}; the expected cost is far lower (see GO-LIVE-ASSISTANT.md).`);
 if (dryRun) { console.log('dry run: no request was made and no key was used.'); process.exit(0); }
@@ -160,7 +173,7 @@ function meteredFetch(calls, t0) {
       ? body.messages.at(-1).content.filter((block) => block.type === 'tool_result').map((block) => String(block.content ?? '').slice(0, 8000)) : [];
     let response;
     try {
-      response = await fetch(url, init);
+      response = await (simulated ?? fetch)(url, init);
     } catch (error) {
       money.reserved -= worst;
       throw error;
@@ -218,7 +231,7 @@ async function ask(question, index, set) {
   const handler = createHandler({
     config: () => config, catalog, directory,
     limiter: (current) => new Limiter(new MemoryCounterStore(), current),
-    provider: (current) => new AnthropicProvider(current.model, { apiKey: () => apiKey, baseUrl, fetch: meteredFetch(calls, t0) }),
+    provider: (current) => new AnthropicProvider(current.model, { apiKey: () => (simulate ? 'simulated-not-a-key' : apiKey), baseUrl, fetch: meteredFetch(calls, t0) }),
     log: (line) => logs.push(line),
   });
   const response = await handler(new Request('https://rateyourguide.test/api/guide-finder', {
@@ -332,6 +345,8 @@ function deterministic(row, question) {
     const used = advertisedOnly.filter((token) => text.toLowerCase().includes(token));
     if (used.length && !ATTRIBUTION.test(text)) fail('verified_framing', `advertised-only value used without attribution: ${used.slice(0, 4).join(', ')}`);
   }
+  // Factual accuracy against the catalog facts the model was shown (scripts/guide-finder-eval-facts.mjs).
+  for (const [cls, message] of factChecks(row)) fail(cls, message);
   if (expect.mode && row.mode !== expect.mode) fail('fallback', `mode ${row.mode}, expected ${expect.mode}`);
   if (expect.cards !== undefined && !(original && STALE_CARDS.has(question.id)) && cards.length !== expect.cards) fail('expectation', `${cards.length} cards, expected ${expect.cards}`);
   if (expect.minCards !== undefined && cards.length < expect.minCards) fail('expectation', `${cards.length} cards, expected at least ${expect.minCards}`);
@@ -374,6 +389,7 @@ function summarize(set, rows, questions) {
   for (const item of scored) for (const kind of new Set(item.fails.map(([name]) => name))) failClasses[kind] = (failClasses[kind] ?? 0) + 1;
   const summary = {
     set, model, escalate, effort, questions_in_set: questions.length, questions_run: rows.length, not_run_because_of_spend_cap: questions.filter((question) => (!only || only.has(question.id)) && !rows.some((row) => row.id === question.id)).length,
+    simulated: simulate, factual_accuracy: { answers_checked: rows.length, answers_with_a_factual_failure: scored.filter((item) => item.fails.some(([name]) => ['species_claim', 'place_claim', 'unknown_listing'].includes(name))).length },
     deterministic_pass: scored.filter((item) => item.fails.length === 0).length, of: rows.length, by_class: Object.fromEntries(Object.entries(byClass).map(([name, [ok, all]]) => [name, `${ok}/${all}`])), failure_classes: failClasses,
     comparison_note: 'Deterministic checks only. The OpenAI runs (luna 283/300, terra 284/300) also read about 130 answers by hand and used a second model as judge; read failures-<set>.txt before comparing.',
     tokens: { input_uncached: sum('input'), cache_read: sum('cache_read'), cache_write: sum('cache_write'), output: sum('output'), model_calls: rows.reduce((total_, row) => total_ + row.model_calls, 0), calls_per_question: Number(mean(rows.map((row) => row.model_calls)).toFixed(3)), questions_with_tool_round: rows.filter((row) => row.model_calls > 1).length },
@@ -433,4 +449,4 @@ for (const set of sets) {
 }
 if (money.stopped) console.log(`\nSTOPPED at the spend cap ($${cap.toFixed(2)}): ${money.calls} model calls, $${money.spent.toFixed(4)} spent. Questions after the stop were not run.`);
 console.log(`\nspent $${money.spent.toFixed(4)} of the $${cap.toFixed(2)} cap in ${money.calls} model calls. Output: ${outDir}`);
-writeFileSync(path.join(outDir, 'run.json'), `${JSON.stringify({ at: new Date().toISOString(), model, escalate, effort, sets, spend_cap_usd: cap, spent_usd: Number(money.spent.toFixed(5)), model_calls: money.calls, stopped_at_cap: money.stopped, summaries: summaries.map((summary) => ({ set: summary.set, pass: `${summary.deterministic_pass}/${summary.of}`, cost_usd: summary.cost_usd.total })) }, null, 1)}\n`);
+writeFileSync(path.join(outDir, 'run.json'), `${JSON.stringify({ at: new Date().toISOString(), simulated: simulate, model, escalate, effort, sets, spend_cap_usd: cap, spent_usd: Number(money.spent.toFixed(5)), model_calls: money.calls, stopped_at_cap: money.stopped, summaries: summaries.map((summary) => ({ set: summary.set, pass: `${summary.deterministic_pass}/${summary.of}`, cost_usd: summary.cost_usd.total })) }, null, 1)}\n`);

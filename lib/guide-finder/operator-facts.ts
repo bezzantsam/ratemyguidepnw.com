@@ -53,23 +53,46 @@ function vocabulary(data:OperatorIndex):Vocabulary {
   return result;
 }
 
-export interface Plan { groups: string[][]; state?: string; town?: string; townFacts?: string[]; departure: boolean; specialty: boolean; unknownPlace?:boolean; named?:Set<string> }
+export interface Plan {
+  groups: string[][]; state?: string; town?: string; townFacts?: string[]; departure: boolean; specialty: boolean; unknownPlace?:boolean; named?:Set<string>;
+  /** Two or more listings share the business name that was asked about: they are all returned, none is picked for the visitor. */
+  ambiguous?: Set<string>;
+  /** The question asks whether Rate Your Guide itself verified the claim. */
+  verification?: boolean;
+}
+
+// "Has Rate Your Guide verified that X fishes for Y?", "Is it verified that X targets Y?": the claim is X's, the question about it is not.
+const VERIFYING = /^(?:(?:has|have|did|does|do|had) (?:rate your guide|ryg|the site|this site|you|they|it) (?:verif(?:y|ied|ies)|confirm(?:s|ed)?|check(?:s|ed)?)(?: that| if| whether)? |(?:is|are|was|were) (?:it|this|that) (?:verified|confirmed|checked)(?: that| if| whether)? |(?:is|are) (?:it|this) true (?:that )?)/;
+/** True when the question asks whether Rate Your Guide verified something. */
+export function asksVerification(question: string): boolean { return VERIFYING.test(words(question)); }
+const stripVerification = (normalized: string): string => normalized.replace(VERIFYING, '');
+/** Said first, in the deterministic answer, whenever the visitor asked whether the site verified a claim. */
+export const NOT_VERIFIED = 'Rate Your Guide has not verified this. It does not verify what a listing or a guide’s website says unless the guide has claimed the listing.';
 
 // Search terms only match entries present in the generated JSON dictionaries.
 function entry(table: Record<string, string[]> | undefined, key: string): string[] | undefined {
   return table && Object.hasOwn(table, key) ? table[key] : undefined;
 }
 
+/** More shared-name listings than this are not a disambiguation list, they are a search. */
+const MAX_SHARED = 5;
+
 // Treat each side of "person of business" as an identity constraint. A fish in
 // the operator's name is not evidence that it offers the trip being requested.
 function directSpeciesPlan(q: string, state: string | undefined, data: OperatorIndex, vocab: Vocabulary, profile?: string): Plan | undefined {
-  const match = q.match(/^(?:does|do) (.+?) (?:fish for|target|guide for|offer|run|do) (.+?)(?: fishing)?(?: trips?| charters?)?$/);
+  const verification = asksVerification(q);
+  const core = verification ? stripVerification(q) : q;
+  const verbs = '(?:fish for|fishes for|targets?|guide for|guides for|offers?|runs?|do|does)';
+  const tail = '(.+?)(?: fishing)?(?: trips?| charters?)?$';
+  // A plain question starts with does/do; a verification question has had its "has Rate Your Guide verified that" taken off.
+  const match = core.match(new RegExp(`^${verification ? '' : '(?:does|do) '}(.+?) ${verbs} ${tail}`));
   if (!match) return;
   const subject = match[1]!, species = match[2]!;
   const onProfile = profile && /^(?:this|the) (?:guide|charter|captain|operator)$/.test(subject);
   const ids = (name: string) => entry(vocab.names, name) ?? [];
   let index: number | undefined;
   let named: Set<string> | undefined;
+  let shared: Set<string> | undefined;
   if (onProfile) {
     index = vocab.paths.get(profile);
   } else {
@@ -85,6 +108,7 @@ function directSpeciesPlan(q: string, state: string | undefined, data: OperatorI
     // A shared business name must never borrow one captain's claims for another.
     named = new Set(candidates.length === 1 ? candidates : []);
     if (candidates.length === 1) index = vocab.idIndex.get(candidates[0]!);
+    else if (candidates.length > 1 && candidates.length <= MAX_SHARED) shared = new Set(candidates);
   }
   const guide = index === undefined ? undefined : data.guide[index];
   const region = guide?.state ?? state;
@@ -93,7 +117,12 @@ function directSpeciesPlan(q: string, state: string | undefined, data: OperatorI
   if (!keys?.length) return;
   // Preserve ordinary directory lookup when the site has no applicable evidence.
   const supported = !!guide && (!state || state === guide.state) && keys.some(key => guide.e[key]);
-  return { groups: [keys], state, departure: false, specialty: !!onProfile || supported, named };
+  // Several listings share the name: show every one of them (the visitor says which), instead of a search that ignores the name.
+  if (shared) {
+    const inState = state ? [...shared].filter(id => data.guide[vocab.idIndex.get(id) ?? -1]?.state === state) : [...shared];
+    if (inState.length > 1) return { groups: [keys], state, departure: false, specialty: true, named, ambiguous: new Set(inState), ...(verification ? { verification } : {}) };
+  }
+  return { groups: [keys], state, departure: false, specialty: !!onProfile || supported, named, ...(verification ? { verification } : {}) };
 }
 
 export function operatorPlan(question: string, pageState?:string, data=getOperatorIndex(), profile?: string):Plan {
@@ -188,7 +217,7 @@ export function operatorPlan(question: string, pageState?:string, data=getOperat
   const factual=!asksForAction(question) && !/\b(?:reviews?|patient|good with|great with|best with|do not|don't|without|not suitable)\b/i.test(question);
   const asksWebsite = /\b(?:advertis(?:es?|ed|ing)|(?:own|operator|guide s|their) (?:website|site)|per the guide)\b/.test(q);
   const needsEvidence = specialty || (asksWebsite && (groups.length > 0 || !!named || !!profile));
-  return { groups, state, town, townFacts, departure, specialty: needsEvidence && factual, unknownPlace, named };
+  return { groups, state, town, townFacts, departure, specialty: needsEvidence && factual, unknownPlace, named, ...(asksVerification(question) ? { verification: true } : {}) };
 }
 
 function label(key:string):string {
@@ -220,9 +249,20 @@ export function profileWebsiteFacts(path: string, data = getOperatorIndex()) {
 export function lookupOperatorFacts(question:string,pageState?:string,profile?:string,data=getOperatorIndex()):{plan:Plan;hits:Hit[]} {
   const plan=operatorPlan(question,pageState,data,profile);
   if (plan.unknownPlace || (!profile && !plan.groups.length && !plan.named)) return { plan, hits: [] };
+  const lookup = vocabulary(data);
+  if (plan.ambiguous) {
+    // Every listing that shares the name, each with only the evidence it really has for the species asked about (often none).
+    const shared: Hit[] = [...plan.ambiguous].flatMap(id => {
+      const guide = data.guide[lookup.idIndex.get(id) ?? -1];
+      if (!guide) return [];
+      const keys = plan.groups.flatMap(group => group.filter(key => guide.e[key]));
+      return [{ guide, facts: keys.map(key => ({ key, label: label(key), url: data.urls[guide.e[key]![0]!]! })), day: keys.length ? Math.max(...keys.map(key => guide.e[key]![1]!)) : 0 }];
+    });
+    shared.sort((a, b) => b.facts.length - a.facts.length || a.guide.id.localeCompare(b.guide.id));
+    return { plan, hits: shared };
+  }
   const lists = plan.groups.map(group => new Set(group.flatMap(key => data.index[key] ?? [])))
     .sort((a, b) => a.size - b.size);
-  const lookup = vocabulary(data);
   let pool: Iterable<number>;
   if (profile) {
     const index = lookup.paths.get(profile);
@@ -248,7 +288,7 @@ export function lookupOperatorFacts(question:string,pageState?:string,profile?:s
   return {plan,hits};
 }
 
-export const OPERATOR_RULES = 'For operator equipment, trip, month, access, or family questions call guide_facts. Attribute each matched claim as “per the guide’s website” with the guide reference. Source links are attached by the server. Only quote an exact published angler passage returned in review_quotes or search_reviews. Never infer a missing fact, a price, availability, or a review from the website.';
+export const OPERATOR_RULES = 'For operator equipment, trip, month, access, or family questions call guide_facts. Attribute each matched claim as “per the guide’s website” with the guide reference. Source links are attached by the server. Only quote an exact published angler passage returned in review_quotes or search_reviews. Never infer a missing fact, a price, availability, or a review from the website. If asked whether Rate Your Guide verified a claim, say it has not: the site does not verify what a listing or a guide’s website says unless the guide has claimed the listing.';
 export const EVIDENCE_LABEL = 'Per the guide’s website';
 export async function operatorCards(hits:Hit[],catalog:CatalogSearch,directory:DirectoryAdapter,quotes:ReviewQuote[]=[]) {
   const ids=new Set(quotes.map(q=>q.profileHref));
@@ -257,6 +297,7 @@ export async function operatorCards(hits:Hit[],catalog:CatalogSearch,directory:D
     const card=await cardForProfile(hit.guide.path,catalog,directory);
     if (!card) return;
     const shown=hit.facts.slice(0,8);
+    if (!shown.length) return { card, hit };
     const sources = [...new Set(shown.map(f=>f.url))].map(url=>({kind:'official' as const,url,label:EVIDENCE_LABEL+' · '+shown.filter(f=>f.url===url).map(f=>f.label).join(', ')}));
     return { card:{...card,details:[{label:EVIDENCE_LABEL,value:shown.map(f=>f.label).join(' · ')},...(card.details??[])],sources:[...sources,...card.sources.filter(s=>!sources.some(f=>f.url===s.url))]}, hit };
   }));

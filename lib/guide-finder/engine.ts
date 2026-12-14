@@ -34,7 +34,7 @@ import { CardRegistry, TOOL_DEFS, executeTool, renderForModel } from './tools';
 import type { Card, CitedCard, FinderLink, FinderResult, ReviewQuote, SiteFactCard } from './types';
 import type { ReviewAnswer, ReviewSource } from './reviews';
 import { ASKS_NATIONAL, MAX_QUOTES, REVIEW_RULES, askLine, attachRefs, findReviewQuotes, profileHrefOf, quotesLead, quotesNote, renderQuotesForModel } from './reviews';
-import { lookupOperatorFacts, operatorCards, operatorLinks, OPERATOR_RULES, type OperatorIndex } from './operator-facts';
+import { asksVerification, lookupOperatorFacts, NOT_VERIFIED, operatorCards, operatorLinks, OPERATOR_RULES, type OperatorIndex } from './operator-facts';
 import { PILOT_OPERATOR_RULES, withPilotOperatorFacts, withPilotEvidence } from './pilot-operator-facts';
 import { conversationSearch } from './conversation';
 import type { ConditionsLookup } from './conditions';
@@ -380,8 +380,14 @@ export async function searchAnswer(catalog: CatalogSearch, directory: DirectoryA
         return item ? [{...quote,ref:item.ref}] : [];
       });
       const seasonal = operator.plan.groups.some(group => group.some(key => key.startsWith('month:')));
-      const text = 'These listings advertise the details below, per the guide’s website.'
-        + (seasonal ? ' Month evidence describes the advertised season.' : '');
+      const shared = operator.plan.ambiguous && cards.length > 1;
+      const advertised = choices.some(({hit}) => hit.facts.length > 0);
+      const text = [
+        operator.plan.verification ? NOT_VERIFIED : '',
+        shared ? `${cards.length} listings share that business name, so Guide Finder cannot tell which one you mean. All of them are shown; open the one you want.` : '',
+        advertised ? 'These listings advertise the details below, per the guide’s website.' + (seasonal ? ' Month evidence describes the advertised season.' : '')
+          : shared ? 'None of their own websites, as far as Guide Finder has read them, lists what you asked about.' : '',
+      ].filter(Boolean).join(' ');
       return { question:asked,mode:'search',text,
         cards,total:cards.length,links:operatorLinks(cards),speciesShown:hasSpeciesLines(cards),operatorMatched:true,
         ...(quotes.length ? { quotes } : {}), ...(notice ? { notice } : {}) };
@@ -423,7 +429,7 @@ export async function searchAnswer(catalog: CatalogSearch, directory: DirectoryA
   return {
     question: asked,
     mode: 'search',
-    text: [note, line && action ? (cards.length > 0 ? BOOKING_LEAD : BOOKING_LEAD_NO_MATCH) : '', line?.text ?? lead, line ? '' : message].filter(Boolean).join(' '),
+    text: [asksVerification(asked) ? NOT_VERIFIED : '', note, line && action ? (cards.length > 0 ? BOOKING_LEAD : BOOKING_LEAD_NO_MATCH) : '', line?.text ?? lead, line ? '' : message].filter(Boolean).join(' '),
     ...(line?.browse ? { browse: line.browse } : {}),
     cards,
     total: result.total + extra,
