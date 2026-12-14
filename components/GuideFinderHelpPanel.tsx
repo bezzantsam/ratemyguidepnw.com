@@ -114,6 +114,9 @@ export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/g
     const text = asked.trim();
     if (text.length < 2 || busy) return;
     const id = nextId.current++;
+    // A suggestion chip disappears once it is used, and focus on a removed element falls to the page behind the dialog, where Escape and
+    // the Tab loop stop working. Keep keyboard focus inside: on the field it belongs to, or the dialog itself.
+    if (dialog.current?.contains(document.activeElement) && document.activeElement !== input.current && !(document.activeElement as HTMLElement | null)?.matches?.('button[type="submit"]')) dialog.current.focus();
     // Only finished assistant answers go back as history, as plain text, like the Guide Finder panel.
     const history = turns
       .filter((turn) => !turn.pending && !turn.error && turn.answer)
@@ -178,7 +181,7 @@ export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/g
 
   const latest = turns[turns.length - 1];
   return (
-    <section ref={dialog} id={HELP_PANEL_ID} className={styles.panel} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={introId} onKeyDown={onKeyDown}>
+    <section ref={dialog} id={HELP_PANEL_ID} className={styles.panel} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={introId} tabIndex={-1} onKeyDown={onKeyDown}>
       <header className={styles.header}>
         <h2 id={titleId} className={styles.title}>{HELP_TITLE}</h2>
         <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>
@@ -221,7 +224,7 @@ export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/g
         <div className={styles.row}>
           <input id={inputId} ref={input} className={styles.input} type="text" value={question} required minLength={2} maxLength={MAX_QUESTION_CHARS}
             autoComplete="off" enterKeyHint="send" placeholder="Steelhead guides near here?" onChange={(event) => setQuestion(event.target.value)} />
-          <button type="submit" className={styles.send} disabled={busy}>{busy ? 'Wait…' : 'Send'}</button>
+          <button type="submit" className={styles.send} aria-disabled={busy || undefined}>{busy ? 'Wait…' : 'Send'}</button>
         </div>
       </form>
       <p className={styles.note}>{HELP_NOTE}</p>

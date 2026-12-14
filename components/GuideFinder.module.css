@@ -120,7 +120,8 @@
   outline-offset: 3px;
 }
 
-.submit:disabled {
+.submit:disabled,
+.submit[aria-disabled='true'] {
   cursor: progress;
   opacity: 0.7;
 }

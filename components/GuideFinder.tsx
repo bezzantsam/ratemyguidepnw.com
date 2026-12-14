@@ -90,10 +90,12 @@ export function renderAnswer(text: string, cards: readonly CitedCard[], anchor: 
   });
 }
 
-export function Card({ card, id }: { card: CitedCard; id: string }) {
+/** `level`: the heading level of the card name. h3 under the panel's own h2; h2 when the panel sits directly under the page's h1 (home page), so no level is skipped. */
+export function Card({ card, id, level = 'h3' }: { card: CitedCard; id: string; level?: 'h2' | 'h3' }) {
+  const Name = level;
   return (
     <li id={id} className={styles.card}>
-      <h3 className={styles.cardName}><a href={card.href}>{card.name}</a></h3>
+      <Name className={styles.cardName}><a href={card.href}>{card.name}</a></Name>
       {card.business && <p className={styles.cardWhere}>{card.business}</p>}
       <p className={styles.cardWhere}><a href={card.region.href}>{card.region.title}</a>, {card.state}</p>
       <dl className={styles.facts}>
@@ -289,6 +291,8 @@ export default function GuideFinder({ endpoint = '/api/guide-finder', action = '
   }, []);
 
   const latest = exchanges[0];
+  // Without the panel's own h2 the cards are the page's second-level headings (the page supplies the h1).
+  const itemLevel = headingLevel === 'none' ? 'h2' : 'h3';
   const fallbackHref = (asked: string): string => `${action}?q=${encodeURIComponent(asked)}`;
 
   return (
@@ -313,7 +317,7 @@ export default function GuideFinder({ endpoint = '/api/guide-finder', action = '
             aria-describedby={noteId}
             onChange={(event) => setQuestion(event.target.value)}
           />
-          <button type="submit" className={styles.submit} disabled={busy}>{busy ? 'Searching…' : 'Find guides'}</button>
+          <button type="submit" className={styles.submit} aria-disabled={busy || undefined}>{busy ? 'Searching…' : 'Find guides'}</button>
         </div>
       </form>
       <p className={styles.examples}>
@@ -344,11 +348,11 @@ export default function GuideFinder({ endpoint = '/api/guide-finder', action = '
                 {exchange.pending && <span className={styles.cursor} aria-hidden="true" />}
               </p>
             )}
-            {exchange.facts && exchange.facts.length > 0 && <GuideFinderSiteFacts facts={exchange.facts} />}
+            {exchange.facts && exchange.facts.length > 0 && <GuideFinderSiteFacts facts={exchange.facts} level={itemLevel} />}
             {((exchange.quotes?.length ?? 0) > 0 || exchange.quotesNote) && <ReviewQuotes quotes={exchange.quotes ?? []} {...(exchange.quotesNote ? { note: exchange.quotesNote } : {})} />}
             {exchange.cards.length > 0 && (
               <ol className={styles.cards}>
-                {exchange.cards.map((card) => <Card key={card.key} card={card} id={anchor(exchange.id, card.ref)} />)}
+                {exchange.cards.map((card) => <Card key={card.key} card={card} id={anchor(exchange.id, card.ref)} level={itemLevel} />)}
               </ol>
             )}
             {exchange.cards.length > 0 && exchange.speciesShown && <p className={styles.footnote}>{SPECIES_FOOTNOTE}</p>}

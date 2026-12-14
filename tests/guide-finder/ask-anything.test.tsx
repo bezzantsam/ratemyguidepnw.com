@@ -262,7 +262,7 @@ test('rendering: quotes in quotation marks with the guide and the review link; t
   assert.match(html, /Read the full review/);
   assert.match(html, /does not verify them/);
   const answer = renderToStaticMarkup(<AskAnswer result={{ question: 'who is good with kids', mode: 'search', text: 'Published angler reviews in Florida …', cards: [], total: 0, links: [], speciesShown: false, quotes: [quote] }} assistant={false} path="/florida" />);
-  assert.match(answer, /You asked<\/span>who is good with kids/);
+  assert.match(answer, /You asked<\/span> who is good with kids/);
   assert.match(answer, /had them &lt;reeling&gt; in/);
   assert.equal(withNames('One reviewer wrote "x" [L2]. See [L9].', [{ ...floridaCard!, ref: 'L2' }]), `One reviewer wrote "x" (${floridaCard!.name}). See.`);
 });

@@ -121,7 +121,7 @@ test('no JavaScript: /guide-finder?q= renders the ranked cards on the server', a
   await withEnv({ GUIDE_FINDER_ENABLED: 'true', GUIDE_FINDER_ASSISTANT: 'true', GUIDE_FINDER_PROVIDER: 'mock' }, async () => {
     const html = renderToStaticMarkup(await GuideFinderPage({ searchParams: Promise.resolve({ q: 'tarpon near Islamorada' }) }) as ReactElement);
     assert.match(html, /<main[^>]*><p class="eyebrow">GUIDE FINDER<\/p><h1>Find a fishing guide or charter<\/h1>/);
-    assert.doesNotMatch(html, /<h2/, 'the page supplies the heading; the panel does not repeat it');
+    assert.doesNotMatch(html, /<h2 id=/, 'the page supplies the heading; the panel does not repeat it (card names are its h2s, so no level is skipped under the h1)');
     assert.match(html, /<input[^>]*name="q"[^>]*value="tarpon near Islamorada"/);
     // Result count for screen readers and the answer sentence for everyone.
     const total = Number(/role="status"[^>]*>8 of (\d+) matching listings shown for tarpon near Islamorada\.<\/p>/.exec(html)?.[1]);
@@ -131,7 +131,7 @@ test('no JavaScript: /guide-finder?q= renders the ranked cards on the server', a
     const cards = html.match(/<li id="[^"]+" class="card">.*?<\/ul><\/li>/g) ?? [];
     assert.equal(cards.length, 8);
     for (const card of cards) {
-      assert.match(card, /<h3 class="cardName"><a href="\/florida#[a-z0-9-]+-heading">[^<]+<\/a><\/h3>/, 'name links to the card on the state page');
+      assert.match(card, /<h2 class="cardName"><a href="\/florida#[a-z0-9-]+-heading">[^<]+<\/a><\/h2>/, 'name links to the card on the state page');
       assert.match(card, /<dt>(Trip departure|Operator base|Service area|Listed locality \(not a confirmed departure\))<\/dt><dd>[^<]+<\/dd>/, 'location label');
       assert.match(card, /<dt>Species listed on the linked page<\/dt><dd>[^<]*Tarpon[^<]*<\/dd>/, 'species line, tarpon listings first');
       assert.match(card, /<a href="\/florida#[a-z0-9-]+-heading">See it on the Florida page<\/a>/, 'state page anchor link');

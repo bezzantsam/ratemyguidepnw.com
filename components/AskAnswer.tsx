@@ -14,7 +14,7 @@ export default function AskAnswer({ result, assistant, path }: { result: FinderR
   return (
     <section className={`${styles.answer} surface-glow-subtle`} aria-labelledby="ask-answer-heading" data-ask-answer="">
       <h2 id="ask-answer-heading" className={styles.heading}>Answer</h2>
-      <p className={styles.asked}><span className={styles.askedLabel}>You asked</span>{result.question}</p>
+      <p className={styles.asked}><span className={styles.askedLabel}>You asked</span>{' '}{result.question}</p>
       {groups.length > 0 ? (
         <ul className={styles.conditions} aria-label="Current conditions">
           {groups.map(({ label, text }) => <li key={label}><strong>{label}</strong> — {text}</li>)}
