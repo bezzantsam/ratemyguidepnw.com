@@ -173,17 +173,17 @@ export class AnthropicProvider implements Provider {
               break;
             case 'error':
               // For example overloaded_error mid-stream (an HTTP 529 in a non-streaming call).
-              throw new ProviderError(record(event.error).type === 'rate_limit_error' ? 'rate_limited' : 'unavailable', 'Anthropic reported an error in the stream');
+              throw new ProviderError(record(event.error).type === 'rate_limit_error' ? 'rate_limited' : 'unavailable', 'Anthropic reported an error in the stream', true);
             default:
               break; // ping and event types added later
           }
         }
       } catch (error) {
         if (error instanceof ProviderError) throw error;
-        if (options.signal?.aborted) throw new ProviderError('aborted', 'request aborted');
-        throw new ProviderError('unavailable', 'Anthropic stream ended unexpectedly');
+        if (options.signal?.aborted) throw new ProviderError('aborted', 'request aborted', true);
+        throw new ProviderError('unavailable', 'Anthropic stream ended unexpectedly', true);
       }
-      if (!finished) throw new ProviderError('unavailable', 'Anthropic stream ended without message_stop');
+      if (!finished) throw new ProviderError('unavailable', 'Anthropic stream ended without message_stop', true);
 
       const content = blocks.filter((block): block is Block => block !== undefined);
       const invalid = new Set(content.filter((block) => block.__invalid === true).map((block) => block.id));

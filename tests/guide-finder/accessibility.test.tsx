@@ -121,6 +121,9 @@ test('/search answer block: named section, heading, and the question is separate
   assert.deepEqual(audit(html, { under: 1 }), []);
   assert.match(html, /aria-labelledby="ask-answer-heading"/);
   assert.match(html, /<span class="askedLabel">You asked<\/span> /);
+  // The gap is the one real space (so the accessible name reads "You asked ..."); the label adds no margin on top of it.
+  const css = source('components/AskAnswer.module.css');
+  assert.doesNotMatch(css.match(/\.askedLabel\s*\{[^}]*\}/)?.[0] ?? '', /margin/);
 });
 
 test('focus and live-region rules that a static render cannot show are present in the source', () => {

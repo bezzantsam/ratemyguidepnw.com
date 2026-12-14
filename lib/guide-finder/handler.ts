@@ -117,9 +117,6 @@ function sameOrigin(request: Request): boolean {
   }
 }
 
-/** Failure kinds after which the provider may already have billed tokens it never reported. Rejections before any work (auth, 429, bad request) bill nothing. */
-const unbilledRisk = (kind: string): boolean => kind === 'unavailable' || kind === 'aborted' || kind === 'error';
-
 export function createHandler(deps: HandlerDeps): (request: Request) => Promise<Response> {
   const now = deps.now ?? Date.now;
 
@@ -162,11 +159,14 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
     // Limits fail closed for the model: if the counter store is down, nobody gets a model call.
     // Plain search still answers, because it costs nothing to serve.
     let storeDown = false;
-    try {
-      const burst = await limiter.checkBurst(ip);
-      if (!burst.allowed) return json(429, { error: 'rate_limited' }, { 'retry-after': '60' });
-    } catch {
-      storeDown = true;
+    // Burst counters are written only when the assistant could answer: with it off, a request is plain search, costs nothing, and must not grow the shared counter table.
+    if (!config.searchOnly) {
+      try {
+        const burst = await limiter.checkBurst(ip);
+        if (!burst.allowed) return json(429, { error: 'rate_limited' }, { 'retry-after': '60' });
+      } catch {
+        storeDown = true;
+      }
     }
 
     let mode: 'assistant' | 'search' = 'search';
@@ -282,10 +282,10 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
               if (error instanceof NoAnswerError) {
                 ({ usage, modelCalls, toolCalls } = error);
                 outcome = `fallback_${error.reason}`;
-                spendUnknown = unbilledRisk(error.reason);
+                spendUnknown = error.mayHaveBilled;
               } else if (error instanceof ProviderError) {
                 outcome = `fallback_${error.kind}`;
-                spendUnknown = unbilledRisk(error.kind);
+                spendUnknown = error.mayHaveBilled;
               } else {
                 outcome = 'fallback_error';
                 spendUnknown = true;
@@ -309,9 +309,15 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
         } finally {
           // Spend is recorded even when the answer was discarded: the tokens were still billed.
           const measured = modelCalls > 0 ? estimateCost(loggedModel === 'none' ? model : loggedModel, usage).usd : 0;
-          const spent = reservation && spendUnknown ? Math.max(measured, reservation.usd) : measured;
           if (reservation) {
             try {
+              let spent = measured;
+              if (spendUnknown && reservation.usd > measured) {
+                // Accepted by the provider, then lost: keep the rest of the reservation, but only up to the day's unknown-spend bound.
+                const held = await limiter.holdUnknown(reservation, reservation.usd - measured);
+                spent = measured + held.granted;
+                if (held.boundHit) deps.log(JSON.stringify({ event: 'guide_finder_unknown_spend_bound', day: reservation.day, note: 'assistant closed for the rest of the UTC day' }));
+              }
               await limiter.settle(reservation, spent);
             } catch {
               // An uncorrected counter keeps its reservation until the window expires.

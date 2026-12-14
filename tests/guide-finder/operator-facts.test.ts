@@ -327,6 +327,34 @@ test('"has Rate Your Guide verified ..." is read as the same species question an
   assert.ok(none.text.startsWith(NOT_VERIFIED));
 });
 
+test('only a question about whether the site verified a named operator’s claim gets the not-verified lead', async () => {
+  for (const question of [
+    'Is it true that the Rogue has steelhead in December?',
+    'Did you check that the tides at Garibaldi are low today?',
+    'Does the site verify guide licenses?',
+    'Has Rate Your Guide verified any guides on the Rogue?',
+    'Is it true that Torrey Banes fishes for kokanee?',
+  ]) {
+    const answer = await searchAnswer(getCatalog(), new StubDirectoryAdapter(), question, undefined, undefined, { operatorFacts: named });
+    assert.ok(!answer.text.includes('has not verified'), `${question} -> ${answer.text.slice(0, 80)}`);
+    assert.ok(!operatorPlan(question, undefined, named).verification, question);
+  }
+  const positive = await searchAnswer(namedCatalog, new StubDirectoryAdapter(), 'Has Rate Your Guide verified that Torrey Banes fishes for kokanee?', undefined, undefined, { operatorFacts: named });
+  assert.ok(positive.text.startsWith(NOT_VERIFIED));
+});
+
+test('the shared-name sentence matches how many of the listings carry evidence', async () => {
+  const two: OperatorIndex = { ...named, guide: [wa('amy', { [halibut]: [0] }), wa('bob', { [halibut]: [1] }), wa('cat', { [kokanee]: [0, 7] }), wa('dee', {})] };
+  const both = await searchAnswer(namedCatalog, new StubDirectoryAdapter(), 'Does All Star Fishing Charters target halibut?', undefined, undefined, { operatorFacts: two });
+  assert.match(both.text, /These listings advertise the details below/);
+  const one = await searchAnswer(namedCatalog, new StubDirectoryAdapter(), 'Does All Star Fishing Charters target halibut?', undefined, undefined, { operatorFacts: named });
+  assert.match(one.text, /Only one of them advertises the details below, per its own website\./);
+  assert.doesNotMatch(one.text, /These listings advertise/);
+  const none = await searchAnswer(namedCatalog, new StubDirectoryAdapter(), 'Does All Star Fishing Charters target kokanee?', undefined, undefined, { operatorFacts: named });
+  assert.doesNotMatch(none.text, /advertise/);
+  assert.match(none.text, /None of their own websites/);
+});
+
 test('a named operator without website evidence for the species stays on the ordinary lookup (not a fabricated confirmation)', () => {
   const found = lookupOperatorFacts('Does Mike Amodeo of Amodeo Fishing fish for halibut?', undefined, undefined, named);
   assert.equal(operatorPlan('Does Mike Amodeo of Amodeo Fishing fish for halibut?', undefined, named).specialty, false);

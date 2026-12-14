@@ -180,13 +180,13 @@ test('one escalated request can use its cheaper model at a one-request quota', a
   assert.equal(h.providerRequests(), 1);
 });
 
-function failingOnTurn(failAt: number, kind: 'unavailable' | 'rate_limited' | 'aborted', script: 'tool-first' | 'default') {
-  const h = harness(PRICED, script, { providerFor() {
+function failingOnTurn(failAt: number, kind: 'unavailable' | 'rate_limited' | 'aborted', script: 'tool-first' | 'default', accepted = false, env: Record<string, string> = PRICED) {
+  const h = harness(env, script, { providerFor() {
     return { name: h.provider.name, model: h.provider.model, start(request) {
       const session = h.provider.start(request);
       let turns = 0;
       return { ...session, async next(options) {
-        if (++turns === failAt) throw new ProviderError(kind, 'fixture');
+        if (++turns === failAt) throw new ProviderError(kind, 'fixture', accepted);
         return session.next(options);
       } };
     } };
@@ -196,47 +196,76 @@ function failingOnTurn(failAt: number, kind: 'unavailable' | 'rate_limited' | 'a
 const PRICED: Record<string, string> = { ...LIVE, GUIDE_FINDER_COUNTER_STORE: 'memory' };
 const reservationUsd = (): number => worstCaseUsd('claude-haiku-5-5', readConfig(PRICED));
 
-test('a provider failure on a later turn keeps the full reservation: the failed call may have billed tokens it never reported', async () => {
-  const h = failingOnTurn(2, 'unavailable', 'tool-first');
+test('a call the provider accepted and then lost keeps the whole reservation as unknown spend: it may have billed tokens it never reported', async () => {
+  const h = failingOnTurn(2, 'unavailable', 'tool-first', true);
   const reply = await h.ask('charters in Key West');
   assert.equal(reply.mode, 'search');
   assert.ok(reply.cards.length > 0);
   const log = h.lastLog();
   assert.equal(log.outcome, 'fallback_unavailable');
   assert.equal(log.model_calls, 1);
-  assert.equal(log.tool_calls, 1);
   const measured = log.est_usd as number;
   assert.ok(measured > 0);
   for (const key of ['gf:usd:2026-12-06', 'gf:usdm:2026-12']) {
     const held = await h.store.add(key, 0, 60);
-    assert.ok(held >= measured - 1e-9, `${key} holds at least the measured cost of the completed turn`);
     assert.ok(Math.abs(held - Math.max(measured, reservationUsd())) < 1e-5, `${key} keeps the whole reservation`);
   }
+  assert.ok(Math.abs((await h.store.add('gf:unk:2026-12-06', 0, 60)) - Math.max(0, reservationUsd() - measured)) < 1e-5, 'only the part of the reservation above what was measured is held as unknown spend');
 });
 
-test('a provider that dies before reporting any usage still counts the whole reservation, but a pre-billing rejection refunds it', async () => {
-  const dead = failingOnTurn(1, 'unavailable', 'default');
+test('accepted-then-lost streams with no usage keep the reservation; every failure before acceptance, and an abort before the first byte, refund it', async () => {
+  const dead = failingOnTurn(1, 'unavailable', 'default', true);
   assert.equal((await dead.ask('charters in Key West')).mode, 'search');
   assert.equal(dead.lastLog().outcome, 'fallback_unavailable');
   assert.ok(Math.abs((await dead.store.add('gf:usd:2026-12-06', 0, 60)) - reservationUsd()) < 1e-5);
-  const aborted = failingOnTurn(1, 'aborted', 'default');
-  await aborted.ask('charters in Key West');
-  assert.ok(Math.abs((await aborted.store.add('gf:usd:2026-12-06', 0, 60)) - reservationUsd()) < 1e-5);
-  const limited = failingOnTurn(1, 'rate_limited', 'default');
-  await limited.ask('charters in Key West');
-  assert.equal(limited.lastLog().outcome, 'fallback_rate_limited');
-  assert.equal(await limited.store.add('gf:usd:2026-12-06', 0, 60), 0, 'a 429 from the provider billed nothing');
+  assert.ok(Math.abs((await dead.store.add('gf:unk:2026-12-06', 0, 60)) - reservationUsd()) < 1e-5, 'with nothing measured the whole reservation is unknown spend');
+  const diedAborted = failingOnTurn(1, 'aborted', 'default', true);
+  await diedAborted.ask('charters in Key West');
+  assert.ok(Math.abs((await diedAborted.store.add('gf:usd:2026-12-06', 0, 60)) - reservationUsd()) < 1e-5, 'an abort after the provider accepted the call may still bill');
+  // Not accepted: refused or unreachable connection, abort before the first byte, any HTTP error status.
+  for (const [kind, note] of [['unavailable', 'connection failed'], ['aborted', 'client aborted'], ['rate_limited', 'HTTP 429']] as const) {
+    const refunded = failingOnTurn(1, kind, 'default', false);
+    await refunded.ask('charters in Key West');
+    assert.equal(await refunded.store.add('gf:usd:2026-12-06', 0, 60), 0, `${note} billed nothing`);
+    assert.equal(await refunded.store.add('gf:usdm:2026-12', 0, 60), 0, `${note} billed nothing this month`);
+    assert.equal(await refunded.store.add('gf:unk:2026-12-06', 0, 60), 0, `${note} holds no unknown spend`);
+  }
 });
 
-test('repeated provider failures close the daily budget instead of hiding unmeasured spend; the page falls back to search', async () => {
-  const h = harness({ ...PRICED, GUIDE_FINDER_DAILY_BUDGET_USD: String(reservationUsd() * 2.5), GUIDE_FINDER_IP_DAILY: '50', GUIDE_FINDER_GLOBAL_DAILY: '50' }, 'default', { providerFor() {
-    return { name: h.provider.name, model: h.provider.model, start() {
-      return { async next() { throw new ProviderError('unavailable', 'fixture'); }, addToolResults() { /* none */ } };
-    } };
-  } });
-  for (let n = 0; n < 4; n += 1) await h.ask('charters in Key West', { ip: `198.51.100.${n + 1}` });
-  assert.equal(h.providerRequests(), 2, 'only two reservations fit; later requests never reach the provider');
+test('a rate_limit_error reported inside an accepted stream is possibly billed, unlike an HTTP 429', async () => {
+  const inStream = failingOnTurn(1, 'rate_limited', 'default', true);
+  await inStream.ask('charters in Key West');
+  assert.equal(inStream.lastLog().outcome, 'fallback_rate_limited');
+  assert.ok(Math.abs((await inStream.store.add('gf:usd:2026-12-06', 0, 60)) - reservationUsd()) < 1e-5);
+  const http429 = failingOnTurn(1, 'rate_limited', 'default', false);
+  await http429.ask('charters in Key West');
+  assert.equal(await http429.store.add('gf:usd:2026-12-06', 0, 60), 0);
+});
+
+test('aborted requests and provider outages before acceptance never close the assistant', async () => {
+  const env = { ...PRICED, GUIDE_FINDER_DAILY_BUDGET_USD: String(reservationUsd() * 2.5), GUIDE_FINDER_IP_DAILY: '500', GUIDE_FINDER_GLOBAL_DAILY: '500', GUIDE_FINDER_IP_PER_MINUTE: '500' };
+  const h = failingOnTurn(1, 'unavailable', 'default', false, env);
+  for (let n = 0; n < 40; n += 1) await h.ask('charters in Key West', { ip: `198.51.100.${(n % 200) + 1}` });
+  assert.equal(h.providerRequests(), 40, 'every request still reaches the provider');
+  assert.equal(await h.store.add('gf:usd:2026-12-06', 0, 60), 0);
+  assert.notEqual(h.lastLog().outcome, 'search_budget');
+});
+
+test('spend held for lost accepted calls is bounded to a fraction of the day, logged when reached, and the cap is still never overspent', async () => {
+  const daily = reservationUsd() * 20;
+  const env = { ...PRICED, GUIDE_FINDER_DAILY_BUDGET_USD: String(daily), GUIDE_FINDER_IP_DAILY: '500', GUIDE_FINDER_GLOBAL_DAILY: '500', GUIDE_FINDER_IP_PER_MINUTE: '500' };
+  const h = failingOnTurn(1, 'unavailable', 'default', true, env);
+  for (let n = 0; n < 12; n += 1) await h.ask('charters in Key West', { ip: `198.51.100.${n + 1}` });
+  const bound = daily * 0.1;
+  const unknown = await h.store.add('gf:unk:2026-12-06', 0, 60);
+  assert.ok(unknown <= bound + 1e-9, `unknown spend ${unknown} stays within ${bound}`);
+  assert.ok(unknown > bound - reservationUsd() - 1e-9 || unknown >= bound - 1e-9, 'the bound is used, not skipped');
+  assert.ok(h.logs.some(line => line.includes('guide_finder_unknown_spend_bound')), 'reaching the bound is logged');
+  assert.ok(h.providerRequests() < 12, 'once the bound is reached the assistant is closed for the day and requests fall to plain search');
   assert.equal(h.lastLog().outcome, 'search_budget');
+  const total = await h.store.add('gf:usd:2026-12-06', 0, 60);
+  assert.ok(total <= daily + 1e-9, 'the daily cap is never exceeded');
+  assert.ok(Math.abs(total - unknown) < 1e-5, 'only the held unknown spend remains counted');
 });
 
 test('a failed monthly reservation releases its confirmed daily debit', async () => {

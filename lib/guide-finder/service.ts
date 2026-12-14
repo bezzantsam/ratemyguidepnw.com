@@ -16,7 +16,7 @@ import type { Interpretation } from '../scoped-search/phrase';
 import { interpretPhrase } from '../scoped-search/phrase';
 import macro from '../national-profiles/macro-regions.json';
 import { getOperatorIndex } from './operator-facts';
-import { cleanText, clientIp, createHandler, notFound } from './handler';
+import { cleanText, createHandler, notFound } from './handler';
 import type { Provider } from './provider';
 import type { PageContext } from './context';
 import type { ReviewSource } from './reviews';
@@ -145,12 +145,8 @@ export async function searchPage(query: string | undefined, headers: Pick<Header
   const question = cleanText(query ?? '', MAX_QUESTION_CHARS);
   if (question.length < 2) return { status: 'empty' };
   const config = readConfig(env());
-  try {
-    const burst = await new Limiter(store ?? storeFor(config), config).checkBurst(clientIp(headers));
-    if (!burst.allowed) return { status: 'limited' };
-  } catch {
-    // Counter store down: plain search costs nothing, so it is still served.
-  }
+  // A server-rendered GET is plain search (it never calls a model), so it writes no burst counter: crawlers must not grow the shared counter table.
+  void store;
   const result = await searchAnswer(getCatalog(), directory, question, undefined, scoped, { site: siteFacts(env()), reviews, conditions, operatorFacts: getOperatorIndex() });
   // Patch 53: a question about the site itself gets no listing search link or listing follow-ups.
   const extras: Awaited<ReturnType<typeof buildExtras>> = result.facts?.length ? { followups: [] } : await buildExtras(question, scoped);
@@ -178,12 +174,8 @@ export async function askSearch(query: string, pageState: string | undefined, he
   const question = cleanText(query, MAX_QUESTION_CHARS);
   if (question.length < 2) return { status: 'off' };
   const config = readConfig(env());
-  try {
-    const burst = await new Limiter(store ?? storeFor(config), config).checkBurst(clientIp(headers));
-    if (!burst.allowed) return { status: 'limited' };
-  } catch {
-    // Counter store down: plain search costs nothing, so it is still served.
-  }
+  // A server-rendered GET is plain search (it never calls a model), so it writes no burst counter: crawlers must not grow the shared counter table.
+  void store;
   const catalog = getCatalog();
   const state = pageState ? catalog.resolveState(pageState) : undefined;
   const context: PageContext = state ? { path: `/${state.toLowerCase().replace(/ /g, '-')}`, state } : { path: '/' };

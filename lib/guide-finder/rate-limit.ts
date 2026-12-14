@@ -45,6 +45,8 @@ export interface LimitSettings {
   /** Spend ceiling for the UTC month. Absent: no monthly ceiling (tests); readConfig always sets it. */
   monthlyBudgetUsd?: number;
   ipSalt: string;
+  /** Share of the daily budget that failed-after-accepted calls (usage never reported) may hold as unknown spend. Default 0.1. */
+  unknownSpendFraction?: number;
 }
 
 export type LimitDecision =
@@ -91,6 +93,8 @@ export class Limiter {
     if (this.settings.dailyBudgetUsd <= 0 || (this.settings.monthlyBudgetUsd !== undefined && this.settings.monthlyBudgetUsd <= 0)) {
       return { allowed: false, reason: 'budget' };
     }
+    // Unknown spend (calls the provider accepted and then lost, usage never reported) is bounded; once the bound is reached the assistant closes for the day.
+    if ((await this.store.add(`gf:unk:${day}`, 0, 2 * DAY)) >= this.unknownBound()) return { allowed: false, reason: 'budget' };
     const perIp = await this.store.add(`gf:d:${this.ipKey(ip, day)}`, 1, 2 * DAY);
     if (perIp > this.settings.ipDaily) return { allowed: false, reason: 'ip_daily' };
     const global = await this.store.add(`gf:g:${day}`, 1, 2 * DAY);
@@ -130,6 +134,23 @@ export class Limiter {
     if (maxPerDay <= 0) return false;
     const count = await this.store.add(`gf:esc:${this.day()}`, 1, 2 * DAY);
     return count <= maxPerDay;
+  }
+
+  private unknownBound(): number { return this.settings.dailyBudgetUsd * (this.settings.unknownSpendFraction ?? 0.1); }
+
+  /**
+   * A request failed after the provider accepted it, without reporting usage. Keep up to `usd` of its reservation as unknown spend,
+   * within the day's bound; returns how much was kept and whether the bound cut it short.
+   */
+  async holdUnknown(reservation: SpendReservation, usd: number): Promise<{ granted: number; boundHit: boolean }> {
+    const want = Math.max(0, usd);
+    if (want === 0) return { granted: 0, boundHit: false };
+    const key = `gf:unk:${reservation.day}`;
+    const total = await this.store.add(key, want, 2 * DAY);
+    const room = Math.max(0, this.unknownBound() - (total - want));
+    const granted = Math.min(want, room);
+    if (granted < want) await this.store.add(key, granted - want, 2 * DAY);
+    return { granted, boundHit: total >= this.unknownBound() };
   }
 
   /** Replace a reservation with what the request actually cost (estimated from token usage). */

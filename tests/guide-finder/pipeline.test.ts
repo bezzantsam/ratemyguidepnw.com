@@ -274,18 +274,24 @@ test('stream guard holds back text until it cannot change', () => {
 
 // ---------- limits ----------
 
-test('rate limit: per-minute burst is rejected with 429, also in search mode, and clears next minute', async () => {
-  for (const base of [SEARCH_MODE, ASSISTANT]) {
-    const h = harness({ ...base, GUIDE_FINDER_IP_PER_MINUTE: '2' });
-    assert.equal((await h.ask('charters in Key West')).status, 200);
-    assert.equal((await h.ask('charters in Key West')).status, 200);
-    const third = await h.ask('charters in Key West');
-    assert.equal(third.status, 429);
-    assert.match(third.body, /rate_limited/);
-    assert.equal((await h.ask('charters in Key West', { ip: '198.51.100.20' })).status, 200, 'another visitor is unaffected');
-    h.setClock(Date.UTC(2026, 11, 6, 12, 1, 5));
-    assert.equal((await h.ask('charters in Key West')).status, 200);
-  }
+test('rate limit: per-minute burst is rejected with 429 when the assistant is on, and clears next minute', async () => {
+  const h = harness({ ...ASSISTANT, GUIDE_FINDER_IP_PER_MINUTE: '2' });
+  assert.equal((await h.ask('charters in Key West')).status, 200);
+  assert.equal((await h.ask('charters in Key West')).status, 200);
+  const third = await h.ask('charters in Key West');
+  assert.equal(third.status, 429);
+  assert.match(third.body, /rate_limited/);
+  assert.equal((await h.ask('charters in Key West', { ip: '198.51.100.20' })).status, 200, 'another visitor is unaffected');
+  h.setClock(Date.UTC(2026, 11, 6, 12, 1, 5));
+  assert.equal((await h.ask('charters in Key West')).status, 200);
+});
+
+test('plain search (assistant off) writes no counter rows at all, so crawlers cannot grow the counter table', async () => {
+  const keys: string[] = [];
+  const spy: CounterStore = { kind: 'spy', add: async (key) => { keys.push(key); return 1; } };
+  const h = harness({ ...SEARCH_MODE, GUIDE_FINDER_IP_PER_MINUTE: '1' }, 'default', { store: spy });
+  for (let n = 0; n < 5; n += 1) assert.equal((await h.ask('charters in Key West')).status, 200, 'not rate limited: it costs nothing to serve');
+  assert.deepEqual(keys, []);
 });
 
 test('rate limit: per-IP daily quota falls back to plain search, other IPs are unaffected, resets next UTC day', async () => {
@@ -390,11 +396,11 @@ test('limits fail closed when the counter store is down: no model call, search s
 
 test('counters are keyed by a salted daily hash, never by the IP', async () => {
   const keys: string[] = [];
-  const spy: CounterStore = { kind: 'spy', add: async (key) => { keys.push(key); return 1; } };
+  const spy: CounterStore = { kind: 'spy', add: async (key, amount) => { keys.push(key); return amount > 0 ? 1 : 0; } };
   const h = harness(ASSISTANT, 'default', { store: spy });
   await h.ask('charters in Key West', { ip: '203.0.113.77' });
   assert.ok(keys.length >= 4);
-  assert.ok(keys.every((key) => /^gf:(m|d|g|usd|usdm|esc):/.test(key) && !key.includes('203.0.113.77')));
+  assert.ok(keys.every((key) => /^gf:(m|d|g|usd|usdm|esc|unk):/.test(key) && !key.includes('203.0.113.77')));
   assert.equal(clientIp(new Headers({ 'x-forwarded-for': '1.1.1.1, 2.2.2.2', 'x-real-ip': '3.3.3.3' })), '3.3.3.3');
   assert.equal(clientIp(new Headers({ 'x-forwarded-for': '1.1.1.1, 2.2.2.2' })), '1.1.1.1');
   assert.equal(clientIp(new Headers({ 'x-vercel-forwarded-for': '4.4.4.4', 'x-real-ip': '3.3.3.3' })), '4.4.4.4');

@@ -101,15 +101,15 @@ export class OpenAIProvider implements Provider {
             } else if (type === 'response.completed' || type === 'response.incomplete') {
               final = event.response as OpenAIResponse;
             } else if (type === 'response.failed' || type === 'error') {
-              throw new ProviderError('unavailable', 'OpenAI reported a failed response');
+              throw new ProviderError('unavailable', 'OpenAI reported a failed response', true);
             }
           }
         } catch (error) {
           if (error instanceof ProviderError) throw error;
-          if (options.signal?.aborted) throw new ProviderError('aborted', 'request aborted');
-          throw new ProviderError('unavailable', 'OpenAI stream ended unexpectedly');
+          if (options.signal?.aborted) throw new ProviderError('aborted', 'request aborted', true);
+          throw new ProviderError('unavailable', 'OpenAI stream ended unexpectedly', true);
         }
-        if (!final) throw new ProviderError('unavailable', 'OpenAI stream ended without a final response');
+        if (!final) throw new ProviderError('unavailable', 'OpenAI stream ended without a final response', true);
 
         const output = final.output ?? [];
         input.push(...output);

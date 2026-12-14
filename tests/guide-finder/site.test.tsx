@@ -161,10 +161,11 @@ test('no JavaScript: empty query, nothing matched, array query and burst limit',
     assert.doesNotMatch(hostile, /<script|"onmouseover/);
   });
   const env = () => ({ GUIDE_FINDER_ENABLED: 'true', GUIDE_FINDER_IP_PER_MINUTE: '2' });
-  const store = new MemoryCounterStore();
-  assert.equal((await searchPage('charters in Key West', headers, env, store)).status, 'ok');
-  assert.equal((await searchPage('charters in Key West', headers, env, store)).status, 'ok');
-  assert.deepEqual(await searchPage('charters in Key West', headers, env, store), { status: 'limited' });
+  // A server-rendered search never calls a model, so it is not rate limited and writes no counter rows (crawlers must not grow the table).
+  const written: string[] = [];
+  const store = { kind: 'spy', add: async (key: string) => { written.push(key); return 99; } };
+  for (let n = 0; n < 4; n += 1) assert.equal((await searchPage('charters in Key West', headers, env, store)).status, 'ok');
+  assert.deepEqual(written, []);
   assert.deepEqual(await searchPage(' ', headers, env, store), { status: 'empty' });
   assert.match(renderToStaticMarkup(<GuideFinder headingLevel="none" initialError="Too many searches in a short time. Give it a minute and try again." />), /<p class="error" role="alert">Too many searches/);
 });

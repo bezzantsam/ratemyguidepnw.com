@@ -199,6 +199,18 @@ test('Anthropic provider: missing key, HTTP errors and stream errors become type
   await assert.rejects(overloaded.start(request).next({ allowTools: true, onText: () => undefined }), fail('unavailable'));
   const cutOff = new AnthropicProvider('claude-haiku-5-5', { apiKey: () => 'k', retries: 0, fetch: async () => sse(anthropicTextTurn().slice(0, 3)) });
   await assert.rejects(cutOff.start(request).next({ allowTools: true, onText: () => undefined }), fail('unavailable'));
+  // Only a failure after the provider accepted the call (a 2xx stream began) may have billed unreported tokens.
+  const billed = (expected: boolean) => (error: unknown): boolean => error instanceof ProviderError && error.mayHaveBilled === expected;
+  await assert.rejects(overloaded.start(request).next({ allowTools: true, onText: () => undefined }), billed(true));
+  await assert.rejects(cutOff.start(request).next({ allowTools: true, onText: () => undefined }), billed(true));
+  const inStreamLimit = new AnthropicProvider('claude-haiku-5-5', { apiKey: () => 'k', retries: 0, fetch: async () => sse([midStream[0], { type: 'error', error: { type: 'rate_limit_error', message: 'x' } }]) });
+  await assert.rejects(inStreamLimit.start(request).next({ allowTools: true, onText: () => undefined }), (error: unknown) => error instanceof ProviderError && error.kind === 'rate_limited' && error.mayHaveBilled);
+  for (const status of [429, 401, 400, 500, 529]) {
+    const refused = new AnthropicProvider('claude-haiku-5-5', { apiKey: () => 'k', retries: 0, fetch: async () => new Response('{}', { status }) });
+    await assert.rejects(refused.start(request).next({ allowTools: true, onText: () => undefined }), billed(false), `HTTP ${status} billed nothing`);
+  }
+  const unreachable = new AnthropicProvider('claude-haiku-5-5', { apiKey: () => 'k', retries: 0, fetch: async () => { throw new TypeError('fetch failed'); } });
+  await assert.rejects(unreachable.start(request).next({ allowTools: true, onText: () => undefined }), billed(false));
 });
 
 test('Anthropic provider: one retry on 429 / 5xx / connection failure, never after text was streamed, never on a 4xx', async () => {

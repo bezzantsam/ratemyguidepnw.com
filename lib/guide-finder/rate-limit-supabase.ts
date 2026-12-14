@@ -1,7 +1,7 @@
 // Shared counter store on the Supabase project the site already uses.
 //
-// One table and one SQL function (guide-finder-counters.REVIEW-CANDIDATE.sql, delivered beside this patch and
-// not applied anywhere yet). The function is called through PostgREST with
+// One table and one SQL function (supabase/review-candidates/50-guide-finder-counters.sql, reviewed and dry-run on a local
+// PostgreSQL, not applied to any Supabase project yet). The function is called through PostgREST with
 // plain fetch, so no client library is added. It is called with the
 // service-role key, on the server only: the function must NOT be executable by
 // the anon or authenticated roles, or any visitor could raise or reset the

@@ -59,7 +59,11 @@ export type ProviderErrorKind = 'not_configured' | 'rate_limited' | 'unavailable
 
 /** The only error a provider throws. The message never contains a key, user text or the provider's own message. */
 export class ProviderError extends Error {
-  constructor(readonly kind: ProviderErrorKind, message: string) {
+  /**
+   * `mayHaveBilled`: the provider accepted the request (a 2xx response began) and the call then failed, so tokens may have been billed that were never
+   * reported. False (the default) when the failure came before any acceptance: a refused or unreachable connection, an abort before the first byte, or an HTTP error status.
+   */
+  constructor(readonly kind: ProviderErrorKind, message: string, readonly mayHaveBilled = false) {
     super(message);
     this.name = 'ProviderError';
   }

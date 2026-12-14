@@ -34,7 +34,7 @@ import { CardRegistry, TOOL_DEFS, executeTool, renderForModel } from './tools';
 import type { Card, CitedCard, FinderLink, FinderResult, ReviewQuote, SiteFactCard } from './types';
 import type { ReviewAnswer, ReviewSource } from './reviews';
 import { ASKS_NATIONAL, MAX_QUOTES, REVIEW_RULES, askLine, attachRefs, findReviewQuotes, profileHrefOf, quotesLead, quotesNote, renderQuotesForModel } from './reviews';
-import { asksVerification, lookupOperatorFacts, NOT_VERIFIED, operatorCards, operatorLinks, OPERATOR_RULES, type OperatorIndex } from './operator-facts';
+import { lookupOperatorFacts, NOT_VERIFIED, operatorCards, operatorLinks, OPERATOR_RULES, type OperatorIndex } from './operator-facts';
 import { PILOT_OPERATOR_RULES, withPilotOperatorFacts, withPilotEvidence } from './pilot-operator-facts';
 import { conversationSearch } from './conversation';
 import type { ConditionsLookup } from './conditions';
@@ -64,7 +64,8 @@ export interface AssistantRun {
 
 /** The model produced nothing usable (refusal, empty output). The caller falls back to plain search. */
 export class NoAnswerError extends Error {
-  constructor(readonly reason: string, readonly usage: Usage, readonly modelCalls: number, readonly toolCalls: number) {
+  /** `mayHaveBilled`: a provider call was accepted and then failed without reporting usage. */
+  constructor(readonly reason: string, readonly usage: Usage, readonly modelCalls: number, readonly toolCalls: number, readonly mayHaveBilled = false) {
     super(`no answer: ${reason}`);
     this.name = 'NoAnswerError';
   }
@@ -381,11 +382,12 @@ export async function searchAnswer(catalog: CatalogSearch, directory: DirectoryA
       });
       const seasonal = operator.plan.groups.some(group => group.some(key => key.startsWith('month:')));
       const shared = operator.plan.ambiguous && cards.length > 1;
-      const advertised = choices.some(({hit}) => hit.facts.length > 0);
+      const advertisers = choices.filter(({hit}) => hit.facts.length > 0).length;
+      const advertised = advertisers > 0;
       const text = [
         operator.plan.verification ? NOT_VERIFIED : '',
         shared ? `${cards.length} listings share that business name, so Guide Finder cannot tell which one you mean. All of them are shown; open the one you want.` : '',
-        advertised ? 'These listings advertise the details below, per the guide’s website.' + (seasonal ? ' Month evidence describes the advertised season.' : '')
+        advertised ? (shared && advertisers === 1 ? 'Only one of them advertises the details below, per its own website.' : shared && advertisers < cards.length ? `${advertisers} of them advertise the details below, per their own websites.` : 'These listings advertise the details below, per the guide’s website.') + (seasonal ? ' Month evidence describes the advertised season.' : '')
           : shared ? 'None of their own websites, as far as Guide Finder has read them, lists what you asked about.' : '',
       ].filter(Boolean).join(' ');
       return { question:asked,mode:'search',text,
@@ -429,7 +431,7 @@ export async function searchAnswer(catalog: CatalogSearch, directory: DirectoryA
   return {
     question: asked,
     mode: 'search',
-    text: [asksVerification(asked) ? NOT_VERIFIED : '', note, line && action ? (cards.length > 0 ? BOOKING_LEAD : BOOKING_LEAD_NO_MATCH) : '', line?.text ?? lead, line ? '' : message].filter(Boolean).join(' '),
+    text: [operator?.plan.verification ? NOT_VERIFIED : '', note, line && action ? (cards.length > 0 ? BOOKING_LEAD : BOOKING_LEAD_NO_MATCH) : '', line?.text ?? lead, line ? '' : message].filter(Boolean).join(' '),
     ...(line?.browse ? { browse: line.browse } : {}),
     cards,
     total: result.total + extra,
@@ -565,7 +567,7 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
   } catch (error) {
     if (modelCalls === 0) throw error;
     const reason = error instanceof ProviderError ? error.kind : 'error';
-    throw new NoAnswerError(reason, usage, modelCalls, toolCalls);
+    throw new NoAnswerError(reason, usage, modelCalls, toolCalls, error instanceof ProviderError ? error.mayHaveBilled : true);
   }
 
   const text = guard.end().trim();

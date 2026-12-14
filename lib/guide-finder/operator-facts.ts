@@ -62,8 +62,8 @@ export interface Plan {
 }
 
 // "Has Rate Your Guide verified that X fishes for Y?", "Is it verified that X targets Y?": the claim is X's, the question about it is not.
-const VERIFYING = /^(?:(?:has|have|did|does|do|had) (?:rate your guide|ryg|the site|this site|you|they|it) (?:verif(?:y|ied|ies)|confirm(?:s|ed)?|check(?:s|ed)?)(?: that| if| whether)? |(?:is|are|was|were) (?:it|this|that) (?:verified|confirmed|checked)(?: that| if| whether)? |(?:is|are) (?:it|this) true (?:that )?)/;
-/** True when the question asks whether Rate Your Guide verified something. */
+const VERIFYING = /^(?:(?:has|have|did|does|do|had) (?:rate your guide|ryg|the site|this site|you) (?:verif(?:y|ied|ies)|confirm(?:s|ed)?|check(?:s|ed)?)(?: that| if| whether)? |(?:is|are|was|were) (?:it|this|that) (?:verified|confirmed|checked)(?: that| if| whether)? )/;
+/** True when a question opens as "has Rate Your Guide verified ...". Whether it is about a named operator is decided by the plan (Plan.verification), never by this alone. */
 export function asksVerification(question: string): boolean { return VERIFYING.test(words(question)); }
 const stripVerification = (normalized: string): string => normalized.replace(VERIFYING, '');
 /** Said first, in the deterministic answer, whenever the visitor asked whether the site verified a claim. */
@@ -217,7 +217,7 @@ export function operatorPlan(question: string, pageState?:string, data=getOperat
   const factual=!asksForAction(question) && !/\b(?:reviews?|patient|good with|great with|best with|do not|don't|without|not suitable)\b/i.test(question);
   const asksWebsite = /\b(?:advertis(?:es?|ed|ing)|(?:own|operator|guide s|their) (?:website|site)|per the guide)\b/.test(q);
   const needsEvidence = specialty || (asksWebsite && (groups.length > 0 || !!named || !!profile));
-  return { groups, state, town, townFacts, departure, specialty: needsEvidence && factual, unknownPlace, named, ...(asksVerification(question) ? { verification: true } : {}) };
+  return { groups, state, town, townFacts, departure, specialty: needsEvidence && factual, unknownPlace, named, ...(named && asksVerification(question) ? { verification: true } : {}) };
 }
 
 function label(key:string):string {
