@@ -5,7 +5,7 @@ export type ArkansasLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type ArkansasLocation = Readonly<{ kind: ArkansasLocationKind; value: string }>;
 export type ArkansasSourceKind = 'official' | 'marketplace';
 export type ArkansasSource = Readonly<{ kind: ArkansasSourceKind; url: `https://${string}`; label?: string }>;
-export type ArkansasSpeciesId = 'crappie' | 'brown-trout' | 'rainbow-trout' | 'striped-bass' | 'bass-other' | 'trout-general' | 'largemouth-bass' | 'walleye' | 'smallmouth-bass' | 'catfish' | 'hybrid-striped-bass' | 'panfish' | 'white-bass' | 'x-brook-trout' | 'x-chinook-salmon-king-salmon' | 'x-cutthroat-trout' | 'x-paddlefish-spoonbill' | 'x-peacock-bass' | 'x-salmon' | 'x-saugeye';
+export type ArkansasSpeciesId = 'crappie' | 'brown-trout' | 'rainbow-trout' | 'striped-bass' | 'bass-other' | 'trout-general' | 'largemouth-bass' | 'walleye' | 'smallmouth-bass' | 'catfish' | 'hybrid-striped-bass' | 'panfish' | 'cutthroat-trout' | 'white-bass' | 'x-brook-trout' | 'x-chinook-salmon-king-salmon' | 'x-paddlefish-spoonbill' | 'x-peacock-bass' | 'x-salmon' | 'x-saugeye';
 export type ArkansasWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type ArkansasFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type ArkansasPublicListing = Readonly<{
@@ -100,6 +100,14 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/8013"}],
     species: ["largemouth-bass","smallmouth-bass"],
     waterTypes: ["lake","river-or-stream"],
+  },
+  {
+    id: "ar-lance-hughey-crappie-guide-service",
+    name: "Lance Hughey Crappie Guide Service",
+    region: "beaver-lake-and-northwest-arkansas",
+    locations: [{"kind":"service-area","value":"Beaver Lake, AR"}],
+    sources: [{"kind":"official","url":"https://www.lancehugheyfishing.com/"}],
+    species: ["crappie"],
   },
   {
     id: "ar-l-l-striper-guide-service",
@@ -203,7 +211,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "white-river-and-bull-shoals",
     locations: [{"kind":"service-area","value":"Calico Rock, AR"}],
     sources: [{"kind":"official","url":"https://www.jenkinsfishingandmotel.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/33816"}],
-    species: ["brown-trout","rainbow-trout","x-cutthroat-trout"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -237,6 +245,14 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     locations: [{"kind":"service-area","value":"White River, AR"}],
     sources: [{"kind":"official","url":"https://www.arkansasonthefly.com/"}],
     species: ["brown-trout","rainbow-trout"],
+  },
+  {
+    id: "ar-joes-guide-service",
+    name: "Joe's Guide Service",
+    region: "white-river-and-bull-shoals",
+    locations: [{"kind":"service-area","value":"White River, AR"}],
+    sources: [{"kind":"official","url":"https://www.joesguideservicear.com/"}],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","x-brook-trout"],
   },
   {
     id: "ar-hurst-fishing-service",
@@ -341,7 +357,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "white-river-and-bull-shoals",
     locations: [{"kind":"service-area","value":"White and Norfork rivers, AR"}],
     sources: [{"kind":"official","url":"https://risingriverguides.com/"}],
-    species: ["brown-trout","rainbow-trout","x-cutthroat-trout"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -386,7 +402,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "white-river-and-bull-shoals",
     locations: [{"kind":"service-area","value":"White River and Bull Shoals Lake"}],
     sources: [{"kind":"official","url":"https://hotdawgguideservice.com/"}],
-    species: ["brown-trout","rainbow-trout","striped-bass","bass-other","largemouth-bass","walleye","smallmouth-bass","catfish","panfish","white-bass","x-brook-trout","x-cutthroat-trout"],
+    species: ["brown-trout","rainbow-trout","striped-bass","bass-other","largemouth-bass","walleye","smallmouth-bass","catfish","panfish","cutthroat-trout","white-bass","x-brook-trout"],
     waterTypes: ["reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -422,7 +438,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "white-river-and-bull-shoals",
     locations: [{"kind":"base","value":"Cotter, AR"}],
     sources: [{"kind":"official","url":"https://www.whiteriverguidedfishing.com/"}],
-    species: ["brown-trout","rainbow-trout","x-brook-trout","x-cutthroat-trout"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","x-brook-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -738,6 +754,14 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     species: ["brown-trout","rainbow-trout"],
   },
   {
+    id: "ar-three-rivers-trout-guide-service",
+    name: "Three Rivers Trout Guide Service",
+    region: "other-arkansas-waters",
+    locations: [{"kind":"base","value":"Cotter, AR"}],
+    sources: [{"kind":"official","url":"https://www.threeriverstroutguide.com/"}],
+    species: ["trout-general"],
+  },
+  {
     id: "ar-white-hole-resort",
     name: "White Hole Resort",
     region: "other-arkansas-waters",
@@ -848,10 +872,10 @@ export const arkansasSpeciesLabels: Readonly<Record<ArkansasSpeciesId, string>> 
   'catfish': 'Catfish',
   'hybrid-striped-bass': 'Hybrid striped bass',
   'panfish': 'Panfish',
+  'cutthroat-trout': 'Cutthroat trout',
   'white-bass': 'White bass',
   'x-brook-trout': 'Brook trout',
   'x-chinook-salmon-king-salmon': 'Chinook salmon (king salmon)',
-  'x-cutthroat-trout': 'Cutthroat trout',
   'x-paddlefish-spoonbill': 'Paddlefish (spoonbill)',
   'x-peacock-bass': 'Peacock bass',
   'x-salmon': 'Salmon',
@@ -871,8 +895,9 @@ export const arkansasSpeciesOptions: readonly ArkansasFilterOption<ArkansasSpeci
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'hybrid-striped-bass', label: 'Hybrid striped bass', members: ['hybrid-striped-bass'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
+  { id: 'cutthroat-trout', label: 'Cutthroat trout', members: ['cutthroat-trout'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-brook-trout', 'x-chinook-salmon-king-salmon', 'x-cutthroat-trout', 'x-paddlefish-spoonbill', 'x-peacock-bass', 'x-salmon', 'x-saugeye'] },
+  { id: 'other-species', label: 'Other species', members: ['x-brook-trout', 'x-chinook-salmon-king-salmon', 'x-paddlefish-spoonbill', 'x-peacock-bass', 'x-salmon', 'x-saugeye'] },
 ];
 
 export const arkansasWaterTypeLabels: Readonly<Record<ArkansasWaterTypeId, string>> = {

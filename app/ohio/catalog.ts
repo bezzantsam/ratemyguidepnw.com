@@ -5,7 +5,7 @@ export type OhioLocationKind = 'departure' | 'base' | 'service-area' | 'locality
 export type OhioLocation = Readonly<{ kind: OhioLocationKind; value: string }>;
 export type OhioSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type OhioSource = Readonly<{ kind: OhioSourceKind; url: `https://${string}`; label?: string }>;
-export type OhioSpeciesId = 'walleye' | 'perch' | 'steelhead' | 'smallmouth-bass' | 'catfish' | 'x-bass' | 'x-bluegill' | 'x-brown-trout' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-crappie' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-rainbow-trout' | 'x-salmon' | 'x-saugeye' | 'x-striped-bass' | 'x-trout';
+export type OhioSpeciesId = 'walleye' | 'perch' | 'steelhead' | 'smallmouth-bass' | 'catfish' | 'x-bass' | 'x-bluegill' | 'x-brown-trout' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-crappie' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-rainbow-trout' | 'x-salmon' | 'x-sauger' | 'x-saugeye' | 'x-striped-bass' | 'x-trout';
 export type OhioWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type OhioFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type OhioPublicListing = Readonly<{
@@ -32,6 +32,22 @@ export const ohioRegions = [
 // Species and water types are the ones listed on each card's linked page, as read for the
 // reviewed species files. Rate Your Guide has not verified them; the page says so.
 export const ohioPublicListings: readonly OhioPublicListing[] = [
+  {
+    id: "oh-johnny-boy-charters",
+    name: "Johnny Boy Charters",
+    region: "lake-erie-islands-and-western-basin",
+    locations: [{"kind":"departure","value":"Anchors Away Marina, OH"}],
+    sources: [{"kind":"official","url":"https://www.johnnyboycharters.com/"}],
+    species: ["walleye","perch","steelhead"],
+  },
+  {
+    id: "oh-lured-in-fishing-charters",
+    name: "Lured In Fishing Charters",
+    region: "lake-erie-islands-and-western-basin",
+    locations: [{"kind":"departure","value":"Port Clinton, OH"}],
+    sources: [{"kind":"official","url":"https://www.luredinfishingcharters.com/"}],
+    species: ["walleye","perch"],
+  },
   {
     id: "oh-badman-charters",
     name: "Badman Charters",
@@ -940,6 +956,22 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
+    id: "oh-another-limit-charters",
+    name: "Another Limit Charters",
+    region: "other-ohio-waters",
+    locations: [{"kind":"departure","value":"Rocky Point RV Park and Marina, OH"}],
+    sources: [{"kind":"official","url":"https://www.anotherlimitcharters.net/"}],
+    species: ["walleye","perch"],
+  },
+  {
+    id: "oh-bercaw-sportfishing",
+    name: "Bercaw Sportfishing",
+    region: "other-ohio-waters",
+    locations: [{"kind":"departure","value":"Port Clinton, OH"}],
+    sources: [{"kind":"official","url":"https://www.bercawsportfishing.com/"}],
+    species: ["walleye","perch","smallmouth-bass"],
+  },
+  {
     id: "oh-black-h2o-dog-charters",
     name: "Black H2O Dog Charters",
     region: "other-ohio-waters",
@@ -948,12 +980,28 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     species: ["walleye"],
   },
   {
+    id: "oh-c3-sport-fishing",
+    name: "C3 Sport Fishing",
+    region: "other-ohio-waters",
+    locations: [{"kind":"departure","value":"Huron, OH"}],
+    sources: [{"kind":"official","url":"https://www.c3sportfishing.net/"}],
+    species: ["walleye","perch"],
+  },
+  {
     id: "oh-chelsea-charters",
     name: "Chelsea Charters",
     region: "other-ohio-waters",
     locations: [{"kind":"departure","value":"Anchors Away Marina, OH"}],
     sources: [{"kind":"official","url":"https://lakeeriecharterfishing.com/"}],
     species: ["walleye","perch","smallmouth-bass"],
+  },
+  {
+    id: "oh-crazy-eyes-charters",
+    name: "Crazy Eyes Charters",
+    region: "other-ohio-waters",
+    locations: [{"kind":"departure","value":"Marblehead, OH"}],
+    sources: [{"kind":"official","url":"https://www.crazyeyescharters.net/"}],
+    species: ["walleye","perch"],
   },
   {
     id: "oh-dayton-fly-fishing-company",
@@ -1010,6 +1058,14 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     locations: [{"kind":"service-area","value":"Clear Fork of the Mohican River, OH"}],
     sources: [{"kind":"official","url":"https://www.mohicanflyfishing.com/"}],
     species: ["x-brown-trout"],
+  },
+  {
+    id: "oh-river-jet-outfitters",
+    name: "River Jet Outfitters",
+    region: "other-ohio-waters",
+    locations: [{"kind":"departure","value":"Dayton, OH"}],
+    sources: [{"kind":"official","url":"https://www.riverjetoutfittersohio.com/"}],
+    species: ["walleye","smallmouth-bass","catfish","x-carp","x-muskellunge-muskie","x-sauger"],
   },
   {
     id: "oh-trolling-eye-fishing-charters",
@@ -1084,6 +1140,7 @@ export const ohioSpeciesLabels: Readonly<Record<OhioSpeciesId, string>> = {
   'x-northern-pike': 'Northern pike',
   'x-rainbow-trout': 'Rainbow trout',
   'x-salmon': 'Salmon',
+  'x-sauger': 'Sauger',
   'x-saugeye': 'Saugeye',
   'x-striped-bass': 'Striped bass',
   'x-trout': 'Trout',
@@ -1095,7 +1152,7 @@ export const ohioSpeciesOptions: readonly OhioFilterOption<OhioSpeciesId>[] = [
   { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bluegill', 'x-brown-trout', 'x-carp', 'x-chinook-salmon-king-salmon', 'x-crappie', 'x-lake-trout', 'x-largemouth-bass', 'x-muskellunge-muskie', 'x-northern-pike', 'x-rainbow-trout', 'x-salmon', 'x-saugeye', 'x-striped-bass', 'x-trout'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bluegill', 'x-brown-trout', 'x-carp', 'x-chinook-salmon-king-salmon', 'x-crappie', 'x-lake-trout', 'x-largemouth-bass', 'x-muskellunge-muskie', 'x-northern-pike', 'x-rainbow-trout', 'x-salmon', 'x-sauger', 'x-saugeye', 'x-striped-bass', 'x-trout'] },
 ];
 
 export const ohioWaterTypeLabels: Readonly<Record<OhioWaterTypeId, string>> = {

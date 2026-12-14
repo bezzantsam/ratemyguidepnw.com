@@ -1224,6 +1224,14 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     species: ["redfish","spanish-mackerel","cobia","x-spotted-seatrout"],
   },
   {
+    id: "al-seeley-charters-llc",
+    name: "Seeley Charters LLC",
+    region: "orange-beach-and-gulf-shores",
+    locations: [{"kind":"service-area","value":"Bon Secour River, AL"}],
+    sources: [{"kind":"official","url":"https://www.seeleychartersllc.com/"}],
+    species: ["redfish","sheepshead","mangrove-snapper","speckled-trout"],
+  },
+  {
     id: "al-red-eye-fishing-charters",
     name: "Red Eye Fishing Charters",
     region: "orange-beach-and-gulf-shores",
@@ -1982,6 +1990,14 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     locations: [{"kind":"departure","value":"Gulf Shores, AL"}],
     sources: [{"kind":"official","url":"https://www.6deepfishing.com/"}],
     species: ["red-snapper"],
+  },
+  {
+    id: "al-black-flag-company",
+    name: "Black Flag Company",
+    region: "other-alabama-waters",
+    locations: [{"kind":"departure","value":"Zeke’s Marina, Orange Beach, AL"}],
+    sources: [{"kind":"official","url":"https://www.blackflagfishingco.com/"}],
+    species: ["red-snapper","king-mackerel","spanish-mackerel","amberjack","grouper","triggerfish","wahoo","x-mahi-mahi"],
   },
   {
     id: "al-boat-day-cruises",

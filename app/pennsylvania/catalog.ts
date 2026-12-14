@@ -906,6 +906,14 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     species: ["smallmouth-bass","walleye","lake-trout","steelhead"],
   },
   {
+    id: "pa-river-redemption",
+    name: "River Redemption",
+    region: "other-pennsylvania-waters",
+    locations: [{"kind":"service-area","value":"Juniata River, PA"}],
+    sources: [{"kind":"official","url":"https://www.riverredemptionllc.com/"}],
+    species: ["smallmouth-bass"],
+  },
+  {
     id: "pa-tackle-shack",
     name: "Tackle Shack",
     region: "other-pennsylvania-waters",

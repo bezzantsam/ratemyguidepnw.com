@@ -5,7 +5,7 @@ export type GeorgiaLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type GeorgiaLocation = Readonly<{ kind: GeorgiaLocationKind; value: string }>;
 export type GeorgiaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type GeorgiaSource = Readonly<{ kind: GeorgiaSourceKind; url: `https://${string}`; label?: string }>;
-export type GeorgiaSpeciesId = 'striped-bass' | 'redfish' | 'flounder' | 'shark' | 'tarpon' | 'speckled-trout' | 'bass-other' | 'sheepshead' | 'crappie' | 'kingfish-whiting' | 'tripletail' | 'trout-general' | 'black-drum' | 'brown-trout' | 'hybrid-striped-bass' | 'rainbow-trout' | 'cobia' | 'largemouth-bass' | 'spanish-mackerel' | 'black-sea-bass' | 'x-african-pompano' | 'x-almaco-jack' | 'x-amberjack' | 'x-atlantic-spadefish' | 'x-banded-rudderfish' | 'x-barracuda' | 'x-blue-catfish' | 'x-bluefish' | 'x-brook-trout' | 'x-catfish' | 'x-channel-catfish' | 'x-crevalle-jack-jack-crevalle' | 'x-croaker' | 'x-drum' | 'x-flathead-catfish' | 'x-grouper' | 'x-grunt' | 'x-jack' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-mahi-mahi' | 'x-mangrove-snapper-gray-snapper' | 'x-mutton-snapper' | 'x-panfish' | 'x-pigfish' | 'x-red-snapper' | 'x-redear-sunfish-shellcracker' | 'x-sailfish' | 'x-scup' | 'x-smallmouth-bass' | 'x-snapper' | 'x-stingray' | 'x-sunfish-bream' | 'x-triggerfish' | 'x-tuna' | 'x-vermilion-snapper-beeliner' | 'x-wahoo' | 'x-walleye' | 'x-weakfish' | 'x-white-bass' | 'x-white-catfish' | 'x-white-perch' | 'x-yellow-perch' | 'x-yellowtail-snapper';
+export type GeorgiaSpeciesId = 'striped-bass' | 'redfish' | 'flounder' | 'shark' | 'tarpon' | 'speckled-trout' | 'bass-other' | 'sheepshead' | 'crappie' | 'kingfish-whiting' | 'tripletail' | 'trout-general' | 'black-drum' | 'brown-trout' | 'hybrid-striped-bass' | 'rainbow-trout' | 'cobia' | 'largemouth-bass' | 'spanish-mackerel' | 'black-sea-bass' | 'x-african-pompano' | 'x-almaco-jack' | 'x-amberjack' | 'x-atlantic-spadefish' | 'x-banded-rudderfish' | 'x-barracuda' | 'x-blue-catfish' | 'x-bluefish' | 'x-bluegill' | 'x-brook-trout' | 'x-catfish' | 'x-channel-catfish' | 'x-crevalle-jack-jack-crevalle' | 'x-croaker' | 'x-drum' | 'x-flathead-catfish' | 'x-grouper' | 'x-grunt' | 'x-jack' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-mahi-mahi' | 'x-mangrove-snapper-gray-snapper' | 'x-mutton-snapper' | 'x-panfish' | 'x-pigfish' | 'x-red-snapper' | 'x-redear-sunfish-shellcracker' | 'x-sailfish' | 'x-scup' | 'x-smallmouth-bass' | 'x-snapper' | 'x-spotted-seatrout' | 'x-stingray' | 'x-sunfish-bream' | 'x-triggerfish' | 'x-tuna' | 'x-vermilion-snapper-beeliner' | 'x-wahoo' | 'x-walleye' | 'x-weakfish' | 'x-white-bass' | 'x-white-catfish' | 'x-white-perch' | 'x-yellow-perch' | 'x-yellowtail-snapper';
 export type GeorgiaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type GeorgiaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type GeorgiaPublicListing = Readonly<{
@@ -837,12 +837,36 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     species: ["brown-trout","rainbow-trout"],
   },
   {
+    id: "ga-coosa-river-outfitters",
+    name: "Coosa River Outfitters",
+    region: "other-georgia-waters",
+    locations: [{"kind":"base","value":"Cave Spring, GA"}],
+    sources: [{"kind":"official","url":"https://www.coosariveroutfitters.com/"}],
+    species: ["crappie","x-blue-catfish","x-bluegill","x-flathead-catfish","x-redear-sunfish-shellcracker"],
+  },
+  {
     id: "ga-joey-mines-guide-service",
     name: "Joey Mines Guide Service",
     region: "other-georgia-waters",
     locations: [{"kind":"service-area","value":"West Point Lake, GA"}],
     sources: [{"kind":"official","url":"https://www.joeymines.com/entertainment-group"}],
     species: ["crappie"],
+  },
+  {
+    id: "ga-t-time-charters",
+    name: "T Time Charters",
+    region: "other-georgia-waters",
+    locations: [{"kind":"service-area","value":"Brunswick, GA"}],
+    sources: [{"kind":"official","url":"https://www.ttimefishingchartersga.com/"}],
+    species: ["redfish","flounder","shark","tarpon","sheepshead","black-drum","x-spotted-seatrout"],
+  },
+  {
+    id: "ga-tates-fishing-and-charter",
+    name: "Tate’s Fishing and Charter",
+    region: "other-georgia-waters",
+    locations: [{"kind":"service-area","value":"Lake Lanier, GA"}],
+    sources: [{"kind":"official","url":"https://www.tatesfishingcharters.com/"}],
+    species: ["striped-bass"],
   },
   {
     id: "ga-spot-chaser-guide-service",
@@ -963,6 +987,7 @@ export const georgiaSpeciesLabels: Readonly<Record<GeorgiaSpeciesId, string>> = 
   'x-barracuda': 'Barracuda',
   'x-blue-catfish': 'Blue catfish',
   'x-bluefish': 'Bluefish',
+  'x-bluegill': 'Bluegill',
   'x-brook-trout': 'Brook trout',
   'x-catfish': 'Catfish',
   'x-channel-catfish': 'Channel catfish',
@@ -988,6 +1013,7 @@ export const georgiaSpeciesLabels: Readonly<Record<GeorgiaSpeciesId, string>> = 
   'x-scup': 'Scup',
   'x-smallmouth-bass': 'Smallmouth bass',
   'x-snapper': 'Snapper',
+  'x-spotted-seatrout': 'Spotted seatrout',
   'x-stingray': 'Stingray',
   'x-sunfish-bream': 'Sunfish (bream)',
   'x-triggerfish': 'Triggerfish',
@@ -1024,7 +1050,7 @@ export const georgiaSpeciesOptions: readonly GeorgiaFilterOption<GeorgiaSpeciesI
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'spanish-mackerel', label: 'Spanish mackerel', members: ['spanish-mackerel'] },
   { id: 'black-sea-bass', label: 'Black sea bass', members: ['black-sea-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-african-pompano', 'x-almaco-jack', 'x-amberjack', 'x-atlantic-spadefish', 'x-banded-rudderfish', 'x-barracuda', 'x-blue-catfish', 'x-bluefish', 'x-brook-trout', 'x-catfish', 'x-channel-catfish', 'x-crevalle-jack-jack-crevalle', 'x-croaker', 'x-drum', 'x-flathead-catfish', 'x-grouper', 'x-grunt', 'x-jack', 'x-king-mackerel-kingfish', 'x-ladyfish', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-mahi-mahi', 'x-mangrove-snapper-gray-snapper', 'x-mutton-snapper', 'x-panfish', 'x-pigfish', 'x-red-snapper', 'x-redear-sunfish-shellcracker', 'x-sailfish', 'x-scup', 'x-smallmouth-bass', 'x-snapper', 'x-stingray', 'x-sunfish-bream', 'x-triggerfish', 'x-tuna', 'x-vermilion-snapper-beeliner', 'x-wahoo', 'x-walleye', 'x-weakfish', 'x-white-bass', 'x-white-catfish', 'x-white-perch', 'x-yellow-perch', 'x-yellowtail-snapper'] },
+  { id: 'other-species', label: 'Other species', members: ['x-african-pompano', 'x-almaco-jack', 'x-amberjack', 'x-atlantic-spadefish', 'x-banded-rudderfish', 'x-barracuda', 'x-blue-catfish', 'x-bluefish', 'x-bluegill', 'x-brook-trout', 'x-catfish', 'x-channel-catfish', 'x-crevalle-jack-jack-crevalle', 'x-croaker', 'x-drum', 'x-flathead-catfish', 'x-grouper', 'x-grunt', 'x-jack', 'x-king-mackerel-kingfish', 'x-ladyfish', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-mahi-mahi', 'x-mangrove-snapper-gray-snapper', 'x-mutton-snapper', 'x-panfish', 'x-pigfish', 'x-red-snapper', 'x-redear-sunfish-shellcracker', 'x-sailfish', 'x-scup', 'x-smallmouth-bass', 'x-snapper', 'x-spotted-seatrout', 'x-stingray', 'x-sunfish-bream', 'x-triggerfish', 'x-tuna', 'x-vermilion-snapper-beeliner', 'x-wahoo', 'x-walleye', 'x-weakfish', 'x-white-bass', 'x-white-catfish', 'x-white-perch', 'x-yellow-perch', 'x-yellowtail-snapper'] },
 ];
 
 export const georgiaWaterTypeLabels: Readonly<Record<GeorgiaWaterTypeId, string>> = {

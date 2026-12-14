@@ -1515,6 +1515,14 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     waterTypes: ["inshore-and-flats","lake"],
   },
   {
+    id: "la-escape-fishing-charters",
+    name: "Escape Fishing Charters",
+    region: "other-louisiana-waters",
+    locations: [{"kind":"departure","value":"Shell Beach, LA"}],
+    sources: [{"kind":"official","url":"https://www.escapefishingcharter.com/"}],
+    species: ["redfish","flounder","sheepshead","x-spotted-seatrout"],
+  },
+  {
     id: "la-hook-dat-fishing-charters",
     name: "Hook Dat Fishing Charters",
     region: "other-louisiana-waters",

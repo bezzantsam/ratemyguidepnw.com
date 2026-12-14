@@ -5,7 +5,7 @@ export type FloridaLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type FloridaLocation = Readonly<{ kind: FloridaLocationKind; value: string }>;
 export type FloridaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type FloridaSource = Readonly<{ kind: FloridaSourceKind; url: `https://${string}`; label?: string }>;
-export type FloridaSpeciesId = 'tarpon' | 'redfish' | 'grouper' | 'snook' | 'snapper-other' | 'shark' | 'mahi-mahi' | 'wahoo' | 'king-mackerel' | 'cobia' | 'sailfish' | 'tuna-other' | 'speckled-trout' | 'amberjack' | 'flounder' | 'permit' | 'sheepshead' | 'trout-general' | 'black-drum' | 'red-snapper' | 'x-african-pompano' | 'x-american-shad' | 'x-atlantic-spadefish' | 'x-barracuda' | 'x-barrelfish' | 'x-bass' | 'x-billfish' | 'x-black-bass' | 'x-black-crappie' | 'x-black-sea-bass' | 'x-blackbelly-rosefish' | 'x-blackfin-tuna' | 'x-blue-marlin' | 'x-blue-runner' | 'x-bluefin-tuna' | 'x-bluefish' | 'x-bluegill' | 'x-blueline-tilefish' | 'x-bonefish' | 'x-bonito' | 'x-catfish' | 'x-cero-mackerel' | 'x-clown-knifefish' | 'x-crab' | 'x-crappie' | 'x-crevalle-jack-jack-crevalle' | 'x-drum' | 'x-florida-bass' | 'x-gafftopsail-catfish' | 'x-gar' | 'x-golden-tilefish' | 'x-gray-triggerfish' | 'x-great-barracuda' | 'x-grunt' | 'x-hogfish' | 'x-hybrid-striped-bass' | 'x-jack' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-lobster' | 'x-mackerel' | 'x-mahi-mahi' | 'x-mangrove-snapper-gray-snapper' | 'x-marlin' | 'x-mullet' | 'x-narrow-barred-spanish-mackerel' | 'x-panfish' | 'x-peacock-bass' | 'x-pinfish' | 'x-pomfret' | 'x-pompano-florida-pompano' | 'x-porgy' | 'x-pufferfish-blowfish' | 'x-queen-triggerfish' | 'x-rainbow-runner' | 'x-ray' | 'x-red-snapper' | 'x-redear-sunfish-shellcracker' | 'x-sand-seatrout' | 'x-scallop' | 'x-scup' | 'x-sea-bass' | 'x-shrimp' | 'x-spanish-mackerel' | 'x-spotted-seatrout' | 'x-stingray' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tilefish' | 'x-triggerfish' | 'x-tripletail' | 'x-weakfish' | 'x-white-marlin' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-jack' | 'x-yellowfin-tuna';
+export type FloridaSpeciesId = 'redfish' | 'tarpon' | 'grouper' | 'snook' | 'snapper-other' | 'shark' | 'mahi-mahi' | 'wahoo' | 'king-mackerel' | 'cobia' | 'sailfish' | 'tuna-other' | 'speckled-trout' | 'amberjack' | 'flounder' | 'permit' | 'sheepshead' | 'trout-general' | 'black-drum' | 'red-snapper' | 'x-african-pompano' | 'x-american-shad' | 'x-atlantic-spadefish' | 'x-barracuda' | 'x-barrelfish' | 'x-bass' | 'x-billfish' | 'x-black-bass' | 'x-black-crappie' | 'x-black-sea-bass' | 'x-blackbelly-rosefish' | 'x-blackfin-tuna' | 'x-blue-marlin' | 'x-blue-runner' | 'x-bluefin-tuna' | 'x-bluefish' | 'x-bluegill' | 'x-blueline-tilefish' | 'x-bonefish' | 'x-bonito' | 'x-catfish' | 'x-cero-mackerel' | 'x-clown-knifefish' | 'x-crab' | 'x-crappie' | 'x-crevalle-jack-jack-crevalle' | 'x-drum' | 'x-florida-bass' | 'x-gafftopsail-catfish' | 'x-gar' | 'x-golden-tilefish' | 'x-gray-triggerfish' | 'x-great-barracuda' | 'x-grunt' | 'x-hogfish' | 'x-hybrid-striped-bass' | 'x-jack' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-lobster' | 'x-mackerel' | 'x-mahi-mahi' | 'x-mangrove-snapper-gray-snapper' | 'x-marlin' | 'x-mullet' | 'x-narrow-barred-spanish-mackerel' | 'x-panfish' | 'x-peacock-bass' | 'x-pinfish' | 'x-pomfret' | 'x-pompano-florida-pompano' | 'x-porgy' | 'x-pufferfish-blowfish' | 'x-queen-triggerfish' | 'x-rainbow-runner' | 'x-ray' | 'x-red-snapper' | 'x-redear-sunfish-shellcracker' | 'x-sand-seatrout' | 'x-scallop' | 'x-scup' | 'x-sea-bass' | 'x-shrimp' | 'x-spanish-mackerel' | 'x-spotted-seatrout' | 'x-stingray' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tilefish' | 'x-triggerfish' | 'x-tripletail' | 'x-weakfish' | 'x-white-marlin' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-jack' | 'x-yellowfin-tuna';
 export type FloridaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type FloridaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type FloridaPublicListing = Readonly<{
@@ -47,7 +47,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"locality","value":"Tavernier, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/captain-dave-perkins-fishing-charters"}],
-    species: ["tarpon","redfish","snook","permit"],
+    species: ["redfish","tarpon","snook","permit"],
   },
   {
     id: "reel-screamer-charters",
@@ -96,7 +96,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"locality","value":"Key Largo and Florida Everglades, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/tails-up-fishing-charters"}],
-    species: ["tarpon","redfish","snook","permit","x-bonefish"],
+    species: ["redfish","tarpon","snook","permit","x-bonefish"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -130,7 +130,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"locality","value":"Key Largo and Upper Florida Keys, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/dirty-waters-charters"}],
-    species: ["tarpon","redfish","snook","permit","x-bonefish"],
+    species: ["redfish","tarpon","snook","permit","x-bonefish"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -139,7 +139,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"service-area","value":"Upper Keys, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/firefly-charters"}],
-    species: ["tarpon","redfish","snook","permit","x-bonefish"],
+    species: ["redfish","tarpon","snook","permit","x-bonefish"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -175,7 +175,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"departure","value":"Chokoloskee, FL"}],
     sources: [{"kind":"official","url":"https://arfcharters.com/"}],
-    species: ["tarpon","redfish","grouper","snook","speckled-trout","sheepshead","black-drum"],
+    species: ["redfish","tarpon","grouper","snook","speckled-trout","sheepshead","black-drum"],
   },
   {
     id: "fl-back-bone-charters",
@@ -183,7 +183,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"service-area","value":"Biscayne Bay, FL"}],
     sources: [{"kind":"official","url":"https://www.backbonechartersfl.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","permit","x-bonefish"],
+    species: ["redfish","tarpon","snook","speckled-trout","permit","x-bonefish"],
   },
   {
     id: "fl-bear-cut-bandit-charters",
@@ -199,7 +199,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"service-area","value":"Islamorada, FL"}],
     sources: [{"kind":"official","url":"https://www.beatslandchartersfl.com/"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
   },
   {
     id: "fl-biscayne-bay-fishing-charters",
@@ -215,7 +215,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"base","value":"Everglades City, FL"}],
     sources: [{"kind":"official","url":"https://www.blackwaterguideco.com/"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
   },
   {
     id: "fl-blue-dream-fishing",
@@ -255,7 +255,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"departure","value":"Miami, FL"}],
     sources: [{"kind":"official","url":"https://www.endlessadventurefishing.com/"}],
-    species: ["tarpon","redfish","grouper","snook","speckled-trout","x-bonefish","x-largemouth-bass","x-mangrove-snapper-gray-snapper","x-peacock-bass","x-yellow-jack"],
+    species: ["redfish","tarpon","grouper","snook","speckled-trout","x-bonefish","x-largemouth-bass","x-mangrove-snapper-gray-snapper","x-peacock-bass","x-yellow-jack"],
   },
   {
     id: "fl-finway-sportfishing",
@@ -287,7 +287,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"service-area","value":"Miami, FL"}],
     sources: [{"kind":"official","url":"https://www.gladesoutfitters.com/"}],
-    species: ["tarpon","redfish","snook","x-peacock-bass"],
+    species: ["redfish","tarpon","snook","x-peacock-bass"],
   },
   {
     id: "fl-greg-poland",
@@ -295,7 +295,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"base","value":"Islamorada, FL"}],
     sources: [{"kind":"official","url":"https://www.gregpoland.com/"}],
-    species: ["tarpon","redfish","snook","shark","trout-general","x-bonefish"],
+    species: ["redfish","tarpon","snook","shark","trout-general","x-bonefish"],
   },
   {
     id: "fl-gulfstream-fishing",
@@ -330,12 +330,20 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     species: ["tarpon"],
   },
   {
+    id: "fl-lazy-boy-charter",
+    name: "Lazy Boy Charter",
+    region: "key-largo-and-upper-keys",
+    locations: [{"kind":"service-area","value":"Islamorada, FL"}],
+    sources: [{"kind":"official","url":"https://www.lazyboycharter.com/"}],
+    species: ["redfish","tarpon","snook","x-mangrove-snapper-gray-snapper"],
+  },
+  {
     id: "fl-lifeline-charters",
     name: "Lifeline Charters",
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"service-area","value":"Biscayne Bay, FL"}],
     sources: [{"kind":"official","url":"https://www.lifelinecharters.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","x-mangrove-snapper-gray-snapper"],
+    species: ["redfish","tarpon","snook","speckled-trout","x-mangrove-snapper-gray-snapper"],
   },
   {
     id: "fl-michaels-hunting-fishing",
@@ -343,7 +351,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"base","value":"Chokoloskee, FL"}],
     sources: [{"kind":"official","url":"https://www.michaelshuntingandfishing.com/"}],
-    species: ["tarpon","redfish","snook","trout-general"],
+    species: ["redfish","tarpon","snook","trout-general"],
   },
   {
     id: "fl-moon-cast-anglers",
@@ -351,7 +359,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"base","value":"Casa Mar Village, Islamorada, FL"}],
     sources: [{"kind":"official","url":"https://www.mooncastanglers.com/"}],
-    species: ["tarpon","redfish","snook","permit","x-bonefish"],
+    species: ["redfish","tarpon","snook","permit","x-bonefish"],
   },
   {
     id: "fl-shadowcaster-charters",
@@ -360,6 +368,14 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     locations: [{"kind":"base","value":"A&B Marina, Key West, FL"}],
     sources: [{"kind":"official","url":"https://keysflatsfishing.com/"}],
     species: ["tarpon","shark","permit"],
+  },
+  {
+    id: "fl-shark-zone-miami",
+    name: "Shark Zone Miami",
+    region: "key-largo-and-upper-keys",
+    locations: [{"kind":"service-area","value":"Miami Beach, FL"}],
+    sources: [{"kind":"official","url":"https://www.sharkzonemiami.com/"}],
+    species: ["shark"],
   },
   {
     id: "fl-size-matters-charters",
@@ -375,7 +391,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-largo-and-upper-keys",
     locations: [{"kind":"service-area","value":"Ten Thousand Islands, FL"}],
     sources: [{"kind":"official","url":"https://evergladesflyfishingcharters.com/"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
   },
   {
     id: "fl-yankee-capts",
@@ -433,7 +449,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"locality","value":"Islamorada, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/leatherneck-backcountry-fishing"}],
-    species: ["tarpon","redfish","snook","permit"],
+    species: ["redfish","tarpon","snook","permit"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -442,7 +458,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"locality","value":"Islamorada, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/bonefishing-key-west"}],
-    species: ["tarpon","redfish","snook","shark","permit","x-barracuda","x-bonefish","x-crevalle-jack-jack-crevalle","x-ladyfish"],
+    species: ["redfish","tarpon","snook","shark","permit","x-barracuda","x-bonefish","x-crevalle-jack-jack-crevalle","x-ladyfish"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -501,7 +517,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"locality","value":"Islamorada, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/capt-tony-horsley-bowed-up-fishing-charters"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","x-bonefish"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","x-bonefish"],
   },
   {
     id: "captain-mike-venezia",
@@ -509,7 +525,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"base","value":"Bud n’ Mary’s Marina, Islamorada, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/captain-mike-venezia"}],
-    species: ["tarpon","redfish","snook","x-bonefish"],
+    species: ["redfish","tarpon","snook","x-bonefish"],
   },
   {
     id: "expedition-fishing-charters",
@@ -533,7 +549,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"base","value":"Islamorada, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/tru-blue-charters"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
     waterTypes: ["inshore-and-flats","bay"],
   },
   {
@@ -609,7 +625,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"locality","value":"Islamorada, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/under-the-radar-charters"}],
-    species: ["tarpon","redfish","snook","x-bonefish"],
+    species: ["redfish","tarpon","snook","x-bonefish"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -644,7 +660,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"base","value":"Islamorada, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/captain-perry"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -653,7 +669,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"locality","value":"Islamorada, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/capt-trentin-leary"}],
-    species: ["tarpon","redfish"],
+    species: ["redfish","tarpon"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -736,7 +752,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"locality","value":"Islamorada, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/golden-glare-fly-charters"}],
-    species: ["tarpon","redfish","snook","permit","x-bonefish"],
+    species: ["redfish","tarpon","snook","permit","x-bonefish"],
     waterTypes: ["inshore-and-flats","bay"],
   },
   {
@@ -745,7 +761,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"locality","value":"Islamorada, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/glades-built-backcountry"}],
-    species: ["tarpon","redfish","snook","x-bonefish"],
+    species: ["redfish","tarpon","snook","x-bonefish"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -770,7 +786,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"locality","value":"Islamorada, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/so-flo-charters"}],
-    species: ["tarpon","redfish","snapper-other","x-bonefish"],
+    species: ["redfish","tarpon","snapper-other","x-bonefish"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -813,7 +829,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"service-area","value":"Islamorada, FL"}],
     sources: [{"kind":"official","url":"https://beansportfishing.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","cobia","permit","x-barracuda","x-bonefish"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","cobia","permit","x-barracuda","x-bonefish"],
     waterTypes: ["nearshore"],
   },
   {
@@ -829,7 +845,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"departure","value":"Lorelei Restaurant and Cabana Bar, Islamorada, FL"}],
     sources: [{"kind":"official","url":"https://www.islamoradaflyfishing.com/"}],
-    species: ["tarpon","redfish","snook","permit","x-bonefish"],
+    species: ["redfish","tarpon","snook","permit","x-bonefish"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -838,7 +854,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"service-area","value":"Islamorada, FL"}],
     sources: [{"kind":"official","url":"https://www.captboucharters.com/"}],
-    species: ["tarpon","redfish","snook","permit","x-bonefish","x-tripletail"],
+    species: ["redfish","tarpon","snook","permit","x-bonefish","x-tripletail"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -847,7 +863,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"base","value":"Islamorada, FL"}],
     sources: [{"kind":"official","url":"https://islamoradaonthefly.com/"}],
-    species: ["tarpon","redfish","grouper","snook","shark","speckled-trout","permit","x-bonefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-spanish-mackerel"],
+    species: ["redfish","tarpon","grouper","snook","shark","speckled-trout","permit","x-bonefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-spanish-mackerel"],
     waterTypes: ["inshore-and-flats","bay"],
   },
   {
@@ -856,7 +872,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"base","value":"Islamorada, FL"}],
     sources: [{"kind":"official","url":"https://captaingw.com/"}],
-    species: ["tarpon","redfish","snook","shark","permit","trout-general","x-bonefish"],
+    species: ["redfish","tarpon","snook","shark","permit","trout-general","x-bonefish"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -865,7 +881,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "islamorada",
     locations: [{"kind":"base","value":"Islamorada, FL"}],
     sources: [{"kind":"official","url":"https://www.straycatscharters.com/"}],
-    species: ["tarpon","redfish","snook","mahi-mahi","wahoo","king-mackerel","sailfish","tuna-other","permit","x-blue-marlin","x-bonefish","x-white-marlin"],
+    species: ["redfish","tarpon","snook","mahi-mahi","wahoo","king-mackerel","sailfish","tuna-other","permit","x-blue-marlin","x-bonefish","x-white-marlin"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -959,7 +975,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "marathon-and-middle-keys",
     locations: [{"kind":"locality","value":"Marathon, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/custom-cat-charters"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","sailfish","tuna-other","amberjack","permit","sheepshead","x-barracuda","x-bonefish","x-jack","x-mackerel","x-marlin","x-tilefish"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","sailfish","tuna-other","amberjack","permit","sheepshead","x-barracuda","x-bonefish","x-jack","x-mackerel","x-marlin","x-tilefish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -968,7 +984,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "marathon-and-middle-keys",
     locations: [{"kind":"service-area","value":"Duck Key, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/im-hooked-fishing-charters"}],
-    species: ["tarpon","redfish","snook","permit","x-bonefish"],
+    species: ["redfish","tarpon","snook","permit","x-bonefish"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -977,7 +993,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "marathon-and-middle-keys",
     locations: [{"kind":"locality","value":"Marathon, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/strip-strike-charters"}],
-    species: ["tarpon","redfish","snook","permit","x-barracuda","x-bonefish","x-crevalle-jack-jack-crevalle","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","snook","permit","x-barracuda","x-bonefish","x-crevalle-jack-jack-crevalle","x-pompano-florida-pompano"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -995,7 +1011,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "marathon-and-middle-keys",
     locations: [{"kind":"departure","value":"Marathon, FL"}],
     sources: [{"kind":"official","url":"https://www.captainrichsmith.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","mahi-mahi","wahoo","cobia","tuna-other","permit","x-bonefish"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","mahi-mahi","wahoo","cobia","tuna-other","permit","x-bonefish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -1063,7 +1079,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "marathon-and-middle-keys",
     locations: [{"kind":"base","value":"Marathon, FL"}],
     sources: [{"kind":"official","url":"https://marathonfloridasportfishing.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","tuna-other","speckled-trout","amberjack","permit","x-african-pompano","x-barracuda","x-barrelfish","x-blueline-tilefish","x-golden-tilefish","x-mangrove-snapper-gray-snapper","x-tripletail","x-yellow-jack"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","tuna-other","speckled-trout","amberjack","permit","x-african-pompano","x-barracuda","x-barrelfish","x-blueline-tilefish","x-golden-tilefish","x-mangrove-snapper-gray-snapper","x-tripletail","x-yellow-jack"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -1079,7 +1095,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "marathon-and-middle-keys",
     locations: [{"kind":"base","value":"Marathon, FL"}],
     sources: [{"kind":"official","url":"https://twoconchs.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","tuna-other","amberjack","permit","trout-general","x-african-pompano","x-barracuda","x-bonefish","x-jack","x-mackerel","x-mangrove-snapper-gray-snapper","x-marlin","x-swordfish"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","tuna-other","amberjack","permit","trout-general","x-african-pompano","x-barracuda","x-bonefish","x-jack","x-mackerel","x-mangrove-snapper-gray-snapper","x-marlin","x-swordfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -1218,7 +1234,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "lower-keys",
     locations: [{"kind":"locality","value":"Lower Keys, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/kingfisher-backcountry-charters"}],
-    species: ["tarpon","redfish","snook","speckled-trout","permit","x-bonefish","x-mangrove-snapper-gray-snapper","x-spanish-mackerel"],
+    species: ["redfish","tarpon","snook","speckled-trout","permit","x-bonefish","x-mangrove-snapper-gray-snapper","x-spanish-mackerel"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -1227,7 +1243,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "lower-keys",
     locations: [{"kind":"locality","value":"Lower Keys and Everglades National Park, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/hot-water-fishing-charters"}],
-    species: ["tarpon","redfish","snook","permit","x-barracuda","x-bonefish"],
+    species: ["redfish","tarpon","snook","permit","x-barracuda","x-bonefish"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -1236,7 +1252,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "lower-keys",
     locations: [{"kind":"service-area","value":"Cudjoe Key, FL"}],
     sources: [{"kind":"official","url":"https://www.cudjoekeyfishingcharters.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","mahi-mahi","tuna-other"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","mahi-mahi","tuna-other"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -1263,7 +1279,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "lower-keys",
     locations: [{"kind":"service-area","value":"Lower Keys and Key West, FL"}],
     sources: [{"kind":"official","url":"https://www.goliathcharterskeywest.com/"}],
-    species: ["tarpon","redfish","grouper","snook"],
+    species: ["redfish","tarpon","grouper","snook"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -1281,7 +1297,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-west",
     locations: [{"kind":"locality","value":"Key West, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/flying-fish-charters"}],
-    species: ["tarpon","redfish","snook","shark","permit","x-barracuda","x-bonefish","x-jack"],
+    species: ["redfish","tarpon","snook","shark","permit","x-barracuda","x-bonefish","x-jack"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -1352,7 +1368,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-west",
     locations: [{"kind":"locality","value":"Key West, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/hook-1-charters"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
   },
   {
     id: "miss-inclined-charters",
@@ -1360,7 +1376,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "key-west",
     locations: [{"kind":"locality","value":"Key West, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/miss-inclined-charters"}],
-    species: ["tarpon","redfish","shark","cobia","permit","x-barracuda","x-bonefish"],
+    species: ["redfish","tarpon","shark","cobia","permit","x-barracuda","x-bonefish"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -1693,12 +1709,28 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     waterTypes: ["inshore-and-flats"],
   },
   {
+    id: "fl-addicted-to-scales-and-tail-charters",
+    name: "Addicted to Scales & Tail Charters",
+    region: "pensacola-destin-and-the-emerald-coast",
+    locations: [{"kind":"departure","value":"Milton, FL"}],
+    sources: [{"kind":"official","url":"https://www.addictedtoscalesandtail.com/"}],
+    species: ["redfish","sheepshead","black-drum","x-spotted-seatrout"],
+  },
+  {
     id: "fl-cant-quit-fishing-pensacola",
     name: "Can't Quit Fishing Pensacola",
     region: "pensacola-destin-and-the-emerald-coast",
     locations: [{"kind":"departure","value":"Pensacola, FL"}],
     sources: [{"kind":"official","url":"https://cantquitfishin.com/"}],
     species: ["redfish","red-snapper","x-spanish-mackerel","x-spotted-seatrout"],
+  },
+  {
+    id: "fl-charter-boat-2nd-chance",
+    name: "Charter Boat 2nd Chance",
+    region: "pensacola-destin-and-the-emerald-coast",
+    locations: [{"kind":"departure","value":"Niceville, FL"}],
+    sources: [{"kind":"official","url":"https://www.2ndchancecharterco.com/"}],
+    species: ["redfish","flounder","sheepshead","black-drum","x-mangrove-snapper-gray-snapper","x-spotted-seatrout"],
   },
   {
     id: "fl-coastal-worldwide",
@@ -1741,6 +1773,14 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     species: ["shark"],
   },
   {
+    id: "fl-good-thing-fishing-charter",
+    name: "Good Thing Fishing Charter",
+    region: "pensacola-destin-and-the-emerald-coast",
+    locations: [{"kind":"departure","value":"Destin, FL"}],
+    sources: [{"kind":"official","url":"https://www.goodthingfishingcharterfl.com/"}],
+    species: ["tarpon","king-mackerel","amberjack","red-snapper","x-mahi-mahi"],
+  },
+  {
     id: "fl-have-fun-charters",
     name: "Have Fun Charters",
     region: "pensacola-destin-and-the-emerald-coast",
@@ -1765,6 +1805,14 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     species: ["redfish","grouper","snapper-other","king-mackerel","amberjack","x-spotted-seatrout"],
   },
   {
+    id: "fl-native-sons-fishing-charters",
+    name: "Native Son's Fishing Charters",
+    region: "pensacola-destin-and-the-emerald-coast",
+    locations: [{"kind":"departure","value":"Southwind Marina, FL"}],
+    sources: [{"kind":"official","url":"https://www.fishnativesons.com/"}],
+    species: ["king-mackerel","red-snapper","x-mahi-mahi"],
+  },
+  {
     id: "fl-perfect-cast-charters",
     name: "Perfect Cast Charters",
     region: "pensacola-destin-and-the-emerald-coast",
@@ -1773,12 +1821,28 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     species: ["redfish","flounder","x-spotted-seatrout"],
   },
   {
+    id: "fl-porter-rock-charters",
+    name: "Porter Rock Charters",
+    region: "pensacola-destin-and-the-emerald-coast",
+    locations: [{"kind":"service-area","value":"Pensacola, FL"}],
+    sources: [{"kind":"official","url":"https://www.porterrockcharters.com/"}],
+    species: ["redfish","x-spotted-seatrout","x-tripletail"],
+  },
+  {
     id: "fl-quiet-pro-fishon-al-charters",
     name: "Quiet Pro-FishOn-al Charters",
     region: "pensacola-destin-and-the-emerald-coast",
     locations: [{"kind":"departure","value":"Fort Walton Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.quietprofishonalcharters.com/"}],
     species: ["grouper","snapper-other"],
+  },
+  {
+    id: "fl-southern-strike-llc",
+    name: "Southern Strike LLC",
+    region: "pensacola-destin-and-the-emerald-coast",
+    locations: [{"kind":"departure","value":"Pensacola, FL"}],
+    sources: [{"kind":"official","url":"https://www.southernstrikefishingcharters.com/"}],
+    species: ["redfish","snapper-other","king-mackerel","cobia","x-spotted-seatrout"],
   },
   {
     id: "fl-tremor-shark-fishing",
@@ -1998,7 +2062,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "pensacola-destin-and-the-emerald-coast",
     locations: [{"kind":"service-area","value":"Destin and Fort Walton Beach, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.destinfwb.com/listing/flies-and-fins-charters/386/"}],
-    species: ["tarpon","redfish","speckled-trout","flounder","sheepshead","black-drum","x-crevalle-jack-jack-crevalle"],
+    species: ["redfish","tarpon","speckled-trout","flounder","sheepshead","black-drum","x-crevalle-jack-jack-crevalle"],
     waterTypes: ["bay","fly-and-wade-water"],
   },
   {
@@ -2382,7 +2446,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "pensacola-destin-and-the-emerald-coast",
     locations: [{"kind":"locality","value":"Pensacola, FL"}],
     sources: [{"kind":"marketplace","url":"https://captainexperiences.com/guides/pensacola-beach-fly-fishing"}],
-    species: ["tarpon","redfish","speckled-trout","x-ladyfish","x-little-tunny-false-albacore","x-pompano-florida-pompano","x-spanish-mackerel"],
+    species: ["redfish","tarpon","speckled-trout","x-ladyfish","x-little-tunny-false-albacore","x-pompano-florida-pompano","x-spanish-mackerel"],
     waterTypes: ["nearshore","inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -2530,7 +2594,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "panama-city-apalachicola-and-the-forgotten-coast",
     locations: [{"kind":"base","value":"Mexico Beach, FL"}],
     sources: [{"kind":"official","url":"https://panhandleadventures.com/"}],
-    species: ["tarpon","redfish","grouper","king-mackerel","cobia","amberjack","flounder","red-snapper","x-mahi-mahi"],
+    species: ["redfish","tarpon","grouper","king-mackerel","cobia","amberjack","flounder","red-snapper","x-mahi-mahi"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -2548,7 +2612,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "panama-city-apalachicola-and-the-forgotten-coast",
     locations: [{"kind":"base","value":"Panama City, FL"}],
     sources: [{"kind":"official","url":"https://pcblighttacklefishing.com/"}],
-    species: ["tarpon","redfish","grouper","shark","king-mackerel","amberjack","flounder","red-snapper","x-spanish-mackerel","x-spotted-seatrout"],
+    species: ["redfish","tarpon","grouper","shark","king-mackerel","amberjack","flounder","red-snapper","x-spanish-mackerel","x-spotted-seatrout"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -2557,7 +2621,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "panama-city-apalachicola-and-the-forgotten-coast",
     locations: [{"kind":"base","value":"Panama City, FL"}],
     sources: [{"kind":"official","url":"https://www.panamajeffsinshorecharters.com/"}],
-    species: ["tarpon","redfish","flounder","sheepshead","x-bluefish","x-crevalle-jack-jack-crevalle","x-mangrove-snapper-gray-snapper","x-spotted-seatrout"],
+    species: ["redfish","tarpon","flounder","sheepshead","x-bluefish","x-crevalle-jack-jack-crevalle","x-mangrove-snapper-gray-snapper","x-spotted-seatrout"],
     waterTypes: ["bay"],
   },
   {
@@ -2566,7 +2630,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "panama-city-apalachicola-and-the-forgotten-coast",
     locations: [{"kind":"base","value":"Panama City Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.backbayadventures.com/"}],
-    species: ["tarpon","redfish","grouper","shark","king-mackerel","cobia","amberjack","sheepshead","red-snapper","x-bluefish","x-ladyfish","x-mahi-mahi","x-pompano-florida-pompano","x-spanish-mackerel","x-spotted-seatrout"],
+    species: ["redfish","tarpon","grouper","shark","king-mackerel","cobia","amberjack","sheepshead","red-snapper","x-bluefish","x-ladyfish","x-mahi-mahi","x-pompano-florida-pompano","x-spanish-mackerel","x-spotted-seatrout"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -2576,6 +2640,22 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     locations: [{"kind":"service-area","value":"Panama City Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.jp2fish.com/"}],
     species: ["grouper","red-snapper","x-triggerfish"],
+  },
+  {
+    id: "fl-fishing-with-holland",
+    name: "Fishing With Holland",
+    region: "panama-city-apalachicola-and-the-forgotten-coast",
+    locations: [{"kind":"service-area","value":"Apalachicola Bay, FL"}],
+    sources: [{"kind":"official","url":"https://www.fishingwithholland.com/"}],
+    species: ["x-spotted-seatrout"],
+  },
+  {
+    id: "fl-tripletail-charters",
+    name: "Tripletail Charters",
+    region: "panama-city-apalachicola-and-the-forgotten-coast",
+    locations: [{"kind":"service-area","value":"Apalachicola Bay, FL"}],
+    sources: [{"kind":"official","url":"https://www.tripletail-charters.com/"}],
+    species: ["redfish","tarpon","x-tripletail"],
   },
   {
     id: "fl-2-mile-charters",
@@ -2608,7 +2688,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "panama-city-apalachicola-and-the-forgotten-coast",
     locations: [{"kind":"locality","value":"Apalachicola, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=552"}],
-    species: ["tarpon","redfish","grouper","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","tuna-other","speckled-trout","amberjack","flounder","sheepshead","black-drum","x-crevalle-jack-jack-crevalle","x-pompano-florida-pompano","x-tripletail"],
+    species: ["redfish","tarpon","grouper","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","tuna-other","speckled-trout","amberjack","flounder","sheepshead","black-drum","x-crevalle-jack-jack-crevalle","x-pompano-florida-pompano","x-tripletail"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -2631,7 +2711,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "panama-city-apalachicola-and-the-forgotten-coast",
     locations: [{"kind":"locality","value":"Crawfordville, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=843"}],
-    species: ["tarpon","redfish","trout-general"],
+    species: ["redfish","tarpon","trout-general"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -2649,7 +2729,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "panama-city-apalachicola-and-the-forgotten-coast",
     locations: [{"kind":"locality","value":"St. Marks, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=1027"}],
-    species: ["tarpon","redfish","cobia","speckled-trout","flounder","sheepshead","black-drum","x-tripletail"],
+    species: ["redfish","tarpon","cobia","speckled-trout","flounder","sheepshead","black-drum","x-tripletail"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -2793,7 +2873,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "panama-city-apalachicola-and-the-forgotten-coast",
     locations: [{"kind":"service-area","value":"Panama City Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.panamacityfishingguide.com/"}],
-    species: ["tarpon","redfish","grouper","snapper-other","king-mackerel"],
+    species: ["redfish","tarpon","grouper","snapper-other","king-mackerel"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -2970,7 +3050,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"departure","value":"Homosassa, FL"}],
     sources: [{"kind":"official","url":"https://www.captduanetibbetts.com/"}],
-    species: ["tarpon","redfish","cobia","trout-general","x-mackerel"],
+    species: ["redfish","tarpon","cobia","trout-general","x-mackerel"],
   },
   {
     id: "fl-rocky-creek-charters",
@@ -2996,7 +3076,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Homosassa, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.discovercrystalriverfl.com/directory/buccaneers-west-coast-charters-inshore-guides/"}],
-    species: ["tarpon","redfish","snook","shark","cobia","speckled-trout","flounder","x-scallop"],
+    species: ["redfish","tarpon","snook","shark","cobia","speckled-trout","flounder","x-scallop"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -3014,7 +3094,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Crystal River, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.discovercrystalriverfl.com/directory/captain-mikes-fishing-adventures/"}],
-    species: ["tarpon","redfish","trout-general","x-scallop"],
+    species: ["redfish","tarpon","trout-general","x-scallop"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -3041,7 +3121,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Homosassa, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.discovercrystalriverfl.com/directory/cracker-boy-fishing-charters-fishing/"}],
-    species: ["tarpon","redfish","grouper","snook","cobia","speckled-trout","x-tripletail"],
+    species: ["redfish","tarpon","grouper","snook","cobia","speckled-trout","x-tripletail"],
   },
   {
     id: "fl-crystal-river-fishing-outfitters",
@@ -3056,7 +3136,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Crystal River, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.discovercrystalriverfl.com/directory/crystal-river-fishing-pros-fishing/"}],
-    species: ["tarpon","redfish","grouper","snook","trout-general"],
+    species: ["redfish","tarpon","grouper","snook","trout-general"],
   },
   {
     id: "fl-deep-south-outiftter",
@@ -3073,7 +3153,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Crystal River, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.discovercrystalriverfl.com/directory/family-adventure-charters-saltwater-guides/"}],
-    species: ["tarpon","redfish","snook","shark","cobia","speckled-trout","black-drum","x-mangrove-snapper-gray-snapper","x-spanish-mackerel"],
+    species: ["redfish","tarpon","snook","shark","cobia","speckled-trout","black-drum","x-mangrove-snapper-gray-snapper","x-spanish-mackerel"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -3082,7 +3162,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Crystal River, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.discovercrystalriverfl.com/directory/fishbonz-charters-llc-fishing/"}],
-    species: ["tarpon","redfish","grouper","snook","cobia","speckled-trout","flounder","sheepshead","black-drum","x-crevalle-jack-jack-crevalle","x-mangrove-snapper-gray-snapper","x-spanish-mackerel","x-tripletail"],
+    species: ["redfish","tarpon","grouper","snook","cobia","speckled-trout","flounder","sheepshead","black-drum","x-crevalle-jack-jack-crevalle","x-mangrove-snapper-gray-snapper","x-spanish-mackerel","x-tripletail"],
     waterTypes: ["nearshore","inshore-and-flats","bay"],
   },
   {
@@ -3098,7 +3178,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Crystal River, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.discovercrystalriverfl.com/directory/garcia-outdoors-fishing-llc-fishing/"}],
-    species: ["tarpon","redfish","snook","trout-general","x-jack","x-tripletail"],
+    species: ["redfish","tarpon","snook","trout-general","x-jack","x-tripletail"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -3114,7 +3194,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"service-area","value":"Homosassa, FL"}],
     sources: [{"kind":"official","url":"https://www.homosassafishing.com/"}],
-    species: ["tarpon","redfish","grouper","cobia","trout-general","x-pompano-florida-pompano","x-spanish-mackerel"],
+    species: ["redfish","tarpon","grouper","cobia","trout-general","x-pompano-florida-pompano","x-spanish-mackerel"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -3123,7 +3203,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Homosassa, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.discovercrystalriverfl.com/directory/homosassa-fishing-charters/"}],
-    species: ["tarpon","redfish","grouper","snapper-other","king-mackerel","cobia","flounder","sheepshead","trout-general","black-drum","x-scallop","x-spanish-mackerel"],
+    species: ["redfish","tarpon","grouper","snapper-other","king-mackerel","cobia","flounder","sheepshead","trout-general","black-drum","x-scallop","x-spanish-mackerel"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -3141,7 +3221,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Homosassa, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.discovercrystalriverfl.com/directory/homosassa-outfitters-inshore-guides/"}],
-    species: ["tarpon","redfish","grouper","shark","cobia","trout-general","x-bluefish","x-mackerel","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","grouper","shark","cobia","trout-general","x-bluefish","x-mackerel","x-pompano-florida-pompano"],
     waterTypes: ["inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -3175,7 +3255,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Crystal River, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=854"}],
-    species: ["tarpon","redfish"],
+    species: ["redfish","tarpon"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -3265,7 +3345,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Tampa, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=527"}],
-    species: ["tarpon","redfish","grouper","snook","king-mackerel","cobia","trout-general"],
+    species: ["redfish","tarpon","grouper","snook","king-mackerel","cobia","trout-general"],
     waterTypes: ["nearshore","inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -3274,7 +3354,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Dunedin, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=685"}],
-    species: ["tarpon","redfish","snook","trout-general"],
+    species: ["redfish","tarpon","snook","trout-general"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -3283,7 +3363,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"service-area","value":"Tampa"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visittampabay.com/listings/bagem-fishing-charters/20620/"}],
-    species: ["tarpon","redfish","snook","speckled-trout"],
+    species: ["redfish","tarpon","snook","speckled-trout"],
     waterTypes: ["inshore-and-flats","bay"],
   },
   {
@@ -3317,7 +3397,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"St. Petersburg, FL"}],
     sources: [{"kind":"official","url":"https://www.captaindustin.com/"},{"kind":"tourism-directory","url":"https://www.visitstpeteclearwater.com/profile/captain-dustin-fishing-charters/140457"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","king-mackerel","cobia","trout-general","x-mackerel"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","king-mackerel","cobia","trout-general","x-mackerel"],
     waterTypes: ["offshore","inshore-and-flats","bay","river-or-stream"],
   },
   {
@@ -3333,7 +3413,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Tampa, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=559"}],
-    species: ["tarpon","redfish","snook","trout-general"],
+    species: ["redfish","tarpon","snook","trout-general"],
     waterTypes: ["inshore-and-flats","bay"],
   },
   {
@@ -3351,7 +3431,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"base","value":"Indian Rocks Beach, FL"}],
     sources: [{"kind":"official","url":"https://contagiouscharters.com/"},{"kind":"tourism-directory","url":"https://www.visitstpeteclearwater.com/profile/contagious-fishing-charter/139289"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","tuna-other","amberjack","trout-general","x-barracuda","x-marlin","x-sea-bass","x-swordfish"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","tuna-other","amberjack","trout-general","x-barracuda","x-marlin","x-sea-bass","x-swordfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -3360,7 +3440,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Odessa, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=311"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","king-mackerel","trout-general"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","king-mackerel","trout-general"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -3376,7 +3456,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Clearwater, FL"}],
     sources: [{"kind":"official","url":"https://www.fisheyesportfishing.com/"},{"kind":"tourism-directory","url":"https://www.visitstpeteclearwater.com/profile/fisheye-sportfishing/141292"}],
-    species: ["tarpon","redfish","grouper","snook","shark","sailfish","tuna-other","amberjack","red-snapper","x-hogfish","x-mangrove-snapper-gray-snapper"],
+    species: ["redfish","tarpon","grouper","snook","shark","sailfish","tuna-other","amberjack","red-snapper","x-hogfish","x-mangrove-snapper-gray-snapper"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -3385,7 +3465,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"St. Petersburg, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitstpeteclearwater.com/profile/fishing-charters-with-capt-chet-jennings/140442"}],
-    species: ["tarpon","redfish","snook","shark","cobia","trout-general","x-spanish-mackerel"],
+    species: ["redfish","tarpon","snook","shark","cobia","trout-general","x-spanish-mackerel"],
     waterTypes: ["bay"],
   },
   {
@@ -3401,7 +3481,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Dunedin, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=419"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
     waterTypes: ["nearshore","inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -3437,7 +3517,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Tampa, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=334"}],
-    species: ["tarpon","redfish","snook","shark","trout-general"],
+    species: ["redfish","tarpon","snook","shark","trout-general"],
     waterTypes: ["nearshore","inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -3454,7 +3534,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Plant City, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=680"}],
-    species: ["tarpon","redfish","snook","flounder","sheepshead","trout-general","x-ray"],
+    species: ["redfish","tarpon","snook","flounder","sheepshead","trout-general","x-ray"],
     waterTypes: ["nearshore","inshore-and-flats","bay"],
   },
   {
@@ -3488,7 +3568,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"St Petersburg, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=1105"}],
-    species: ["tarpon","redfish","grouper","snook","trout-general"],
+    species: ["redfish","tarpon","grouper","snook","trout-general"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -3504,7 +3584,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Clearwater, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitstpeteclearwater.com/profile/skinny-water-charters/141288"}],
-    species: ["tarpon","redfish","snook","trout-general"],
+    species: ["redfish","tarpon","snook","trout-general"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -3513,7 +3593,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Tampa, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=385"}],
-    species: ["tarpon","redfish","snook","cobia","speckled-trout"],
+    species: ["redfish","tarpon","snook","cobia","speckled-trout"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -3531,7 +3611,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Tampa, FL"}],
     sources: [{"kind":"official","url":"https://www.swiftfishcharters.com/"},{"kind":"tourism-directory","url":"https://www.visitstpeteclearwater.com/profile/swift-fish-charters/143283"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","speckled-trout","x-spanish-mackerel"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","speckled-trout","x-spanish-mackerel"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -3556,7 +3636,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"service-area","value":"Tampa Bay, FL"}],
     sources: [{"kind":"official","url":"https://www.tampaflfishingcharters.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","speckled-trout"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","speckled-trout"],
     waterTypes: ["nearshore","inshore-and-flats","bay"],
   },
   {
@@ -3574,7 +3654,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"St. Pete Beach, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=967"}],
-    species: ["tarpon","redfish","snook","trout-general"],
+    species: ["redfish","tarpon","snook","trout-general"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -3583,7 +3663,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"departure","value":"St. Petersburg Municipal Marina, St. Petersburg, FL"}],
     sources: [{"kind":"official","url":"https://www.yachtfish.com/"},{"kind":"tourism-directory","url":"https://www.visitstpeteclearwater.com/profile/yachtfish-fishing-charters/140522"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","mahi-mahi","wahoo","king-mackerel","cobia","tuna-other","amberjack","flounder","trout-general","x-mackerel"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","mahi-mahi","wahoo","king-mackerel","cobia","tuna-other","amberjack","flounder","trout-general","x-mackerel"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -3592,7 +3672,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"departure","value":"MacRae’s of Homosassa, Homosassa, FL"}],
     sources: [{"kind":"official","url":"https://homosassafishingcompany.com/"}],
-    species: ["tarpon","redfish","grouper","snook","speckled-trout","black-drum","x-crevalle-jack-jack-crevalle"],
+    species: ["redfish","tarpon","grouper","snook","speckled-trout","black-drum","x-crevalle-jack-jack-crevalle"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -3610,7 +3690,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"base","value":"Homosassa, FL"}],
     sources: [{"kind":"official","url":"https://www.captbriansawyer.com/"}],
-    species: ["tarpon","redfish","snook","cobia","speckled-trout","flounder","black-drum"],
+    species: ["redfish","tarpon","snook","cobia","speckled-trout","flounder","black-drum"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -3619,7 +3699,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"service-area","value":"Homosassa and Crystal River, FL"}],
     sources: [{"kind":"official","url":"https://www.lighttackleadventures.com/"}],
-    species: ["tarpon","redfish","snook","shark","speckled-trout","flounder","permit","sheepshead"],
+    species: ["redfish","tarpon","snook","shark","speckled-trout","flounder","permit","sheepshead"],
     waterTypes: ["inshore-and-flats","river-or-stream"],
   },
   {
@@ -3628,7 +3708,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"base","value":"Homosassa, FL"}],
     sources: [{"kind":"official","url":"https://shallowsightings.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","sheepshead","black-drum"],
+    species: ["redfish","tarpon","snook","speckled-trout","sheepshead","black-drum"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -3637,7 +3717,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"base","value":"Everglades City, FL"}],
     sources: [{"kind":"official","url":"https://fishcaptmitch.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","red-snapper"],
+    species: ["redfish","tarpon","snook","speckled-trout","red-snapper"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -3646,7 +3726,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"departure","value":"Everglades City, FL"}],
     sources: [{"kind":"official","url":"https://a2charters.com/everglades-city-fishing-charters"}],
-    species: ["tarpon","redfish","snook","sheepshead","trout-general"],
+    species: ["redfish","tarpon","snook","sheepshead","trout-general"],
     waterTypes: ["bay"],
   },
   {
@@ -3664,7 +3744,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"base","value":"Goodland, FL"}],
     sources: [{"kind":"official","url":"https://www.snookhookerfishing.com/"}],
-    species: ["tarpon","redfish","snook","shark","trout-general","x-crevalle-jack-jack-crevalle","x-ladyfish","x-tripletail"],
+    species: ["redfish","tarpon","snook","shark","trout-general","x-crevalle-jack-jack-crevalle","x-ladyfish","x-tripletail"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -3673,7 +3753,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"service-area","value":"Marco Island, FL"}],
     sources: [{"kind":"official","url":"https://www.marcofishingco.com/"}],
-    species: ["tarpon","redfish","grouper","snook","shark","cobia","speckled-trout","black-drum","x-mangrove-snapper-gray-snapper"],
+    species: ["redfish","tarpon","grouper","snook","shark","cobia","speckled-trout","black-drum","x-mangrove-snapper-gray-snapper"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -3682,7 +3762,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"base","value":"Naples, FL"}],
     sources: [{"kind":"official","url":"https://www.dreamakerfishingcharters.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","x-pompano-florida-pompano"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -3691,7 +3771,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"departure","value":"Naples, FL"}],
     sources: [{"kind":"official","url":"https://www.naplessaltwaterfishing.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","cobia","speckled-trout","x-king-mackerel-kingfish","x-mackerel"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","cobia","speckled-trout","x-king-mackerel-kingfish","x-mackerel"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -3700,7 +3780,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"departure","value":"Matlacha, FL"}],
     sources: [{"kind":"official","url":"https://www.matlachasaltwateroutfitter.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","cobia","tuna-other","speckled-trout","sheepshead","x-mahi-mahi"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","cobia","tuna-other","speckled-trout","sheepshead","x-mahi-mahi"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -3709,7 +3789,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"service-area","value":"Bokeelia, FL"}],
     sources: [{"kind":"official","url":"https://floridazefishing.com/"}],
-    species: ["tarpon","redfish","snook","shark"],
+    species: ["redfish","tarpon","snook","shark"],
     waterTypes: ["bay"],
   },
   {
@@ -3718,7 +3798,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"base","value":"Fort Myers, FL"}],
     sources: [{"kind":"official","url":"https://jackpotfishingandecotours.net/"}],
-    species: ["tarpon","redfish","grouper","snook","shark","cobia","speckled-trout","permit","sheepshead","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","grouper","snook","shark","cobia","speckled-trout","permit","sheepshead","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -3754,7 +3834,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"departure","value":"Charlotte Harbor, FL"}],
     sources: [{"kind":"official","url":"https://shallowwatersightfishing.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","flounder","sheepshead","x-crevalle-jack-jack-crevalle"],
+    species: ["redfish","tarpon","snook","speckled-trout","flounder","sheepshead","x-crevalle-jack-jack-crevalle"],
     waterTypes: ["bay"],
   },
   {
@@ -3763,7 +3843,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"base","value":"Boca Grande, FL"}],
     sources: [{"kind":"official","url":"https://swflfishingcharters.com/"}],
-    species: ["tarpon","redfish","grouper","snook","shark","black-drum","x-spotted-seatrout"],
+    species: ["redfish","tarpon","grouper","snook","shark","black-drum","x-spotted-seatrout"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -3772,7 +3852,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"base","value":"Punta Gorda, FL"}],
     sources: [{"kind":"official","url":"https://reelfishing.com/"}],
-    species: ["tarpon","redfish","snook","shark","trout-general"],
+    species: ["redfish","tarpon","snook","shark","trout-general"],
     waterTypes: ["bay"],
   },
   {
@@ -3862,7 +3942,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"locality","value":"Port Charlotte, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=667"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -3885,7 +3965,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"locality","value":"Rotonda West, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=628"}],
-    species: ["tarpon","redfish","snook","trout-general"],
+    species: ["redfish","tarpon","snook","trout-general"],
     waterTypes: ["inshore-and-flats","bay"],
   },
   {
@@ -3901,7 +3981,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"locality","value":"Bonita Springs, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=695"}],
-    species: ["tarpon","redfish","snook","trout-general","x-black-bass"],
+    species: ["redfish","tarpon","snook","trout-general","x-black-bass"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -3954,7 +4034,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"service-area","value":"Naples and Marco Island"}],
     sources: [{"kind":"tourism-directory","url":"https://www.paradisecoast.com/Business-Directory/Captain-Jimbo-Hail"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","king-mackerel","cobia","permit","sheepshead","x-jack","x-ladyfish","x-pompano-florida-pompano","x-spanish-mackerel"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","king-mackerel","cobia","permit","sheepshead","x-jack","x-ladyfish","x-pompano-florida-pompano","x-spanish-mackerel"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -3980,7 +4060,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"service-area","value":"Everglades City and Chokoloskee"}],
     sources: [{"kind":"official","url":"https://www.chokoloskeecharters.com/"}],
-    species: ["tarpon","redfish","grouper","snook","king-mackerel","cobia","permit"],
+    species: ["redfish","tarpon","grouper","snook","king-mackerel","cobia","permit"],
     waterTypes: ["nearshore","inshore-and-flats","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -3997,7 +4077,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"locality","value":"Everglades City, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=584"}],
-    species: ["tarpon","redfish","snook","trout-general","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","snook","trout-general","x-pompano-florida-pompano"],
     waterTypes: ["offshore","fly-and-wade-water"],
   },
   {
@@ -4015,7 +4095,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"service-area","value":"Naples and Marco Island"}],
     sources: [{"kind":"tourism-directory","url":"https://www.paradisecoast.com/Business-Directory/Captain-Will-Geraghty-Grand-Slam-Light-Tackle-Sportfishing"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","cobia","permit","trout-general"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","cobia","permit","trout-general"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -4054,7 +4134,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "southwest-florida",
     locations: [{"kind":"departure","value":"Alva Boat Ramp, Alva, FL"}],
     sources: [{"kind":"official","url":"https://floridafishandhunt.com/"}],
-    species: ["tarpon","redfish","grouper","snook","shark","speckled-trout","sheepshead","x-crappie","x-largemouth-bass","x-peacock-bass"],
+    species: ["redfish","tarpon","grouper","snook","shark","speckled-trout","sheepshead","x-crappie","x-largemouth-bass","x-peacock-bass"],
     waterTypes: ["inshore-and-flats","bay","lake","river-or-stream"],
   },
   {
@@ -4123,7 +4203,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"service-area","value":"Fort Lauderdale"}],
     sources: [{"kind":"official","url":"https://www.fishcoolrunnings.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","mahi-mahi","wahoo","sailfish","tuna-other","speckled-trout","amberjack","x-marlin","x-triggerfish"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","mahi-mahi","wahoo","sailfish","tuna-other","speckled-trout","amberjack","x-marlin","x-triggerfish"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -4416,7 +4496,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"service-area","value":"Sebastian Inlet, FL"}],
     sources: [{"kind":"official","url":"https://www.downseacharters.com/nearshore-fishing"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","tuna-other","speckled-trout","amberjack","permit","sheepshead","x-barracuda","x-bonito","x-crevalle-jack-jack-crevalle","x-marlin","x-pompano-florida-pompano","x-swordfish"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","tuna-other","speckled-trout","amberjack","permit","sheepshead","x-barracuda","x-bonito","x-crevalle-jack-jack-crevalle","x-marlin","x-pompano-florida-pompano","x-swordfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -4425,7 +4505,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"locality","value":"Port St. Lucie, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=324"}],
-    species: ["tarpon","redfish","snook","mahi-mahi","wahoo","sailfish","tuna-other"],
+    species: ["redfish","tarpon","snook","mahi-mahi","wahoo","sailfish","tuna-other"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -4434,7 +4514,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"service-area","value":"Sebastian, FL"}],
     sources: [{"kind":"official","url":"https://goingcoastalcharters.com/"}],
-    species: ["tarpon","redfish","snook","cobia","speckled-trout","flounder","x-crevalle-jack-jack-crevalle","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","snook","cobia","speckled-trout","flounder","x-crevalle-jack-jack-crevalle","x-pompano-florida-pompano"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -4458,7 +4538,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"service-area","value":"Sebastian, FL"}],
     sources: [{"kind":"official","url":"https://reelnativessportfishing.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","mahi-mahi","king-mackerel","cobia","x-bass","x-golden-tilefish","x-swordfish","x-triggerfish","x-yellowfin-tuna"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","mahi-mahi","king-mackerel","cobia","x-bass","x-golden-tilefish","x-swordfish","x-triggerfish","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","lake","river-or-stream"],
   },
   {
@@ -4504,7 +4584,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"service-area","value":"Sebastian Inlet, FL"}],
     sources: [{"kind":"official","url":"https://zookeepercharters.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","king-mackerel","cobia","speckled-trout","amberjack","flounder","sheepshead","black-drum","red-snapper","x-bluefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano","x-spanish-mackerel"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","king-mackerel","cobia","speckled-trout","amberjack","flounder","sheepshead","black-drum","red-snapper","x-bluefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano","x-spanish-mackerel"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -4675,7 +4755,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"service-area","value":"Biscayne Bay, FL"}],
     sources: [{"kind":"official","url":"https://miamiinshorefishing.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","mahi-mahi","sailfish","speckled-trout","x-barracuda","x-bonefish","x-crevalle-jack-jack-crevalle","x-peacock-bass","x-scup"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","mahi-mahi","sailfish","speckled-trout","x-barracuda","x-bonefish","x-crevalle-jack-jack-crevalle","x-peacock-bass","x-scup"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -4745,7 +4825,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"base","value":"Riviera Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.pbfishingchartersllc.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","sailfish","tuna-other","x-crevalle-jack-jack-crevalle","x-great-barracuda"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","sailfish","tuna-other","x-crevalle-jack-jack-crevalle","x-great-barracuda"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -4754,7 +4834,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"base","value":"Palm Springs, FL"}],
     sources: [{"kind":"official","url":"https://lehancharters.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","speckled-trout","amberjack","flounder","sheepshead","black-drum","x-barracuda","x-blue-runner","x-bonito","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano","x-spanish-mackerel"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","speckled-trout","amberjack","flounder","sheepshead","black-drum","x-barracuda","x-blue-runner","x-bonito","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano","x-spanish-mackerel"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -4817,7 +4897,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"base","value":"Fort Pierce, FL"}],
     sources: [{"kind":"official","url":"https://www.captgeoffcharters.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","sheepshead","black-drum","x-mangrove-snapper-gray-snapper","x-tripletail"],
+    species: ["redfish","tarpon","snook","speckled-trout","sheepshead","black-drum","x-mangrove-snapper-gray-snapper","x-tripletail"],
     waterTypes: ["inshore-and-flats","river-or-stream"],
   },
   {
@@ -4844,7 +4924,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"departure","value":"Stan Blum Boat Ramp, Fort Pierce, FL"}],
     sources: [{"kind":"official","url":"https://www.y-bnormalcharters.com/"}],
-    species: ["tarpon","redfish","snook","cobia","speckled-trout","permit","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","snook","cobia","speckled-trout","permit","x-pompano-florida-pompano"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -4871,7 +4951,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"base","value":"Port St. Lucie, FL"}],
     sources: [{"kind":"official","url":"https://fishyourassoff.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","permit","sheepshead","black-drum","x-bonefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","snook","speckled-trout","permit","sheepshead","black-drum","x-bonefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-pompano-florida-pompano"],
     waterTypes: ["nearshore","inshore-and-flats","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -4888,7 +4968,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"departure","value":"Burt Reynolds Park boat ramp, Jupiter, FL"}],
     sources: [{"kind":"official","url":"https://charters.mbsnookin.com/"}],
-    species: ["tarpon","redfish","snook","snapper-other","x-barracuda","x-crevalle-jack-jack-crevalle"],
+    species: ["redfish","tarpon","snook","snapper-other","x-barracuda","x-crevalle-jack-jack-crevalle"],
     waterTypes: ["inshore-and-flats","bay","river-or-stream"],
   },
   {
@@ -4897,7 +4977,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"departure","value":"Blue Tail Fishing Charters, Flamingo, FL"}],
     sources: [{"kind":"official","url":"https://www.bluetailchartersfl.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","permit","sheepshead","black-drum","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","snook","speckled-trout","permit","sheepshead","black-drum","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -4933,7 +5013,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"departure","value":"East Burt Reynolds Boat Ramp, Jupiter, FL"}],
     sources: [{"kind":"official","url":"https://www.dingosfishingadventures.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","cobia","permit","x-barracuda","x-bluefish","x-bonefish","x-clown-knifefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-largemouth-bass","x-little-tunny-false-albacore","x-peacock-bass","x-tripletail"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","cobia","permit","x-barracuda","x-bluefish","x-bonefish","x-clown-knifefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-largemouth-bass","x-little-tunny-false-albacore","x-peacock-bass","x-tripletail"],
     waterTypes: ["nearshore","inshore-and-flats","bay","lake","river-or-stream"],
   },
   {
@@ -4942,7 +5022,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"base","value":"Vero Beach, FL"}],
     sources: [{"kind":"official","url":"https://sebastianfishingguide.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout"],
+    species: ["redfish","tarpon","snook","speckled-trout"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -4960,7 +5040,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"base","value":"Sebastian, FL"}],
     sources: [{"kind":"official","url":"https://bluehorizoninshore.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout"],
+    species: ["redfish","tarpon","snook","speckled-trout"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -5023,7 +5103,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"service-area","value":"Indian River near Vero Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.treasurecoastflatsfishing.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","flounder","black-drum","x-jack"],
+    species: ["redfish","tarpon","snook","speckled-trout","flounder","black-drum","x-jack"],
   },
   {
     id: "fl-vero-tackle-watersports",
@@ -5031,7 +5111,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"departure","value":"Vero Tackle & Watersports Marina, Vero Beach, FL"}],
     sources: [{"kind":"official","url":"https://verowatersports.com/"}],
-    species: ["tarpon","redfish","grouper","snook","speckled-trout","flounder","permit","sheepshead","black-drum","x-bluefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano","x-spanish-mackerel","x-tripletail","x-whiting-kingfish-sea-mullet"],
+    species: ["redfish","tarpon","grouper","snook","speckled-trout","flounder","permit","sheepshead","black-drum","x-bluefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano","x-spanish-mackerel","x-tripletail","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -5103,7 +5183,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"departure","value":"Titusville, FL"}],
     sources: [{"kind":"official","url":"https://www.flatsfishingtrips.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","black-drum"],
+    species: ["redfish","tarpon","snook","speckled-trout","black-drum"],
     waterTypes: ["bay"],
   },
   {
@@ -5112,7 +5192,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"base","value":"New Smyrna Beach, FL"}],
     sources: [{"kind":"official","url":"https://coderedfishingcharters.com/"}],
-    species: ["tarpon","redfish","snook","flounder","x-spotted-seatrout"],
+    species: ["redfish","tarpon","snook","flounder","x-spotted-seatrout"],
     waterTypes: ["bay"],
   },
   {
@@ -5138,7 +5218,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Titusville, FL"}],
     sources: [{"kind":"official","url":"https://www.2lagooncharters.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout"],
+    species: ["redfish","tarpon","snook","speckled-trout"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -5163,7 +5243,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Port Canaveral, FL"}],
     sources: [{"kind":"official","url":"https://anglerenvy.com/fishing-charter-information/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","cobia","sailfish","tuna-other","speckled-trout","amberjack","flounder","black-drum","red-snapper","x-blueline-tilefish","x-golden-tilefish","x-jack","x-marlin","x-porgy","x-swordfish","x-triggerfish","x-tripletail","x-yellowfin-tuna"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","cobia","sailfish","tuna-other","speckled-trout","amberjack","flounder","black-drum","red-snapper","x-blueline-tilefish","x-golden-tilefish","x-jack","x-marlin","x-porgy","x-swordfish","x-triggerfish","x-tripletail","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -5179,7 +5259,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"locality","value":"Cocoa, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=269"}],
-    species: ["tarpon","redfish","snook","king-mackerel","trout-general","x-tripletail"],
+    species: ["redfish","tarpon","snook","king-mackerel","trout-general","x-tripletail"],
     waterTypes: ["nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -5188,7 +5268,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Cocoa Beach, FL"}],
     sources: [{"kind":"official","url":"https://canaveraloffshore.com/"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -5214,7 +5294,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Cocoa Beach, FL"}],
     sources: [{"kind":"official","url":"https://edsfamilycharter.com/"}],
-    species: ["tarpon","redfish","snook","shark","speckled-trout","sheepshead","black-drum","x-catfish","x-gafftopsail-catfish","x-ladyfish","x-mangrove-snapper-gray-snapper","x-whiting-kingfish-sea-mullet"],
+    species: ["redfish","tarpon","snook","shark","speckled-trout","sheepshead","black-drum","x-catfish","x-gafftopsail-catfish","x-ladyfish","x-mangrove-snapper-gray-snapper","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -5248,7 +5328,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Port Canaveral, FL"}],
     sources: [{"kind":"official","url":"https://catchdogfishing.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","king-mackerel","cobia","tuna-other","amberjack","x-barracuda","x-bonito","x-stingray","x-triggerfish"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","king-mackerel","cobia","tuna-other","amberjack","x-barracuda","x-bonito","x-stingray","x-triggerfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -5257,7 +5337,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Port Canaveral, FL"}],
     sources: [{"kind":"official","url":"https://www.coastaladventurescharters.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -5323,7 +5403,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"locality","value":"Satellite Beach, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=778"}],
-    species: ["tarpon","redfish","snook","mahi-mahi","wahoo","cobia","sailfish","tuna-other","amberjack","permit","x-african-pompano","x-barracuda","x-bluefish","x-crevalle-jack-jack-crevalle","x-rainbow-runner","x-spanish-mackerel","x-tripletail"],
+    species: ["redfish","tarpon","snook","mahi-mahi","wahoo","cobia","sailfish","tuna-other","amberjack","permit","x-african-pompano","x-barracuda","x-bluefish","x-crevalle-jack-jack-crevalle","x-rainbow-runner","x-spanish-mackerel","x-tripletail"],
     waterTypes: ["offshore","nearshore","fly-and-wade-water"],
   },
   {
@@ -5332,7 +5412,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Cocoa Beach, FL"}],
     sources: [{"kind":"official","url":"https://finelinefishingcharters.com/inshore-fishing-near-disney-world/"}],
-    species: ["tarpon","redfish","snook","snapper-other","shark","king-mackerel","trout-general","x-barracuda","x-bluefish","x-crevalle-jack-jack-crevalle","x-mackerel","x-tripletail"],
+    species: ["redfish","tarpon","snook","snapper-other","shark","king-mackerel","trout-general","x-barracuda","x-bluefish","x-crevalle-jack-jack-crevalle","x-mackerel","x-tripletail"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -5350,7 +5430,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Space Coast, FL"}],
     sources: [{"kind":"official","url":"https://fishingdevotioncharters.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","mahi-mahi","king-mackerel","cobia","flounder","trout-general","x-tripletail"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","mahi-mahi","king-mackerel","cobia","flounder","trout-general","x-tripletail"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -5359,7 +5439,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"locality","value":"Oak Hill, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=682"}],
-    species: ["tarpon","redfish","snook","speckled-trout","black-drum"],
+    species: ["redfish","tarpon","snook","speckled-trout","black-drum"],
     waterTypes: ["nearshore","inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -5368,7 +5448,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"locality","value":"Cocoa, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=462"}],
-    species: ["tarpon","redfish","snook","trout-general","x-black-bass","x-panfish"],
+    species: ["redfish","tarpon","snook","trout-general","x-black-bass","x-panfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -5392,7 +5472,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Port Canaveral, FL"}],
     sources: [{"kind":"official","url":"https://portcanaveralfishingcharter.com/"}],
-    species: ["tarpon","redfish","grouper","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","amberjack","black-drum"],
+    species: ["redfish","tarpon","grouper","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","amberjack","black-drum"],
     waterTypes: ["offshore"],
   },
   {
@@ -5408,7 +5488,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Cape Canaveral, FL"}],
     sources: [{"kind":"official","url":"https://www.fishlocalwaters.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout"],
+    species: ["redfish","tarpon","snook","speckled-trout"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -5417,7 +5497,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Brevard County, FL"}],
     sources: [{"kind":"official","url":"https://www.nativebassfishing.com/saltwater-fishing-charters-orlando.html"}],
-    species: ["tarpon","redfish","snook","speckled-trout","black-drum"],
+    species: ["redfish","tarpon","snook","speckled-trout","black-drum"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -5435,7 +5515,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Cocoa Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.noquartercharter.com/fishing-charters"}],
-    species: ["tarpon","redfish","snook","x-bass"],
+    species: ["redfish","tarpon","snook","x-bass"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -5467,7 +5547,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Port Canaveral, FL"}],
     sources: [{"kind":"official","url":"https://www.portfishingcharters.com/"}],
-    species: ["tarpon","redfish","snook","flounder","black-drum","x-bluefish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano","x-tripletail"],
+    species: ["redfish","tarpon","snook","flounder","black-drum","x-bluefish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano","x-tripletail"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -5516,7 +5596,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Cape Canaveral, FL"}],
     sources: [{"kind":"official","url":"https://www.slightlyobsessedfishing.com/faq.html"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","king-mackerel","cobia","sailfish","speckled-trout","black-drum","x-crevalle-jack-jack-crevalle","x-jack","x-sea-bass","x-triggerfish","x-tripletail"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","king-mackerel","cobia","sailfish","speckled-trout","black-drum","x-crevalle-jack-jack-crevalle","x-jack","x-sea-bass","x-triggerfish","x-tripletail"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -5525,7 +5605,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Melbourne, FL"}],
     sources: [{"kind":"official","url":"https://snooksidefishing.com/"}],
-    species: ["tarpon","redfish","grouper","snook","trout-general","x-crevalle-jack-jack-crevalle","x-mangrove-snapper-gray-snapper"],
+    species: ["redfish","tarpon","grouper","snook","trout-general","x-crevalle-jack-jack-crevalle","x-mangrove-snapper-gray-snapper"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -5534,7 +5614,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Cocoa Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.southernmayhemfishingcharters.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","mahi-mahi"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","mahi-mahi"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -5550,7 +5630,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Melbourne, FL"}],
     sources: [{"kind":"official","url":"https://totheskycharters.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","black-drum"],
+    species: ["redfish","tarpon","snook","speckled-trout","black-drum"],
   },
   {
     id: "fl-dragginit-fishing-charter",
@@ -5615,7 +5695,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"departure","value":"Kissimmee, FL"}],
     sources: [{"kind":"marketplace","url":"https://captainexperiences.com/guides/action-bass-guide-service"}],
-    species: ["tarpon","redfish","snook","trout-general","x-largemouth-bass"],
+    species: ["redfish","tarpon","snook","trout-general","x-largemouth-bass"],
     waterTypes: ["inshore-and-flats","lake"],
   },
   {
@@ -5708,7 +5788,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Orlando area, FL"}],
     sources: [{"kind":"official","url":"https://fishinginorlando.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","wahoo","king-mackerel","cobia","speckled-trout","x-catfish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","wahoo","king-mackerel","cobia","speckled-trout","x-catfish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -5855,7 +5935,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"base","value":"Melbourne, FL"}],
     sources: [{"kind":"official","url":"https://www.ecfishingcharters.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","black-drum","x-crevalle-jack-jack-crevalle","x-mangrove-snapper-gray-snapper"],
+    species: ["redfish","tarpon","snook","speckled-trout","black-drum","x-crevalle-jack-jack-crevalle","x-mangrove-snapper-gray-snapper"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -5864,7 +5944,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"base","value":"Sebastian, FL"}],
     sources: [{"kind":"official","url":"https://www.barriercharters.com/"}],
-    species: ["tarpon","redfish","snook","shark","cobia","flounder","permit","sheepshead","black-drum","red-snapper","x-bluefish","x-jack","x-pompano-florida-pompano","x-spanish-mackerel","x-whiting-kingfish-sea-mullet"],
+    species: ["redfish","tarpon","snook","shark","cobia","flounder","permit","sheepshead","black-drum","red-snapper","x-bluefish","x-jack","x-pompano-florida-pompano","x-spanish-mackerel","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -5873,7 +5953,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Mosquito Lagoon, Florida"}],
     sources: [{"kind":"official","url":"https://www.mosquitolagoonsightfishing.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","cobia","speckled-trout","black-drum","x-jack"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","cobia","speckled-trout","black-drum","x-jack"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -5891,7 +5971,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"base","value":"Oak Hill, FL"}],
     sources: [{"kind":"official","url":"https://www.shorelinefly.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout"],
+    species: ["redfish","tarpon","snook","speckled-trout"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -5909,7 +5989,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"base","value":"New Smyrna Beach, FL"}],
     sources: [{"kind":"official","url":"https://newsmyrnafishingguide.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","flounder","black-drum"],
+    species: ["redfish","tarpon","snook","speckled-trout","flounder","black-drum"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -5918,7 +5998,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"departure","value":"Windward at Adventure Yacht Harbor, Port Orange, FL"}],
     sources: [{"kind":"official","url":"https://www.bvofishing.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","sailfish","tuna-other","speckled-trout","amberjack","sheepshead","black-drum","x-bluefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-marlin","x-scup","x-swordfish","x-triggerfish"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","sailfish","tuna-other","speckled-trout","amberjack","sheepshead","black-drum","x-bluefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-marlin","x-scup","x-swordfish","x-triggerfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -5927,7 +6007,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"departure","value":"Boat Ramp Drive launch, New Smyrna Beach, FL"}],
     sources: [{"kind":"official","url":"https://new-smyrna-fishing-charter.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","tuna-other","speckled-trout","amberjack","flounder","sheepshead","black-drum","red-snapper","x-bluefish","x-ladyfish","x-mangrove-snapper-gray-snapper","x-marlin","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","tuna-other","speckled-trout","amberjack","flounder","sheepshead","black-drum","red-snapper","x-bluefish","x-ladyfish","x-mangrove-snapper-gray-snapper","x-marlin","x-pompano-florida-pompano"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay","river-or-stream"],
   },
   {
@@ -5936,7 +6016,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"base","value":"Daytona Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.reelininfaith.com/"}],
-    species: ["tarpon","redfish","shark","speckled-trout","flounder","sheepshead","black-drum","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","shark","speckled-trout","flounder","sheepshead","black-drum","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano"],
     waterTypes: ["nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -5945,7 +6025,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"base","value":"Daytona Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.criderfishingcharters.com/"}],
-    species: ["tarpon","redfish","snook","snapper-other","shark","king-mackerel","cobia","flounder","sheepshead","trout-general","x-bluefish","x-crevalle-jack-jack-crevalle","x-pompano-florida-pompano"],
+    species: ["redfish","tarpon","snook","snapper-other","shark","king-mackerel","cobia","flounder","sheepshead","trout-general","x-bluefish","x-crevalle-jack-jack-crevalle","x-pompano-florida-pompano"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -5954,7 +6034,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Daytona Beach, Ponce Inlet and Mosquito Lagoon, FL"}],
     sources: [{"kind":"official","url":"https://www.daytonabeachcharterfishing.com/"}],
-    species: ["tarpon","redfish","cobia","speckled-trout","black-drum","x-jack","x-tripletail"],
+    species: ["redfish","tarpon","cobia","speckled-trout","black-drum","x-jack","x-tripletail"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -5981,7 +6061,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "central-florida-and-the-space-coast",
     locations: [{"kind":"service-area","value":"Indian River Lagoon, FL"}],
     sources: [{"kind":"official","url":"https://indianriverinshorecharters.com/"}],
-    species: ["tarpon","redfish","snook","speckled-trout","black-drum"],
+    species: ["redfish","tarpon","snook","speckled-trout","black-drum"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -6017,7 +6097,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"St. Augustine, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitstaugustine.com/thing-to-do/coastal-fish-charters"}],
-    species: ["tarpon","redfish","king-mackerel","cobia","flounder","trout-general"],
+    species: ["redfish","tarpon","king-mackerel","cobia","flounder","trout-general"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -6035,7 +6115,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"base","value":"Jacksonville, FL"}],
     sources: [{"kind":"official","url":"https://www.catchingfirefishingcharters.com/"}],
-    species: ["tarpon","redfish","speckled-trout","flounder","sheepshead"],
+    species: ["redfish","tarpon","speckled-trout","flounder","sheepshead"],
     waterTypes: ["bay","river-or-stream"],
   },
   {
@@ -6044,7 +6124,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"departure","value":"Fernandina Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.accharters.net/"}],
-    species: ["tarpon","redfish","grouper","snapper-other","wahoo","cobia","tuna-other","amberjack","flounder","sheepshead","trout-general","x-king-mackerel-kingfish"],
+    species: ["redfish","tarpon","grouper","snapper-other","wahoo","cobia","tuna-other","amberjack","flounder","sheepshead","trout-general","x-king-mackerel-kingfish"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -6053,7 +6133,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"base","value":"Fernandina Beach, FL"}],
     sources: [{"kind":"official","url":"https://bigfincharters.com/"}],
-    species: ["tarpon","redfish","grouper","wahoo","king-mackerel","flounder","trout-general","red-snapper","x-blackfin-tuna"],
+    species: ["redfish","tarpon","grouper","wahoo","king-mackerel","flounder","trout-general","red-snapper","x-blackfin-tuna"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -6071,6 +6151,14 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"base","value":"Flagler Beach, FL"}],
     sources: [{"kind":"official","url":"https://captainrickercharters.com/"}],
+  },
+  {
+    id: "fl-do-stay-sportfishing-charters",
+    name: "Do Stay Sportfishing Charters",
+    region: "northeast-florida",
+    locations: [{"kind":"departure","value":"U-Tiki Beach Marina, Jupiter, FL"}],
+    sources: [{"kind":"official","url":"https://www.dostaysportfishing.com/"}],
+    species: ["mahi-mahi","wahoo","sailfish","tuna-other"],
   },
   {
     id: "fl-edgewater-river-guide",
@@ -6105,6 +6193,14 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     species: ["redfish","snook","snapper-other","sheepshead","x-spanish-mackerel"],
   },
   {
+    id: "fl-gettin-lucky-sportfishing",
+    name: "Gettin Lucky Sportfishing",
+    region: "northeast-florida",
+    locations: [{"kind":"departure","value":"Jupiter, FL"}],
+    sources: [{"kind":"official","url":"https://www.gettinluckysportfishing.com/"}],
+    species: ["snook","snapper-other","mahi-mahi","sailfish"],
+  },
+  {
     id: "fl-gold-in-grass-charters",
     name: "Gold In’ Grass Charters",
     region: "northeast-florida",
@@ -6113,12 +6209,28 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     species: ["redfish","sheepshead","x-spotted-seatrout"],
   },
   {
+    id: "fl-jettie-rocks-fishing-charters",
+    name: "Jettie Rocks Fishing Charters",
+    region: "northeast-florida",
+    locations: [{"kind":"service-area","value":"Port Orange, FL"}],
+    sources: [{"kind":"official","url":"https://www.jettierocks.com/"}],
+    species: ["king-mackerel","cobia","black-drum","red-snapper"],
+  },
+  {
+    id: "fl-nauti-diver-charters",
+    name: "Nauti Diver Charters",
+    region: "northeast-florida",
+    locations: [{"kind":"service-area","value":"Daytona Beach, FL"}],
+    sources: [{"kind":"official","url":"https://www.nautidivercharters.net/"}],
+    species: ["redfish","shark","x-weakfish"],
+  },
+  {
     id: "fl-snook-nook-charters",
     name: "Snook Nook Charters",
     region: "northeast-florida",
     locations: [{"kind":"departure","value":"Snook Nook Bait and Tackle, Jensen Beach, FL"}],
     sources: [{"kind":"official","url":"https://snooknookcharters.com/"}],
-    species: ["tarpon","redfish","snook","trout-general"],
+    species: ["redfish","tarpon","snook","trout-general"],
   },
   {
     id: "fl-three-lagoon-fishing-charters",
@@ -6126,7 +6238,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"departure","value":"Palm Coast, FL"}],
     sources: [{"kind":"official","url":"https://threelagoonfishingcharters.com/"}],
-    species: ["tarpon","redfish","snook","flounder","trout-general","black-drum"],
+    species: ["redfish","tarpon","snook","flounder","trout-general","black-drum"],
   },
   {
     id: "fl-war-bird-fishing-charters",
@@ -6158,7 +6270,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"Oak Hill, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitnsbfl.com/places/p/captain-david-roberson-fishing-charters-65a963b0449ad970fd72359d"}],
-    species: ["tarpon","redfish","snook","speckled-trout"],
+    species: ["redfish","tarpon","snook","speckled-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -6167,7 +6279,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"New Smyrna Beach, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitnsbfl.com/places/p/captain-doug-hicks-fishing-charters-65a9546f449ad970fd6ec342"}],
-    species: ["tarpon","redfish","grouper","snook","trout-general","red-snapper"],
+    species: ["redfish","tarpon","grouper","snook","trout-general","red-snapper"],
     waterTypes: ["offshore"],
   },
   {
@@ -6201,7 +6313,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"New Smyrna Beach, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitnsbfl.com/places/p/caught-up-fishing-charters-6231dd57c4f0ca551921257e"}],
-    species: ["tarpon","redfish","snook","shark","speckled-trout","flounder","permit","sheepshead","black-drum","x-bluefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano","x-pufferfish-blowfish","x-spanish-mackerel","x-stingray","x-tripletail","x-whiting-kingfish-sea-mullet"],
+    species: ["redfish","tarpon","snook","shark","speckled-trout","flounder","permit","sheepshead","black-drum","x-bluefish","x-crevalle-jack-jack-crevalle","x-ladyfish","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano","x-pufferfish-blowfish","x-spanish-mackerel","x-stingray","x-tripletail","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -6245,7 +6357,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"New Smyrna Beach, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitnsbfl.com/places/p/capt-tony-pantuso-6231e75fc4f0ca5519218b7a"}],
-    species: ["tarpon","redfish","snook","speckled-trout","black-drum"],
+    species: ["redfish","tarpon","snook","speckled-trout","black-drum"],
   },
   {
     id: "fl-fish-n-tripp-with-captain-scott-tripp-3378",
@@ -6327,7 +6439,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"New Smyrna Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.houndfishcharters.com/"}],
-    species: ["tarpon","redfish","snook","shark","cobia","flounder","sheepshead","x-jack"],
+    species: ["redfish","tarpon","snook","shark","cobia","flounder","sheepshead","x-jack"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -6336,7 +6448,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"New Smyrna Beach, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitnsbfl.com/places/p/inland-fishing-charter-with-captain-john-frazier-65a960ee449ad970fd71c8f9"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -6391,7 +6503,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"Ponce Inlet, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.daytonabeach.com/listings/on-the-hook-charters/1529/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","speckled-trout","amberjack","flounder","sheepshead","black-drum","x-barracuda","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano","x-triggerfish","x-whiting-kingfish-sea-mullet"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","speckled-trout","amberjack","flounder","sheepshead","black-drum","x-barracuda","x-mangrove-snapper-gray-snapper","x-pompano-florida-pompano","x-triggerfish","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -6418,7 +6530,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"New Smyrna Beach, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitnsbfl.com/places/p/poseidon-fishing-charters-65ea103c0ce6ec59f57be9b0"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","mahi-mahi","king-mackerel","cobia","sailfish","speckled-trout","amberjack","black-drum","x-triggerfish"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","mahi-mahi","king-mackerel","cobia","sailfish","speckled-trout","amberjack","black-drum","x-triggerfish"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -6445,7 +6557,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"Edgewater, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitnsbfl.com/places/p/slick-calm-charters-691b8755c45c47a68f0b8eb1"}],
-    species: ["tarpon","redfish","trout-general"],
+    species: ["redfish","tarpon","trout-general"],
   },
   {
     id: "fl-sol-fishing-3365",
@@ -6453,7 +6565,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"New Smyrna Beach, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitnsbfl.com/places/p/sol-fishing-65a970bf449ad970fd7455bd"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","king-mackerel","cobia","amberjack","flounder","sheepshead","trout-general","black-drum","x-atlantic-spadefish","x-bonito","x-jack","x-mangrove-snapper-gray-snapper","x-sea-bass"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","king-mackerel","cobia","amberjack","flounder","sheepshead","trout-general","black-drum","x-atlantic-spadefish","x-bonito","x-jack","x-mangrove-snapper-gray-snapper","x-sea-bass"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -6462,7 +6574,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"New Smyrna Beach, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitnsbfl.com/places/p/spot-n-tail-charters-new-smyrna-beach-65a961e2449ad970fd71f719"}],
-    species: ["tarpon","redfish","snook","speckled-trout"],
+    species: ["redfish","tarpon","snook","speckled-trout"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -6478,7 +6590,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"Ormond Beach, FL"}],
     sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=625"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
     waterTypes: ["inshore-and-flats","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -6496,7 +6608,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"Jacksonville, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitjacksonville.com/directory/backwater-fishing-adventures/"}],
-    species: ["tarpon","redfish","speckled-trout","flounder"],
+    species: ["redfish","tarpon","speckled-trout","flounder"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -6556,7 +6668,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"Jacksonville, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitjacksonville.com/directory/fish-jax-charters/"}],
-    species: ["tarpon","redfish","grouper","snapper-other","shark","wahoo","king-mackerel","cobia","speckled-trout","flounder","sheepshead","black-drum"],
+    species: ["redfish","tarpon","grouper","snapper-other","shark","wahoo","king-mackerel","cobia","speckled-trout","flounder","sheepshead","black-drum"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -6688,7 +6800,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"St. Augustine, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitstaugustine.com/thing-to-do/back-it-fishing-charters"}],
-    species: ["tarpon","redfish","snook","flounder","sheepshead"],
+    species: ["redfish","tarpon","snook","flounder","sheepshead"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -6697,7 +6809,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"St. Augustine, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitstaugustine.com/thing-to-do/brian-walker-fishing-charters"}],
-    species: ["tarpon","redfish","shark","king-mackerel","cobia","amberjack","flounder","sheepshead","trout-general","black-drum","x-crevalle-jack-jack-crevalle"],
+    species: ["redfish","tarpon","shark","king-mackerel","cobia","amberjack","flounder","sheepshead","trout-general","black-drum","x-crevalle-jack-jack-crevalle"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -6706,7 +6818,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"St. Augustine, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitstaugustine.com/thing-to-do/camachee-island-sportfishing-charters"}],
-    species: ["tarpon","redfish","wahoo","flounder","trout-general","red-snapper","x-mangrove-snapper-gray-snapper"],
+    species: ["redfish","tarpon","wahoo","flounder","trout-general","red-snapper","x-mangrove-snapper-gray-snapper"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -6731,7 +6843,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"St. Augustine, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitstaugustine.com/thing-to-do/conquistador-fishing-charters"}],
-    species: ["tarpon","redfish","grouper","snapper-other","flounder","trout-general","black-drum","x-mangrove-snapper-gray-snapper"],
+    species: ["redfish","tarpon","grouper","snapper-other","flounder","trout-general","black-drum","x-mangrove-snapper-gray-snapper"],
     waterTypes: ["inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -6754,7 +6866,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"St. Augustine, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitstaugustine.com/thing-to-do/drum-man-charters"}],
-    species: ["tarpon","redfish","shark","cobia","speckled-trout","flounder","sheepshead","black-drum"],
+    species: ["redfish","tarpon","shark","cobia","speckled-trout","flounder","sheepshead","black-drum"],
     waterTypes: ["fly-and-wade-water"],
   },
   {
@@ -6772,7 +6884,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"St. Augustine, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitstaugustine.com/thing-to-do/fishn-accomplished-charters"}],
-    species: ["tarpon","redfish","king-mackerel"],
+    species: ["redfish","tarpon","king-mackerel"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -6808,7 +6920,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"St. Augustine, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitstaugustine.com/thing-to-do/hooked-fishing-charters"}],
-    species: ["tarpon","redfish","speckled-trout","flounder","black-drum"],
+    species: ["redfish","tarpon","speckled-trout","flounder","black-drum"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -6910,7 +7022,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"Palm Coast, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://www.visitstaugustine.com/thing-to-do/palm-coast-fishing"}],
-    species: ["tarpon","redfish","snook","shark","cobia","speckled-trout","flounder"],
+    species: ["redfish","tarpon","snook","shark","cobia","speckled-trout","flounder"],
     waterTypes: ["nearshore","inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -6950,7 +7062,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"St. Augustine, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitstaugustine.com/thing-to-do/shallow-water-fishing-company"}],
-    species: ["tarpon","redfish","snapper-other","shark","cobia","tuna-other","speckled-trout","flounder","sheepshead","black-drum","x-ladyfish","x-pinfish"],
+    species: ["redfish","tarpon","snapper-other","shark","cobia","tuna-other","speckled-trout","flounder","sheepshead","black-drum","x-ladyfish","x-pinfish"],
   },
   {
     id: "fl-shark-infested-charters-1267",
@@ -6967,7 +7079,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"locality","value":"St. Augustine, FL"}],
     sources: [{"kind":"tourism-directory","url":"https://visitstaugustine.com/thing-to-do/todds-rods-fishing-charters"}],
-    species: ["tarpon","redfish","king-mackerel","speckled-trout","flounder"],
+    species: ["redfish","tarpon","king-mackerel","speckled-trout","flounder"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -7001,7 +7113,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"departure","value":"Fernandina Harbor Marina, Fernandina Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.schmidthappensfishing.com/"}],
-    species: ["tarpon","redfish"],
+    species: ["redfish","tarpon"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -7019,7 +7131,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"departure","value":"Amelia Island Marina, Fernandina Beach, FL"}],
     sources: [{"kind":"official","url":"https://hoodoocharters.com/"}],
-    species: ["tarpon","redfish","grouper","snapper-other","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","speckled-trout","flounder","sheepshead","x-triggerfish"],
+    species: ["redfish","tarpon","grouper","snapper-other","mahi-mahi","wahoo","king-mackerel","cobia","sailfish","speckled-trout","flounder","sheepshead","x-triggerfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -7028,7 +7140,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"service-area","value":"Amelia Island and Fernandina Beach, FL"}],
     sources: [{"kind":"official","url":"https://semperficharters.com/"}],
-    species: ["tarpon","redfish","shark","speckled-trout","flounder","sheepshead"],
+    species: ["redfish","tarpon","shark","speckled-trout","flounder","sheepshead"],
     waterTypes: ["nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -7037,7 +7149,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"base","value":"Jacksonville, FL"}],
     sources: [{"kind":"official","url":"https://www.captcookfishing.com/"}],
-    species: ["tarpon","redfish","grouper","snapper-other","shark","mahi-mahi","king-mackerel","cobia","sailfish","flounder","sheepshead","trout-general","black-drum","red-snapper","x-mangrove-snapper-gray-snapper"],
+    species: ["redfish","tarpon","grouper","snapper-other","shark","mahi-mahi","king-mackerel","cobia","sailfish","flounder","sheepshead","trout-general","black-drum","red-snapper","x-mangrove-snapper-gray-snapper"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -7053,7 +7165,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"departure","value":"Bell & Anchor Fishing Charters, Jacksonville, FL"}],
     sources: [{"kind":"official","url":"https://www.bellandanchorcharters.com/"}],
-    species: ["tarpon","redfish","king-mackerel","cobia","speckled-trout","flounder","sheepshead","black-drum","x-crevalle-jack-jack-crevalle","x-pompano-florida-pompano","x-spanish-mackerel","x-tripletail"],
+    species: ["redfish","tarpon","king-mackerel","cobia","speckled-trout","flounder","sheepshead","black-drum","x-crevalle-jack-jack-crevalle","x-pompano-florida-pompano","x-spanish-mackerel","x-tripletail"],
     waterTypes: ["inshore-and-flats","river-or-stream"],
   },
   {
@@ -7062,7 +7174,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"base","value":"Jacksonville, FL"}],
     sources: [{"kind":"official","url":"https://www.saltygoatfishingcompany.com/"}],
-    species: ["tarpon","redfish","snapper-other","shark","wahoo","king-mackerel","cobia","sailfish","tuna-other","speckled-trout","sheepshead","black-drum","x-triggerfish"],
+    species: ["redfish","tarpon","snapper-other","shark","wahoo","king-mackerel","cobia","sailfish","tuna-other","speckled-trout","sheepshead","black-drum","x-triggerfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -7071,7 +7183,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "northeast-florida",
     locations: [{"kind":"departure","value":"Mayport Boat Ramp, Atlantic Beach, FL"}],
     sources: [{"kind":"official","url":"https://alwayshookinfishing.com/"}],
-    species: ["tarpon","redfish","grouper","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","flounder","sheepshead","trout-general","x-black-sea-bass","x-jack","x-scup","x-triggerfish"],
+    species: ["redfish","tarpon","grouper","snapper-other","shark","mahi-mahi","wahoo","king-mackerel","cobia","flounder","sheepshead","trout-general","x-black-sea-bass","x-jack","x-scup","x-triggerfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -7081,6 +7193,14 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     locations: [{"kind":"departure","value":"Gasparilla Marina, FL"}],
     sources: [{"kind":"official","url":"https://anchorsaway-charters.com/"}],
     species: ["redfish","grouper","snook","snapper-other","wahoo","speckled-trout","amberjack","red-snapper","x-african-pompano","x-barracuda","x-king-mackerel-kingfish","x-mahi-mahi","x-mangrove-snapper-gray-snapper"],
+  },
+  {
+    id: "fl-angry-fish-inshore-charters",
+    name: "Angry Fish Inshore Charters",
+    region: "other-florida-waters",
+    locations: [{"kind":"service-area","value":"St. Marks, FL"}],
+    sources: [{"kind":"official","url":"https://angryfishinshorecharters.com/"}],
+    species: ["redfish","speckled-trout"],
   },
   {
     id: "fl-better-days-charter-service",
@@ -7096,7 +7216,15 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "other-florida-waters",
     locations: [{"kind":"departure","value":"Gandy Boat Ramp, FL"}],
     sources: [{"kind":"official","url":"https://beyondfishingcharters.com/"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
+  },
+  {
+    id: "fl-bottoms-up-fishing-charters",
+    name: "Bottoms Up Fishing Charters",
+    region: "other-florida-waters",
+    locations: [{"kind":"departure","value":"Vero Beach, FL"}],
+    sources: [{"kind":"official","url":"https://www.bottomsupfishingcharters.com/"}],
+    species: ["redfish","snook","sailfish","speckled-trout","x-marlin"],
   },
   {
     id: "fl-bradenton-fishing-charters",
@@ -7104,7 +7232,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "other-florida-waters",
     locations: [{"kind":"base","value":"Bradenton, FL"}],
     sources: [{"kind":"official","url":"https://bradentonfishing.com/"}],
-    species: ["tarpon","redfish","snook","trout-general","x-king-mackerel-kingfish"],
+    species: ["redfish","tarpon","snook","trout-general","x-king-mackerel-kingfish"],
   },
   {
     id: "fl-captain-ethan-kiburz",
@@ -7112,7 +7240,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "other-florida-waters",
     locations: [{"kind":"base","value":"Safety Harbor, FL"}],
     sources: [{"kind":"official","url":"https://captainethankiburz.com/"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
   },
   {
     id: "fl-captain-matt-santiago-sportfishing",
@@ -7128,7 +7256,15 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "other-florida-waters",
     locations: [{"kind":"departure","value":"Jensen’s Marina, FL"}],
     sources: [{"kind":"official","url":"https://www.captivafishingcharters.com/"}],
-    species: ["tarpon","redfish","grouper","snook","snapper-other","shark","sheepshead","trout-general"],
+    species: ["redfish","tarpon","grouper","snook","snapper-other","shark","sheepshead","trout-general"],
+  },
+  {
+    id: "fl-dooley-charters",
+    name: "Dooley Charters",
+    region: "other-florida-waters",
+    locations: [{"kind":"service-area","value":"Pine Island Sound, FL"}],
+    sources: [{"kind":"official","url":"https://www.dooleycharters.com/"}],
+    species: ["redfish","snook","trout-general"],
   },
   {
     id: "fl-ebb-and-flow-charters",
@@ -7136,7 +7272,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "other-florida-waters",
     locations: [{"kind":"base","value":"Tampa, FL"}],
     sources: [{"kind":"official","url":"https://ebbandflowcharters.com/"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
   },
   {
     id: "fl-estero-bay-adventures",
@@ -7153,6 +7289,14 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     locations: [{"kind":"departure","value":"Delray Beach, FL"}],
     sources: [{"kind":"official","url":"https://www.bocaratonfishingcharters.com/"}],
     species: ["tarpon","grouper","snook","snapper-other","shark","wahoo","sailfish","tuna-other","x-crevalle-jack-jack-crevalle","x-king-mackerel-kingfish","x-mahi-mahi"],
+  },
+  {
+    id: "fl-florida-raised-fishing-adventures",
+    name: "Florida Raised Fishing Adventures",
+    region: "other-florida-waters",
+    locations: [{"kind":"departure","value":"Cockroach Bay Boat Ramp, FL"}],
+    sources: [{"kind":"official","url":"https://www.flraisedfishing.com/"}],
+    species: ["redfish","grouper","snook"],
   },
   {
     id: "fl-gritwater-outfitters-usa",
@@ -7176,7 +7320,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "other-florida-waters",
     locations: [{"kind":"service-area","value":"Crystal River, FL"}],
     sources: [{"kind":"official","url":"https://www.hustonsoutdooradventures.com/"}],
-    species: ["tarpon","redfish","grouper","snook","sheepshead","x-spotted-seatrout"],
+    species: ["redfish","tarpon","grouper","snook","sheepshead","x-spotted-seatrout"],
   },
   {
     id: "fl-keys-time-charters",
@@ -7184,7 +7328,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "other-florida-waters",
     locations: [{"kind":"departure","value":"Flamingo, FL"}],
     sources: [{"kind":"official","url":"https://keystimecharters.com/"}],
-    species: ["tarpon","redfish","snook","shark","speckled-trout","x-crevalle-jack-jack-crevalle","x-ladyfish","x-tripletail"],
+    species: ["redfish","tarpon","snook","shark","speckled-trout","x-crevalle-jack-jack-crevalle","x-ladyfish","x-tripletail"],
   },
   {
     id: "fl-macdaddy-charters",
@@ -7211,6 +7355,14 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     species: ["x-largemouth-bass"],
   },
   {
+    id: "fl-panacea-outfitters",
+    name: "Panacea Outfitters",
+    region: "other-florida-waters",
+    locations: [{"kind":"departure","value":"Panacea, FL"}],
+    sources: [{"kind":"official","url":"https://www.panaceaoutfitters.com/"}],
+    species: ["redfish","tarpon","cobia","speckled-trout","flounder"],
+  },
+  {
     id: "fl-pedal-driven-kayak-fishing-charters",
     name: "Pedal Driven Kayak Fishing Charters",
     region: "other-florida-waters",
@@ -7232,7 +7384,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "other-florida-waters",
     locations: [{"kind":"base","value":"Punta Gorda, FL"}],
     sources: [{"kind":"official","url":"https://www.puntagordaflycharters.com/"}],
-    species: ["tarpon","redfish","snook"],
+    species: ["redfish","tarpon","snook"],
   },
   {
     id: "fl-red-ed-s-adventures",
@@ -7240,7 +7392,15 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "other-florida-waters",
     locations: [{"kind":"service-area","value":"Homosassa River, FL"}],
     sources: [{"kind":"official","url":"https://rededsadventures.com/"}],
-    species: ["tarpon","redfish","snook","cobia","trout-general"],
+    species: ["redfish","tarpon","snook","cobia","trout-general"],
+  },
+  {
+    id: "fl-reel-shallow-fishn-charters",
+    name: "Reel Shallow Fishn Charters",
+    region: "other-florida-waters",
+    locations: [{"kind":"departure","value":"Bayport Park Boat Ramp, FL"}],
+    sources: [{"kind":"official","url":"https://www.reelshallowfishn.com/"}],
+    species: ["redfish","snook","speckled-trout"],
   },
   {
     id: "fl-reel-song-fishing-charters",
@@ -7279,8 +7439,8 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
 // Filter options. An option matches a card that lists any of its members; an "(any kind)"
 // option covers a whole family. Counts are computed from the listings above when the page renders.
 export const floridaSpeciesLabels: Readonly<Record<FloridaSpeciesId, string>> = {
-  'tarpon': 'Tarpon',
   'redfish': 'Redfish',
+  'tarpon': 'Tarpon',
   'grouper': 'Grouper',
   'snook': 'Snook',
   'snapper-other': 'Snapper (other)',
@@ -7380,8 +7540,8 @@ export const floridaSpeciesLabels: Readonly<Record<FloridaSpeciesId, string>> = 
 };
 
 export const floridaSpeciesOptions: readonly FloridaFilterOption<FloridaSpeciesId>[] = [
-  { id: 'tarpon', label: 'Tarpon', members: ['tarpon'] },
   { id: 'redfish', label: 'Redfish', members: ['redfish'] },
+  { id: 'tarpon', label: 'Tarpon', members: ['tarpon'] },
   { id: 'grouper', label: 'Grouper', members: ['grouper'] },
   { id: 'snook', label: 'Snook', members: ['snook'] },
   { id: 'snapper-other', label: 'Snapper (other)', members: ['snapper-other'] },

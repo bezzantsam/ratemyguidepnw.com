@@ -1033,6 +1033,14 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     species: ["striped-bass","flounder","cobia"],
   },
   {
+    id: "nj-hook-fin-fishing-charters",
+    name: "Hook & Fin Fishing Charters",
+    region: "other-new-jersey-waters",
+    locations: [{"kind":"departure","value":"Port Monmouth, NJ"}],
+    sources: [{"kind":"official","url":"https://www.hookandfinfishing.com/"}],
+    species: ["striped-bass","flounder","black-sea-bass"],
+  },
+  {
     id: "nj-kill-shot-charters",
     name: "Kill Shot Charters",
     region: "other-new-jersey-waters",

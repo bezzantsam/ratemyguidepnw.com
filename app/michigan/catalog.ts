@@ -5,7 +5,7 @@ export type MichiganLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type MichiganLocation = Readonly<{ kind: MichiganLocationKind; value: string }>;
 export type MichiganSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type MichiganSource = Readonly<{ kind: MichiganSourceKind; url: `https://${string}`; label?: string }>;
-export type MichiganSpeciesId = 'steelhead' | 'chinook-salmon' | 'walleye' | 'lake-trout' | 'coho-salmon' | 'salmon-other' | 'brown-trout' | 'smallmouth-bass' | 'perch' | 'trout-general' | 'northern-pike' | 'musky' | 'atlantic-salmon' | 'bass-other' | 'rainbow-trout' | 'catfish' | 'largemouth-bass' | 'panfish' | 'sturgeon' | 'brook-trout' | 'x-bluefin-tuna' | 'x-burbot' | 'x-carp' | 'x-cisco' | 'x-crappie' | 'x-freshwater-drum' | 'x-gar' | 'x-herring' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-smelt' | 'x-sucker' | 'x-white-bass' | 'x-whitefish';
+export type MichiganSpeciesId = 'steelhead' | 'chinook-salmon' | 'walleye' | 'lake-trout' | 'coho-salmon' | 'salmon-other' | 'brown-trout' | 'smallmouth-bass' | 'perch' | 'trout-general' | 'northern-pike' | 'musky' | 'atlantic-salmon' | 'bass-other' | 'rainbow-trout' | 'largemouth-bass' | 'catfish' | 'panfish' | 'sturgeon' | 'brook-trout' | 'x-bluefin-tuna' | 'x-burbot' | 'x-carp' | 'x-cisco' | 'x-crappie' | 'x-freshwater-drum' | 'x-gar' | 'x-herring' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-smelt' | 'x-sucker' | 'x-white-bass' | 'x-whitefish';
 export type MichiganWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MichiganFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MichiganPublicListing = Readonly<{
@@ -2156,12 +2156,28 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     sources: [{"kind":"official","url":"https://catpacksportfishing.com/"}],
   },
   {
+    id: "mi-chasing-trophies-charters",
+    name: "Chasing Trophies Charters",
+    region: "other-michigan-waters",
+    locations: [{"kind":"base","value":"St. Clair Shores, MI"}],
+    sources: [{"kind":"official","url":"https://www.chasing-trophies-charters.com/"}],
+    species: ["walleye","smallmouth-bass","musky","largemouth-bass"],
+  },
+  {
     id: "mi-connor-baccus-guide-service",
     name: "Connor Baccus Guide Service",
     region: "other-michigan-waters",
     locations: [{"kind":"service-area","value":"Portage Lake, MI"}],
     sources: [{"kind":"official","url":"https://www.connorbaccusfishing.com/"}],
     species: ["smallmouth-bass","largemouth-bass"],
+  },
+  {
+    id: "mi-dan-nealys-fishing-buddies",
+    name: "Dan Nealy’s Fishing Buddies",
+    region: "other-michigan-waters",
+    locations: [{"kind":"service-area","value":"Chippewa River, MI"}],
+    sources: [{"kind":"official","url":"https://www.nealysfishingbuddies.com/"}],
+    species: ["steelhead","smallmouth-bass","trout-general","northern-pike"],
   },
   {
     id: "mi-getting-bit-guide-service",
@@ -2194,6 +2210,14 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     locations: [{"kind":"base","value":"Grayling, MI"}],
     sources: [{"kind":"official","url":"https://www.oldausable.com/guide-services"}],
     species: ["trout-general"],
+  },
+  {
+    id: "mi-reeld-in-outdoors-guide-service",
+    name: "REEL’D IN OUTDOORS GUIDE SERVICE",
+    region: "other-michigan-waters",
+    locations: [{"kind":"departure","value":"Newaygo, MI"}],
+    sources: [{"kind":"official","url":"https://www.reeldinoutdoorsguideservice.com/"}],
+    species: ["steelhead","chinook-salmon","walleye","x-crappie"],
   },
   {
     id: "mi-rod-boss-charter-fishing",
@@ -2315,8 +2339,8 @@ export const michiganSpeciesLabels: Readonly<Record<MichiganSpeciesId, string>> 
   'atlantic-salmon': 'Atlantic salmon',
   'bass-other': 'Bass (other)',
   'rainbow-trout': 'Rainbow trout',
-  'catfish': 'Catfish',
   'largemouth-bass': 'Largemouth bass',
+  'catfish': 'Catfish',
   'panfish': 'Panfish',
   'sturgeon': 'Sturgeon',
   'brook-trout': 'Brook trout',
@@ -2352,8 +2376,8 @@ export const michiganSpeciesOptions: readonly MichiganFilterOption<MichiganSpeci
   { id: 'atlantic-salmon', label: 'Atlantic salmon', members: ['atlantic-salmon'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
-  { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
+  { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
   { id: 'sturgeon', label: 'Sturgeon', members: ['sturgeon'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
