@@ -271,10 +271,12 @@ test('/for-guides finds a national card and leads to its claim section', async (
   const nodes = collect(await page.default({searchParams: Promise.resolve({q: 'Homer Halibut Hunters'})}));
   const links = nodes.filter(node => node.type === Link).map(node => node.props.href);
   assert.ok(links.includes('/alaska/ak-homer-halibut-hunters?intent=claim#claim-profile'), links.join(' '));
-  const waiting = collect(await page.default({searchParams: Promise.resolve({q: 'Aniak River Lodge'})}));
+  const waiting = collect(await page.default({searchParams: Promise.resolve({q: 'Horizon Charters'})}));
   const waitingLinks = waiting.filter(node => node.type === Link).map(node => node.props.href);
-  assert.ok(waitingLinks.includes('/alaska/ak-aniak-river-lodge'));
-  assert.ok(!waitingLinks.some(link => link.includes('ak-aniak-river-lodge?intent=claim')));
+  assert.ok(waitingLinks.includes('/california/ca-horizon-charters'));
+  assert.ok(!waitingLinks.some(link => link.includes('ca-horizon-charters?intent=claim')));
+  const registered = collect(await page.default({searchParams: Promise.resolve({q: 'Aniak River Lodge'})}));
+  assert.ok(registered.filter(node => node.type === Link).map(node => node.props.href).includes('/alaska/ak-aniak-river-lodge?intent=claim#claim-profile'));
   const none = collect(await page.default({searchParams: Promise.resolve({q: 'zzzz qqqq'})}));
   assert.ok(none.some(node => node.type === 'p' && flat(node.props.children) === 'No listings matched your search.'));
 });
@@ -330,9 +332,9 @@ test('patch 23: trips editor, trip cards and the confirmation badge are wired fo
 
 test('publication retains the registered launch identities and withholds unregistered actions', () => {
   const active = profilePaths.engagementProfilePaths();
-  // Hash of the sorted release-46 paths. Advance only after verifying database registration.
+  // Hash of the sorted paths with a database identity (release-46 plus the 197 registered by migration 52). Advance only after verifying database registration.
   assert.equal(createHash('sha256').update([...active.values()].sort().join('\n')).digest('hex'),
-    '3a7f568ee63c8ca420f343b1ee1e1dcab58d6a89b635069df1273c6e4e97449c');
+    'a1d2844174c7008d7b403c72f3015a8448baf0691671b79c568d34862a3748db');
   assert.equal(active.size + pending.pendingEngagementPaths.size, index.length);
   const env = {NEXT_PUBLIC_RMG_LAUNCH_ENABLED: 'true', NEXT_PUBLIC_RMG_CLAIMS_ENABLED: 'true',
     RMG_CLAIMS_ENABLED: 'true', RMG_GUIDE_AMENITIES_ENABLED: 'true', RMG_GUIDE_OFFERINGS_ENABLED: 'true'};
@@ -350,4 +352,31 @@ test('publication retains the registered launch identities and withholds unregis
     assert.equal(render.claimSection(profile, path, env), false);
     assert.equal(flat(render.ProfileEngagement({profile, path, env})), 'Reviews and claims are unavailable for this listing.');
   }
+});
+
+test('the 197 newly registered listings offer claim and rating; the two held listings stay withheld', () => {
+  const active = profilePaths.engagementProfilePaths();
+  const held = ['ca-horizon-charters', 'ca-tribute-sportfishing'];
+  assert.deepEqual([...pending.pendingEngagementPaths].sort(), held.map(id => '/california/' + id));
+  const env = {NEXT_PUBLIC_RMG_LAUNCH_ENABLED: 'true', NEXT_PUBLIC_RMG_CLAIMS_ENABLED: 'true', RMG_CLAIMS_ENABLED: 'true'};
+  const california = json('lib/national-profiles/data/california.json');
+  for (const id of held) {
+    const profile = california.profiles.find(row => row.id === id), path = '/california/' + id;
+    assert.equal(active.has(id), false);
+    assert.equal(render.claimSection(profile, path, env), false);
+    assert.equal(flat(render.ProfileEngagement({profile, path, env})), 'Reviews and claims are unavailable for this listing.');
+    assert.ok(!collect(render.ProfilePage({profile, data: california, env})).some(n => n.type === ClaimCallout), id);
+  }
+  // Every added listing that is not held is accepted by the launch API and renders the claim callout and engagement.
+  const added = ['ak-aniak-river-lodge', 'ca-apollo-charters', 'fl-always-late-charters', 'wi-steve-herbeck-guide-service', 'oh-trolling-eye-fishing-charters'];
+  for (const id of added) {
+    const path = profilePaths.nationalProfilePaths().get(id), slug = path.split('/')[1];
+    assert.equal(active.get(id), path, id);
+    const data = json('lib/national-profiles/data/' + slug + '.json');
+    const profile = data.profiles.find(row => row.id === id);
+    assert.ok(collect(render.ProfilePage({profile, data, env})).some(n => n.type === ClaimCallout), id);
+    assert.notEqual(render.claimSection(profile, path, env), false, id);
+    assert.notEqual(flat(render.ProfileEngagement({profile, path, env})), 'Reviews and claims are unavailable for this listing.', id);
+  }
+  assert.equal(active.size, 6152);
 });
