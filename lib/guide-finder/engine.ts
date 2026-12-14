@@ -26,6 +26,7 @@ import { captainSearch, scopeFromQuestion, scopedSearch } from './scoped';
 import { BOOKING_LEAD, BOOKING_LEAD_NO_MATCH, CANNOT_ACT, asksForAction, nameCandidates, sameName, withoutAction } from './names';
 import { composeSystemPrompt } from './prompt';
 import type { ChatTurn, Provider } from './provider';
+import { ProviderError } from './provider';
 import type { CatalogSearch, SearchResult } from './search';
 import { DIRECTORY_HREF, DIRECTORY_STATES, MAX_LIMIT, STATES_HREF, normalize } from './search';
 import type { ToolOutcome } from './tools';
@@ -529,30 +530,36 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
   let refused = false;
 
   // Rounds 0..maxToolRounds-1 may call tools; the call at index maxToolRounds may not.
-  for (let round = 0; round <= config.maxToolRounds; round += 1) {
-    const allowTools = round < config.maxToolRounds;
-    const step = await session.next({ allowTools, onText: (delta) => guard.push(delta), ...(options.signal ? { signal: options.signal } : {}) });
-    modelCalls += 1;
-    usage = addUsage(usage, step.usage);
-    if (step.stop === 'refusal') { refused = true; break; }
-    if (!allowTools || step.toolCalls.length === 0) break;
+  try {
+    for (let round = 0; round <= config.maxToolRounds; round += 1) {
+      const allowTools = round < config.maxToolRounds;
+      const step = await session.next({ allowTools, onText: (delta) => guard.push(delta), ...(options.signal ? { signal: options.signal } : {}) });
+      modelCalls += 1;
+      usage = addUsage(usage, step.usage);
+      if (step.stop === 'refusal') { refused = true; break; }
+      if (!allowTools || step.toolCalls.length === 0) break;
 
-    const outcomes: ToolOutcome[] = [];
-    for (const [position, call] of step.toolCalls.entries()) {
-      // Every call gets a result (the APIs require it); calls past the cap get an error instead of running.
-      if (position >= config.maxToolCallsPerRound) {
-        outcomes.push({ callId: call.id, content: JSON.stringify({ error: 'tool call limit reached for this turn; answer from the results you have' }), isError: true });
-        continue;
+      const outcomes: ToolOutcome[] = [];
+      for (const [position, call] of step.toolCalls.entries()) {
+        // Every call gets a result (the APIs require it); calls past the cap get an error instead of running.
+        if (position >= config.maxToolCallsPerRound) {
+          outcomes.push({ callId: call.id, content: JSON.stringify({ error: 'tool call limit reached for this turn; answer from the results you have' }), isError: true });
+          continue;
+        }
+        const outcome = await executeTool(call, context);
+        if (outcome.result?.scopedLink) deepLink = outcome.result.scopedLink;
+        for (const fact of outcome.facts ?? []) shownFacts.set(fact.id, fact);
+        for (const quote of outcome.quotes ?? []) if (!shownQuotes.has(quote.reviewId)) shownQuotes.set(quote.reviewId, quote);
+        if (outcome.conditions) shownConditions.set(outcome.conditions.place.key, outcome.conditions);
+        outcomes.push(outcome.isError ? outcome : { ...outcome, content: withPilotOperatorFacts(outcome.content, registry) });
+        toolCalls += 1;
       }
-      const outcome = await executeTool(call, context);
-      if (outcome.result?.scopedLink) deepLink = outcome.result.scopedLink;
-      for (const fact of outcome.facts ?? []) shownFacts.set(fact.id, fact);
-      for (const quote of outcome.quotes ?? []) if (!shownQuotes.has(quote.reviewId)) shownQuotes.set(quote.reviewId, quote);
-      if (outcome.conditions) shownConditions.set(outcome.conditions.place.key, outcome.conditions);
-      outcomes.push(outcome.isError ? outcome : { ...outcome, content: withPilotOperatorFacts(outcome.content, registry) });
-      toolCalls += 1;
+      session.addToolResults(outcomes);
     }
-    session.addToolResults(outcomes);
+  } catch (error) {
+    if (modelCalls === 0) throw error;
+    const reason = error instanceof ProviderError ? error.kind : 'error';
+    throw new NoAnswerError(reason, usage, modelCalls, toolCalls);
   }
 
   const text = guard.end().trim();

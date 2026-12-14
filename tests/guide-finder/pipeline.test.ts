@@ -344,11 +344,14 @@ test('budget: fixed-window daily ceiling holds under concurrency and reopens nex
   assert.ok(decisions.filter((decision) => !decision.allowed).every((decision) => !decision.allowed && decision.reason === 'budget'));
   assert.ok(Math.abs((await limiter.spentToday()) - 0.9) < 1e-9, 'denied reservations are handed back');
   // The three finish cheaply; the room they free is available again.
-  for (let n = 0; n < 3; n += 1) await limiter.settle(0.3, 0.01);
+  for (const decision of decisions) {
+    if (decision.allowed) await limiter.settle(decision.reservation, 0.01);
+  }
   assert.ok(Math.abs((await limiter.spentToday()) - 0.03) < 1e-9);
-  assert.equal((await limiter.checkAssistant('198.51.100.99', 0.3)).allowed, true);
+  const next = await limiter.checkAssistant('198.51.100.99', 0.3);
+  assert.ok(next.allowed);
   // Real spend at the ceiling closes the day...
-  await limiter.settle(0.3, 0.98);
+  await limiter.settle(next.reservation, 0.98);
   assert.deepEqual(await limiter.checkAssistant('198.51.100.98', 0.3), { allowed: false, reason: 'budget' });
   // ...until the UTC day rolls over.
   clock = Date.UTC(2026, 11, 7, 0, 0, 1);

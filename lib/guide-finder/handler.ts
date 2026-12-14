@@ -28,7 +28,7 @@ import type { ScopedSource } from './scoped';
 import { NoAnswerError, runAssistant, searchAnswer, speciesShown } from './engine';
 import type { ChatTurn, Provider } from './provider';
 import { ProviderError } from './provider';
-import type { Limiter } from './rate-limit';
+import type { Limiter, SpendReservation } from './rate-limit';
 import type { CatalogSearch } from './search';
 import type { StreamEvent } from './types';
 import { MAX_QUESTION_CHARS } from './types';
@@ -117,6 +117,9 @@ function sameOrigin(request: Request): boolean {
   }
 }
 
+/** Failure kinds after which the provider may already have billed tokens it never reported. Rejections before any work (auth, 429, bad request) bill nothing. */
+const unbilledRisk = (kind: string): boolean => kind === 'unavailable' || kind === 'aborted' || kind === 'error';
+
 export function createHandler(deps: HandlerDeps): (request: Request) => Promise<Response> {
   const now = deps.now ?? Date.now;
 
@@ -169,7 +172,7 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
     let mode: 'assistant' | 'search' = 'search';
     let outcome: string;
     let notice: string | undefined;
-    let reserved = 0;
+    let reservation: SpendReservation | undefined;
     // The model that will answer. Normally config.model; a clearly multi-step question may use the escalation model
     // (flag, per-day quota and its own, higher reservation all apply), and quota exhaustion means "default model", not "no answer".
     let model = config.model;
@@ -189,19 +192,17 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
             if (await limiter.allowEscalation(config.escalateDaily)) { model = candidate; escalated = true; }
           } catch { /* counter store trouble: stay on the default model */ }
         }
-        let reserve = worstCaseUsd(model, config);
-        let decision = await limiter.checkAssistant(ip, reserve);
-        // The larger model's reservation can be refused by the budget when the default model's would fit: try the default model once.
-        if (!decision.allowed && escalated && (decision.reason === 'budget' || decision.reason === 'monthly_budget')) {
-          model = config.model;
-          escalated = false;
-          reserve = worstCaseUsd(model, config);
-          decision = await limiter.checkAssistant(ip, reserve);
-        }
+        const reserve = worstCaseUsd(model, config);
+        const fallback = escalated ? worstCaseUsd(config.model, config) : undefined;
+        const decision = await limiter.checkAssistant(ip, reserve, fallback);
         if (decision.allowed) {
+          reservation = decision.reservation;
+          if (reservation.usd < reserve) {
+            model = config.model;
+            escalated = false;
+          }
           mode = 'assistant';
           outcome = 'answered';
-          reserved = reserve;
         } else {
           outcome = `search_${decision.reason}`;
           notice = NOTICE.limit;
@@ -230,6 +231,9 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
         let cardCount = 0;
         let providerName = 'none';
         let loggedModel = 'none';
+        // True when a provider call may have been billed without reporting usage (timeout, abort, dropped stream, unexpected error).
+        // The reservation is then kept in full instead of refunded, so unmeasured spend can never push the real total past the cap.
+        let spendUnknown = false;
 
         // Patch 53: resolved once, inside the stream, so a slow directory read never delays the response headers.
         let page: PageContext | undefined;
@@ -278,10 +282,13 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
               if (error instanceof NoAnswerError) {
                 ({ usage, modelCalls, toolCalls } = error);
                 outcome = `fallback_${error.reason}`;
+                spendUnknown = unbilledRisk(error.reason);
               } else if (error instanceof ProviderError) {
                 outcome = `fallback_${error.kind}`;
+                spendUnknown = unbilledRisk(error.kind);
               } else {
                 outcome = 'fallback_error';
+                spendUnknown = true;
               }
               mode = 'search';
               if (outcome !== 'fallback_aborted') {
@@ -301,12 +308,13 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
           send({ type: 'done' });
         } finally {
           // Spend is recorded even when the answer was discarded: the tokens were still billed.
-          const spent = modelCalls > 0 ? estimateCost(loggedModel === 'none' ? model : loggedModel, usage).usd : 0;
-          if (reserved > 0) {
+          const measured = modelCalls > 0 ? estimateCost(loggedModel === 'none' ? model : loggedModel, usage).usd : 0;
+          const spent = reservation && spendUnknown ? Math.max(measured, reservation.usd) : measured;
+          if (reservation) {
             try {
-              await limiter.settle(reserved, spent);
+              await limiter.settle(reservation, spent);
             } catch {
-              // The reservation stays in the day's total, which over-counts: the safe side.
+              // An uncorrected counter keeps its reservation until the window expires.
             }
           }
           deps.log(formatCostLog({ mode: modelCalls > 0 ? 'assistant' : 'search', outcome, provider: providerName, model: loggedModel, modelCalls, toolCalls, usage, cards: cardCount, ms: now() - started, escalated: escalated && modelCalls > 0 }));

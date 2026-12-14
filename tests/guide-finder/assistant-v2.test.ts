@@ -79,10 +79,14 @@ test('monthly cap: reservations count against the UTC month, denial returns them
   assert.ok(Math.abs((await limiter.spentThisMonth()) - 0.9) < 1e-9, 'denied reservations are handed back');
   assert.ok(Math.abs((await limiter.spentToday()) - 0.9) < 1e-9, 'the day total is returned too');
   // Settling to the measured cost moves both totals.
-  for (let n = 0; n < 3; n += 1) await limiter.settle(0.3, 0.01);
+  for (const decision of decisions) {
+    if (decision.allowed) await limiter.settle(decision.reservation, 0.01);
+  }
   assert.ok(Math.abs((await limiter.spentThisMonth()) - 0.03) < 1e-9);
+  const next = await limiter.checkAssistant('198.51.100.99', 0.3);
+  assert.ok(next.allowed);
   // Real spend at the ceiling closes the month even though each day is under its own budget...
-  await limiter.settle(0.3, 0.98);
+  await limiter.settle(next.reservation, 0.98);
   assert.deepEqual(await limiter.checkAssistant('198.51.100.98', 0.3), { allowed: false, reason: 'monthly_budget' });
   clock = Date.UTC(2026, 11, 20, 0, 0, 1);
   assert.deepEqual(await limiter.checkAssistant('198.51.100.98', 0.3), { allowed: false, reason: 'monthly_budget' }, 'later in the same month');
@@ -142,6 +146,110 @@ test('kill switch, missing key and a provider that errors all end in the same de
   }
   assert.equal(killed.providerRequests(), 0);
   assert.equal(noKey.providerRequests(), 0);
+});
+
+test('a request crossing New Year settles against the day and month that admitted it', async () => {
+  const h = harness(ASSISTANT, 'default', { providerFor() {
+    h.setClock(Date.UTC(2027, 0, 1, 0, 0, 1));
+    return h.provider;
+  } });
+  h.setClock(Date.UTC(2026, 11, 31, 23, 59, 59));
+  await h.store.add('gf:usd:2027-01-01', 0.25, 3600);
+  await h.store.add('gf:usdm:2027-01', 0.25, 3600);
+  assert.equal((await h.ask('charters in Key West')).mode, 'assistant');
+  const cost = h.lastLog().est_usd as number;
+  assert.ok(cost > 0);
+  for (const key of ['gf:usd:2026-12-31', 'gf:usdm:2026-12']) {
+    assert.ok(Math.abs(await h.store.add(key, 0, 60) - cost) < 1e-5, key);
+  }
+  for (const key of ['gf:usd:2027-01-01', 'gf:usdm:2027-01']) {
+    assert.equal(await h.store.add(key, 0, 60), 0.25, key);
+  }
+});
+
+test('one escalated request can use its cheaper model at a one-request quota', async () => {
+  const h = harness({ ...LIVE, GUIDE_FINDER_ESCALATE: 'true', GUIDE_FINDER_COUNTER_STORE: 'memory',
+    GUIDE_FINDER_DAILY_BUDGET_USD: '0.05', GUIDE_FINDER_IP_DAILY: '1', GUIDE_FINDER_GLOBAL_DAILY: '1' });
+  assert.equal((await h.ask(MULTI)).mode, 'assistant');
+  assert.deepEqual(h.models, ['claude-haiku-5-5']);
+  assert.equal(await h.store.add('gf:g:2026-12-06', 0, 60), 1);
+  assert.equal((await h.ask(MULTI)).mode, 'search');
+  assert.equal(h.lastLog().outcome, 'search_ip_daily');
+  assert.equal((await h.ask(MULTI, { ip: '198.51.100.2' })).mode, 'search');
+  assert.equal(h.lastLog().outcome, 'search_global_daily');
+  assert.equal(h.providerRequests(), 1);
+});
+
+function failingOnTurn(failAt: number, kind: 'unavailable' | 'rate_limited' | 'aborted', script: 'tool-first' | 'default') {
+  const h = harness(PRICED, script, { providerFor() {
+    return { name: h.provider.name, model: h.provider.model, start(request) {
+      const session = h.provider.start(request);
+      let turns = 0;
+      return { ...session, async next(options) {
+        if (++turns === failAt) throw new ProviderError(kind, 'fixture');
+        return session.next(options);
+      } };
+    } };
+  } });
+  return h;
+}
+const PRICED: Record<string, string> = { ...LIVE, GUIDE_FINDER_COUNTER_STORE: 'memory' };
+const reservationUsd = (): number => worstCaseUsd('claude-haiku-5-5', readConfig(PRICED));
+
+test('a provider failure on a later turn keeps the full reservation: the failed call may have billed tokens it never reported', async () => {
+  const h = failingOnTurn(2, 'unavailable', 'tool-first');
+  const reply = await h.ask('charters in Key West');
+  assert.equal(reply.mode, 'search');
+  assert.ok(reply.cards.length > 0);
+  const log = h.lastLog();
+  assert.equal(log.outcome, 'fallback_unavailable');
+  assert.equal(log.model_calls, 1);
+  assert.equal(log.tool_calls, 1);
+  const measured = log.est_usd as number;
+  assert.ok(measured > 0);
+  for (const key of ['gf:usd:2026-12-06', 'gf:usdm:2026-12']) {
+    const held = await h.store.add(key, 0, 60);
+    assert.ok(held >= measured - 1e-9, `${key} holds at least the measured cost of the completed turn`);
+    assert.ok(Math.abs(held - Math.max(measured, reservationUsd())) < 1e-5, `${key} keeps the whole reservation`);
+  }
+});
+
+test('a provider that dies before reporting any usage still counts the whole reservation, but a pre-billing rejection refunds it', async () => {
+  const dead = failingOnTurn(1, 'unavailable', 'default');
+  assert.equal((await dead.ask('charters in Key West')).mode, 'search');
+  assert.equal(dead.lastLog().outcome, 'fallback_unavailable');
+  assert.ok(Math.abs((await dead.store.add('gf:usd:2026-12-06', 0, 60)) - reservationUsd()) < 1e-5);
+  const aborted = failingOnTurn(1, 'aborted', 'default');
+  await aborted.ask('charters in Key West');
+  assert.ok(Math.abs((await aborted.store.add('gf:usd:2026-12-06', 0, 60)) - reservationUsd()) < 1e-5);
+  const limited = failingOnTurn(1, 'rate_limited', 'default');
+  await limited.ask('charters in Key West');
+  assert.equal(limited.lastLog().outcome, 'fallback_rate_limited');
+  assert.equal(await limited.store.add('gf:usd:2026-12-06', 0, 60), 0, 'a 429 from the provider billed nothing');
+});
+
+test('repeated provider failures close the daily budget instead of hiding unmeasured spend; the page falls back to search', async () => {
+  const h = harness({ ...PRICED, GUIDE_FINDER_DAILY_BUDGET_USD: String(reservationUsd() * 2.5), GUIDE_FINDER_IP_DAILY: '50', GUIDE_FINDER_GLOBAL_DAILY: '50' }, 'default', { providerFor() {
+    return { name: h.provider.name, model: h.provider.model, start() {
+      return { async next() { throw new ProviderError('unavailable', 'fixture'); }, addToolResults() { /* none */ } };
+    } };
+  } });
+  for (let n = 0; n < 4; n += 1) await h.ask('charters in Key West', { ip: `198.51.100.${n + 1}` });
+  assert.equal(h.providerRequests(), 2, 'only two reservations fit; later requests never reach the provider');
+  assert.equal(h.lastLog().outcome, 'search_budget');
+});
+
+test('a failed monthly reservation releases its confirmed daily debit', async () => {
+  const backing = new MemoryCounterStore();
+  const store = { kind: 'fixture', async add(key: string, amount: number, ttl: number) {
+    if (key.startsWith('gf:usdm:') && amount > 0) throw new Error('fixture');
+    return backing.add(key, amount, ttl);
+  } };
+  const h = harness(ASSISTANT, 'default', { store });
+  assert.equal((await h.ask('charters in Key West')).mode, 'search');
+  assert.equal(h.lastLog().outcome, 'search_limiter_down');
+  assert.equal(h.providerRequests(), 0);
+  assert.equal(await backing.add('gf:usd:2026-12-06', 0, 60), 0);
 });
 
 // ---------- escalation ----------
