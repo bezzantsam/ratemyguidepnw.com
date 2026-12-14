@@ -345,3 +345,14 @@ test('national search keeps new profiles browsable and offers ratings only for r
     assert.equal(card.includes('?intent=review#write-review'), !waiting.has(record.href), record.href);
   }
 });
+
+test('a matching business name appears separately from species-filtered results', () => {
+  const namesakes = records.filter(record => record.name === 'Albacore Charters');
+  assert.equal(namesakes.length, 1);
+  const form = html({species: 'Albacore'}, {namesakes});
+  const suggestion = form.slice(form.indexOf('Looking for'), form.indexOf('class="scoped-count"'));
+  assert.ok(suggestion.includes('href="' + namesakes[0].href + '"'));
+  assert.ok(suggestion.includes('Massachusetts'));
+  assert.ok(!suggestion.includes('intent=review'));
+  assert.ok(!html({species: 'Albacore'}).includes('Looking for'));
+});

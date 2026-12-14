@@ -30,7 +30,7 @@ function load(file, stubs = NO_STUBS, env = {}) {
   const exports = {};
   modules.set(cacheKey, exports);
   const js = ts.transpileModule(read(path), {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, esModuleInterop: true, jsx: ts.JsxEmit.ReactJSX}, fileName: path}).outputText;
-  vm.runInNewContext(js, {exports, module: {exports}, URL, URLSearchParams, Intl, console, process: {env}, require(name) {
+  vm.runInNewContext(js, {exports, module: {exports}, URL, URLSearchParams, AbortSignal, Intl, console, process: {env}, require(name) {
     if (Object.hasOwn(stubs, name)) return stubs[name];
     if (name.endsWith('.module.css')) return {__esModule: true, default: new Proxy({}, {get: (_, key) => String(key)})};
     const target = name.startsWith('@/') ? resolve(name.slice(2)) : name;
@@ -85,7 +85,7 @@ test('search routing: /search reads a bare ?q= as words (real listings), and an 
   assert.equal(core.canonicalRedirect({q: ''}, empty.query, empty.dropped), '/search');
   const page = read('app/search/page.tsx');
   assert.match(page, /if \(query\.q && dropped\.length === 0 && Object\.keys\(raw\)\.every\(\(key\) => key === 'q'\)\)/);
-  assert.match(page, /const clean = note \? undefined : canonicalRedirect\(raw, query, dropped\);\n  if \(clean\) redirect\(clean\);/);
+  assert.match(page, /const clean = note \? undefined : canonicalRedirect\(raw, query, dropped\);\n  if \(clean && !namesakes\) redirect\(clean\);/);
 });
 
 test('search results: every result offers the profile and its rating form', () => {
@@ -282,4 +282,27 @@ test('places: production path reads listings only; layout 2 columns on phones, 3
   const page = read('app/page.tsx');
   assert.ok(page.indexOf('</div>') < page.indexOf('<HomeWaters />') && page.indexOf('<HomeWaters />') < page.indexOf('</main>'));
   assert.doesNotMatch(page, /<HomeDockTalk/);
+});
+
+test('bare names, broad requests and explicit filters take the correct public search routes', async () => {
+  const page = load('app/search/page.tsx', {
+    'next/headers': {headers: async () => new Headers()},
+    'next/navigation': {redirect: href => { throw new Error('redirect ' + href); }},
+    '@/components/AskAnswer': {__esModule: true, default: () => null},
+    '@/lib/guide-finder/service': {askSearch: async () => assert.fail('unexpected concierge call')},
+    '@/lib/scoped-search/captain-live': {captainFacts: async () => undefined},
+    '@/lib/guide-premium/sponsored-search': {sponsoredNationalCards: async () => undefined},
+  });
+  const route = raw => page.default({searchParams: Promise.resolve(raw)});
+  await assert.rejects(route({q: ''}), /^Error: redirect \/search$/);
+  await assert.rejects(route({q: 'Around The Bend Fly Fishing'}),
+    /^Error: redirect \/search\?scope=new-york&q=around\+the\+bend\+fly\+fishing$/);
+  const broad = await route({q: 'Alaska Salmon Guides'});
+  assert.equal(broad.props.result.query.scope.slug, 'alaska');
+  assert.match(broad.props.result.query.species, /salmon/i);
+  assert.ok(broad.props.result.total > 1);
+  assert.match(renderToStaticMarkup(broad), /Looking for <a href="\/alaska\/ak-alaska-salmon-guides"/);
+  const scoped = await route({scope: 'florida', q: 'Alaska Salmon Guides'});
+  assert.equal(scoped.props.result.total, 0);
+  assert.equal(scoped.props.namesakes, undefined);
 });

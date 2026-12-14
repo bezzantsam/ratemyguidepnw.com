@@ -270,3 +270,33 @@ test('home (patch 46, 48): the place tiles come directly after the hero and the 
   assert.ok(withPlaces.endsWith('</div>' + tiles + '</main>'), 'directly below the hero, the last thing on the page');
   assert.doesNotMatch(withPlaces, /Dock Talk|dock-talk|href="\/reviews"/);
 });
+
+test('full names keep species, dates, punctuation and trip terms without inventing filters', () => {
+  for (const name of ['Wahoo Watersports', 'Cotter Trout Lodge', 'D&G Charters', 'Around The Bend Fly Fishing', 'Captain Jack Fishing Charters']) {
+    const match = national.find(row => row.name === name);
+    assert.ok(match, name);
+    const parsed = read1(name.toLowerCase());
+    assert.equal(parsed.clean, true);
+    assert.equal(parsed.query.species, '');
+    assert.equal(parsed.query.q, core.normalize(name));
+    const results = core.runScopedSearch(records, geo, parsed.query);
+    assert.ok(results.ids.slice(0, 5).includes(match.id), name);
+  }
+  assert.equal(read1('Alaska salmon guides').query.species, core.findSpeciesInText('salmon'));
+  assert.equal(read1('Florida fishing charters').query.q, '');
+  assert.equal(read1('"Alaska salmon guides"').query.q, 'alaska salmon guides');
+  assert.equal(phrase.exactListingName('Which guides near Cotter Trout Lodge?', records, geo), undefined);
+});
+
+test('shared full names keep every namesake and never reuse another record set’s cache', () => {
+  const name = 'May Day Trout Adventures';
+  const first = dir('og-may', 'Jane Creek', 'Oregon', {business: name});
+  const second = dir('wa-may', name, 'Washington');
+  const both = core.buildRecords([first, second], [], geo).records;
+  const query = phrase.interpretPhrase(name, both, geo).query;
+  assert.equal(query.scope.slug, 'pacific-northwest');
+  assert.equal(query.q, 'may day trout adventures');
+  assert.equal(query.species, '');
+  assert.deepEqual([...core.runScopedSearch(both, geo, query).ids].sort(), ['og-may', 'wa-may']);
+  assert.equal(phrase.exactListingName(name, records, geo), undefined);
+});

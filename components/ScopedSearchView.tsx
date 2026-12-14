@@ -35,7 +35,9 @@ export function ResultCard({ record }: { record: ScopedRecord }) {
 }
 
 /** Patch 54: `answer` is the ask-anything answer (components/AskAnswer.tsx), shown above the cards when the box held a plain-words question. */
-export function ScopedSearchView({ result, geo, dropped = [], note = '', answer }: { result: ScopedResult; geo: ScopeGeo; dropped?: string[]; note?: string; answer?: ReactNode }) {
+export function ScopedSearchView({ result, geo, dropped = [], note = '', answer, namesakes }: {
+  result: ScopedResult; geo: ScopeGeo; dropped?: string[]; note?: string; answer?: ReactNode; namesakes?: readonly ScopedRecord[];
+}) {
   const { query } = result;
   const regionSlugs = new Set(geo.regions.map(slugify));
   const states = Object.keys(geo.stateRegion).filter((state) => !regionSlugs.has(slugify(state))).sort();
@@ -86,6 +88,11 @@ export function ScopedSearchView({ result, geo, dropped = [], note = '', answer 
        </details>
       </form>
 
+      {namesakes?.map(record => (
+        <p key={record.id} className="muted">
+          Looking for <a href={record.href}>{record.name}{record.service ? ' · ' + record.service : ''}</a> in {record.state}?
+        </p>
+      ))}
       <p className="scoped-count" role="status">{countLine(result)}{result.rows[0]?.sponsored ? ' · Sponsored first' : ''}{result.pages > 1 ? ` · page ${result.page} of ${result.pages}` : ''}</p>
       {chips.length > 0 ? <ul className="scoped-chips" aria-label="Active filters">{chips.map((chip) => <li key={chip.label}><a href={chip.href} aria-label={`Remove ${chip.label}`}>{chip.label} ×</a></li>)}</ul> : null}
       {dropped.length > 0 ? <p className="muted" role="note">{ignoredNotice(dropped)}</p> : null}

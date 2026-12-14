@@ -54,9 +54,53 @@ function vocabulary(data:OperatorIndex):Vocabulary {
 }
 
 export interface Plan { groups: string[][]; state?: string; town?: string; townFacts?: string[]; departure: boolean; specialty: boolean; unknownPlace?:boolean; named?:Set<string> }
+
+// Search terms only match entries present in the generated JSON dictionaries.
+function entry(table: Record<string, string[]> | undefined, key: string): string[] | undefined {
+  return table && Object.hasOwn(table, key) ? table[key] : undefined;
+}
+
+// Treat each side of "person of business" as an identity constraint. A fish in
+// the operator's name is not evidence that it offers the trip being requested.
+function directSpeciesPlan(q: string, state: string | undefined, data: OperatorIndex, vocab: Vocabulary, profile?: string): Plan | undefined {
+  const match = q.match(/^(?:does|do) (.+?) (?:fish for|target|guide for|offer|run|do) (.+?)(?: fishing)?(?: trips?| charters?)?$/);
+  if (!match) return;
+  const subject = match[1]!, species = match[2]!;
+  const onProfile = profile && /^(?:this|the) (?:guide|charter|captain|operator)$/.test(subject);
+  const ids = (name: string) => entry(vocab.names, name) ?? [];
+  let index: number | undefined;
+  let named: Set<string> | undefined;
+  if (onProfile) {
+    index = vocab.paths.get(profile);
+  } else {
+    let candidates = ids(subject);
+    if (!candidates.length) {
+      const split = subject.indexOf(' of ');
+      if (split < 1) return;
+      const people = ids(subject.slice(0, split));
+      const business = ids(subject.slice(split + 4));
+      if (!people.length && !business.length) return;
+      candidates = people.filter(id => business.includes(id));
+    }
+    // A shared business name must never borrow one captain's claims for another.
+    named = new Set(candidates.length === 1 ? candidates : []);
+    if (candidates.length === 1) index = vocab.idIndex.get(candidates[0]!);
+  }
+  const guide = index === undefined ? undefined : data.guide[index];
+  const region = guide?.state ?? state;
+  const aliases = entry(region ? data.scopedWords?.[region] : undefined, species) ?? vocab.aliases.get(species);
+  const keys = aliases?.filter(key => key.startsWith('species:'));
+  if (!keys?.length) return;
+  // Preserve ordinary directory lookup when the site has no applicable evidence.
+  const supported = !!guide && (!state || state === guide.state) && keys.some(key => guide.e[key]);
+  return { groups: [keys], state, departure: false, specialty: !!onProfile || supported, named };
+}
+
 export function operatorPlan(question: string, pageState?:string, data=getOperatorIndex(), profile?: string):Plan {
   const q=words(question), tokens=q.split(' '), groups:string[][]=[];
   const vocabularyForQuery=vocabulary(data);
+  const direct = directSpeciesPlan(q, pageState, data, vocabularyForQuery, profile);
+  if (direct) return direct;
   const table=vocabularyForQuery.aliases;
   const suffix = question.trim().match(/(?:^|[ ,])([A-Z]{2})(?:[?.!,]|$)/)?.[1];
   const kidsOK = /\b(?:kids|children|families|wheelchairs?) (?:are )?ok\b/.test(q);
@@ -105,7 +149,7 @@ export function operatorPlan(question: string, pageState?:string, data=getOperat
           || /^(?:[1-9]|[12]\d|3[01])(?:st|nd|rd|th)?$/.test(after);
         if (before === 'cape' || !calendar) continue;
       }
-      const found = scopedAliases?.[alias] ?? table.get(alias);
+      const found = entry(scopedAliases, alias) ?? table.get(alias);
       if (!found) continue;
       const isState = stateName && alias === words(stateName);
       const isTown = town && i === locationStart && alias === town;
@@ -131,7 +175,7 @@ export function operatorPlan(question: string, pageState?:string, data=getOperat
   for (let start=0;start<tokens.length;start++) {
     for (let size=Math.min(vocabularyForQuery.maxNameLength,tokens.length-start);size>0;size--) {
       const name=tokens.slice(start,start+size).join(' ');
-      const ids=name.length>=5 && vocabularyForQuery.names[name];
+      const ids = name.length >= 5 && entry(vocabularyForQuery.names, name);
       if (ids) {
         for (const id of ids) namedIds.add(id);
         start+=size-1;

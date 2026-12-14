@@ -39,14 +39,30 @@ const REGION_ALIAS: Readonly<Record<string, string>> = {
   'mid atlantic': 'Mid-Atlantic', 'gulf coast': 'Gulf Coast', 'gulf of mexico': 'Gulf Coast', 'new england': 'New England', 'southeast': 'Southeast Atlantic', 'mountain west': 'Mountain West',
 };
 
-interface Vocabulary { counts: Map<string, number> }
+interface Vocabulary {
+  counts: Map<string, number>;
+  names: Map<string, ScopedRecord[]>;
+}
 const vocabularies = new WeakMap<readonly ScopedRecord[], Vocabulary>();
 function vocabularyOf(records: readonly ScopedRecord[]): Vocabulary {
   let found = vocabularies.get(records);
   if (!found) {
     const counts = new Map<string, number>();
-    for (const record of records) for (const word of new Set(record.hay.split(' '))) if (word.length > 1) counts.set(word, (counts.get(word) ?? 0) + 1);
-    found = { counts };
+    const names = new Map<string, ScopedRecord[]>();
+    for (const record of records) {
+      for (const word of new Set(record.hay.split(' '))) if (word.length > 1) counts.set(word, (counts.get(word) ?? 0) + 1);
+      for (const label of [record.name, record.service]) {
+        if (!label) continue;
+        const name = normalize(label);
+        // A directory profile may keep the corporate suffix after a state card is merged.
+        for (const key of new Set([name, name.replace(/ (?:llc|inc|ltd|corp)$/, '')])) {
+          const entries = names.get(key);
+          if (!entries) names.set(key, [record]);
+          else if (!entries.includes(record)) entries.push(record);
+        }
+      }
+    }
+    found = { counts, names };
     vocabularies.set(records, found);
   }
   return found;
@@ -121,8 +137,35 @@ function placeOfMatches(matches: readonly ScopedRecord[], geo: ScopeGeo): Scope 
   return within(region) ? region : ALL_US;
 }
 
+export function listingsCalled(text: string, records: readonly ScopedRecord[]): readonly ScopedRecord[] | undefined {
+  const key = normalize(text);
+  return key ? vocabularyOf(records).names.get(key) : undefined;
+}
+
+// "Alaska salmon guides" can be both a business and a broad request. Keep
+// species and state searches broad, unless the visitor quoted the name.
+const GENERIC_NAME = new Set(['service', 'services', 'fly', 'sport', 'sportfishing', 'outfitters', 'tour', 'tours']);
+export function exactListingName(text: string, records: readonly ScopedRecord[], geo: ScopeGeo): readonly ScopedRecord[] | undefined {
+  const matches = listingsCalled(text, records);
+  if (!matches) return;
+  const key = normalize(text);
+  if (/^["“].+["”]$/.test(text.trim()) || /^(?:captain|capt) \S/.test(key)) return matches;
+  const species = speciesMatchInText(key)?.matched;
+  let rest = ' ' + key + ' ';
+  if (species) rest = rest.replace(' ' + species + ' ', ' ');
+  for (const area of aliasWords(geo)) rest = rest.replace(' ' + area + ' ', ' ');
+  return rest.trim().split(' ').some(word => word && !STOP.has(word) && !GENERIC_NAME.has(word)) ? matches : undefined;
+}
+
 export function interpretPhrase(text: string, records: readonly ScopedRecord[], geo: ScopeGeo, captain?: CaptainFacts): Interpretation {
   const empty: ScopedQuery = { scope: ALL_US, q: '', species: '', water: '', page: 1 };
+  const exact = exactListingName(text, records, geo);
+  if (exact) {
+    // Preserve the full name for scoreOf, including species, places and trip terms.
+    // Use the smallest scope containing every namesake, never just the first one.
+    const q = normalize(text);
+    return { query: { ...empty, scope: placeOfMatches(exact, geo), q: q.length <= 80 ? q : text.trim().slice(0, 80) }, clean: true };
+  }
   const vocabulary = vocabularyOf(records);
   let words = normalize(text).split(' ').filter(Boolean);
   if (words.length === 0) return { query: empty, clean: true };

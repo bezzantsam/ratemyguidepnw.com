@@ -10,7 +10,7 @@ import { ScopedSearchView } from '@/components/ScopedSearchView';
 import { canonicalRedirect, parseScopedQuery, resolveScope, scopedUrl } from '@/lib/scoped-search/core';
 import { captainFacts } from '@/lib/scoped-search/captain-live';
 import { scopeGeo, scopedRecords, searchScoped } from '@/lib/scoped-search/live';
-import { interpretPhrase } from '@/lib/scoped-search/phrase';
+import { exactListingName, interpretPhrase, listingsCalled } from '@/lib/scoped-search/phrase';
 import { sponsoredNationalCards } from '@/lib/guide-premium/sponsored-search';
 
 type Params = Promise<Record<string, string | string[] | undefined>>;
@@ -44,7 +44,11 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
   // cleanly as species + place + name: everything the box understood before goes on exactly as before.
   const asked = typeof raw.q === 'string' ? raw.q.trim() : '';
   // Patch 56: a question about conditions at a covered water ("Kenai flows", "tides at Garibaldi today") is answered here too.
-  if (asked && dropped.length === 0 && Object.keys(raw).every((key) => key === 'q' || key === 'scope')
+  // A name may contain a trip type or conditions term. When a bare query also
+  // describes a broad trip, show the namesakes separately from filtered results.
+  const exact = asked && exactListingName(asked, scopedRecords(), scopeGeo);
+  const namesakes = !exact && asked && Object.keys(raw).length === 1 ? listingsCalled(asked, scopedRecords()) : undefined;
+  if (asked && dropped.length === 0 && !exact && Object.keys(raw).every((key) => key === 'q' || key === 'scope')
     && (asksConditions(asked) || operatorPlan(asked).specialty || (isQuestionLike(asked) && !interpretPhrase(query.q, scopedRecords(), scopeGeo, captain).clean))) {
     const pageState = query.scope.kind === 'state' ? query.scope.name : undefined;
     const ask = await askSearch(asked, pageState, await headers());
@@ -58,12 +62,15 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
         ...(guidesScope && ask.result.guidesQuery ? { guides: { scope: guidesScope, q: ask.result.guidesQuery.text, species: '', water: '', page: 1 } } : {}),
       };
       const shown = askResults(ask.result, read.query, query.scope, asked, (fallback) => searchScoped(fallback, undefined, captain), scopedRecords(), hints);
-      return <ScopedSearchView result={shown} geo={scopeGeo} dropped={dropped} answer={<AskAnswer result={ask.result} assistant={ask.assistant} path={ask.context.path} />} />;
+      return <ScopedSearchView result={shown} geo={scopeGeo} dropped={dropped} namesakes={namesakes} answer={<AskAnswer result={ask.result} assistant={ask.assistant} path={ask.context.path} />} />;
     }
   }
   if (query.q && dropped.length === 0 && Object.keys(raw).every((key) => key === 'q')) {
     const read = interpretPhrase(query.q, scopedRecords(), scopeGeo, captain);
-    if (read.clean) {
+    if (namesakes) {
+      query = read.query;
+      note = read.note ?? '';
+    } else if (read.clean) {
       const target = scopedUrl(read.query);
       if (target !== scopedUrl(query)) redirect(target);
     } else {
@@ -73,8 +80,8 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
   }
   // The no-JavaScript form submits every field, empty ones too: send it to the clean URL.
   const clean = note ? undefined : canonicalRedirect(raw, query, dropped);
-  if (clean) redirect(clean);
+  if (clean && !namesakes) redirect(clean);
   // Premium placement (patch 25c) only reorders a browse; a slow or failed read leaves the ordinary order.
   const sponsored = query.q ? undefined : await sponsoredNationalCards(AbortSignal.timeout(1500));
-  return <ScopedSearchView result={searchScoped(query, sponsored, captain)} geo={scopeGeo} dropped={dropped} note={note} />;
+  return <ScopedSearchView result={searchScoped(query, sponsored, captain)} geo={scopeGeo} dropped={dropped} note={note} namesakes={namesakes} />;
 }

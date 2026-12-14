@@ -226,3 +226,47 @@ test('operator questions on a guide profile cite only that profile’s evidence'
   assert.equal(website.operatorMatched, true);
   assert.deepEqual(website.cards.map(card => card.key), ['oregon/second']);
 });
+
+test('direct species questions cite only the named operator and the requested fish', async () => {
+  const salmon = 'species:chinook-salmon', bass = 'species:striped-bass';
+  const fixture: OperatorIndex = {
+    ...data,
+    names: { 'jack hayes': ['first'], 'salmon bay charters': ['first', 'second'], 'dana woods': ['second'] },
+    guide: [
+      guide('first', 'Oregon', 'Portland', { [bass]: [1, 719164] }),
+      guide('second', 'Oregon', 'Salem', { [salmon]: [0, 719163] }),
+    ],
+    words: { 'salmon': [salmon], 'striped bass': [bass], 'jack': ['species:jack-crevalle'] },
+    index: { [bass]: [0], [salmon]: [1] },
+  };
+  const find = (q: string, state?: string, profile?: string) => lookupOperatorFacts(q, state, profile, fixture);
+  const question = 'Does Jack Hayes of Salmon Bay Charters fish for striped bass?';
+  const result = find(question);
+  assert.equal(result.plan.specialty, true);
+  assert.deepEqual(result.hits.map(h => [h.guide.id, h.facts.map(f => f.url)]), [['first', [urls[1]]]]);
+  assert.equal(find(question, 'Florida').hits.length, 0);
+  assert.equal(find(question, undefined, '/oregon/second').hits.length, 0);
+  assert.equal(find('Does Jack Hayes target salmon?').plan.specialty, false);
+  assert.equal(find('Does Jack Hayes target salmon?').hits.length, 0);
+  assert.equal(find('Does Salmon Bay Charters run salmon trips?').hits.length, 0);
+  assert.equal(find('Does Jack Hayes of Unknown Charters target striped bass?').hits.length, 0);
+  assert.equal(find('Does this guide target salmon?', 'Oregon', '/oregon/first').hits.length, 0);
+  assert.equal(find('Does this guide target salmon?', 'Oregon', '/oregon/second').hits[0]?.guide.id, 'second');
+  assert.equal(find('Book Jack Hayes for striped bass').plan.specialty, false);
+  assert.equal(find('Does Jack Hayes offer striped bass in July?').plan.specialty, false);
+  assert.equal(find('Does Jack Hayes offer striped bass?').plan.specialty, true);
+});
+
+test('a local species alias uses the operator state and only indexed words', () => {
+  const fixture: OperatorIndex = {
+    ...data,
+    guide: [guide('first', 'Oregon', 'Portland', { 'species:chinook': [0, 719164] })],
+    words: { king: ['species:king-mackerel'] },
+    scopedWords: { Oregon: { king: ['species:chinook'] } },
+    index: { 'species:chinook': [0] },
+  };
+  const result = lookupOperatorFacts('Does First target king?', undefined, undefined, fixture);
+  assert.deepEqual(result.hits[0]?.facts.map(f => f.key), ['species:chinook']);
+  assert.equal(operatorPlan('Does First target constructor?', 'Oregon', fixture).specialty, false);
+  assert.equal(operatorPlan('Constructor', 'Oregon', fixture).named, undefined);
+});
