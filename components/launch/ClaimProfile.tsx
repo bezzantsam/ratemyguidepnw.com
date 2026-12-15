@@ -1,7 +1,8 @@
 'use client';
 
 import {useCallback,useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
-import AuthPanel,{client as authClient} from '@/components/AuthPanel';
+import AuthPanel from '@/components/AuthPanel';
+import {useAccountScope,type AccountScope} from '../useAccountScope';
 import {createLaunchClient,LaunchClientError,type ClaimStatus,type GuideSource} from '@/lib/launch-client';
 import {ClaimForm,type ClaimFormDraft} from './ClaimForm';
 import {AmenitiesChecklist,amenitiesFromDraft,draftFromListing,type AmenityDraft,type ClaimListing} from './AmenitiesChecklist';
@@ -18,12 +19,20 @@ import {createAmenitiesClient} from './guide-amenities-client';
  */
 export const OWNER_PREVIEW_LABEL='See your website preview';
 
-export function ClaimProfile({jurisdiction='OR',sourceId,profilePath,approvedEditor,photoEditor,premiumEditor,foundingOffer,amenitiesEnabled=false,listing}:{
+type ProfileProps={
   jurisdiction?:GuideSource['jurisdiction'];sourceId:string;profilePath:string;approvedEditor?:ReactNode;photoEditor?:ReactNode;premiumEditor?:ReactNode;foundingOffer?:ReactNode;
   amenitiesEnabled?:boolean;listing?:Omit<ClaimListing,'jurisdiction'>;
-}) {
+};
+
+export function ClaimProfile(props:ProfileProps){
+  const account=useAccountScope();
+  if(!account)return <section id="claim-profile" aria-label="Profile ownership" aria-busy="true"/>;
+  return <ClaimForAccount key={JSON.stringify([account.generation,props.jurisdiction,props.sourceId])} {...props} account={account}/>;
+}
+
+function ClaimForAccount({account,jurisdiction='OR',sourceId,profilePath,approvedEditor,photoEditor,premiumEditor,foundingOffer,amenitiesEnabled=false,listing}:ProfileProps&{account:AccountScope}) {
   const source=useMemo<GuideSource>(()=>({jurisdiction,sourceId}),[jurisdiction,sourceId]);
-  const accessToken=useCallback(async()=>(await authClient?.auth.getSession())?.data.session?.access_token??null,[]);
+  const accessToken=account.token;
   const api=useMemo(()=>createLaunchClient({enabled:true,getAccessToken:accessToken}),[accessToken]);
   const [open,setOpen]=useState(false);
   const [status,setStatus]=useState<ClaimStatus|'loading'|'signed_out'|'error'>('loading');
@@ -35,21 +44,19 @@ export function ClaimProfile({jurisdiction='OR',sourceId,profilePath,approvedEdi
   const [unsavedAmenities,setUnsavedAmenities]=useState<AmenityDraft|null>(null);
   const section=useRef<HTMLElement>(null);
   const epoch=useRef(0);
-  const currentUser=useRef<string|null>(null);
   const refresh=useCallback(async()=>{
     const current=++epoch.current;
     try {
-      const [available,auth]=await Promise.all([api.claimAvailability(source),authClient?.auth.getSession()]);
-      const session=auth?.data.session;
-      const next=!available?'unavailable':session?await api.claimStatus(source):'signed_out';
-      if(current===epoch.current){currentUser.current=session?.user.id??null;setStatus(next);}
+      const available=await api.claimAvailability(source);
+      const next=!available?'unavailable':account.id?await api.claimStatus(source):'signed_out';
+      if(current===epoch.current&&account.current())setStatus(next);
     }catch(error){
       if(current!==epoch.current)return;
       if(error instanceof LaunchClientError&&error.code==='sign_in_required')setStatus('signed_out');
       else if(error instanceof LaunchClientError&&['forbidden','launch_unavailable'].includes(error.code))setStatus('unavailable');
       else setStatus('error');
     }
-  },[api,source]);
+  },[api,source,account]);
   useEffect(()=>{
     const readIntent=()=>{
       const intents=new URLSearchParams(window.location.search).getAll('intent');
@@ -59,21 +66,8 @@ export function ClaimProfile({jurisdiction='OR',sourceId,profilePath,approvedEdi
     window.addEventListener('hashchange',readIntent);
     window.addEventListener('popstate',readIntent);
     void refresh();
-    let authTimer:number|undefined;
-    const subscription=authClient?.auth.onAuthStateChange((_event,session)=>{
-      epoch.current++;
-      const userId=session?.user.id??null;
-      if(userId!==currentUser.current){
-        currentUser.current=userId;
-        setStatus(userId?'loading':'signed_out');
-      }
-      window.clearTimeout(authTimer);
-      authTimer=window.setTimeout(()=>void refresh(),0);
-    }).data.subscription;
     return()=>{
       epoch.current++;
-      subscription?.unsubscribe();
-      window.clearTimeout(authTimer);
       window.removeEventListener('hashchange',readIntent);
       window.removeEventListener('popstate',readIntent);
     };
@@ -108,7 +102,7 @@ export function ClaimProfile({jurisdiction='OR',sourceId,profilePath,approvedEdi
     const controller=new AbortController();
     void readFoundingSpots(accessToken,controller.signal).then(spots=>{if(!controller.signal.aborted)setFoundingSpots(spots);});
     return()=>controller.abort();
-  },[offerOpen]);
+  },[offerOpen,accessToken]);
 
   async function sendWebsiteRequest(request:ClaimWebsiteRequest){
     setWebsiteRequest({request,state:'sending'});
@@ -136,7 +130,7 @@ export function ClaimProfile({jurisdiction='OR',sourceId,profilePath,approvedEdi
   </section>;
   const intakeBusiness=typeof claimAmenities.businessName==='string'?claimAmenities.businessName:'';
   const amenitiesEditor=amenitiesEnabled&&(status==='pending'||status==='approved')&&
-    <GuideAmenitiesEditor key={`amenities:${currentUser.current}`} source={source} unsaved={unsavedAmenities}/>;
+    <GuideAmenitiesEditor key={`amenities:${account.id}`} source={source} unsaved={unsavedAmenities} getToken={accessToken}/>;
 
   const washington=jurisdiction==='WA';
   // Patch 43: the free website preview of this listing (claim form "Not yet"; the approved owner's own link).
@@ -171,11 +165,14 @@ export function ClaimProfile({jurisdiction='OR',sourceId,profilePath,approvedEdi
         const current=epoch.current;
         try {
           const receipt=await api.submitClaim(source,draft);
+          if(!account.current())return receipt;
           // The claim stands whatever happens next: answers that fail to save wait in the editor below with a
           // "not saved yet" notice, and a failed website request gets its own "Send again" button.
           if(amenitiesEnabled){
-            const answers=draft.website.kind==='yes'?{...claimAmenities,website:draft.website.url}:claimAmenities;
+            // The listing's website is a prefill. Only the guide's final answer can confirm it.
+            const answers={...claimAmenities,website:draft.website.kind==='yes'?draft.website.url:undefined};
             await saveClaimAmenities(answers);
+            if(!account.current())return receipt;
           }
           if(draft.website.kind==='none'&&draft.website.wantsWebsite){
             const business=draft.businessName.trim();
@@ -199,7 +196,7 @@ export function ClaimProfile({jurisdiction='OR',sourceId,profilePath,approvedEdi
     {status==='approved'&&amenitiesEditor}
     {ownerPreview}
     {status==='approved'&&approvedEditor}
-    {status==='approved'&&premiumEditor&&<div key={`premium:${currentUser.current}`}>{premiumEditor}</div>}
-    {status==='approved'&&photoEditor&&<div key={currentUser.current}>{photoEditor}</div>}
+    {status==='approved'&&premiumEditor&&<div key={`premium:${account.id}`}>{premiumEditor}</div>}
+    {status==='approved'&&photoEditor&&<div key={account.id}>{photoEditor}</div>}
   </section>;
 }

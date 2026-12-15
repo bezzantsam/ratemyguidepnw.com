@@ -292,8 +292,14 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
             }
           } else {
             send({ type: 'meta', mode: 'search', ...(notice ? { notice } : {}) });
-            await runSearch();
-            await sendExtras();
+            try {
+              await runSearch();
+              await sendExtras();
+            } catch {
+              outcome = 'error';
+              send({ type: 'reset', mode: 'search', notice: 'Guide search is unavailable right now.' });
+              send({ type: 'text', delta: 'Please try again, or browse guides by state.' });
+            }
           }
           send({ type: 'done' });
         } catch {

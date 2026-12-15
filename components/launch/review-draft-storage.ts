@@ -33,30 +33,9 @@ export type SavedReviewDraft = {
 };
 
 type ReviewGuide = Pick<ReviewDraftScope, 'jurisdiction' | 'sourceId'>;
-const starterLifetime = 60 * 60 * 1000;
+// Discard legacy anonymous scores. They have no account identifier.
 function starterKey(guide: ReviewGuide) {
   return 'rmg:review-stars:' + guide.jurisdiction + ':' + encodeURIComponent(guide.sourceId);
-}
-
-/** A signed-out visitor can carry just the chosen stars through a sign-in in another tab. */
-export function readStarterRating(guide: ReviewGuide): string {
-  try {
-    const key = starterKey(guide);
-    const record = JSON.parse(window.localStorage.getItem(key) ?? 'null');
-    if (!record) return '';
-    const now = Date.now();
-    if (typeof record.quality === 'string' && /^[1-5]$/.test(record.quality) &&
-        record.expiresAt > now && record.expiresAt <= now + starterLifetime) return record.quality;
-    window.localStorage.removeItem(key);
-  } catch { /* Storage can be unavailable. */ }
-  return '';
-}
-
-export function rememberStarterRating(guide: ReviewGuide, quality: string): void {
-  if (!/^[1-5]$/.test(quality)) return;
-  try {
-    window.localStorage.setItem(starterKey(guide), JSON.stringify({quality, expiresAt:Date.now()+starterLifetime}));
-  } catch { /* The current page keeps its selection in memory. */ }
 }
 
 export function clearStarterRating(guide: ReviewGuide): void {

@@ -19,7 +19,7 @@ import {CaptainTripsEditor} from '@/components/launch/CaptainTripsEditor';
 import {GuideEngagement} from '@/components/launch/GuideEngagement';
 import {ProfileSharing} from '@/components/launch/ProfileSharing';
 import {profileShareMetadata} from '@/lib/canonical-share';
-import {findGuide, guideSlug} from '@/lib/registry';
+import {findGuide, guideSlug, oregonNameQualifier} from '@/lib/registry';
 import {washingtonRecordForOregon} from '@/lib/washington';
 
 // Generate profile pages on first request; avoid thousands of build-time routes.
@@ -32,7 +32,7 @@ export async function generateMetadata({params}: ProfileParams) {
   const {slug} = await params;
   const guide = findGuide(slug);
   if (!guide) notFound();
-  return profileShareMetadata(`/guides/${guideSlug(guide)}`, guide.publicName ?? guide.name, guide.business);
+  return profileShareMetadata(`/guides/${guideSlug(guide)}`, guide.publicName ?? guide.name, guide.business, oregonNameQualifier(guide));
 }
 
 export default async function Page({params}: ProfileParams) {

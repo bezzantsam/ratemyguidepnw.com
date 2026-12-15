@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
+import { catalogDescription } from '@/lib/state-page';
 import StatePage from '@/components/StatePage';
 import { marylandPublicListings, marylandRegions, marylandSpeciesLabels, marylandSpeciesOptions, marylandWaterTypeLabels, marylandWaterTypeOptions } from './catalog';
 
+const description = catalogDescription('Maryland', marylandRegions, marylandPublicListings);
+
 export const metadata: Metadata = {
   title: 'Maryland fishing guides and charters | Rate Your Guide',
-  description: 'Browse Maryland fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.',
+  description,
   alternates: { canonical: '/maryland' },
-  openGraph: { type: 'website', url: '/maryland', title: 'Maryland fishing guides and charters | Rate Your Guide', description: 'Browse Maryland fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.', siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
+  openGraph: { type: 'website', url: '/maryland', title: 'Maryland fishing guides and charters | Rate Your Guide', description, siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
   robots: { index: true, follow: true },
 };
 

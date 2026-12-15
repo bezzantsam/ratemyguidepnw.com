@@ -43,6 +43,18 @@ export function placeTiles(regions: readonly Region[], listings: readonly Listin
   return regions.flatMap((region) => (counts.get(region.id) ? [{ key: region.id, label: region.title, count: counts.get(region.id)!, href: `#${region.id}` }] : []));
 }
 
+// Count public cards (including those without profile links), just like the visible page.
+export function catalogDescription(state: string, regions: readonly Region[], listings: readonly Listing[]): string {
+  const tiles = placeTiles(regions, listings);
+  const intro = `Browse ${listings.length.toLocaleString('en-US')} ${state} fishing guide and charter listings across ${tiles.length} regions`;
+  const [largest] = tiles.filter(tile => !/^other\b/i.test(tile.label)).sort((a, b) => b.count - a.count);
+  if (largest) {
+    const text = `${intro}, including ${largest.count} listed under ${largest.label}.`;
+    if (text.length <= 160) return text;
+  }
+  return intro + '.';
+}
+
 /**
  * The species chips of a card as one string of <li> items. They are written as one string (not one React element each) because every element of a
  * server component is sent a second time in the page's flight data, about 45 bytes per chip against 15 in the HTML: with about 3,500 chips on

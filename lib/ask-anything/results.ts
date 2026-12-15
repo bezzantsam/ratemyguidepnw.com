@@ -4,7 +4,7 @@
 // words (which no listing field holds). Scope: a state the question names, else the state page it came from, else the region
 // the question's place is in; the whole country only when the question asks for it.
 import type { Scope, ScopedQuery, ScopedRecord, ScopedResult } from '../scoped-search/core';
-import { ALL_US, PAGE_SIZE } from '../scoped-search/core';
+import { ALL_US, PAGE_SIZE, singleStateName } from '../scoped-search/core';
 import { ASKS_NATIONAL, profileHrefOf } from '../guide-finder/reviews';
 import type { Card, FinderResult } from '../guide-finder/types';
 
@@ -21,7 +21,7 @@ export function askFallbackQuery(read: ScopedQuery, pageScope: Scope, question: 
   if (hints.guides) return hints.guides;
   // A state the question names wins; then the state of a town or water it names (patch 56: "Tillamook" -> Oregon, not the Pacific
   // Northwest); a region read from a town otherwise narrows to the state page it was asked on.
-  const scope = ASKS_NATIONAL.test(question) ? ALL_US : read.scope.kind === 'state' ? read.scope : hints.placeScope?.kind === 'state' ? hints.placeScope
+  const scope = ASKS_NATIONAL.test(question) ? ALL_US : singleStateName(read.scope) ? read.scope : hints.placeScope && singleStateName(hints.placeScope) ? hints.placeScope
     : pageScope.kind !== 'all' ? pageScope : read.scope;
   return { scope, species: read.species, water: read.water, q: '', page: 1 };
 }

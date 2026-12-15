@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
+import { catalogDescription } from '@/lib/state-page';
 import StatePage from '@/components/StatePage';
 import { southCarolinaPublicListings, southCarolinaRegions, southCarolinaSpeciesLabels, southCarolinaSpeciesOptions, southCarolinaWaterTypeLabels, southCarolinaWaterTypeOptions } from './catalog';
 
+const description = catalogDescription('South Carolina', southCarolinaRegions, southCarolinaPublicListings);
+
 export const metadata: Metadata = {
   title: 'South Carolina fishing guides and charters | Rate Your Guide',
-  description: 'Browse South Carolina fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.',
+  description,
   alternates: { canonical: '/south-carolina' },
-  openGraph: { type: 'website', url: '/south-carolina', title: 'South Carolina fishing guides and charters | Rate Your Guide', description: 'Browse South Carolina fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.', siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
+  openGraph: { type: 'website', url: '/south-carolina', title: 'South Carolina fishing guides and charters | Rate Your Guide', description, siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
   robots: { index: true, follow: true },
 };
 

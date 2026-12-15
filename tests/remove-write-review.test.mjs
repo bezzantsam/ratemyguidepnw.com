@@ -27,7 +27,7 @@ test('the /write-review page and everything under it is gone', () => {
   assert.equal(existsSync('app/write-review'), false);
 });
 
-test('/write-review (and any path under it) redirects 308 to the home page, query kept; nothing else moves', () => {
+test('/write-review (and any path under it) redirects 308 directly to the final home or directory URL; nothing else moves', () => {
   const retired = load('lib/retired-pages.ts');
   assert.equal(retired.RETIRED_PAGE_STATUS, 308);
   assert.equal(retired.retiredPageTarget('/write-review', ''), '/');
@@ -48,7 +48,8 @@ test('/write-review (and any path under it) redirects 308 to the home page, quer
   const request = (pathname, search = '') => ({nextUrl: {pathname, search}, url: `https://rateyourguide.com${pathname}${search}`, headers: {get: () => 'rateyourguide.com'}});
   for (const [path, search, to] of [
     ['/write-review', '', 'https://rateyourguide.com/'],
-    ['/write-review', '?q=Wolfe', 'https://rateyourguide.com/?q=Wolfe'],
+    ['/write-review', '?q=Wolfe', 'https://rateyourguide.com/guides?q=Wolfe'],
+    ['/write-review/x', '?utm_source=email&state=Oregon', 'https://rateyourguide.com/guides?state=Oregon'],
     ['/write-review/x', '?utm_source=email', 'https://rateyourguide.com/?utm_source=email'],
   ]) {
     const moved = mw.middleware(request(path, search));
@@ -57,7 +58,7 @@ test('/write-review (and any path under it) redirects 308 to the home page, quer
     assert.equal(moved.url, to, path + search);
   }
   for (const path of ['/', '/guides', '/search', '/guides/og-0002254']) assert.equal(mw.middleware(request(path)).kind, 'next', path);
-  assert.equal(calls.length, 3);
+  assert.equal(calls.length, 4);
 });
 
 function sourceFiles(dir) {

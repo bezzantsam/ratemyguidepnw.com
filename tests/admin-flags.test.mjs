@@ -24,7 +24,7 @@ function attentionModule(){
  vm.runInNewContext(code,{exports,require});
  return exports;
 }
-function harness({authorized=true,resolveReport,queueItems,suggestionsEnabled=false,guidePhotosEnabled=false,claimsEnabled=false,linkedReview=null,selectedPanel=false,hash='',decide,sideFetch,confirmationSearch}={}){
+function harness({authorized=true,resolveReport,queueItems,suggestionsEnabled=false,guidePhotosEnabled=false,claimsEnabled=false,claimsOnly=false,linkedReview=null,selectedPanel=false,hash='',decide,sideFetch,confirmationSearch}={}){
  let cursor=0,effects=[],listener,currentSession={user:{id:authorized?operator:ordinary},access_token:'synthetic'};
  const cells=[],calls=[],focused=[];
  const same=(a,b)=>a&&b&&a.length===b.length&&a.every((value,i)=>Object.is(value,b[i]));
@@ -51,7 +51,7 @@ function harness({authorized=true,resolveReport,queueItems,suggestionsEnabled=fa
  const exports={},code=ts.transpileModule(readFileSync('components/launch/'+(selectedPanel?'LinkedModeratorReview':'AdminConsole')+'.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  vm.runInNewContext(code,{exports,require:name=>imports[name]??require(name),fetch:async(url,init)=>{calls.push({operation:'sideCount',url,body:init?.body});if(!sideFetch)throw Error('offline');return sideFetch(url,init)},
   window:{setTimeout:fn=>setTimeout(fn,0),clearTimeout,location:{hash,reload(){throw Error('Unexpected reload')}}},document:{getElementById:id=>({focus(){focused.push(id)}})}});
- function render(){cursor=0;effects=[];return selectedPanel?exports.default({link:linkedReview,api}):exports.AdminConsole({suggestionsEnabled,guidePhotosEnabled,claimsEnabled,linkedReview,confirmationSearch})}
+ function render(){cursor=0;effects=[];return selectedPanel?exports.default({link:linkedReview,api}):exports.AdminConsole({suggestionsEnabled,guidePhotosEnabled,claimsEnabled,claimsOnly,linkedReview,confirmationSearch})}
  async function settle(){
   for(let pass=0;pass<10;pass++){
    render();const pending=[...effects];for(const effect of pending)effect();
@@ -66,6 +66,21 @@ function harness({authorized=true,resolveReport,queueItems,suggestionsEnabled=fa
  async function switchAccount(account){currentSession=account?{user:{id:account},access_token:'synthetic'}:null;listener(account?'SIGNED_IN':'SIGNED_OUT',currentSession);return settle()}
  return {render,settle,button,tab,openTab,calls,focused,switchAccount};
 }
+
+test('claims alone load no other queues, Pulse or bookmarked tools',async()=>{
+ for(const hash of ['#people','#guide-confirmation','#reviews','#claims']){
+  const h=harness({claimsEnabled:true,claimsOnly:true,hash});
+  const tree=await h.settle();
+  assert.equal(h.tab(tree,'Pending claims').props['aria-pressed'],true);
+  assert.equal(h.tab(tree,'People'),undefined);
+  assert.equal(h.tab(tree,'Pending reviews'),undefined);
+  assert.equal(find(tree,node=>node.type===AdminPulse),undefined);
+  assert.ok(h.calls.length>0&&h.calls.every(c=>c.operation==='queue'&&c.kind==='claim'));
+ }
+ const denied=harness({authorized:false,claimsEnabled:true,claimsOnly:true});
+ await denied.settle();
+ assert.equal(denied.calls.length,0);
+});
 
 test('the authorized admin starts on flags and can keep a review without a publication approval',async()=>{
  const h=harness();let tree=await h.settle();

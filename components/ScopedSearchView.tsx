@@ -1,3 +1,4 @@
+import { canRateListing } from '@/lib/scoped-search/review-links';
 import { pendingEngagementPaths } from '@/lib/national-profiles/pending-engagement';
 // The scoped search page (patch 12): one GET form, then the result list. Server-rendered, no script:
 // the form works without JavaScript, every state of it is a link, and nothing here reads a position.
@@ -26,7 +27,7 @@ export function ResultCard({ record }: { record: ScopedRecord }) {
       {record.review ? <p>{record.review.text}</p> : null}
       <p className="scoped-actions">
         <a href={record.href}>View profile</a>
-        {!pendingEngagementPaths.has(record.href) && (
+        {!pendingEngagementPaths.has(record.href) && canRateListing(record) && (
           <a className="scoped-rate" href={rateHref(record.href)} aria-label={`Rate ${record.name}`}>Rate</a>
         )}
       </p>

@@ -51,6 +51,13 @@ jobs:
           if git ls-remote --exit-code origin "refs/heads/$BRANCH" >/dev/null 2>&1; then
             git fetch --no-tags --depth=1 origin "refs/heads/$BRANCH:refs/remotes/origin/$BRANCH"
             git show "refs/remotes/origin/$BRANCH:data/chinook-wdfw-candidate.json" > "$RUNNER_TEMP/chinook/previous.json"
+          else
+            # Only exit 2 means the review branch is absent. An unreadable remote has no safe baseline.
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              echo "::error::Could not check the previous review branch."
+              exit "$status"
+            fi
           fi
 
       - name: Fetch official HTTPS WDFW and prepare unapproved observation candidate

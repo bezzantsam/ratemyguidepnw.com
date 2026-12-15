@@ -177,7 +177,7 @@ export function publicPageMetadata(path: typeof PUBLIC_PAGES[number] | ReturnTyp
   return shareMetadata(PUBLIC_ORIGIN + path, title, description);
 }
 
-export function profileShareMetadata(profilePath: string, name: string, business: string | null) {
+export function profileShareMetadata(profilePath: string, name: string, business: string | null, qualifier?: string) {
   const url = canonicalProfileUrl(profilePath);
   const person = name.trim();
   if (!person) throw new Error('A profile name is required');
@@ -185,7 +185,8 @@ export function profileShareMetadata(profilePath: string, name: string, business
   const company = business?.trim();
   const identity = company && company.toLowerCase() !== person.toLowerCase() ? `${person} (${company})` : person;
   const title = `${person} | ${state} fishing guide profile | ${BRAND_NAME}`;
-  const description = `View the ${state} fishing guide listing for ${identity} and check for published angler reviews and ratings.`;
+  const record = qualifier && qualifier !== company ? ` · ${qualifier}` : '';
+  const description = `View the ${state} fishing guide listing for ${identity}${record} and check for published angler reviews and ratings.`;
   return shareMetadata(url, title, description);
 }
 

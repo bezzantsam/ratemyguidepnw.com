@@ -236,9 +236,15 @@
   border-radius: 6px;
 }
 
+.cardWhere a, .error a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
 .ref {
   display: inline-block;
-  min-inline-size: 1.5em;
+  min-inline-size: max(24px, 1.5em);
+  min-block-size: 24px;
   margin-inline: 2px;
   padding: 0 5px;
   border: 1px solid var(--_border);

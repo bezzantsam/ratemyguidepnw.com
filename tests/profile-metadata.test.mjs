@@ -26,7 +26,7 @@ const common={
   '@/components/launch/ProfileSharing':{ProfileSharing:()=>null},'@/components/launch/ClaimProfile':{ClaimProfile:()=>null},'@/components/launch/ClaimCallout':{ClaimCallout:()=>null},'@/components/launch/claim-callout-model':{nationalClaimName:p=>({name:p.name,person:false})},'@/components/launch/AuthCheck':{AuthCheck:()=>null},'@/components/launch/GuideEngagement':{GuideEngagement:()=>null},'@/lib/canonical-share':share,
   'next/navigation':{notFound:()=>{throw Error('not found')}},'next/link':stub,
   '@/lib/washington':{washingtonRecordForOregon:()=>null,washingtonGuides:[{id:'wa-000'}],washingtonGuide:id=>['wa-000','wa-100'].includes(id)?{id,name:'WA Guide',business:null}:null},
-  '@/lib/registry':{findGuide:slug=>slug==='og-0002254'?{name:'OR Guide',business:'Fishing Co.'}:null,guideSlug:()=>'og-0002254'},
+  '@/lib/registry':{oregonNameQualifier:()=>undefined,findGuide:slug=>slug==='og-0002254'?{name:'OR Guide',business:'Fishing Co.'}:null,guideSlug:()=>'og-0002254'},
 };
 const oregon=compile('app/guides/[slug]/page.tsx',common);
 const washington=compile('app/washington/[id]/page.tsx',common);
@@ -60,4 +60,22 @@ test('social preview image exists as a 1200 by 630 PNG',()=>{
   assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   assert.equal(png.readUInt32BE(16),1200);
   assert.equal(png.readUInt32BE(20),630);
+});
+
+test('Oregon titles keep public names and namesake descriptions remain distinct', async () => {
+  const records = JSON.parse(readFileSync('lib/oregon-guides.json', 'utf8'));
+  const registry = compile('lib/registry.ts', {'./oregon-guides.json': {default: records}});
+  const page = compile('app/guides/[slug]/page.tsx', {...common, '@/lib/registry': registry});
+  const descriptions = new Set();
+  for (const guide of registry.oregonGuides) {
+    const slug = registry.guideSlug(guide);
+    const meta = await page.generateMetadata({params: Promise.resolve({slug})});
+    assert.equal(meta.alternates.canonical, 'https://rateyourguide.com/guides/' + slug);
+    assert.ok(meta.title.startsWith(guide.publicName ?? guide.name));
+    assert.equal(meta.title, meta.openGraph.title);
+    assert.equal(meta.description, meta.twitter.description);
+    assert.equal(meta.title, (guide.publicName ?? guide.name) + ' | Oregon fishing guide profile | Rate Your Guide', slug);
+    assert.ok(!descriptions.has(meta.description), slug);
+    descriptions.add(meta.description);
+  }
 });

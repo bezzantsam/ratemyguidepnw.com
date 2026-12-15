@@ -1,3 +1,4 @@
+import DirectoryIndex from '@/components/DirectoryIndex';
 import Link from 'next/link';
 import ConditionsNow from '@/components/ConditionsNow';
 import { Crumbs, Hero, Places, PopularSpecies } from '@/components/StateParts';
@@ -20,7 +21,7 @@ export default function OregonPage() {
       <Hero eyebrow="OREGON FISHING GUIDE DIRECTORY" title="Oregon fishing guides." subtitle={overview.subtitle} scope="oregon" state="Oregon" />
       <div className="state-results">
         <h2 id="results">{guideCount(overview.total)} in Oregon</h2>
-        <p className="muted">Oregon is covered by the Rate Your Guide directory. Instead of a list of links to operator pages, as on the other state pages, the directory has a profile for each listed guide that you can search by name, area, water and species.</p>
+        <p className="muted">Browse Oregon profiles by name below, or search by area, water and species.</p>
         <PopularSpecies chips={overview.chips} state="Oregon" />
       </div>
       <Places tiles={overview.tiles} state="Oregon" />
@@ -30,6 +31,7 @@ export default function OregonPage() {
         <li><Link href="/guides">Browse the Oregon and Washington directory</Link></li>
         <li><Link href="/states">All states</Link></li>
       </ul></nav>
+      <DirectoryIndex state="Oregon" />
       {topics.length > 0 && (
         <section className="section" aria-labelledby="oregon-trips">
           <h2 id="oregon-trips">Find guides by fishing trip</h2>

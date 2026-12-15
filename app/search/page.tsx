@@ -7,7 +7,7 @@ import { asksConditions, isQuestionLike } from '@/lib/ask-anything/detect';
 import { askResults } from '@/lib/ask-anything/results';
 import { askSearch } from '@/lib/guide-finder/service';
 import { ScopedSearchView } from '@/components/ScopedSearchView';
-import { canonicalRedirect, parseScopedQuery, resolveScope, scopedUrl } from '@/lib/scoped-search/core';
+import { canonicalRedirect, parseScopedQuery, resolveScope, scopedUrl, singleStateName } from '@/lib/scoped-search/core';
 import { captainFacts } from '@/lib/scoped-search/captain-live';
 import { scopeGeo, scopedRecords, searchScoped } from '@/lib/scoped-search/live';
 import { exactListingName, interpretPhrase, listingsCalled } from '@/lib/scoped-search/phrase';
@@ -50,7 +50,7 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
   const namesakes = !exact && asked && Object.keys(raw).length === 1 ? listingsCalled(asked, scopedRecords()) : undefined;
   if (asked && dropped.length === 0 && !exact && Object.keys(raw).every((key) => key === 'q' || key === 'scope')
     && (asksConditions(asked) || operatorPlan(asked).specialty || (isQuestionLike(asked) && !interpretPhrase(query.q, scopedRecords(), scopeGeo, captain).clean))) {
-    const pageState = query.scope.kind === 'state' ? query.scope.name : undefined;
+    const pageState = singleStateName(query.scope);
     const ask = await askSearch(asked, pageState, await headers());
     if (ask.status === 'ok') {
       const read = interpretPhrase(query.q, scopedRecords(), scopeGeo, captain);

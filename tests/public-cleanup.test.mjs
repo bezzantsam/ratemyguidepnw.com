@@ -2,16 +2,9 @@
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
 import test from 'node:test';
-import vm from 'node:vm';
-import ts from 'typescript';
+import {loadGraph} from './helpers/ts-load.mjs';
 
 const read = path => readFileSync(path, 'utf8');
-const evaluate = source => {
-  const code = ts.transpileModule(source, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020}}).outputText;
-  const exports = {};
-  vm.runInNewContext(code, {exports, require: key => { throw new Error('unexpected dependency: ' + key); }});
-  return JSON.parse(JSON.stringify(exports));
-};
 const slugs = readdirSync('app').filter(slug => existsSync(`app/${slug}/catalog.ts`) && existsSync(`app/${slug}/page.tsx`)).sort();
 const walk = dir => readdirSync(dir, {withFileTypes: true}).flatMap(e => e.isDirectory() ? (e.name === 'node_modules' ? [] : walk(`${dir}/${e.name}`)) : [`${dir}/${e.name}`]);
 
@@ -42,7 +35,11 @@ test('Share tags: every state page and /states carries og:url (its canonical URL
     const source = read(`app/${slug}/page.tsx`);
     const block = /^export const metadata: Metadata = \{\n[\s\S]*?^\};$/m.exec(source);
     assert.ok(block, slug);
-    const {metadata} = evaluate(block[0].replace('export const metadata: Metadata =', 'export const metadata ='));
+    // Resolve the page's actual description, including the counts derived from its catalog.
+    const {metadata} = loadGraph(`app/${slug}/page.tsx`, {externals: {
+      'next/link': {}, 'react/jsx-runtime': {}, '@/components/StatePage': {},
+    }});
+    assert.ok(typeof metadata.description === 'string' && metadata.description.length > 0, slug);
     assert.equal(metadata.alternates.canonical, '/' + slug, slug);
     const og = metadata.openGraph;
     assert.ok(og, slug + ' has no openGraph');

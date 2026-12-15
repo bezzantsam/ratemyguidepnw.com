@@ -58,7 +58,7 @@ export default async function ForGuides({searchParams}:{searchParams:Promise<{q?
             <Link href={nationalClaims && !pendingEngagementPaths.has(card.path) ? `${card.path}?intent=claim#claim-profile` : card.path}>{card.name}{card.captain ? ' · Captain '+card.captain : ''}</Link>
             {' · '}{card.region}, {card.state}
           </li>)}</ul> : <p>No listings matched your search.</p>}
-          {(matches.length>12 || national.length>=12) && <p>Showing the first 12 matches. Enter your full name or business to narrow the list.</p>}
+          {(matches.length>12 || national.length>=12) && <p>Showing {Math.min(matches.length,12)+national.length} matches. Enter your full name or business to narrow the list.</p>}
           {process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true' &&
             <Link href={'/suggest-guide?'+new URLSearchParams({name:query})}>My guide business isn’t listed</Link>}
         </section>}

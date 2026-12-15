@@ -32,6 +32,10 @@ interface Entry { checklists: Amenities[]; facts: Set<string>; species: { group:
 export function buildCaptainFacts(published: Iterable<PublishedChecklist>, records: readonly ScopedRecord[],
   merged: readonly { directoryId: string; nationalId: string }[] = []): CaptainFacts | undefined {
   const byKey = new Map<string, string>(records.map((record) => [captainKeyOf(record), record.id]));
+  // A merged operator can publish a different checklist on each state's card.
+  for (const record of records) {
+    for (const card of record.stateCards ?? []) byKey.set(captainKeyOf(card), card.id);
+  }
   for (const pair of merged) if (!byKey.has(`US:${pair.nationalId}`)) byKey.set(`US:${pair.nationalId}`, pair.directoryId);
   const entries = new Map<string, Entry>();
   const all: Amenities[] = [];

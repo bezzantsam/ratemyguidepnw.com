@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
+import { catalogDescription } from '@/lib/state-page';
 import StatePage from '@/components/StatePage';
 import { newHampshirePublicListings, newHampshireRegions, newHampshireSpeciesLabels, newHampshireSpeciesOptions, newHampshireWaterTypeLabels, newHampshireWaterTypeOptions } from './catalog';
 
+const description = catalogDescription('New Hampshire', newHampshireRegions, newHampshirePublicListings);
+
 export const metadata: Metadata = {
   title: 'New Hampshire fishing guides and charters | Rate Your Guide',
-  description: 'Browse New Hampshire fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.',
+  description,
   alternates: { canonical: '/new-hampshire' },
-  openGraph: { type: 'website', url: '/new-hampshire', title: 'New Hampshire fishing guides and charters | Rate Your Guide', description: 'Browse New Hampshire fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.', siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
+  openGraph: { type: 'website', url: '/new-hampshire', title: 'New Hampshire fishing guides and charters | Rate Your Guide', description, siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
   robots: { index: true, follow: true },
 };
 

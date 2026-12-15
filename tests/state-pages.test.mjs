@@ -60,7 +60,7 @@ test('hero: h1, one plain line with the real guide and region counts, and a sear
     const shown = regions.filter(region => listings.some(listing => listing.region === region.id));
     assert.deepEqual(nodes.filter(node => node.type === 'h1').map(node => flatten(node.props.children)), [`Fishing guides and charters in ${market.state}`], market.slug);
     assert.deepEqual(nodes.filter(node => node.type === 'p' && node.props.className === 'lead').map(node => flatten(node.props.children)),
-      [`${guides(listings.length)} in ${shown.length} ${shown.length === 1 ? 'region' : 'regions'}, each linking to the operator's own site.`], market.slug);
+      [`${guides(listings.length)} in ${shown.length} ${shown.length === 1 ? 'region' : 'regions'}.`], market.slug);
     assert.equal(listings.length, market.cards, market.slug + ' count equals the registry');
     const form = nodes.filter(node => node.type === 'form');
     assert.equal(form.length, 1, market.slug);

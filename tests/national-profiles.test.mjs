@@ -247,7 +247,14 @@ test('metadata: canonical path, noindex only on thin profiles', () => {
     assert.equal(meta.robots.follow, true);
     assert.ok(meta.title.includes(profile.name) && meta.title.endsWith('Rate Your Guide'));
     assert.ok(meta.description.length < 400);
-    assert.doesNotMatch(meta.description.replace(profile.name, ''), /licen|review|rating|price|book/i);
+    const place = profile.locations[0];
+    const role = place.kind === 'locality' ? 'Listed locality' : render.locationLabel[place.kind];
+    assert.ok(meta.description.includes(role + ' — ' + place.value + '.'), profile.id);
+    // Keep checking all places. Only Price in this precise county list is a proper name.
+    const copy = meta.description.replace(profile.name, '');
+    const county = 'Service area — Vilas, Oneida, Price, and Iron counties, WI.';
+    if (profile.id === 'wi-musky-guide-simmons') assert.ok(copy.includes(county));
+    assert.doesNotMatch(profile.id === 'wi-musky-guide-simmons' ? copy.replace(county, '') : copy, /licen|review|rating|price|book/i);
   }
 });
 
@@ -387,4 +394,21 @@ test('middleware: a retired id with a keeper answers 301 to the keeper, a retire
   for (const [id, r] of retiredGone) assert.equal(mw.middleware(request(`/${r.state}/${id}`)).kind, 'next', id); // the route answers 404
   for (const path of ['/', '/kansas', '/kansas/ks-flint-oak', '/guides/og-0000924', '/washington/wa-144']) assert.equal(mw.middleware(request(path)).kind, 'next', path);
   assert.equal(calls.length, redirectsFile.redirects.length + 1);
+});
+
+test('profile snippets retain location roles and complete source labels on long lists', () => {
+  const labels = {base: 'Operator base', departure: 'Trip departure', locality: 'Listed locality', 'service-area': 'Service area'};
+  for (const [kind, label] of Object.entries(labels)) {
+    const {slug, profile} = allProfiles.find(({profile}) => profile.locations[0].kind === kind && profile.species?.length && profile.name.length < 30);
+    const meta = render.profileMetadata(states[slug], profile);
+    assert.ok(meta.description.includes(label + ' — ' + profile.locations[0].value));
+    if (kind !== 'departure') assert.ok(!meta.description.includes('Trip departure —'));
+  }
+  const {slug, profile} = allProfiles.find(({profile}) =>
+    profile.species?.join(', ').length > 220 && profile.name.length + profile.locations[0].value.length < 55);
+  const meta = render.profileMetadata(states[slug], profile);
+  assert.ok(meta.description.length <= 160);
+  assert.ok(meta.description.includes('The linked page lists ' + profile.species[0]));
+  const bare = render.profileMetadata(states[slug], {...profile, species: [], waterTypes: []});
+  assert.ok(!bare.description.includes('The linked page lists'));
 });

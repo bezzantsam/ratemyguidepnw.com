@@ -74,7 +74,14 @@ test('real guide search, new-tab sign-in, retry and private pending confirmation
         await page.getByLabel('Town or area (optional)').fill('Fixture Harbor');
         await page.getByLabel('Public website (optional)').fill('fixture.example.invalid');
         await page.reload();await name.waitFor();
-        assert.equal(await name.inputValue(),'Fixture Guide Outfit');
+        // Guest fields stay in this tab's memory only. A reload restores URL defaults.
+        assert.equal(await name.inputValue(),'Qzjx Guide');
+        assert.equal(await page.getByLabel('Town or area (optional)').inputValue(),'');
+        assert.equal(await page.getByLabel('Public website (optional)').inputValue(),'');
+        await name.fill('Fixture Guide Outfit');
+        await page.getByLabel('Town or area (optional)').fill('Fixture Harbor');
+        await page.getByLabel('Public website (optional)').fill('fixture.example.invalid');
+        assert.equal(await page.evaluate(()=>Object.keys(localStorage).some(k=>k.startsWith('ryg:listing-suggestion:'))),false);
         const existing=new URL(await page.getByRole('link',{name:'Check existing listings'}).getAttribute('href'),origin);
         assert.equal(existing.searchParams.get('q'),'Fixture Guide Outfit');
         assert.equal(existing.searchParams.get('state'),'Washington');
@@ -87,6 +94,15 @@ test('real guide search, new-tab sign-in, retry and private pending confirmation
         const callback=await context.newPage();
         await callback.goto(otp[0]+'#'+new URLSearchParams({access_token:token,refresh_token:'fixture-refresh',
           token_type:'bearer',expires_in:'3600'}));
+        // Only edits made after sign-in belong to this account.
+        await page.getByRole('button',{name:'Send suggestion'}).waitFor();
+        assert.equal(await name.inputValue(),'Qzjx Guide');
+        assert.equal(await page.getByLabel('Town or area (optional)').inputValue(),'');
+        await name.fill('Fixture Guide Outfit');
+        await page.getByLabel('Town or area (optional)').fill('Fixture Harbor');
+        await page.getByLabel('Public website (optional)').fill('fixture.example.invalid');
+        await page.waitForFunction(id=>JSON.parse(localStorage.getItem('ryg:listing-suggestion:v2:'+id)??'null')?.area==='Fixture Harbor',user.id);
+        await callback.reload();
         const send=callback.getByRole('button',{name:'Send suggestion'});await send.waitFor();
         assert.equal(await callback.getByLabel('Guide or business name').inputValue(),'Fixture Guide Outfit');
         assert.equal(await callback.getByLabel('Town or area (optional)').inputValue(),'Fixture Harbor');
@@ -109,6 +125,7 @@ test('real guide search, new-tab sign-in, retry and private pending confirmation
           area:'Revised fixture harbor',website:'https://fixture.example.invalid'});
         assert.ok(!(await callback.locator('main').innerText()).includes(user.email));
         assert.equal(await callback.evaluate(()=>localStorage.getItem('ryg:listing-suggestion:v1')),null);
+        assert.equal(await callback.evaluate(id=>localStorage.getItem('ryg:listing-suggestion:v2:'+id),user.id),null);
         assert.deepEqual(blocked,[]);
       }finally{await context.close()}
     }

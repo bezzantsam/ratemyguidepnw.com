@@ -30,6 +30,8 @@ export interface ScopedRecord {
   name: string;
   /** Guide service or business, when it differs from the name. */
   service?: string;
+  /** Other public names used for search only, never for merging identities. */
+  aliases?: string[];
   state: string;
   /** Where, in the profile's own words (a location line or a registry area). */
   place?: string;
@@ -42,6 +44,10 @@ export interface ScopedRecord {
   hay: string;
   /** Other states the same operator is listed in by a state page (a matched national card): the profile also appears in those scopes, once. */
   alsoIn?: string[];
+  /** Matched cards provide the listing facts for searches scoped to their state. */
+  stateCards?: readonly ScopedRecord[];
+  /** Checklist sources for the states that matched, displayed state first. */
+  captainIds?: readonly string[];
   /** Matching only (never shown): link hosts and localities, used to confirm that two cards are one operator. */
   hosts?: string[];
   localities?: string[];
@@ -91,6 +97,7 @@ export const SPECIES_GROUPS: readonly string[] = groupList as string[];
 const groupBySlug = new Map(SPECIES_GROUPS.map((label) => [slugify(label), label]));
 /** Labels a page prints that are not a group's own name. Anything not here and not a group is not a species choice (it stays out of the filter, never invented). */
 const ALIAS: Readonly<Record<string, string>> = {
+  chinook: 'Chinook salmon', coho: 'Coho salmon', sockeye: 'Sockeye salmon', rockfish: 'Rockfish & cabezon',
   trout: 'Trout (general)', bass: 'Bass (other)', 'black bass': 'Bass (other)', 'spotted bass': 'Bass (other)', 'florida bass': 'Largemouth bass',
   mackerel: 'Mackerel (other)', tuna: 'Tuna (other)', 'blackfin tuna': 'Tuna (other)', 'skipjack tuna': 'Tuna (other)', 'bigeye tuna': 'Tuna (other)',
   salmon: 'Salmon (other)', snapper: 'Snapper (other)', 'albacore tuna': 'Albacore', 'yellow perch': 'Perch', 'white perch': 'Perch',
@@ -201,7 +208,9 @@ export function resolveScope(text: string | undefined | null, geo: ScopeGeo): Sc
   if (!raw) return ALL_US;
   const key = slugify(raw);
   if (['all', 'all-us', 'us', 'usa', 'united-states', 'nationwide'].includes(key)) return ALL_US;
-  const region = geo.regions.find((name) => slugify(name) === key);
+  // State footers and older bookmarks spell the region without the conjunction.
+  const regionKey = key === 'great-lakes-midwest' ? 'great-lakes-and-midwest' : key;
+  const region = geo.regions.find((name) => slugify(name) === regionKey);
   if (region) return { kind: 'macro', slug: slugify(region), name: region };
   const code = STATE_CODES[raw.toUpperCase()];
   const state = Object.keys(geo.stateRegion).find((name) => slugify(name) === key) ?? code;
@@ -243,7 +252,8 @@ export function parseScopedQuery(raw: Raw, geo: ScopeGeo): { query: ScopedQuery;
   const water = waterText ? resolveWater(waterText) ?? '' : '';
   if (waterText && !water) dropped.push('water');
   const qText = one(raw, 'q').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().replace(/\s+/g, ' ');
-  const q = qText.slice(0, 80);
+  // A shared URL can exceed the form limit. Never leave half a surrogate pair for encodeURIComponent.
+  const q = qText.slice(0, 80).replace(/[\uD800-\uDBFF]$/, '').trimEnd();
   const pageText = one(raw, 'page');
   const page = /^[1-9]\d{0,3}$/.test(pageText) ? Number(pageText) : 1;
   return { query: { scope, q, species, water, page }, dropped };
@@ -309,7 +319,7 @@ export function dedupeRecords(records: readonly ScopedRecord[], geo: ScopeGeo): 
   const kept: ScopedRecord[] = [];
   const dropped: string[] = [];
   const pairs: DedupePair[] = [];
-  const merged = new Map<string, Set<string>>();
+  const merged = new Map<string, ScopedRecord[]>();
   for (const record of records) {
     let owner: ScopedRecord | undefined;
     let via: DedupePair['via'] | undefined;
@@ -326,10 +336,15 @@ export function dedupeRecords(records: readonly ScopedRecord[], geo: ScopeGeo): 
     if (owner && via) {
       dropped.push(record.id);
       pairs.push({ directoryId: owner.id, directoryName: owner.name, nationalId: record.id, nationalName: record.name, nationalState: record.state, via });
-      if (record.state !== owner.state) merged.set(owner.id, (merged.get(owner.id) ?? new Set()).add(record.state));
+      if (record.state !== owner.state) merged.set(owner.id, [...(merged.get(owner.id) ?? []), record]);
     } else kept.push(record);
   }
-  const out = kept.map((record) => (merged.has(record.id) ? { ...record, alsoIn: [...merged.get(record.id)!].sort(), hay: `${record.hay} ${normalize([...merged.get(record.id)!].join(' '))}` } : record));
+  const out = kept.map((record) => {
+    const stateCards = merged.get(record.id);
+    if (!stateCards) return record;
+    const alsoIn = [...new Set(stateCards.map(card => card.state))].sort();
+    return { ...record, stateCards, alsoIn };
+  });
   return { records: out, dropped, pairs };
 }
 
@@ -373,6 +388,20 @@ const planOf = (query: Pick<ScopedQuery, 'q'>, captain: CaptainFacts | undefined
   return { words, terms: read.terms, rest: read.rest.flatMap((word) => normalize(word).split(' ')).filter(Boolean), captain };
 };
 
+// These water names also occur as unrelated tokens ("lake" with "experience", "cape" with a cod listing).
+// Keep ordinary partial name searches loose. A captain can still confirm a named water directly.
+const PLACE_NAMES = new Set(['lake erie', 'lake michigan', 'lake ontario', 'lake superior', 'lake huron', 'cape cod',
+  'michigan city', 'virginia beach', 'delaware river']);
+function matchesWords(hay: string, words: readonly string[]): boolean {
+  if (words.length >= 2) {
+    for (let at = 1; at < words.length; at++) {
+      const pair = words[at - 1] + ' ' + words[at];
+      if (PLACE_NAMES.has(pair) && !(` ${hay} `).includes(` ${pair} `)) return false;
+    }
+  }
+  return words.every(word => hay.includes(word));
+}
+
 /**
  * Does a record match the query's words and species, and which captain facts did it meet?
  * Every hard term is met by the listing's own words or by a published fact; soft terms never rule a listing out.
@@ -380,11 +409,11 @@ const planOf = (query: Pick<ScopedQuery, 'q'>, captain: CaptainFacts | undefined
  */
 function matchRecord(record: ScopedRecord, query: ScopedQuery, plan: Plan, skip: 'species' | 'water' | 'none'): { ok: boolean; met: string[] } {
   const met: string[] = [];
-  if (!plan.rest.every((word) => record.hay.includes(word))) return { ok: false, met };
+  if (!matchesWords(record.hay, plan.rest)) return { ok: false, met };
   for (const term of plan.terms) {
     const facts = term.facts.filter((fact) => plan.captain!.has(record.id, fact));
     met.push(...facts);
-    if (!term.soft && facts.length === 0 && !term.words.every((word) => record.hay.includes(word))) return { ok: false, met };
+    if (!term.soft && facts.length === 0 && !matchesWords(record.hay, term.words)) return { ok: false, met };
   }
   if (skip !== 'species' && query.species && !speciesSatisfies(record.species, query.species)) {
     const told = plan.captain?.species(record.id).filter((entry) => speciesSatisfies([entry.group], query.species)) ?? [];
@@ -423,7 +452,7 @@ export interface ScopedResult {
 const scoreOf = (record: ScopedRecord, words: string[]): number => {
   if (words.length === 0) return 0;
   const phrase = words.join(' ');
-  const names = [record.name, record.service ?? ''].map(normalize);
+  const names = [record.name, record.service ?? '', ...(record.aliases ?? [])].map(normalize);
   if (names.includes(phrase)) return 0;
   if (names.some((name) => name.startsWith(phrase))) return 1;
   return names.some((name) => name.includes(phrase)) ? 2 : 3;
@@ -433,20 +462,68 @@ function choices(counts: Map<string, number>, selected: string, cap: number): Ch
   const list = [...counts].filter(([, count]) => count > 0).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const top = list.slice(0, cap);
   // The selected value is kept only when it has results; a value with none is never added (the page says so instead).
-  if (selected && (counts.get(selected) ?? 0) > 0 && !top.some(([label]) => label === selected)) top.push([selected, counts.get(selected)!]);
+  if (selected && (counts.get(selected) ?? 0) > 0 && !top.some(([label]) => label === selected)) {
+    top[cap - 1] = [selected, counts.get(selected)!];
+  }
   return top.map(([label, count]) => ({ slug: slugify(label), label, count }));
 }
 
-const NO_ARTICLE = new Set(['California', 'Alaska', 'Hawaii', 'New England']);
+const SINGLE_STATE_REGIONS = new Set(['California', 'Alaska', 'Hawaii']);
+const NO_ARTICLE = new Set([...SINGLE_STATE_REGIONS, 'New England']);
+/** A state page retains its scope even when its slug also names a whole region. */
+export function singleStateName(scope: Scope): string | undefined {
+  return scope.kind === 'state' || (scope.kind === 'macro' && SINGLE_STATE_REGIONS.has(scope.name)) ? scope.name : undefined;
+}
 export function scopeLabel(scope: Scope): string {
   return scope.kind === 'all' ? 'the whole US' : scope.kind === 'macro' && !NO_ARTICLE.has(scope.name) ? `the ${scope.name}` : scope.name;
 }
 
+// Match each state's facts independently, then collapse to one directory identity.
+// A broad query may match only the secondary state. Only matching states contribute
+// to place counts. A facet may union labels only after applying its other filters.
+function matchingView(original: ScopedRecord, query: ScopedQuery, geo: ScopeGeo, plan: Plan, skip: 'species' | 'water' | 'none') {
+  if (!inScope(original, query.scope, geo)) return;
+  if (!original.stateCards?.length) {
+    const match = matchRecord(original, query, plan, skip);
+    return match.ok ? { record: original, met: match.met } : undefined;
+  }
+  const matches: { record: ScopedRecord; met: string[] }[] = [];
+  for (const card of [original, ...original.stateCards]) {
+    if (!inScope({ state: card.state }, query.scope, geo)) continue;
+    const record = card === original ? original : {
+      ...original, id: card.id, state: card.state, species: card.species, waterTypes: card.waterTypes,
+      place: card.place, placeLabel: card.placeLabel,
+      hay: normalize([original.name, original.service, card.hay].join(' ')),
+    };
+    const match = matchRecord(record, query, plan, skip);
+    if (match.ok) matches.push({ record, met: match.met });
+  }
+  // Prefer a card that can substantiate the captain line when both states match.
+  matches.sort((a, b) => b.met.length - a.met.length);
+  const first = matches[0];
+  if (!first) return;
+  const alsoIn = [...new Set(matches.map(m => m.record.state))].filter(state => state !== first.record.state);
+  const record = { ...first.record, id: original.id, alsoIn, captainIds: matches.map(m => m.record.id) };
+  if (skip === 'species') record.species = [...new Set(matches.flatMap(m => m.record.species))];
+  if (skip === 'water') record.waterTypes = [...new Set(matches.flatMap(m => m.record.waterTypes))];
+  return { record, met: first.met };
+}
+
 function filterRecords(records: readonly ScopedRecord[], query: ScopedQuery, geo: ScopeGeo, skip: 'species' | 'water' | 'none' = 'none', captain?: CaptainFacts): ScopedRecord[] {
   const plan = planOf(query, captain);
-  return records.filter((record) => inScope(record, query.scope, geo) && matchRecord(record, query, plan, skip).ok);
+  const matches: ScopedRecord[] = [];
+  for (const original of records) {
+    const match = matchingView(original, query, geo, plan, skip);
+    if (match) matches.push(match.record);
+  }
+  return matches;
 }
 /** Every record the query matches, in no particular order (the phrase reader uses it to find where a town or water is). */
+export function hasMatchingRecord(records: readonly ScopedRecord[], geo: ScopeGeo, query: ScopedQuery, captain?: CaptainFacts): boolean {
+  const plan = planOf(query, captain);
+  return records.some(record => matchingView(record, query, geo, plan, 'none'));
+}
+
 export const matchingRecords = (records: readonly ScopedRecord[], geo: ScopeGeo, query: ScopedQuery, captain?: CaptainFacts): ScopedRecord[] => filterRecords(records, query, geo, 'none', captain);
 
 /**
@@ -468,13 +545,15 @@ export function runScopedSearch(records: readonly ScopedRecord[], geo: ScopeGeo,
   const words = plan.words;
   // A listing whose captain confirmed what was asked comes right after name matches, and says why.
   const found: { record: ScopedRecord; met: number; score: number }[] = [];
-  for (const record of records) {
-    if (!inScope(record, query.scope, geo)) continue;
-    const match = matchRecord(record, query, plan, 'none');
-    if (!match.ok) continue;
+  for (const original of records) {
+    const match = matchingView(original, query, geo, plan, 'none');
+    if (!match) continue;
+    const { record } = match;
     const met = [...new Set(match.met)];
-    const reason = met.length && captain ? captain.reason(record.id, met).split(' · ').filter(Boolean).slice(0, MAX_CAPTAIN_REASONS).join(' · ') : '';
-    found.push({ record: reason ? { ...record, captain: reason } : record, met: reason ? met.length : 0, score: scoreOf(record, words) });
+    const reason = met.length && captain ? captain.reason(record.captainIds?.[0] ?? record.id, met).split(' · ').filter(Boolean).slice(0, MAX_CAPTAIN_REASONS).join(' · ') : '';
+    // Finder shows the directory profile even when another state's checklist matched.
+    const attribution = reason && record.stateCards?.length ? `${record.state} · ${reason}` : reason;
+    found.push({ record: attribution ? { ...record, captain: attribution } : record, met: reason ? met.length : 0, score: scoreOf(record, words) });
   }
   const nameHit = (entry: { score: number }): number => (entry.score < 3 ? entry.score : 3);
   found.sort((a, b) => nameHit(a) - nameHit(b) || b.met - a.met || nameKey(a.record.name).localeCompare(nameKey(b.record.name)) || a.record.id.localeCompare(b.record.id));
@@ -497,6 +576,14 @@ export function runScopedSearch(records: readonly ScopedRecord[], geo: ScopeGeo,
     const places = new Set(statesOfRecord(record).flatMap((state) => (query.scope.kind === 'all' ? geo.stateRegion[state] ?? [] : query.scope.kind === 'macro' && geo.stateRegion[state] === query.scope.name ? state : [])));
     for (const place of places) placeCounts.set(place, (placeCounts.get(place) ?? 0) + 1);
   }
+  const speciesCounts = tally(speciesBase, (record) => {
+    const published = record.captainIds && captain
+      ? record.captainIds.flatMap(id => captain.species(id))
+      : captain?.species(record.id);
+    return published?.length ? [...new Set([...record.species, ...published.map(entry => entry.group)])] : record.species;
+  });
+  // Family members can overlap. The filtered result already counts each guide once.
+  if (isSpeciesFamily(query.species)) speciesCounts.set(query.species, total);
   const result: ScopedResult = {
     query: { ...query, page },
     scopeLabel: scopeLabel(query.scope),
@@ -505,19 +592,13 @@ export function runScopedSearch(records: readonly ScopedRecord[], geo: ScopeGeo,
     pages,
     rows: matches.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE),
     ids: matches.map((record) => record.id),
-    speciesChoices: choices(familyTally(tally(speciesBase, (record) => record.species), speciesBase, query.species), query.species, MAX_SPECIES_CHOICES),
+    speciesChoices: choices(speciesCounts, query.species, MAX_SPECIES_CHOICES),
     waterChoices: choices(tally(waterBase, (record) => record.waterTypes), query.water, WATER_TYPES.length),
     places: choices(placeCounts, '', 60).sort((a, b) => a.label.localeCompare(b.label)),
     recovery: [],
   };
   if (total === 0 && options.recover !== false) result.recovery = recoveries(records, geo, query, captain);
   return result;
-}
-
-/** A selected family is a choice with its own count (the listings that list any of its groups). */
-function familyTally(counts: Map<string, number>, base: readonly ScopedRecord[], selected: string): Map<string, number> {
-  if (!isSpeciesFamily(selected)) return counts;
-  return new Map([...counts, [selected, base.filter((record) => speciesSatisfies(record.species, selected)).length]]);
 }
 
 /** Broader searches that have results, each built by dropping one condition. At most three, none with 0 results. */
@@ -560,6 +641,7 @@ export const countLine = (result: ScopedResult): string => `${result.total.toLoc
 /** The part of a national profile (lib/national-profiles/profiles-index.json) that search reads. */
 export interface IndexedProfile {
   id: string; path: string; name: string; service_name?: string | null; state: string; region?: string;
+  vessel?: string; captain?: string; locations?: { value: string }[];
   hosts?: string[]; location_label?: string; location_value?: string; species?: string[]; water_types?: string[];
   claimed?: true; reviews_summary?: { text: string };
 }
@@ -577,11 +659,14 @@ const localityOf = (value: string | undefined): string[] => { const town = norma
 export function nationalRecord(profile: IndexedProfile): ScopedRecord {
   const service = profile.service_name && nameKey(profile.service_name) !== nameKey(profile.name) ? profile.service_name : undefined;
   const species = speciesGroups(profile.species ?? []);
+  const aliases = [profile.captain, ...(profile.vessel ?? '').split(/[,;]|\s+\/\s+/)]
+    .flatMap((label) => label?.trim() ? [label.trim()] : []);
   const place = profile.location_value || profile.region || undefined;
   return {
     id: profile.id, source: 'national', href: profile.path, name: profile.name, ...(service ? { service } : {}), state: profile.state,
     ...(place ? { place, placeLabel: profile.location_value ? profile.location_label ?? 'Listed locality' : 'Region' } : {}), species, waterTypes: [...(profile.water_types ?? [])],
-    hay: normalize([profile.name, profile.service_name ?? '', profile.state, profile.region ?? '', profile.location_value ?? '', ...(profile.species ?? []), ...species, ...(profile.water_types ?? [])].join(' ')),
+    ...(aliases.length ? { aliases } : {}),
+    hay: normalize([profile.name, profile.service_name ?? '', ...aliases, ...(profile.locations ?? []).flatMap(location => location.value === place ? [] : [location.value]), profile.state, profile.region ?? '', profile.location_value ?? '', ...(profile.species ?? []), ...species, ...(profile.water_types ?? [])].join(' ')),
     hosts: [...(profile.hosts ?? [])], localities: localityOf(profile.location_value),
     ...(profile.claimed ? { claimed: true as const } : {}),
     ...(profile.reviews_summary ? { review: profile.reviews_summary } : {}),

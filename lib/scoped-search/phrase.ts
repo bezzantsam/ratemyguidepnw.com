@@ -10,7 +10,8 @@
 // Nothing is guessed silently: a phrase that needed a correction, a dropped word or a fallback is NOT clean,
 // and the page then shows results with a note in plain words instead of redirecting.
 import type { CaptainFacts, Scope, ScopeGeo, ScopedQuery, ScopedRecord } from './core';
-import { ALL_US, SPECIES_GROUPS, matchingRecords, normalize, resolveScope, runScopedSearch, speciesMatchInText, statesOfRecord } from './core';
+import { ALL_US, SPECIES_GROUPS, matchingRecords, normalize, resolveScope, hasMatchingRecord, speciesMatchInText, statesOfRecord } from './core';
+import { fishingOptions } from '../captain-fishing/catalog.mjs';
 import { OUTSIDE_PLACES } from '../guide-finder/places';
 
 export interface Interpretation {
@@ -51,7 +52,7 @@ function vocabularyOf(records: readonly ScopedRecord[]): Vocabulary {
     const names = new Map<string, ScopedRecord[]>();
     for (const record of records) {
       for (const word of new Set(record.hay.split(' '))) if (word.length > 1) counts.set(word, (counts.get(word) ?? 0) + 1);
-      for (const label of [record.name, record.service]) {
+      for (const label of [record.name, record.service, ...(record.aliases ?? [])]) {
         if (!label) continue;
         const name = normalize(label);
         // A directory profile may keep the corporate suffix after a state card is merged.
@@ -144,12 +145,16 @@ export function listingsCalled(text: string, records: readonly ScopedRecord[]): 
 
 // "Alaska salmon guides" can be both a business and a broad request. Keep
 // species and state searches broad, unless the visitor quoted the name.
+const METHOD_NAMES = new Set(fishingOptions.filter(option => option.kind === 'method')
+  .flatMap(option => [option.label, ...option.aliases].map(normalize)));
 const GENERIC_NAME = new Set(['service', 'services', 'fly', 'sport', 'sportfishing', 'outfitters', 'tour', 'tours']);
 export function exactListingName(text: string, records: readonly ScopedRecord[], geo: ScopeGeo): readonly ScopedRecord[] | undefined {
   const matches = listingsCalled(text, records);
   if (!matches) return;
   const key = normalize(text);
   if (/^["“].+["”]$/.test(text.trim()) || /^(?:captain|capt) \S/.test(key)) return matches;
+  // Preserve the method search and the separate namesake link.
+  if (METHOD_NAMES.has(key)) return;
   const species = speciesMatchInText(key)?.matched;
   let rest = ' ' + key + ' ';
   if (species) rest = rest.replace(' ' + species + ' ', ' ');
@@ -167,6 +172,8 @@ export function interpretPhrase(text: string, records: readonly ScopedRecord[], 
     return { query: { ...empty, scope: placeOfMatches(exact, geo), q: q.length <= 80 ? q : text.trim().slice(0, 80) }, clean: true };
   }
   const vocabulary = vocabularyOf(records);
+  // Ignore the whole location request before parsing a postal suffix or a compound place.
+  text = text.replace(/\bnear[\W_]+me\b/gi, ' ').replace(/[\s,!?]+$/, '');
   let words = normalize(text).split(' ').filter(Boolean);
   if (words.length === 0) return { query: empty, clean: true };
   const notes: string[] = [];
@@ -175,6 +182,8 @@ export function interpretPhrase(text: string, records: readonly ScopedRecord[], 
   // 1. Spelling: a word nothing knows, one or two letters away from a word something does.
   const fixed: string[] = [];
   words = words.map((word) => {
+    // The catalog uses both forms. Never spell-correct the method to the boat Doris.
+    if (word === 'dories') return 'dory';
     if (known(word, vocabulary, geo, captain)) return word;
     const near = correction(word, vocabulary, geo);
     if (!near) return word;
@@ -184,13 +193,32 @@ export function interpretPhrase(text: string, records: readonly ScopedRecord[], 
   if (fixed.length > 0) { clean = false; notes.push(`We read ${listJoin(fixed)}.`); }
 
   // 2. A place: longest first, among states, regions and places outside the listings.
-  let scope: Scope | undefined;
+  // Read a postal suffix before losing its case. Lowercase "or", "me" and "in" are ordinary words.
+  const suffix = /(?:^|[\s,])([A-Z]{2})[.!?\s]*$/.exec(text)?.[1];
+  const postal = suffix && words.length > 1 ? resolveScope(suffix, geo) : undefined;
+  let scope: Scope | undefined = postal?.kind === 'state' ? resolveScope(postal.name, geo) : undefined;
+  if (scope) words.pop();
   let outside: { label: string; near: readonly string[]; kind: 'abroad' | 'city' } | undefined;
+  let cityScope: Scope | undefined;
   const used = new Set<number>();
   for (let at = 0; at < words.length && !scope && !outside; at += 1) {
     const size = longestAt(words, at, (phrase) => Boolean(REGION_ALIAS[phrase]) || (phrase.length > 3 && Boolean(resolveScope(phrase, geo))) || OUTSIDE_PLACES.has(phrase));
     if (size === 0) continue;
     const phrase = words.slice(at, at + size).join(' ');
+    // Keep compound US place names intact even when one word also names a country or province.
+    if ((phrase === 'michigan' && words[at + 1] === 'city') ||
+      (phrase === 'delaware' && words[at + 1] === 'river') ||
+      (phrase === 'virginia' && words[at + 1] === 'beach') ||
+      (phrase === 'panama' && words[at + 1] === 'city') ||
+      (words[at - 1] === 'lake' && ['ontario', 'michigan'].includes(phrase))) continue;
+    const city = OUTSIDE_PLACES.get(phrase);
+    if (city?.kind === 'city') {
+      // Keep the actual city in q. Ordinary zero-result recovery explains any statewide fallback.
+      // An explicit state elsewhere in the phrase takes priority over the city's default state.
+      if (!['east', 'west', 'north', 'south'].includes(words[at - 1] ?? '')) cityScope ??= resolveScope(city.near[0], geo);
+      at += size - 1;
+      continue;
+    }
     const aliased = REGION_ALIAS[phrase] ?? phrase;
     const resolved = resolveScope(aliased, geo);
     // A state or region wins over an outside place of the same name (New Mexico is not Mexico).
@@ -198,13 +226,17 @@ export function interpretPhrase(text: string, records: readonly ScopedRecord[], 
     for (let i = at; i < at + size; i += 1) used.add(i);
   }
 
+  scope ??= cityScope;
+
   // 3. A fish.
   const rest = words.filter((_, i) => !used.has(i));
-  const fish = speciesMatchInText(rest.join(' '));
+  // The fish in "Cape Cod" is part of the place. Keep the original positions for a separate species.
+  const fishWords = rest.map((word, i) => word === 'cod' && rest[i - 1] === 'cape' ? 'place' : word);
+  const fish = speciesMatchInText(fishWords.join(' '));
   let leftover = rest;
   if (fish) {
     const matched = fish.matched.split(' ');
-    const start = rest.findIndex((_, i) => matched.every((part, k) => rest[i + k] === part));
+    const start = rest.findIndex((_, i) => matched.every((part, k) => fishWords[i + k] === part));
     if (start >= 0) leftover = [...rest.slice(0, start), ...rest.slice(start + matched.length)];
   }
 
@@ -226,13 +258,8 @@ export function interpretPhrase(text: string, records: readonly ScopedRecord[], 
     // Listings exist for no place named here. Offer the nearest covered states; never present them as matches.
     clean = false;
     const near = outside.near.filter((state) => geo.stateRegion[state]);
-    if (outside.kind === 'city' && near[0]) {
-      chosen = resolveScope(near[0], geo) ?? ALL_US;
-      notes.push(`No listing is based in ${outside.label} itself, so this shows ${near[0]} guides.`);
-    } else {
-      chosen = ALL_US;
-      notes.push(`There are no guides in ${outside.label} on Rate Your Guide yet.${near.length ? ` The nearest places with listings are ${listJoin(near)}.` : ''}`);
-    }
+    chosen = ALL_US;
+    notes.push(`There are no guides in ${outside.label} on Rate Your Guide yet.${near.length ? ` The nearest places with listings are ${listJoin(near)}.` : ''}`);
     return finish({ scope: chosen, q: '', species: fish?.species ?? '', water: '', page: 1 }, false, notes, records, geo, captain, []);
   }
 
@@ -246,7 +273,7 @@ export function interpretPhrase(text: string, records: readonly ScopedRecord[], 
     // Only "who" or "when" words ("good with kids"): they rule nobody out, so the place is where the captains who said so are.
     const read = captain?.read(q);
     const softOnly = read && read.rest.length === 0 && read.terms.length > 0 && read.terms.every((term) => term.soft);
-    const told = softOnly ? found.filter((record) => read.terms.some((term) => term.facts.some((fact) => captain!.has(record.id, fact)))) : [];
+    const told = softOnly ? found.filter((record) => read.terms.some((term) => term.facts.some((fact) => captain!.has(record.captainIds?.[0] ?? record.id, fact)))) : [];
     // The best evidence of where the place is: the words as written, else each word whole, else any match.
     const phrased = found.filter((record) => wordMatch(record, q, captain, true));
     const worded = phrased.length > 0 ? phrased : found.filter((record) => wordMatch(record, q, captain, false));
@@ -262,7 +289,7 @@ export function interpretPhrase(text: string, records: readonly ScopedRecord[], 
     const full = soft.length > 0 ? within(q) : [];
     const pool = full.length > 0 || plainWords.length === qWords.length ? full : within(plainWords.join(' '));
     for (const term of soft) {
-      if (pool.some((record) => term.facts.some((fact) => captain.has(record.id, fact)))) continue;
+      if (pool.some((record) => term.facts.some((fact) => captain.has(record.captainIds?.[0] ?? record.id, fact)))) continue;
       const own = term.words.filter((word) => !STOP.has(word));
       searchWords = removeRun(searchWords.split(' '), term.words).join(' ');
       clean = false;
@@ -287,7 +314,7 @@ export function interpretPhrase(text: string, records: readonly ScopedRecord[], 
  */
 function wordMatch(record: ScopedRecord, q: string, captain: CaptainFacts | undefined, inOrder: boolean): boolean {
   const hay = ` ${record.hay}`;
-  const met = new Set(captain ? captain.read(q).terms.filter((term) => term.facts.some((fact) => captain.has(record.id, fact))).flatMap((term) => term.words) : []);
+  const met = new Set(captain ? captain.read(q).terms.filter((term) => term.facts.some((fact) => captain.has(record.captainIds?.[0] ?? record.id, fact))).flatMap((term) => term.words) : []);
   const runs: string[][] = [[]];
   for (const word of normalize(q).split(' ').filter(Boolean)) {
     if (met.has(word)) runs.push([]);
@@ -321,20 +348,20 @@ function captainWords(words: readonly string[], captain: CaptainFacts | undefine
  * so yet), keeping the town or name, then every search word.
  */
 function finish(query: ScopedQuery, clean: boolean, notes: string[], records: readonly ScopedRecord[], geo: ScopeGeo, captain: CaptainFacts | undefined, plainWords: readonly string[]): Interpretation {
-  const run = (candidate: ScopedQuery): number => runScopedSearch(records, geo, candidate, { recover: false, ...(captain ? { captain } : {}) }).total;
-  if (run(query) > 0) return { query, clean, ...(notes.length ? { note: notes.join(' ') } : {}) };
+  const hasResults = (candidate: ScopedQuery) => hasMatchingRecord(records, geo, candidate, captain);
+  if (hasResults(query)) return { query, clean, ...(notes.length ? { note: notes.join(' ') } : {}) };
   const plain = plainWords.join(' ');
-  if (query.q && plain && plain !== normalize(query.q) && run({ ...query, q: plain }) > 0) {
+  if (query.q && plain && plain !== normalize(query.q) && hasResults({ ...query, q: plain })) {
     const asked = normalize(query.q).split(' ').filter((word) => !plainWords.includes(word)).join(' ');
     return { query: { ...query, q: plain }, clean: false, note: [...notes, `No captain here has said “${asked}” yet, so it was left out.`].join(' ') };
   }
   // Then every captain phrase (the town, water or name words stay).
   const rest = captain && query.q ? captain.read(query.q).rest.flatMap((word) => normalize(word).split(' ')).filter((word) => word && !STOP.has(word) && !INTENT.has(word)).join(' ') : '';
-  if (rest && rest !== normalize(query.q) && rest !== plain && run({ ...query, q: rest }) > 0) {
+  if (rest && rest !== normalize(query.q) && rest !== plain && hasResults({ ...query, q: rest })) {
     const asked = normalize(query.q).split(' ').filter((word) => !rest.split(' ').includes(word)).join(' ');
     return { query: { ...query, q: rest }, clean: false, note: [...notes, `No guide here matches “${asked}” as well, so this shows guides matching “${rest}”.`].join(' ') };
   }
-  if (query.q && run({ ...query, q: '' }) > 0) {
+  if (query.q && hasResults({ ...query, q: '' })) {
     const fish = query.species ? `${query.species.replace(/ \(any\)$/, '')} guides` : 'guides';
     const where = query.scope.kind === 'all' ? '' : ` in ${scopeLabelOf(query.scope)}`;
     return { query: { ...query, q: '' }, clean: false, note: [...notes, `No guide matched “${query.q}”, so this shows all ${fish}${where}.`].join(' ') };

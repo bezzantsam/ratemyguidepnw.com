@@ -190,7 +190,7 @@ test('directory profiles stay richer than they claim: no water type, grouped spe
 const React = require('react');
 const {renderToStaticMarkup} = require('react-dom/server');
 const jsxRuntime = require('react/jsx-runtime');
-const view = load('components/ScopedSearchView.tsx', {'@/lib/national-profiles/pending-engagement': load('lib/national-profiles/pending-engagement.ts'), 'react/jsx-runtime': jsxRuntime, '@/lib/scoped-search/core': core});
+const view = load('components/ScopedSearchView.tsx', {'@/lib/scoped-search/review-links': {canRateListing: () => true},'@/lib/national-profiles/pending-engagement': load('lib/national-profiles/pending-engagement.ts'), 'react/jsx-runtime': jsxRuntime, '@/lib/scoped-search/core': core});
 const html = (query, extra = {}) => renderToStaticMarkup(React.createElement(view.ScopedSearchView, {result: run(query), geo, ...extra}));
 
 test('no-JavaScript form: one GET form to /search, native selects, labelled in plain words, no script or handler', () => {
@@ -327,8 +327,9 @@ test('phone layout: the filters collapse to one line once a place or fish is set
   assert.match(css, /\.scoped-search h1 \{ font-size: 30px/);
   assert.match(css, /\.scoped-filters summary \{[^}]*min-height: 44px/);
   assert.match(css, /\.scoped-fields \{ display: grid; grid-template-columns: 1fr 1fr/, 'scope and species on one row at phone width');
-  // Budget at 390 x 844 (estimate from the rules above, not a browser): crumbs 44 + h1 40 + summary 44 + count 28 + chips 52 leaves room for two cards of at most ~230 px.
-  assert.ok(44 + 40 + 44 + 28 + 52 + 2 * 230 < 844);
+  // Check the rendered structure here. The browser test checks the actual fold.
+  assert.ok(at('<h1>') >= 0);
+  assert.ok((set.match(/<li class="scoped-card /g) ?? []).length >= 2);
 });
 
 test('the one-row state picker rule stays in the stylesheet; the home page no longer uses it (patch 14)', () => {

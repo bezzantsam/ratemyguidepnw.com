@@ -192,3 +192,40 @@ test('navigation styles keep every link at least 44px tall and let lists wrap', 
   assert.match(css, /\.state-regions ul[^{]*\{[^}]*flex-wrap: wrap/);
   assert.doesNotMatch(css, /overflow-x:\s*(?:auto|scroll)|white-space:\s*nowrap/);
 });
+
+test('state indexes link every listed directory profile directly, without search or client pagination', () => {
+  const {oregonGuides, guideSlug} = loadGraph('lib/registry.ts');
+  const {washingtonGuides} = loadGraph('lib/washington.ts');
+  const externals = {
+    'next/link': link, 'react/jsx-runtime': runtime,
+    '@/components/FishingTripLinks': {__esModule: true, default: () => null},
+    '@/components/WashingtonSearch': {__esModule: true, default: () => null},
+    '@/lib/directory': {directoryEntries: []},
+    '@/lib/fishing-trip-topics': {fishingTripTopics: []},
+    '@/lib/state-directory': {directoryOverview: () => ({total: 0, chips: [], tiles: [], subtitle: ''})},
+  };
+  for (const [slug, expected] of [
+    ['oregon', oregonGuides.map(g => '/guides/' + guideSlug(g))],
+    ['washington', washingtonGuides.map(g => '/washington/' + g.id)],
+  ]) {
+    const page = loadGraph('app/' + slug + '/page.tsx', {externals});
+    const section = collect(page.default()).find(node => node.props['aria-labelledby'] === 'profile-index');
+    assert.ok(section, slug);
+    const anchors = collect(section.props.children).filter(node => node.type === 'a');
+    assert.deepEqual(anchors.map(a => a.props.href).sort(), expected.sort());
+    const labels = anchors.map(a => flatten(a.props.children));
+    assert.equal(new Set(labels).size, expected.length);
+    assert.ok(labels.every(label => label.trim()));
+    if (slug === 'oregon') {
+      assert.ok(labels.includes('EJ Snyder'));
+      assert.ok(!labels.includes('Edwin Snyder'));
+    }
+  }
+});
+
+test('the public About page links to the review feed when launched', () => {
+  for (const enabled of ['true', 'false']) {
+    const about = loadGraph('app/about/page.tsx', {externals: {'react/jsx-runtime': runtime}, env: {RMG_LAUNCH_ENABLED: enabled}});
+    assert.equal(collect(about.default()).some(n => n.props.href === '/reviews'), enabled === 'true');
+  }
+});

@@ -493,25 +493,30 @@ export default function UnifiedSearch({entries:sourceEntries,charters=noCharters
    <span role="status">{copyStatus}</span>
    {fallback&&<label>Search link<input readOnly value={shareUrl} onFocus={e=>e.currentTarget.select()}/></label>}
   </div>;
+ // A removal button disappears. Its field can be inside a collapsed group.
+ function focusFilter(field:HTMLElement|null){
+  field?.focus();
+  if(!field||document.activeElement!==field)searchRef.current?.focus();
+ }
  const activeFilters=(q||state!=='All'||area!=='All areas'||waterway!=='All advertised waters'||departurePort||species!=='All species'||method!=='All methods'||hasDirectoryTripFilters(selection)||month||unavailableFilter)&&<div className="active-filters" aria-label="Active filters"><strong>Active filters:</strong>
    {q&&<button type="button" onClick={()=>{change({query:'',page:1});searchRef.current?.focus()}}>Remove search: {q}</button>}
-   {state!=='All'&&<button type="button" onClick={()=>{setRegion('All');allRef.current?.focus()}}>Remove state: {state}</button>}
-   {area!=='All areas'&&<button type="button" onClick={()=>{change({area:'All areas',page:1});areaRef.current?.focus()}}>Remove area: {area}</button>}
-   {species!=='All species'&&<button type="button" onClick={()=>{change({species:'All species',page:1});speciesRef.current?.focus()}}>Remove species: {speciesChoiceLabel(species)??species}</button>}
-   {linkedGear&&<button type="button" onClick={()=>{change({method:'All methods',page:1});(gearRef.current??methodRef.current)?.focus()}}>Remove linked gear: {linkedGear.label}</button>}
-   {!linkedGear&&method!=='All methods'&&<button type="button" onClick={()=>{change({method:'All methods',page:1});methodRef.current?.focus()}}>Remove method: {method}</button>}
-   {waterway!=='All advertised waters'&&<button type="button" onClick={()=>{change({waterway:'All advertised waters',page:1});waterRef.current?.focus()}}>Remove waterway: {fishingPlaceById(waterway)?.name??waterway}</button>}
-   {departurePort&&<button type="button" onClick={()=>{change({departurePort:undefined,page:1});portRef.current?.focus()}}>Remove departure port: {departurePort}</button>}
-   {gear&&<button type="button" onClick={()=>{change({gear:undefined,page:1});gearRef.current?.focus()}}>Remove gear: {directoryGearOption(gear)?.label}</button>}
-   {features?.map(id=><button type="button" key={id} onClick={()=>{toggleFeature(id,false);equipmentRef.current?.focus()}}>Remove feature: {directoryGearOption(id)?.label}</button>)}
-   {boat&&<button type="button" onClick={()=>{change({boat:undefined,page:1});equipmentRef.current?.focus()}}>Remove boat: {boat.make}{boat.model?' '+boat.model:''}</button>}
-   {firstTimers&&<button type="button" onClick={()=>{change({firstTimers:undefined,page:1});firstTimersRef.current?.focus()}}>Remove first-timer filter</button>}
-   {minBoatLengthFt&&<button type="button" onClick={()=>{change({minBoatLengthFt:undefined,page:1});lengthRef.current?.focus()}}>Remove minimum boat length: {minBoatLengthFt} ft</button>}
-   {rod&&<button type="button" onClick={()=>{change({rod:undefined,page:1});equipmentRef.current?.focus()}}>Remove rod: {rod.brand}{rod.model?' '+rod.model:''}</button>}
-   {reel&&<button type="button" onClick={()=>{change({reel:undefined,page:1});equipmentRef.current?.focus()}}>Remove reel: {reel.brand}{reel.model?' '+reel.model:''}</button>}
-   {electronics&&<button type="button" onClick={()=>change({electronics:undefined,page:1})}>Remove electronics filter</button>}
+   {state!=='All'&&<button type="button" onClick={()=>{setRegion('All');focusFilter(allRef.current)}}>Remove state: {state}</button>}
+   {area!=='All areas'&&<button type="button" onClick={()=>{change({area:'All areas',page:1});focusFilter(areaRef.current)}}>Remove area: {area}</button>}
+   {species!=='All species'&&<button type="button" onClick={()=>{change({species:'All species',page:1});focusFilter(speciesRef.current)}}>Remove species: {speciesChoiceLabel(species)??species}</button>}
+   {linkedGear&&<button type="button" onClick={()=>{change({method:'All methods',page:1});focusFilter(gearRef.current??methodRef.current)}}>Remove linked gear: {linkedGear.label}</button>}
+   {!linkedGear&&method!=='All methods'&&<button type="button" onClick={()=>{change({method:'All methods',page:1});focusFilter(methodRef.current)}}>Remove method: {method}</button>}
+   {waterway!=='All advertised waters'&&<button type="button" onClick={()=>{change({waterway:'All advertised waters',page:1});focusFilter(waterRef.current)}}>Remove waterway: {fishingPlaceById(waterway)?.name??waterway}</button>}
+   {departurePort&&<button type="button" onClick={()=>{change({departurePort:undefined,page:1});focusFilter(portRef.current)}}>Remove departure port: {departurePort}</button>}
+   {gear&&<button type="button" onClick={()=>{change({gear:undefined,page:1});focusFilter(gearRef.current)}}>Remove gear: {directoryGearOption(gear)?.label}</button>}
+   {features?.map(id=><button type="button" key={id} onClick={()=>{toggleFeature(id,false);focusFilter(equipmentRef.current)}}>Remove feature: {directoryGearOption(id)?.label}</button>)}
+   {boat&&<button type="button" onClick={()=>{change({boat:undefined,page:1});focusFilter(equipmentRef.current)}}>Remove boat: {boat.make}{boat.model?' '+boat.model:''}</button>}
+   {firstTimers&&<button type="button" onClick={()=>{change({firstTimers:undefined,page:1});focusFilter(firstTimersRef.current)}}>Remove first-timer filter</button>}
+   {minBoatLengthFt&&<button type="button" onClick={()=>{change({minBoatLengthFt:undefined,page:1});focusFilter(lengthRef.current)}}>Remove minimum boat length: {minBoatLengthFt} ft</button>}
+   {rod&&<button type="button" onClick={()=>{change({rod:undefined,page:1});focusFilter(equipmentRef.current)}}>Remove rod: {rod.brand}{rod.model?' '+rod.model:''}</button>}
+   {reel&&<button type="button" onClick={()=>{change({reel:undefined,page:1});focusFilter(equipmentRef.current)}}>Remove reel: {reel.brand}{reel.model?' '+reel.model:''}</button>}
+   {electronics&&<button type="button" onClick={()=>{change({electronics:undefined,page:1});focusFilter(equipmentRef.current)}}>Remove electronics filter</button>}
    {unavailableFilter&&<button type="button" onClick={()=>{change({unavailableFilter:undefined,page:1});searchRef.current?.focus()}}>Remove unavailable filter</button>}
-   {month&&<button type="button" onClick={()=>{change({month:undefined,page:1});monthRef.current?.focus()}}>Remove month: {captainTripMonths[month-1]}</button>}
+   {month&&<button type="button" onClick={()=>{change({month:undefined,page:1});focusFilter(monthRef.current)}}>Remove month: {captainTripMonths[month-1]}</button>}
   </div>;
  const compactTools=prioritizeMatch&&visibleGuides.length>0;
  const browseActions=<>{activeFilters}{searchActions}{communityActions}</>;

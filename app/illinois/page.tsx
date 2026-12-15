@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
+import { catalogDescription } from '@/lib/state-page';
 import StatePage from '@/components/StatePage';
 import { illinoisPublicListings, illinoisRegions, illinoisSpeciesLabels, illinoisSpeciesOptions, illinoisWaterTypeLabels, illinoisWaterTypeOptions } from './catalog';
 
+const description = catalogDescription('Illinois', illinoisRegions, illinoisPublicListings);
+
 export const metadata: Metadata = {
   title: 'Illinois fishing guides and charters | Rate Your Guide',
-  description: 'Browse Illinois fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.',
+  description,
   alternates: { canonical: '/illinois' },
-  openGraph: { type: 'website', url: '/illinois', title: 'Illinois fishing guides and charters | Rate Your Guide', description: 'Browse Illinois fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.', siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
+  openGraph: { type: 'website', url: '/illinois', title: 'Illinois fishing guides and charters | Rate Your Guide', description, siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
   robots: { index: true, follow: true },
 };
 

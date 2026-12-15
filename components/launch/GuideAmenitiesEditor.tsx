@@ -1,7 +1,6 @@
 'use client';
 
 import {useEffect,useMemo,useState} from 'react';
-import {client as authClient} from '@/components/AuthPanel';
 import {AmenitiesChecklist,INTAKE_INTRO,amenitiesFromDraft,draftFromAmenities,type AmenityDraft} from './AmenitiesChecklist';
 import {AmenitiesError,createAmenitiesClient,type AmenitiesSource} from './guide-amenities-client';
 import type {OwnerAmenitiesState} from '@/lib/guide-amenities/handler.mjs';
@@ -21,8 +20,8 @@ const messages:Record<string,string>={
  * the claim is approved) and at the top of an approved owner's area. unsaved: answers typed during the claim that
  * could not be saved yet; they prefill the form until a save succeeds.
  */
-export function GuideAmenitiesEditor({source,unsaved}:{source:AmenitiesSource;unsaved?:AmenityDraft|null}) {
-  const api=useMemo(()=>createAmenitiesClient(source,async()=>(await authClient?.auth.getSession())?.data.session?.access_token??null),[source]);
+export function GuideAmenitiesEditor({source,unsaved,getToken}:{source:AmenitiesSource;unsaved?:AmenityDraft|null;getToken:()=>Promise<string|null>}) {
+  const api=useMemo(()=>createAmenitiesClient(source,getToken),[source,getToken]);
   const [state,setState]=useState<OwnerAmenitiesState|null>(null);
   const [draft,setDraft]=useState<AmenityDraft>({});
   const [status,setStatus]=useState<'loading'|'ready'|'saving'|'error'>('loading');

@@ -50,13 +50,27 @@ export const findProfile = (data: StateProfiles, id: string) => data.profiles.fi
 /** Nothing is prebuilt: a profile renders on its first request and is cached. The route 404s any id that is not in the data file. */
 export const profileStaticParams = (_data: StateProfiles): { id: string }[] => [];
 
+// Keep place roles distinct. A catalog region or a listed locality is not a launch point.
+const listFormat = new Intl.ListFormat('en-US', { type: 'conjunction' });
+
+function profileDescription(state: string, profile: NationalProfile): string {
+  const place = profile.locations[0];
+  const label = place?.kind === 'locality' ? 'Listed locality' : place && locationLabel[place.kind];
+  const location = place ? `${label} — ${place.value}` : `Region — ${profile.region}`;
+  const base = `${profile.name} · ${state} fishing guides. ${location}.`;
+  // Use whole, attributed labels. Never truncate a name or place to fit the target.
+  const labels = profile.species?.length ? profile.species : profile.waterTypes ?? [];
+  for (let n = Math.min(3, labels.length); n > 0; n--) {
+    const suffix = ` The linked page lists ${listFormat.format(labels.slice(0, n))}.`;
+    if (base.length + suffix.length <= 160) return base + suffix;
+  }
+  return base;
+}
+
 export function profileMetadata(data: StateProfiles, profile: NationalProfile): Metadata {
-  const base = `${profile.name} is listed as a fishing guide in ${profile.region}, ${data.state}.`;
-  // A long species list stays on the page; the description keeps to a short, snippet-sized line.
-  const withSpecies = profile.species?.length ? `${base} ${speciesLine}: ${profile.species.join(', ')}.` : base;
   return {
     title: `${profile.name} | Fishing guide in ${data.state} | Rate Your Guide`,
-    description: withSpecies.length <= 300 ? withSpecies : base,
+    description: profileDescription(data.state, profile),
     alternates: { canonical: profilePath(data.slug, profile.id) },
     robots: profile.thin ? { index: false, follow: true } : { index: true, follow: true },
   };

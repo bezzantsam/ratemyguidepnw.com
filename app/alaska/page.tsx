@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
+import { catalogDescription } from '@/lib/state-page';
 import StatePage from '@/components/StatePage';
 import { alaskaPublicListings, alaskaRegions, alaskaSpeciesLabels, alaskaSpeciesOptions, alaskaWaterTypeLabels, alaskaWaterTypeOptions } from './catalog';
 
+const description = catalogDescription('Alaska', alaskaRegions, alaskaPublicListings);
+
 export const metadata: Metadata = {
   title: 'Alaska fishing guides and charters | Rate Your Guide',
-  description: 'Browse Alaska fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.',
+  description,
   alternates: { canonical: '/alaska' },
-  openGraph: { type: 'website', url: '/alaska', title: 'Alaska fishing guides and charters | Rate Your Guide', description: 'Browse Alaska fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.', siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
+  openGraph: { type: 'website', url: '/alaska', title: 'Alaska fishing guides and charters | Rate Your Guide', description, siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
   robots: { index: true, follow: true },
 };
 

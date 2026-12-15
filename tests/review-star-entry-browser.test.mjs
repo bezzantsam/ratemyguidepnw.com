@@ -10,7 +10,7 @@ const user={id,email:'angler@example.invalid',aud:'authenticated',role:'authenti
 const encode=value=>Buffer.from(JSON.stringify(value)).toString('base64url');
 const token=encode({alg:'HS256',typ:'JWT'})+'.'+encode({sub:id,iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+3600})+'.fixture';
 
-test('select a guide, choose stars before sign-in, return and submit the stars alone', {timeout:120000}, async()=>{
+test('select a guide, confirm stars after sign-in and submit the stars alone', {timeout:120000}, async()=>{
  const browser=await chromium.launch({executablePath:process.env.BROWSER_EXECUTABLE,headless:true});
  try {
   for(const [state,query,path] of [['Oregon','OG.0002193','/guides/og-0002193'],['Washington','Charles Stahley','/washington/wa-021']]){
@@ -71,7 +71,10 @@ test('select a guide, choose stars before sign-in, return and submit the stars a
     const callback=await context.newPage();
     await callback.goto(redirect+'#'+new URLSearchParams({access_token:token,refresh_token:'fixture-refresh',token_type:'bearer',expires_in:'3600'}));
     const form=callback.locator('#write-review form').filter({has:callback.getByRole('radio',{name:'4 stars'})});
-    await form.waitFor();assert.equal(await form.getByRole('radio',{name:'4 stars'}).isChecked(),true);
+    await form.waitFor();
+    const confirmed=form.getByRole('radio',{name:'4 stars'});
+    assert.equal(await confirmed.isChecked(),false);
+    await confirmed.check();
     try{await callback.waitForFunction(()=>window.location.hash==='#write-review',undefined,{timeout:5000})}catch{
       const info=await callback.evaluate(()=>({path:location.pathname,searchKeys:[...new URLSearchParams(location.search).keys()],
         hashKeys:[...new URLSearchParams(location.hash.slice(1)).keys()],forms:document.querySelectorAll('#write-review .auth-panel').length}));

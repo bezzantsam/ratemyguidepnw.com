@@ -7,12 +7,12 @@ import {EquipmentTripPicker} from './EquipmentTripPicker';
 import {fishingPlaceById} from '@/lib/trip-features/waters.mjs';
 import {RestroomQuestion,TripFeaturesEditor} from './TripFeaturesEditor';
 import type {TripFeatures} from '@/lib/trip-features/model.mjs';
-import {REVIEW_DIMENSIONS, type ReviewDimension, type ReviewDimensions, type ReviewRatingPatch, type ReviewDraft, type SubmissionReceipt, isSubmissionReceipt, validateReviewDraft} from './submission-model';
+import {REVIEW_DIMENSIONS, type ReviewDimension, type ReviewDimensions, type ReviewRatingPatch, type ReviewDraft, type SubmissionReceipt, isSubmissionReceipt, reviewBodyError, validateReviewDraft} from './submission-model';
 import {suggestedTripGear} from '../../lib/trip-features/context-options.mjs';
 import {projectFishingOptionIds} from '../../lib/captain-fishing/catalog.mjs';
 import {TripDetails,TripFields} from './TripDetails';
 import {BOAT_AMENITY_FIELDS,FISH_LANDED_FIELD,REVIEW_TRIP_RATINGS,TRIP_FIELDS,selectedSpecies,decodeTripResponses,encodeTripResponses,isTripHighlight} from './trip-responses';
-import {clearReviewDraft,clearStarterRating,readReviewDraft,readStarterRating, restoreReviewSurvey,reviewDraftStorageKey,saveReviewDraft,type ReviewDraftScope,type SavedReviewDraft} from './review-draft-storage';
+import {clearReviewDraft,clearStarterRating,readReviewDraft, restoreReviewSurvey,reviewDraftStorageKey,saveReviewDraft,type ReviewDraftScope,type SavedReviewDraft} from './review-draft-storage';
 
 type SubmitReview = (draft: ReviewDraft, requestId?: string) => Promise<SubmissionReceipt>;
 
@@ -71,7 +71,7 @@ function initialReviewForm(initial?: ReviewDraft): SavedReviewDraft {
   };
 }
 
-export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripResponses=false, allowTripFeatures=false, allowNamedWater=false, charter=false, writeAvailable=true, initial, mode='review', draftScope, priorRevisionId, onClose, starterRating='', listedTripDetails, instantPublication=false, legacyLivePublication=false}: {
+export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripResponses=false, allowTripFeatures=false, allowNamedWater=false, charter=false, writeAvailable=true, initial, mode='review', draftScope, priorRevisionId, onClose, listedTripDetails, instantPublication=false, legacyLivePublication=false}: {
   onSubmit: SubmitReview;
   onCheckBeforeRetry?: (priorRevisionId?: string | null) => Promise<ReviewRetryStatus>;
   allowTripResponses?: boolean;
@@ -82,7 +82,6 @@ export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripRespons
   initial?: ReviewDraft;
   mode?: 'review' | 'revision';
   draftScope?: ReviewDraftScope;
-  starterRating?: string;
   listedTripDetails?: ReactNode;
   priorRevisionId?: string | null;
   onClose?: () => void;
@@ -141,14 +140,7 @@ export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripRespons
     const saved=draftScope?readReviewDraft(draftScope,mode):{status:'empty' as const};
     const current=initialReviewForm(initial);
     const restored=saved.status==='restored'?restoreReviewSurvey(saved.draft,current):current;
-    if (mode==='review' && draftScope) {
-      const starter=readStarterRating(draftScope) || starterRating;
-      if (saved.status!=='restored' && /^[1-5]$/.test(starter)) {
-        restored.quality=starter;
-        saveReviewDraft(draftScope,mode,restored);
-      }
-      clearStarterRating(draftScope);
-    }
+    if (mode==='review' && draftScope) clearStarterRating(draftScope);
     latest.current={scopeKey,values:restored,dirty:false,active:true};
     setValues(restored);
     setReceipt(null);
@@ -248,7 +240,16 @@ export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripRespons
       ratingVersion:1, ...(Object.keys(patch).length?{ratings:patch}:{}),
     };
     const problem = validateReviewDraft(draft,mode);
-    if (problem) { setError(problem); return; }
+    if (problem) {
+      setError(problem);
+      if(problem===reviewBodyError){
+        const field=document.getElementById(`${prefix}-body`);
+        const details=field?.closest('details');
+        if(details)details.open=true;
+        field?.focus();
+      }
+      return;
+    }
     let requestId: string|undefined;
     if(instantPublication){
       try{requestId=latest.current.values.publicationRequestId??crypto.randomUUID();}
@@ -389,7 +390,9 @@ export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripRespons
       </TripDetails>}
       <label htmlFor={`${prefix}-body`}>Your experience (optional)</label>
       <p id={`${prefix}-body-help`}>{mode==='revision'?'Leave this blank to remove your write-up.':'You can submit your rating without a write-up.'} Up to 3,000 characters.</p>
-      <textarea id={`${prefix}-body`} aria-describedby={`${prefix}-body-help`} value={body} onChange={event=>updateInput({body:event.target.value})} />
+      <textarea id={`${prefix}-body`} aria-invalid={error===reviewBodyError||undefined}
+        aria-describedby={error===reviewBodyError?`${prefix}-body-help ${prefix}-error`:`${prefix}-body-help`}
+        value={body} onChange={event=>{if(error===reviewBodyError)setError('');updateInput({body:event.target.value})}} />
     </details>
     <p id={`${prefix}-affirmation`}>By submitting, I confirm I personally took this trip.</p>
     <p>{publishesOnSubmit
@@ -397,7 +400,7 @@ export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripRespons
       : 'Submitted reviews are public when published and can be reported.'} Signing in confirms your account, not that a trip occurred.</p>
     </fieldset>
     {draftStatus&&<p role="status" className="muted">{draftStatus}</p>}
-    {error && <p role="alert">{error}</p>}
+    {error && <p id={`${prefix}-error`} role="alert">{error}</p>}
     {(!canLinkEquipmentTrip||error===waterPauseMessage||error===equipmentTripConflict)&&hasEquipmentTripPatch&&<button type="button" disabled={busy||checking} onClick={()=>{
       updateInput({equipmentTrip:undefined});setError(hasWaterPatch||hasObservedPatch?waterPauseMessage:'');
     }}>Discard saved trip link change</button>}

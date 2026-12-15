@@ -88,10 +88,14 @@ test('search routing: /search reads a bare ?q= as words (real listings), and an 
   assert.match(page, /const clean = note \? undefined : canonicalRedirect\(raw, query, dropped\);\n  if \(clean && !namesakes\) redirect\(clean\);/);
 });
 
-test('search results: every result offers the profile and its rating form', () => {
-  const view = load('components/ScopedSearchView.tsx');
+test('search results always link to the profile and offer the rating form when enabled', () => {
+  const closed = load('components/ScopedSearchView.tsx');
+  const view = load('components/ScopedSearchView.tsx', NO_STUBS, {RMG_LAUNCH_ENABLED: 'true', NEXT_PUBLIC_RMG_LAUNCH_ENABLED: 'true'});
   const record = {id: 'og-1', source: 'directory', href: '/guides/test-guide', name: 'Test Guide', state: 'Oregon', species: [], waterTypes: [], hay: ''};
   const html = renderToStaticMarkup(React.createElement(view.ResultCard, {record}));
+  const disabled = renderToStaticMarkup(React.createElement(closed.ResultCard, {record}));
+  assert.match(disabled, /View profile/);
+  assert.doesNotMatch(disabled, /intent=review/);
   assert.match(html, /<a href="\/guides\/test-guide">Test Guide<\/a>/);
   assert.match(html, /<a href="\/guides\/test-guide">View profile<\/a>/);
   assert.match(html, /<a class="scoped-rate" href="\/guides\/test-guide\?intent=review#write-review" aria-label="Rate Test Guide">Rate<\/a>/);

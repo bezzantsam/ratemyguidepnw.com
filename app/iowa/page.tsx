@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
+import { catalogDescription } from '@/lib/state-page';
 import StatePage from '@/components/StatePage';
 import { iowaPublicListings, iowaRegions, iowaSpeciesLabels, iowaSpeciesOptions, iowaWaterTypeLabels, iowaWaterTypeOptions } from './catalog';
 
+const description = catalogDescription('Iowa', iowaRegions, iowaPublicListings);
+
 export const metadata: Metadata = {
   title: 'Iowa fishing guides and charters | Rate Your Guide',
-  description: 'Browse Iowa fishing guide and charter operators by region. Operator bases, service areas and listed localities are labeled separately.',
+  description,
   alternates: { canonical: '/iowa' },
-  openGraph: { type: 'website', url: '/iowa', title: 'Iowa fishing guides and charters | Rate Your Guide', description: 'Browse Iowa fishing guide and charter operators by region. Operator bases, service areas and listed localities are labeled separately.', siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
+  openGraph: { type: 'website', url: '/iowa', title: 'Iowa fishing guides and charters | Rate Your Guide', description, siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
   robots: { index: true, follow: true },
 };
 

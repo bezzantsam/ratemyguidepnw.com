@@ -15,7 +15,7 @@ import {PublishedReviews,validReviewPage,type PublishedReview,type ReviewLoadSta
 import {ReviewSubmission} from './SubmissionViews';
 import OverallRating from './OverallRating';
 import RatingBreakdown from './RatingBreakdown';
-import {clearReviewDraft,clearReviewDraftsForAccount,clearStarterRating,readStarterRating,rememberStarterRating} from './review-draft-storage';
+import {clearReviewDraft,clearReviewDraftsForAccount,clearStarterRating} from './review-draft-storage';
 import type {ReviewDraft} from './submission-model';
 
 type DetailsState={status:'loading'|'error'}|{status:'ready';value:OwnerDetails|null};
@@ -45,7 +45,7 @@ export function GuideEngagement({source,profilePath,guideName,businessName,revie
     return reviewAccount && session?.user.id===reviewAccount ? session.access_token : null;
   }}),[reviewAccount]);
   const [starterRating,setStarterRating]=useState('');
-  useEffect(()=>{setStarterRating(readStarterRating(stableSource))},[stableSource]);
+  useEffect(()=>{clearStarterRating(stableSource);setStarterRating('')},[stableSource]);
   const [ownReview,setOwnReview]=useState<OwnReviewState>({status:'loading'});
   const [writeReady,setWriteReady]=useState<boolean|'error'|null>(null),[formActivated,setFormActivated]=useState(false);
   const [submissions,setSubmissions]=useState<OwnSubmission[]|null>(null),[nextOffset,setNextOffset]=useState(0),[more,setMore]=useState(false),[statusError,setStatusError]=useState(false);
@@ -120,9 +120,8 @@ export function GuideEngagement({source,profilePath,guideName,businessName,revie
       // The current account already passed the session check; its new token is
       // read on each API call. Keep the mounted form and in-flight work intact.
       if(next?.user.id&&next.user.id===reviewAccountRef.current)return;
-      if(event==='SIGNED_OUT'||(next && reviewAccountRef.current && next.user.id!==reviewAccountRef.current)){
-        clearStarterRating(stableSource);setStarterRating('');
-      }
+      setStarterRating('');
+      clearStarterRating(stableSource);
       if(event==='SIGNED_OUT'&&reviewAccountRef.current)clearReviewDraftsForAccount(reviewAccountRef.current);
       reviewAccountRef.current=null;
       authEpoch.current++;
@@ -351,14 +350,13 @@ export function GuideEngagement({source,profilePath,guideName,businessName,revie
       </details> : (!compactProfile || (page && (canReview || formActivated || session==='signed_in'))) && <>
       <h2>Rate {reviewName}</h2>
       {reviews.status==='ready'?<>{session==='signed_out'&&<>
-        {canReview&&<OverallRating alignOnEntry name={guideKey+'-starter'} value={starterRating} onChange={quality=>{
-          setStarterRating(quality);rememberStarterRating(stableSource,quality);
-        }}/>}
+        {canReview&&<OverallRating alignOnEntry name={guideKey+'-starter'} value={starterRating} onChange={setStarterRating}/>}
+        {canReview&&starterRating&&<p>Choose your stars again after signing in. Unsigned ratings aren’t saved.</p>}
         <p>{canReview?'Sign in to share a firsthand experience with this guide.':'Sign in to check your existing submissions.'}</p>
       </>}
         {session==='loading'&&<p role="status">Checking your account…</p>}{session==='error'&&<p role="status">Your account status is temporarily unavailable.</p>}
         {session==='signed_in'&&<>{ownReview.status==='loading'&&<p role="status">Checking your review for this guide…</p>}{ownReview.status==='error'&&<><p role="status">Your review status is temporarily unavailable.</p><button type="button" onClick={()=>void loadOwnReview()}>Retry review status</button></>}
-          {reviewAccount&&ownReview.status==='ready'&&!existingReview&&(canReview||formActivated)&&<ReviewSubmission charter={charter} key={`${guideKey}:${reviewAccount}`} draftScope={{...stableSource,accountId:reviewAccount}} starterRating={starterRating} {...(listedTripDetails?{listedTripDetails}:{})} allowTripResponses allowTripFeatures={tripFeaturesEnabled&&instantPublication} allowNamedWater={namedWatersEnabled&&instantPublication} instantPublication={instantPublication} legacyLivePublication={legacyLivePublication} writeAvailable={canReview} onCheckBeforeRetry={checkBeforeRetry} onSubmit={submitFirstReview}/>}
+          {reviewAccount&&ownReview.status==='ready'&&!existingReview&&(canReview||formActivated)&&<ReviewSubmission charter={charter} key={`${guideKey}:${reviewAccount}`} draftScope={{...stableSource,accountId:reviewAccount}} {...(listedTripDetails?{listedTripDetails}:{})} allowTripResponses allowTripFeatures={tripFeaturesEnabled&&instantPublication} allowNamedWater={namedWatersEnabled&&instantPublication} instantPublication={instantPublication} legacyLivePublication={legacyLivePublication} writeAvailable={canReview} onCheckBeforeRetry={checkBeforeRetry} onSubmit={submitFirstReview}/>}
           {!compactProfile&&writeReady===false&&<><p role="status">Reviews aren’t available for this guide right now.</p>{source.jurisdiction!=='WA'&&<button type="button" onClick={()=>void loadWriteReady()}>Check review availability</button>}</>}
           {!compactProfile&&writeReady==='error'&&<p role="status">We couldn’t check review availability. Try again before submitting.</p>}
           <section id="your-submissions"><h3>Your submissions</h3>{existingReview&&<div><p>Review: <strong>{existingReview.status}</strong></p><p>{existingReview.status==='pending'?'Your review is private and has not been published.':existingReview.status==='published'?'Your review is published.':existingReview.status==='removed'?'Your review is no longer published.':'Your review was not published.'}</p>{instantPublication&&canReview&&existingReview.status==='pending'&&<details>

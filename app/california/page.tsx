@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
+import { catalogDescription } from '@/lib/state-page';
 import StatePage from '@/components/StatePage';
 import { californiaPublicListings, californiaRegions, californiaSpeciesLabels, californiaSpeciesOptions, californiaWaterTypeLabels, californiaWaterTypeOptions } from './catalog';
 
+const description = catalogDescription('California', californiaRegions, californiaPublicListings);
+
 export const metadata: Metadata = {
   title: 'California fishing guides and charters | Rate Your Guide',
-  description: 'Browse California fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.',
+  description,
   alternates: { canonical: '/california' },
-  openGraph: { type: 'website', url: '/california', title: 'California fishing guides and charters | Rate Your Guide', description: 'Browse California fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.', siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
+  openGraph: { type: 'website', url: '/california', title: 'California fishing guides and charters | Rate Your Guide', description, siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
   robots: { index: true, follow: true },
 };
 

@@ -114,7 +114,7 @@ test('before migration 49 is applied the bar still shows the queue counts and sa
 
 test('the console renders the Pulse bar first and no longer shows the old "Needs your attention" counter',()=>{
   const source=read('components/launch/AdminConsole.tsx');
-  assert.match(source,/return <main className="launch-controls">\n\s*\{access\.status==='operator'&&<AdminPulse /);
+  assert.match(source,/return <main className="launch-controls">\n\s*\{!claimsOnly&&access\.status==='operator'&&<AdminPulse /);
   assert.doesNotMatch(source,/Needs your attention|items are waiting|Nothing is waiting/);
   assert.match(source,/<h2 id="admin-attention-heading">Queues<\/h2>/);
 });

@@ -178,19 +178,15 @@ test('older local drafts preserve published catch care and a v3 local clear stay
   assert.deepEqual(plain(restored.tripDraft),published.tripDraft);
 });
 
-test('a signed-out score is short-lived, scoped to one state and guide and contains no other answers',()=>{
- const {api,items}=setup(),scoped={jurisdiction:'OR',sourceId:'shared'};
- api.rememberStarterRating(scoped,'5');
- assert.equal(api.readStarterRating(scoped),'5');
- assert.equal(api.readStarterRating({...scoped,jurisdiction:'WA'}),'');
- assert.equal(api.readStarterRating({...scoped,sourceId:'different'}),'');
- api.rememberStarterRating(scoped,'0');
- assert.equal(api.readStarterRating(scoped),'5');
- const [[key,raw]]=items;
- assert.deepEqual(Object.keys(JSON.parse(raw)).sort(),['expiresAt','quality']);
- items.set(key,JSON.stringify({quality:'5',expiresAt:Date.now()-1}));
- assert.equal(api.readStarterRating(scoped),'');
+test('unsigned stars cannot seed the next account and old browser entries are discarded',()=>{
+ const {api,items}=setup(),guide={jurisdiction:'OR',sourceId:'shared'};
+ items.set('rmg:review-stars:OR:shared',JSON.stringify({quality:'5',expiresAt:Date.now()+60000}));
+ api.clearStarterRating(guide);
  assert.equal(items.size,0);
+ for(const file of ['GuideEngagement','SubmissionViews']){
+   const source=readFileSync('components/launch/'+file+'.tsx','utf8');
+   assert.doesNotMatch(source,/readStarterRating|rememberStarterRating|starterRating[=:]/);
+ }
 });
 
 test('restroom edits keep an explicit No and an intentional Skip distinct from an older draft',()=>{
@@ -208,4 +204,14 @@ test('restroom edits keep an explicit No and an intentional Skip distinct from a
     assert.deepEqual(plain(saved.tripFeatures??null),patch.tripFeatures??null);
     assert.equal(saved.clearOnboardRestroom,patch.clearOnboardRestroom);
   }
+});
+
+test('a second visitor cannot restore the first anonymous score',()=>{
+ const {api,storage}=setup(),guide={jurisdiction:'OR',sourceId:'shared'};
+ if(api.rememberStarterRating)api.rememberStarterRating(guide,'1');
+ else storage.setItem('rmg:review-stars:OR:shared',JSON.stringify({quality:'1',expiresAt:Date.now()+60000}));
+ const visitor=setup({localStorage:storage}).api;
+ if(visitor.readStarterRating)assert.equal(visitor.readStarterRating(guide),'');
+ visitor.clearStarterRating(guide);
+ assert.equal(storage.length,0);
 });

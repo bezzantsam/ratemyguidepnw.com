@@ -90,11 +90,9 @@ test('the sitemap contains exactly the eligible registry profiles and public lan
   const sitemap = host => load('app/sitemap.ts', {...imports, ...requestPolicy(host).dependencies}).default();
   const rows = await sitemap(apex);
   const paths = new Set(rows.map(row => {
-    // lastmod only on the state pages, /states and /oregon (the market data date); every other row is the url alone.
+    // No per-page timestamps exist. Never substitute a shared market date or the build time.
     const url = new URL(row.url);
-    const dated = url.pathname === '/states' || url.pathname === '/oregon' || markets.LIVE_MARKET_PATHS.includes(url.pathname);
-    assert.deepEqual(Object.keys(row), dated ? ['url', 'lastModified'] : ['url']);
-    if (dated) assert.match(row.lastModified, /^\d{4}-\d{2}-\d{2}$/);
+    assert.deepEqual(Object.keys(row), ['url']);
     assert.equal(url.origin, 'https://rateyourguide.com');
     assert.equal(url.href, url.origin + url.pathname);
     return url.pathname;

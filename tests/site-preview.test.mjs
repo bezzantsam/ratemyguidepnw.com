@@ -312,7 +312,7 @@ test('owner area, admin claim cards and website requests link the preview', () =
 });
 
 test('website request form: a preview prefills business and state, validated', () => {
-  const form = load('components/WebsiteRequestForm.tsx', {react: {}, './AuthPanel': {default: () => null, client: null},
+  const form = load('components/WebsiteRequestForm.tsx', {react: {}, './useAccountScope': {}, './AuthPanel': {default: () => null, client: null},
     '@/lib/website-plans/plans.mjs': plans});
   assert.deepEqual({...form.previewPrefill('?business=Reel+Deal&state=OR')}, {businessName: 'Reel Deal', state: 'OR', notes: 'I saw my website preview.'});
   assert.deepEqual({...form.previewPrefill('?business=Reel+Deal&state=ZZ')}, {businessName: 'Reel Deal', notes: 'I saw my website preview.'});

@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
+import { catalogDescription } from '@/lib/state-page';
 import StatePage from '@/components/StatePage';
 import { nebraskaPublicListings, nebraskaRegions, nebraskaSpeciesLabels, nebraskaSpeciesOptions, nebraskaWaterTypeLabels, nebraskaWaterTypeOptions } from './catalog';
 
+const description = catalogDescription('Nebraska', nebraskaRegions, nebraskaPublicListings);
+
 export const metadata: Metadata = {
   title: 'Nebraska fishing guides and charters | Rate Your Guide',
-  description: 'Browse Nebraska fishing guide and charter operators by region. Operator bases, service areas and listed localities are labeled separately.',
+  description,
   alternates: { canonical: '/nebraska' },
-  openGraph: { type: 'website', url: '/nebraska', title: 'Nebraska fishing guides and charters | Rate Your Guide', description: 'Browse Nebraska fishing guide and charter operators by region. Operator bases, service areas and listed localities are labeled separately.', siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
+  openGraph: { type: 'website', url: '/nebraska', title: 'Nebraska fishing guides and charters | Rate Your Guide', description, siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
   robots: { index: true, follow: true },
 };
 

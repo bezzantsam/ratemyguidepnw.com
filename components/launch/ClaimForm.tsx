@@ -48,6 +48,21 @@ export function ClaimForm({onSubmit,intake,businessName='',initialWebsite='',fou
   const [note,setNote]=useState('');
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState('');
+  const [invalid,setInvalid]=useState<'website'|'claimant'|'claim'>();
+  function fieldError(field:NonNullable<typeof invalid>,message:string){
+    setInvalid(field);setError(message);
+    if(invalid===field)document.getElementById(`${prefix}-${field}`)?.focus();
+  }
+  useEffect(()=>{
+    if(invalid)document.getElementById(`${prefix}-${invalid}`)?.focus();
+  },[invalid,prefix]);
+  function clearFieldError(){
+    if(invalid){setInvalid(undefined);setError('');}
+  }
+  function validation(field:NonNullable<typeof invalid>,help?:string){
+    const failed=invalid===field;
+    return {'aria-invalid':failed||undefined,'aria-describedby':failed?[help,`${prefix}-error`].filter(Boolean).join(' '):help};
+  }
   const [receipt,setReceipt]=useState<SubmissionReceipt|null>(null);
   const submitting=useRef(false);
   const heading=useRef<HTMLHeadingElement>(null);
@@ -63,9 +78,9 @@ export function ClaimForm({onSubmit,intake,businessName='',initialWebsite='',fou
     if(normalized===undefined)return null;
     return normalized?{kind:'yes',url:normalized}:{kind:'unanswered'};
   }
-  function go(next:number){moved.current=true;setError('');setStep(next);}
+  function go(next:number){moved.current=true;setInvalid(undefined);setError('');setStep(next);}
   function next(){
-    if(current==='website'&&!website()){setError('Check your web address, for example yourguideservice.com.');return;}
+    if(current==='website'&&!website()){fieldError('website','Check your web address, for example yourguideservice.com.');return;}
     go(step+1);
   }
   async function submit(event:React.FormEvent<HTMLFormElement>){
@@ -73,12 +88,15 @@ export function ClaimForm({onSubmit,intake,businessName='',initialWebsite='',fou
     if(!last){next();return;}
     if(submitting.current)return;
     const answer=website();
-    if(!answer){go(0);setError('Check your web address, for example yourguideservice.com.');return;}
+    if(!answer){go(0);fieldError('website','Check your web address, for example yourguideservice.com.');return;}
     const draft:ClaimFormDraft={claimantName:claimantName.trim(),businessName:(intake?businessName:ownBusiness).trim().slice(0,160),
       evidence:composeClaimEvidence(answer,note),website:answer};
     const problem=validateClaimDraft(draft);
-    if(problem){setError(problem);return;}
-    submitting.current=true;setBusy(true);setError('');
+    if(problem){
+      fieldError(Array.from(draft.claimantName).length<2||draft.claimantName.length>120?'claimant':'claim',problem);
+      return;
+    }
+    submitting.current=true;setBusy(true);setInvalid(undefined);setError('');
     try{const result=await onSubmit(draft);if(!isSubmissionReceipt(result,'claim'))throw new Error('Invalid receipt');setReceipt(result);}
     catch{setError('We could not confirm your submission. Check your claim status before trying again.');}
     finally{submitting.current=false;setBusy(false);}
@@ -100,12 +118,12 @@ export function ClaimForm({onSubmit,intake,businessName='',initialWebsite='',fou
         <label><input type="radio" name={`${prefix}-has-website`} checked={hasWebsite==='yes'} disabled={busy}
           onChange={()=>setHasWebsite('yes')}/> Yes</label>
         <label><input type="radio" name={`${prefix}-has-website`} checked={hasWebsite==='no'} disabled={busy}
-          onChange={()=>setHasWebsite('no')}/> Not yet</label>
+          onChange={()=>{clearFieldError();setHasWebsite('no')}}/> Not yet</label>
       </fieldset>
       {hasWebsite==='yes'&&<>
         <label htmlFor={`${prefix}-website`}>Your website</label>
-        <input id={`${prefix}-website`} type="url" inputMode="url" autoComplete="url" placeholder="yourguideservice.com"
-          maxLength={200} value={url} disabled={busy} onChange={event=>setUrl(event.target.value)}/>
+        <input id={`${prefix}-website`} type="text" inputMode="url" autoCapitalize="none" {...validation('website')} autoComplete="url" placeholder="yourguideservice.com"
+          maxLength={200} value={url} disabled={busy} onChange={event=>{clearFieldError();setUrl(event.target.value)}}/>
       </>}
       {hasWebsite==='no'&&<div className="claim-website-offer">
         <p>{websiteOfferText(foundingSpots)}</p>
@@ -120,8 +138,8 @@ export function ClaimForm({onSubmit,intake,businessName='',initialWebsite='',fou
 
     {current==='you'&&<>
       <label htmlFor={`${prefix}-claimant`}>Your name</label>
-      <input id={`${prefix}-claimant`} autoComplete="name" value={claimantName} disabled={busy}
-        onChange={event=>setClaimantName(event.target.value)} minLength={2} maxLength={120} required/>
+      <input id={`${prefix}-claimant`} autoComplete="name" {...validation('claimant')} value={claimantName} disabled={busy}
+        onChange={event=>{if(invalid==='claimant')clearFieldError();setClaimantName(event.target.value)}} minLength={2} maxLength={120} required/>
       {!intake&&<>
         <label htmlFor={`${prefix}-business`}>Business name, if applicable</label>
         <input id={`${prefix}-business`} value={ownBusiness} disabled={busy} onChange={event=>setOwnBusiness(event.target.value)} maxLength={160}/>
@@ -129,12 +147,12 @@ export function ClaimForm({onSubmit,intake,businessName='',initialWebsite='',fou
       <label htmlFor={`${prefix}-claim`}>Anything else that shows it’s you <span className="optional-tag">Optional</span></label>
       <p id={`${prefix}-claim-help`} className="muted">A Facebook or Instagram page, the phone number on your boat, or anything
         else we can check. Do not include passwords, identity documents, or payment details.</p>
-      <textarea id={`${prefix}-claim`} aria-describedby={`${prefix}-claim-help`} value={note} disabled={busy}
-        onChange={event=>setNote(event.target.value)} maxLength={room}/>
+      <textarea id={`${prefix}-claim`} {...validation('claim',`${prefix}-claim-help`)} value={note} disabled={busy}
+        onChange={event=>{if(invalid==='claim')clearFieldError();setNote(event.target.value)}} maxLength={room}/>
       <p className="muted">A claim does not give control over angler reviews.</p>
     </>}
 
-    {error&&<p role="alert">{error}</p>}
+    {error&&<p id={`${prefix}-error`} role="alert">{error}</p>}
     <p className="claim-flow-nav">
       {step>0&&<button type="button" className="claim-flow-back" disabled={busy} onClick={()=>go(step-1)}>Back</button>}
       {last

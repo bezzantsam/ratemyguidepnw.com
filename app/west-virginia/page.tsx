@@ -1,12 +1,15 @@
 import type { Metadata } from 'next';
+import { catalogDescription } from '@/lib/state-page';
 import StatePage from '@/components/StatePage';
 import { westVirginiaPublicListings, westVirginiaRegions, westVirginiaSpeciesLabels, westVirginiaSpeciesOptions, westVirginiaWaterTypeLabels, westVirginiaWaterTypeOptions } from './catalog';
 
+const description = catalogDescription('West Virginia', westVirginiaRegions, westVirginiaPublicListings);
+
 export const metadata: Metadata = {
   title: 'West Virginia fishing guides and charters | Rate Your Guide',
-  description: 'Browse West Virginia fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.',
+  description,
   alternates: { canonical: '/west-virginia' },
-  openGraph: { type: 'website', url: '/west-virginia', title: 'West Virginia fishing guides and charters | Rate Your Guide', description: 'Browse West Virginia fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.', siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
+  openGraph: { type: 'website', url: '/west-virginia', title: 'West Virginia fishing guides and charters | Rate Your Guide', description, siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
   robots: { index: true, follow: true },
 };
 

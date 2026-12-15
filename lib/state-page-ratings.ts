@@ -28,21 +28,30 @@ export type RatingResult = (id: string, summary: GuideRatingSummary | undefined)
  */
 export function createRatingBatcher(load: RatingLoad, onResult: RatingResult, schedule: (flush: () => void) => void = flush => { setTimeout(flush, 0); }) {
   const asked = new Set<string>();
+  // A moderation refresh supersedes only the affected cards, even in a shared batch.
+  const latest = new Map<string, string[]>();
   let queue: string[] = [];
   const flush = () => {
     const ids = queue;
     queue = [];
     for (let at = 0; at < ids.length; at += RATINGS_PER_REQUEST) {
       const chunk = ids.slice(at, at + RATINGS_PER_REQUEST);
-      load(chunk).then(
-        summaries => { for (const id of chunk) onResult(id, summaries.get(id)); },
-        () => { for (const id of chunk) onResult(id, undefined); },
-      );
+      for (const id of chunk) latest.set(id, chunk);
+      const complete = (summaries?: ReadonlyMap<string, GuideRatingSummary>) => {
+        for (const id of chunk) {
+          if (latest.get(id) !== chunk) continue;
+          latest.delete(id);
+          onResult(id, summaries?.get(id));
+        }
+      };
+      load(chunk).then(complete, () => complete());
     }
   };
   const enqueue = (ids: readonly string[]) => {
     const fresh = ids.filter(id => !queue.includes(id));
     if (!fresh.length) return;
+    // The old response is stale as soon as the refresh is requested.
+    for (const id of fresh) latest.delete(id);
     if (!queue.length) schedule(flush);
     queue.push(...fresh);
   };

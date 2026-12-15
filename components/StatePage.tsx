@@ -53,7 +53,7 @@ export default function StatePage({ slug, state, macro, regions, listings, speci
     <main className="home-search" id="top">
       <Crumbs state={state} path={`/${slug}`} />
       <Hero eyebrow={`${state.toUpperCase()} FISHING OPERATORS`} title={`Fishing guides and charters in ${state}`} scope={slug} state={state}
-        subtitle={`${guideCount(total)} in ${tiles.length} ${tiles.length === 1 ? 'region' : 'regions'}, each linking to the operator's own site.`} />
+        subtitle={`${guideCount(total)} in ${tiles.length} ${tiles.length === 1 ? 'region' : 'regions'}.`} />
       <div className="state-results">
         <h2 id="results">{guideCount(total)} in {state}</h2>
         <p className="muted">{speciesNote}</p>

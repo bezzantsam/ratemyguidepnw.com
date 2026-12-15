@@ -162,7 +162,12 @@ test('a newly committed claim calls the alert hook once; a repeat submission or 
   assert.equal(r.status,200);assert.deepEqual(await r.json(),{id,status:'pending',existing:false});assert.deepEqual(seen,[id]);
   r=await handleLaunch(launchReq(submit),backend({id,status:'pending',existing:true}).factory,env,undefined,undefined,[],new Map(),{claimSubmitted:x=>seen.push(x)});
   assert.equal(r.status,200);assert.deepEqual(seen,[id]);
-  r=await handleLaunch(launchReq(submit),backend({id,status:'pending',existing:false}).factory,env,undefined,undefined,[],new Map(),{claimSubmitted:()=>{throw Error('mail down')}});
+  const logged=[],original=console.error;
+  console.error=line=>logged.push(JSON.parse(line));
+  try{
+    r=await handleLaunch(launchReq(submit),backend({id,status:'pending',existing:false}).factory,env,undefined,undefined,[],new Map(),{claimSubmitted:()=>{throw Error('mail down')}});
+  }finally{console.error=original}
+  assert.deepEqual(logged,[{event:'claim_alert',claim:id,step:'schedule',error:'exception'}]);
   assert.equal(r.status,200);assert.deepEqual(await r.json(),{id,status:'pending',existing:false});
   r=await handleLaunch(launchReq(submit),backend({id,status:'pending',existing:false}).factory,env);
   assert.equal(r.status,200,'no hooks is fine');

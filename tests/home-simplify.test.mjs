@@ -17,7 +17,7 @@ function load(path, imports = {}, env = {}) {
 const json = path => JSON.parse(read(path));
 const core = load('lib/scoped-search/core.ts', {'./species-groups.json': json('lib/scoped-search/species-groups.json')});
 const places = load('lib/guide-finder/places.ts');
-const phrase = load('lib/scoped-search/phrase.ts', {'./core': core, '../guide-finder/places': places});
+const phrase = load('lib/scoped-search/phrase.ts', {'../captain-fishing/catalog.mjs': await import('../lib/captain-fishing/catalog.mjs'), './core': core, '../guide-finder/places': places});
 const macro = json('lib/national-profiles/macro-regions.json');
 const geo = {regions: macro.macro_regions, stateRegion: macro.states};
 const national = json('lib/national-profiles/profiles-index.json');
@@ -61,7 +61,8 @@ test('phrase: it is the same species and place reading Guide Finder uses (core.f
   assert.equal(read1('any smallies in Ohio').query.scope.slug, 'ohio');
   assert.equal(read1('kings Ketchikan').query.species, 'Chinook salmon');
   assert.equal(read1('trout in Ohio').query.scope.slug, 'ohio', '"in" is not Indiana');
-  assert.equal(read1('trout or salmon OR').query.scope.kind, 'all', 'two-letter words are never read as state codes');
+  assert.equal(read1('trout or salmon').query.scope.kind, 'all', 'a conjunction is not a postal suffix');
+  assert.equal(read1('trout or salmon OR').query.scope.slug, 'oregon', 'an explicit uppercase suffix scopes the search');
   assert.equal(read1('bass in New Mexico').query.scope.slug, 'new-mexico', 'New Mexico is not Mexico');
   assert.equal(read1('bass in West Virginia').query.scope.slug, 'west-virginia');
 });
@@ -94,9 +95,17 @@ test('phrase: what is not clean says so in plain words and never redirects', () 
   assert.equal(abroad.query.scope.kind, 'all', 'nearby states are offered in words, never as matches');
   assert.equal(abroad.query.species, 'Salmon (any)', 'patch 35: "salmon" is any salmon');
 
-  const city = read1('walleye guide Chicago');
-  assert.equal(city.clean, false);
-  assert.match(city.note, /No listing is based in Chicago itself, so this shows Illinois guides\./);
+  const local = read1('walleye guide Chicago');
+  assert.equal(local.clean, true);
+  assert.equal(local.query.scope.slug, 'illinois');
+  assert.equal(local.query.species, 'Walleye');
+  assert.equal(local.query.q, 'chicago');
+  assert.ok(total(local.query) > 0);
+  assert.equal(local.note, undefined);
+  const city = read1('charters in Chicago');
+  assert.equal(city.clean, true);
+  assert.equal(city.query.q, 'chicago');
+  assert.ok(total(city.query) > 0);
   assert.equal(city.query.scope.slug, 'illinois');
 
   const nothing = read1('nonsense xyzzy qwerty');
@@ -105,7 +114,7 @@ test('phrase: what is not clean says so in plain words and never redirects', () 
   assert.equal(nothing.query.q, '');
   assert.ok(total(nothing.query) > 0);
 
-  for (const got of [family, typo, abroad, city, nothing]) assert.doesNotMatch(got.note, /scope|species:|\bfield|parameter|undefined|null/i);
+  for (const got of [family, typo, abroad, nothing]) assert.doesNotMatch(got.note, /scope|species:|\bfield|parameter|undefined|null/i);
 });
 
 test('phrase: every clean result round-trips through its URL and is stable (no redirect loop)', () => {
@@ -129,7 +138,7 @@ test('phrase: every clean result round-trips through its URL and is stable (no r
 test('phrase: no model, no network, no new dependency', () => {
   const source = read('lib/scoped-search/phrase.ts');
   assert.doesNotMatch(source, /\bfetch\(|XMLHttpRequest|process\.env|provider|openai|anthropic/i);
-  assert.deepEqual([...source.matchAll(/from '([^']+)'/g)].map(m => m[1]).sort(), ['../guide-finder/places', './core', './core']);
+  assert.deepEqual([...source.matchAll(/from '([^']+)'/g)].map(m => m[1]).sort(), ['../captain-fishing/catalog.mjs', '../guide-finder/places', './core', './core']);
 });
 
 // ---- old home links ---------------------------------------------------------------------------------------

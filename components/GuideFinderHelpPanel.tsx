@@ -37,6 +37,10 @@ interface Turn {
   error?: string;
 }
 
+function emptyTurn(id: number, question: string): Turn {
+  return { id, question, answer: '', cards: [], total: 0, facts: [], links: [], followups: [], speciesShown: false, mode: 'search', pending: true };
+}
+
 export const HELP_PANEL_ID = 'gf-help-panel';
 export const HELP_TITLE = 'Ask Rate Your Guide';
 export const HELP_INTRO = 'Ask about the fishing guides and charters listed here, or about the site itself: rating a guide, claiming a listing, plans and privacy.';
@@ -85,7 +89,7 @@ export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/g
   const introId = `gf-help-${uid}-intro`;
   const inputId = `gf-help-${uid}-q`;
   const anchor = (turnId: number, ref: string): string => `gf-help-${uid}-${turnId}-${ref}`;
-  const dialog = useRef<HTMLElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const abort = useRef<AbortController | null>(null);
@@ -96,15 +100,24 @@ export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/g
 
   // Focus moves into the dialog; on a phone the page behind the sheet stops scrolling. Both are undone on close.
   useEffect(() => {
+    const panel = dialog.current;
+    panel?.showModal();
     input.current?.focus();
     const root = document.documentElement;
     const before = root.style.overflow;
     if (window.matchMedia('(max-width: 640px)').matches) root.style.overflow = 'hidden';
-    return () => { root.style.overflow = before; abort.current?.abort(); };
+    return () => { panel?.close(); root.style.overflow = before; abort.current?.abort(); };
   }, []);
 
-  // Keep the newest answer in view inside the panel (never scrolls the page behind it).
-  useEffect(() => { const box = log.current; if (box) box.scrollTop = box.scrollHeight; }, [turns]);
+  // Position the new question once. Later chunks must not move the reader.
+  const latestId = turns.at(-1)?.id;
+  useEffect(() => {
+    const box = log.current;
+    const article = box?.lastElementChild;
+    if (latestId && box && article) {
+      box.scrollTop += article.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    }
+  }, [latestId]);
 
   const update = useCallback((id: number, change: (turn: Turn) => Turn) => {
     setTurns((all) => all.map((turn) => (turn.id === id ? change(turn) : turn)));
@@ -119,12 +132,14 @@ export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/g
       .filter((turn) => !turn.pending && !turn.error && turn.answer)
       .slice(-3)
       .flatMap((turn) => [{ role: 'user', text: turn.question }, { role: 'assistant', text: turn.answer }]);
-    setTurns((all) => [...all, { id, question: text, answer: '', cards: [], total: 0, facts: [], links: [], followups: [], speciesShown: false, mode: 'search' as FinderMode, pending: true }].slice(-KEPT_TURNS));
+    // Suggestions disappear and Send becomes disabled when a turn starts.
+    input.current?.focus();
+    setTurns((all) => [...all, emptyTurn(id, text)].slice(-KEPT_TURNS));
     setQuestion('');
     setBusy(true);
     const controller = new AbortController();
     abort.current = controller;
-    const fail = (message: string) => update(id, (turn) => ({ ...turn, pending: false, error: message }));
+    const fail = (message: string) => update(id, () => ({ ...emptyTurn(id, text), pending: false, error: message }));
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
@@ -134,20 +149,46 @@ export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/g
       });
       if (!response.ok || !response.body) { fail(response.status === 429 ? TOO_MANY : FAILED); return; }
       const reader = response.body.getReader();
-      const decoder = new TextDecoder();
+      const decoder = new TextDecoder('utf-8', { fatal: true });
       let buffer = '';
+      let hasText = false, hasCards = false, finished = false;
       const handle = (line: string) => {
         if (!line.trim()) return;
-        let event: StreamEvent;
-        try { event = JSON.parse(line) as StreamEvent; } catch { return; }
+        if (finished) throw new Error('Unexpected event after done');
+        const event = JSON.parse(line) as StreamEvent;
         if (event.type === 'meta') { const { mode, notice } = event; update(id, (turn) => ({ ...turn, mode, ...(notice ? { notice } : {}) })); }
-        else if (event.type === 'text') { const { delta } = event; update(id, (turn) => ({ ...turn, answer: turn.answer + delta })); }
-        else if (event.type === 'reset') { const { notice } = event; update(id, (turn) => ({ ...turn, answer: '', cards: [], total: 0, facts: [], quotes: [], links: [], followups: [], mode: 'search', notice })); }
-        else if (event.type === 'site') { const { facts } = event; update(id, (turn) => ({ ...turn, facts: facts.slice(0, 3) })); }
-        else if (event.type === 'quotes') { const { quotes, note } = event; update(id, (turn) => ({ ...turn, quotes: quotes.slice(0, 6), ...(note ? { quotesNote: note } : {}) })); }
-        else if (event.type === 'cards') { const { cards, total, links, speciesShown } = event; update(id, (turn) => ({ ...turn, cards: cards.slice(0, 5), total, links, speciesShown })); }
-        else if (event.type === 'extras') { const { followups } = event; update(id, (turn) => ({ ...turn, followups: followups.slice(0, 3) })); }
-        else if (event.type === 'done') update(id, (turn) => ({ ...turn, pending: false }));
+        else if (event.type === 'text') {
+          const { delta } = event;
+          if (typeof delta !== 'string') throw new Error('Invalid text');
+          if (delta.trim()) hasText = true;
+          update(id, (turn) => ({ ...turn, answer: turn.answer + delta }));
+        }
+        else if (event.type === 'reset') {
+          hasText = hasCards = false;
+          update(id, () => ({ ...emptyTurn(id, text), notice: event.notice }));
+        }
+        else if (event.type === 'site') {
+          if (!Array.isArray(event.facts)) throw new Error('Invalid facts');
+          const facts = event.facts.slice(0, 3);
+          update(id, (turn) => ({ ...turn, facts }));
+        }
+        else if (event.type === 'quotes') {
+          const { quotes, note } = event;
+          if (!Array.isArray(quotes)) throw new Error('Invalid quotes');
+          update(id, (turn) => ({ ...turn, quotes: quotes.slice(0, 6), ...(note ? { quotesNote: note } : {}) }));
+        }
+        else if (event.type === 'cards') {
+          const { cards, total, links, speciesShown } = event;
+          if (!Array.isArray(cards) || !Array.isArray(links) || !Number.isSafeInteger(total) || total < 0) throw new Error('Invalid results');
+          hasCards = true; // An explicit empty list is a valid result.
+          update(id, (turn) => ({ ...turn, cards: cards.slice(0, 5), total, links, speciesShown }));
+        }
+        else if (event.type === 'extras') {
+          if (!Array.isArray(event.followups)) throw new Error('Invalid followups');
+          const followups = event.followups.slice(0, 3);
+          update(id, (turn) => ({ ...turn, followups }));
+        }
+        else if (event.type === 'done') finished = true;
       };
       for (;;) {
         const { done, value } = await reader.read();
@@ -157,10 +198,11 @@ export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/g
         buffer = lines.pop() ?? '';
         lines.forEach(handle);
       }
-      handle(buffer);
+      handle(buffer + decoder.decode());
+      if (!finished || !hasText || !hasCards) { fail(FAILED); return; }
       update(id, (turn) => ({ ...turn, pending: false }));
     } catch {
-      if (!controller.signal.aborted) fail(FAILED);
+      if (!controller.signal.aborted) { controller.abort(); fail(FAILED); }
     } finally {
       setBusy(false);
     }
@@ -178,7 +220,7 @@ export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/g
 
   const latest = turns[turns.length - 1];
   return (
-    <section ref={dialog} id={HELP_PANEL_ID} className={styles.panel} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={introId} onKeyDown={onKeyDown}>
+    <dialog ref={dialog} onCancel={(event) => { event.preventDefault(); onClose(); }} id={HELP_PANEL_ID} className={styles.panel} role="dialog" aria-modal="true" aria-labelledby={titleId} aria-describedby={introId} onKeyDown={onKeyDown}>
       <header className={styles.header}>
         <h2 id={titleId} className={styles.title}>{HELP_TITLE}</h2>
         <button type="button" className={styles.close} aria-label="Close" onClick={onClose}>
@@ -225,6 +267,6 @@ export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/g
         </div>
       </form>
       <p className={styles.note}>{HELP_NOTE}</p>
-    </section>
+    </dialog>
   );
 }

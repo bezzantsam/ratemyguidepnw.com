@@ -48,7 +48,8 @@ test('claim alerts: pasted whitespace and display names are accepted; to is bare
 });
 
 test('claim alerts: garbage is rejected and the log names only the setting, never the value',async()=>{
-  for(const [setting,value] of [...garbage.map(v=>['RMG_REVIEW_ALERT_OWNER_EMAIL',v]),...garbage.map(v=>['RMG_REVIEW_ALERT_FROM',v]),
+  for(const [setting,value] of [['RMG_REVIEW_ALERT_RESEND_API_KEY','broken paste'],['RMG_REVIEW_ALERT_RESEND_API_KEY','x'.repeat(513)],
+    ...garbage.map(v=>['RMG_REVIEW_ALERT_OWNER_EMAIL',v]),...garbage.map(v=>['RMG_REVIEW_ALERT_FROM',v]),
     ['RMG_REVIEW_ALERT_RESEND_API_KEY',' \r\n'],['RMG_REVIEW_ALERT_DB_KEY','d'.repeat(63)+' x']]){
     const broken={...env,[setting]:value};
     assert.equal(claimAlertConfig(broken),null,setting+' '+JSON.stringify(value));assert.equal(claimAlertConfigProblem(broken),setting);

@@ -62,6 +62,7 @@ export function isSubmissionReceipt(value: unknown, kind: 'review' | 'claim' | '
     (receipt.message === undefined || typeof receipt.message === 'string');
 }
 
+export const reviewBodyError = 'Keep your write-up to 3,000 characters or fewer.';
 export function validateReviewDraft(draft: ReviewDraft, mode:'review'|'revision'='review'): string | null {
   if (!isReviewScore(draft.quality)) return 'Choose a quality rating from 1 to 5.';
   if (draft.intensity!==null && (!Number.isInteger(draft.intensity) || draft.intensity < 1 || draft.intensity > 5)) return 'Choose an intensity rating from 1 to 5, or leave it unanswered.';
@@ -71,7 +72,7 @@ export function validateReviewDraft(draft: ReviewDraft, mode:'review'|'revision'
       Object.entries(draft.ratings).some(([key,value])=>!REVIEW_DIMENSIONS.some(field=>field.key===key) ||
         !(isReviewScore(value)||(mode==='revision'&&value===null)))) return 'Choose a rating from 1 to 5, or clear it.';
   }
-  if (draft.body !== undefined && (typeof draft.body !== 'string' || Array.from(draft.body.trim()).length > 3000)) return 'Keep your write-up to 3,000 characters or fewer.';
+  if (draft.body !== undefined && (typeof draft.body !== 'string' || Array.from(draft.body.trim()).length > 3000)) return reviewBodyError;
   if (!draft.firsthand) return 'Confirm that you personally took the trip.';
   if (!draft.relationship || !['none','personal','financial','other'].includes(draft.relationship)) return 'Choose the relationship that applies to you.';
   if (draft.tripMonth !== null && !/^(?!0000)\d{4}-(0[1-9]|1[0-2])$/.test(draft.tripMonth)) return 'Enter a valid trip month.';

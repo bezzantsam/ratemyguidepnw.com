@@ -140,8 +140,12 @@ test('"Yes" takes one web address, prefilled from the listing; an invalid addres
   button(render(), 'Next').props.onClick();
   tree = render();
   assert.match(text(find(tree, n => n.props?.role === 'alert')), /Check your web address/);
+  const field=find(tree,n=>n.props?.id===':c:-website');
+  assert.equal(field.props['aria-invalid'],true);
+  assert.equal(field.props['aria-describedby'],find(tree,n=>n.props?.role==='alert').props.id);
+  field.props.onChange({target:{value:'ReelDeal.example'}});
+  assert.equal(find(render(),n=>n.props?.id===':c:-website').props['aria-invalid'],undefined);
   assert.equal(text(find(tree, n => n.props?.className === 'claim-flow-progress')), 'Step 1 of 2 · about 2 minutes');
-  find(tree, n => n.props?.id === ':c:-website').props.onChange({target: {value: 'ReelDeal.example'}});
   button(render(), 'Next').props.onClick();
   tree = render();
   find(tree, n => n.props?.id === ':c:-claimant').props.onChange({target: {value: 'Pat Guide'}});

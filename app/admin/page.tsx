@@ -21,11 +21,15 @@ function confirmationSearch(value: string | string[] | undefined): ConfirmationS
 /** The enabled console still authorizes each operation on the server. */
 export default async function AdminPage({searchParams}:{searchParams:Promise<Record<string,string|string[]|undefined>>}){
  const params=await searchParams;
- if(process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true')return <AdminConsole confirmationSearch={confirmationSearch(params.confirmGuide)} linkedReview={linkedModerationReview(params.source,params.review)}
+ const reviewsEnabled=process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true'&&process.env.RMG_LAUNCH_ENABLED==='true';
+ const claimsEnabled=process.env.RMG_CLAIMS_ENABLED==='true'&&
+   (process.env.NEXT_PUBLIC_RMG_CLAIMS_ENABLED==='true'||process.env.RMG_WA_CLAIMS_ENABLED==='true');
+ if(claimsEnabled&&!reviewsEnabled)return <AdminConsole claimsEnabled claimsOnly/>;
+ if(reviewsEnabled)return <AdminConsole confirmationSearch={confirmationSearch(params.confirmGuide)} linkedReview={linkedModerationReview(params.source,params.review)}
    guidePhotosEnabled={process.env.RMG_GUIDE_PHOTOS_ENABLED==='true'&&process.env.RMG_CLAIMS_ENABLED==='true'}
    suggestionsEnabled={process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true'}
    offeringsEnabled={process.env.RMG_GUIDE_OFFERINGS_ENABLED==='true'}
-   claimsEnabled={process.env.NEXT_PUBLIC_RMG_CLAIMS_ENABLED==='true'||process.env.RMG_CLAIMS_ENABLED==='true'&&process.env.RMG_WA_CLAIMS_ENABLED==='true'}/>;
+   claimsEnabled={claimsEnabled}/>;
  if(process.env.NEXT_PUBLIC_RMG_AUTH_CHECK_ENABLED==='true')return <main className="launch-controls">
   <p className="eyebrow">SITE OPERATIONS</p>
   <h1>Moderator sign-in</h1>

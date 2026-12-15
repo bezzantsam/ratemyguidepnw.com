@@ -301,7 +301,7 @@ test('a listing question on a profile is still a listing question, and searchAns
 test('a11y: dialog semantics, labelled controls, Escape closes, Tab wraps, focus returns to the launcher', async () => {
   const { default: Panel, nextFocus, suggestionsFor, HELP_PANEL_ID } = await loadHelpPanel();
   const html = renderToStaticMarkup(<Panel path="/alabama/al-sea-hunter" onClose={() => {}} />);
-  assert.match(html, new RegExp(`<section id="${HELP_PANEL_ID}"[^>]*role="dialog"[^>]*aria-modal="true"`));
+  assert.match(html, new RegExp(`<dialog id="${HELP_PANEL_ID}"[^>]*role="dialog"[^>]*aria-modal="true"`));
   const labelledBy = /aria-labelledby="([^"]+)"/.exec(html)?.[1];
   const describedBy = /aria-describedby="([^"]+)"/.exec(html)?.[1];
   assert.ok(labelledBy && html.includes(`<h2 id="${labelledBy}"`), 'the dialog is named by its heading');

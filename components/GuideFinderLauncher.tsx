@@ -11,7 +11,7 @@ import styles from './GuideFinderLauncher.module.css';
 
 export const loadHelpPanel = () => import('./GuideFinderHelpPanel');
 const HelpPanel = lazy(loadHelpPanel);
-const AVOID = '[data-help-avoid],.hero [role="search"]';
+const AVOID = '[data-help-avoid],.hero [role="search"],body > footer';
 
 export default function GuideFinderLauncher({ hideOnHome = false }: { hideOnHome?: boolean }) {
   const path = usePathname() || '/';
@@ -39,10 +39,12 @@ export default function GuideFinderLauncher({ hideOnHome = false }: { hideOnHome
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(check); };
     schedule();
+    const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(schedule);
+    resize?.observe(document.body);
     addEventListener('scroll', schedule, { passive: true });
     addEventListener('resize', schedule);
-    return () => { cancelAnimationFrame(frame); removeEventListener('scroll', schedule); removeEventListener('resize', schedule); };
-  }, [path]);
+    return () => { resize?.disconnect(); cancelAnimationFrame(frame); removeEventListener('scroll', schedule); removeEventListener('resize', schedule); };
+  }, [path, open]);
 
   if (helpHiddenOn(path) || (hideOnHome && path === '/')) return null;
   return (

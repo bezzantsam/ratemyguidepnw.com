@@ -44,7 +44,7 @@ function fixture(decisions,guide=orGuide,attributes=[]){
 const stub=()=>null;
 const Link=({href,children})=>React.createElement('a',{href:typeof href==='string'?href:href.pathname},children);
 async function renderPages(wa){
- const waPage=load('app/washington/page.tsx',{'@/components/FishingTripLinks':stub,'@/lib/canonical-share':{publicPageMetadata:()=>({})},'next/link':Link,'@/components/WashingtonSearch':stub,'@/lib/washington':wa,'@/lib/directory':{directoryEntries:[]},'@/components/StateParts':{Crumbs:()=>null,Hero:()=>null,Places:()=>null,PopularSpecies:()=>null},'@/lib/state-directory':{directoryOverview:()=>({total:0,chips:[],tiles:[],subtitle:''})},'@/lib/state-page':{guideCount:n=>n+' guides'},'@/components/ConditionsNow':stub}); // patch 18 (55: the conditions card is stubbed too): the header parts are stubbed; this test is about the listings below them
+ const waPage=load('app/washington/page.tsx',{'@/components/DirectoryIndex':stub,'@/components/FishingTripLinks':stub,'@/lib/canonical-share':{publicPageMetadata:()=>({})},'next/link':Link,'@/components/WashingtonSearch':stub,'@/lib/washington':wa,'@/lib/directory':{directoryEntries:[]},'@/components/StateParts':{Crumbs:()=>null,Hero:()=>null,Places:()=>null,PopularSpecies:()=>null},'@/lib/state-directory':{directoryOverview:()=>({total:0,chips:[],tiles:[],subtitle:''})},'@/lib/state-page':{guideCount:n=>n+' guides'},'@/components/ConditionsNow':stub}); // patch 18 (55: the conditions card is stubbed too): the header parts are stubbed; this test is about the listings below them
  const profileDeps={
   '@/components/launch/ProfileConfirmationBadge':{__esModule:true,default:()=>null},
   '@/components/launch/FoundingCaptainOffer':{FoundingCaptainClaimDetails:stub},

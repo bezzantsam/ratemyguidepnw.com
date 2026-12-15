@@ -149,7 +149,8 @@ test('Alaska route groups cards by region and labels location and source fields'
   assert.equal(metadata.robots.index, true);
   assert.equal(metadata.robots.follow, true);
   assert.equal(metadata.title, "Alaska fishing guides and charters | Rate Your Guide");
-  assert.equal(metadata.description, "Browse Alaska fishing guide and charter operators by region. Trip departures, operator bases, service areas and listed localities are labeled separately.");
+  assert.equal(metadata.description, "Browse 281 Alaska fishing guide and charter listings across 13 regions, including 49 listed under Kenai and Kasilof Rivers.");
+  assert.equal(metadata.openGraph.description, metadata.description);
   const collect = (root) => {
     const found = [];
     const visit = node => {
@@ -167,7 +168,7 @@ test('Alaska route groups cards by region and labels location and source fields'
   // Patch 18: the lead is one plain line with the real counts; the old sentence about service areas moved to the notes below it.
   const shownRegions = expectedRegions.filter(x => expectedRegionCounts[x[0]] > 0);
   const guides = expectedCount === 1 ? '1 guide' : expectedCount.toLocaleString('en-US') + ' guides';
-  assert.deepEqual(nodes.filter(n=>n.type==='p' && n.props.className==='lead').map(n=>flatten(n.props.children)), [guides + ' in ' + shownRegions.length + (shownRegions.length === 1 ? ' region' : ' regions') + ", each linking to the operator's own site."]);
+  assert.deepEqual(nodes.filter(n=>n.type==='p' && n.props.className==='lead').map(n=>flatten(n.props.children)), [guides + ' in ' + shownRegions.length + (shownRegions.length === 1 ? ' region' : ' regions') + '.']);
   // The attribution note is visible text above the filter, ahead of the footnotes.
   assert.deepEqual(nodes.filter(n=>n.type==='p' && n.props.className==='muted').map(n=>flatten(n.props.children)), [speciesNote, 'Browse operator listings by region. A service area or listed locality is not necessarily a trip departure point.', ...footnotes]);
   const shown = expectedRegions.filter(x => expectedRegionCounts[x[0]] > 0);

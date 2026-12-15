@@ -37,9 +37,9 @@ const emptyQueue:Record<SubmissionKind,string>={claim:'No pending claims.',revie
 
 /** Access and every operation are independently checked by the server. */
 export function AdminConsole({
-  claimsEnabled=false,offeringsEnabled=false,suggestionsEnabled=false,guidePhotosEnabled=false,linkedReview=null,confirmationSearch
+  claimsOnly=false,claimsEnabled=false,offeringsEnabled=false,suggestionsEnabled=false,guidePhotosEnabled=false,linkedReview=null,confirmationSearch
 }:{
-  claimsEnabled?:boolean;offeringsEnabled?:boolean;suggestionsEnabled?:boolean;guidePhotosEnabled?:boolean;linkedReview?:LinkedReview|null;confirmationSearch?:ConfirmationSearch
+  claimsOnly?:boolean;claimsEnabled?:boolean;offeringsEnabled?:boolean;suggestionsEnabled?:boolean;guidePhotosEnabled?:boolean;linkedReview?:LinkedReview|null;confirmationSearch?:ConfirmationSearch
 }) {
   const [access,setAccess]=useState<Access>({status:'loading'});
   // Patch 31: tabs replace the submission-type dropdown. null until the attention counts pick a default.
@@ -91,15 +91,15 @@ export function AdminConsole({
     }
   },[access,api,kind,offset,tab]);
   const enabledQueues=useMemo(()=>ADMIN_QUEUES.map(queue=>queue.id).filter(id=>
-    id==='claim'?claimsEnabled:id==='suggestions'?suggestionsEnabled:id==='trips'?offeringsEnabled:id==='photos'?guidePhotosEnabled:true),
-  [claimsEnabled,suggestionsEnabled,offeringsEnabled,guidePhotosEnabled]);
+    claimsOnly?id==='claim':id==='claim'?claimsEnabled:id==='suggestions'?suggestionsEnabled:id==='trips'?offeringsEnabled:id==='photos'?guidePhotosEnabled:true),
+  [claimsOnly,claimsEnabled,suggestionsEnabled,offeringsEnabled,guidePhotosEnabled]);
   // Counts come from each queue's own endpoint, so the page needs no new database operation.
   const loadCounts=useCallback(async(epoch:number)=>{
     if(epoch!==authEpoch.current)return;
     const main=Promise.all(enabledQueues.filter(isMainQueue).map(async queue=>{
       try{return [queue,(await api.operatorQueue(queue,0,100)).length] as const}catch{return [queue,null] as const}
     }));
-    const side=sideQueueCounts(()=>getAccessToken(epoch),{suggestions:enabledQueues.includes('suggestions'),trips:enabledQueues.includes('trips'),
+    const side=claimsOnly?Promise.resolve({}):sideQueueCounts(()=>getAccessToken(epoch),{suggestions:enabledQueues.includes('suggestions'),trips:enabledQueues.includes('trips'),
       photos:enabledQueues.includes('photos'),websites:true},(input,init)=>fetch(input,init)).catch(()=>({}) as AdminCounts);
     const [mainCounts,sideCounts]=await Promise.all([main,side]);
     if(epoch!==authEpoch.current)return;
@@ -108,9 +108,9 @@ export function AdminConsole({
     // An explicit #claims-style link wins; otherwise open the first queue with something waiting.
     const linked=queueFromHash(typeof window!=='undefined'?window.location?.hash:'');
     // Patch 34: a profile-confirmation search (?confirmGuide=) reopens that tool; tools are never the default otherwise.
-    const tool=linked==='people'||linked==='confirm'?linked:confirmationSearch?.query?'confirm':null;
+    const tool=claimsOnly?null:linked==='people'||linked==='confirm'?linked:confirmationSearch?.query?'confirm':null;
     setTab(previous=>previous??tool??(linked&&enabledQueues.includes(linked)?linked:defaultQueue(enabledQueues,next)));
-  },[api,enabledQueues,getAccessToken,confirmationSearch?.query]);
+  },[api,enabledQueues,getAccessToken,confirmationSearch?.query,claimsOnly]);
   useEffect(()=>{
     if(access.status==='operator')void loadCounts(access.epoch);
   },[access,loadCounts]);
@@ -274,7 +274,7 @@ export function AdminConsole({
   // Patch 49: the Pulse bar is the first thing on the page; it now carries the overall waiting-items counter that used
   // to sit under the sign-in panel (patch 31's attention summary), plus published reviews and site visits.
   return <main className="launch-controls">
-    {access.status==='operator'&&<AdminPulse key={'pulse-'+access.epoch} epoch={access.epoch} getAccessToken={getAccessToken} counts={counts}
+    {!claimsOnly&&access.status==='operator'&&<AdminPulse key={'pulse-'+access.epoch} epoch={access.epoch} getAccessToken={getAccessToken} counts={counts}
       enabledQueues={enabledQueues} onOpen={openQueue} refresh={pulseRefresh}/>}
     <p className="eyebrow">SITE OPERATIONS</p><h1>Moderation</h1><AuthPanel moderator moderatorReview={linkedReview}/>
     {access.status==='loading'&&<p role="status">Checking operator access…</p>}{access.status==='signed_out'&&<p>Sign in with an authorized operator account.</p>}{access.status==='denied'&&<p role="status">This account does not have operator access. Sign out, then use your authorized moderator email.</p>}
@@ -296,7 +296,7 @@ export function AdminConsole({
         })}
       </div>
       <div className="admin-tools" role="group" aria-label="Other admin tools">
-        {ADMIN_TOOLS.filter(tool=>tool.id!=='confirm'||confirmationSearch).map(tool=><button type="button" key={tool.id} id={'queue-'+tool.anchor}
+        {!claimsOnly&&ADMIN_TOOLS.filter(tool=>tool.id!=='confirm'||confirmationSearch).map(tool=><button type="button" key={tool.id} id={'queue-'+tool.anchor}
           aria-pressed={tab===tool.id} aria-controls="admin-queue-panel" className="admin-quiet" disabled={busy}
           onClick={()=>openQueue(tool.id)}>{tool.label}</button>)}
         <button type="button" className="admin-quiet" disabled={busy} onClick={()=>{void loadCounts(access.epoch);setPulseRefresh(value=>value+1)}}>Refresh counts</button>

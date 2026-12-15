@@ -9,9 +9,12 @@ export function middleware(request: NextRequest) {
   // A retired national profile id moves permanently to the card it was merged into: a real 301, no query string carried over.
   const moved = profileRedirectTarget(pathname);
   if (moved) return NextResponse.redirect(new URL(moved, request.url), PROFILE_REDIRECT_STATUS);
-  // The retired rating finder page ("Write a Review", and anything under it) moves permanently to the home search, query kept.
+  // Skip the second redirect when the retired finder would land on a legacy home search.
   const retired = retiredPageTarget(pathname, search);
-  if (retired) return NextResponse.redirect(new URL(retired, request.url), RETIRED_PAGE_STATUS);
+  if (retired) {
+    const target = legacyHomeTarget('/', search) ?? retired;
+    return NextResponse.redirect(new URL(target, request.url), RETIRED_PAGE_STATUS);
+  }
   // An old home-page directory search link (/?state=Oregon&species=...) moves permanently to the same search on /guides.
   const legacy = legacyHomeTarget(pathname, search);
   if (legacy) return NextResponse.redirect(new URL(legacy, request.url), LEGACY_HOME_STATUS);

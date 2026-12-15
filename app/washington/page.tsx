@@ -1,3 +1,4 @@
+import DirectoryIndex from '@/components/DirectoryIndex';
 import FishingTripLinks from '@/components/FishingTripLinks';
 import {publicPageMetadata} from '@/lib/canonical-share';
 import Link from 'next/link';
@@ -35,5 +36,6 @@ export default function Page(){
  <ConditionsNow place="washington"/>
  <WashingtonSearch guides={listings}/>
  <FishingTripLinks state="WA"/>
+ <DirectoryIndex state="Washington"/>
  {oregonWashingtonMatches.length>0&&<section className="section"><h2>Reviewed cross-state links</h2><div className="grid">{oregonWashingtonMatches.map(c=><Link className="card" key={c.oregonRegistration} href={`/guides/${c.oregonRegistration.toLowerCase().replace(/[^a-z0-9]+/g,'-')}`}><h3>{c.name}</h3><p>{c.source.business}</p><p>Oregon + Washington source listings →</p></Link>)}</div></section>}
  </main>}

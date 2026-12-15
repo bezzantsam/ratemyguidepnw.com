@@ -1,6 +1,8 @@
 /* Patch 53: the help bot panel. Theme tokens from app/theme.css only. A 380 x 560 card in the launcher's corner;
    a full-screen sheet at 640 px and narrower, padded for the notch and the home indicator. */
+.panel:not([open]) { display: none; }
 .panel {
+  margin: 0; padding: 0; inset: auto;
   position: fixed; z-index: 41;
   right: max(16px, calc(env(safe-area-inset-right) + 12px));
   bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
@@ -40,6 +42,8 @@
 .chip { min-block-size: 44px; padding: 8px 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--s2); color: var(--ink); font: inherit; font-size: 14px; text-align: start; cursor: pointer; }
 .chip:hover { background: var(--s3); }
 .turn { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+/* Leave room to align even a short new question with the top of the log. */
+.turn:last-child { min-block-size: 100%; }
 .asked { margin: 0 0 8px auto; inline-size: fit-content; max-inline-size: 85%; padding: 8px 12px; border-radius: 14px 14px 4px 14px; background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .answer { margin: 0; white-space: pre-line; color: var(--ink); }
 .typing { color: var(--ink-2); }

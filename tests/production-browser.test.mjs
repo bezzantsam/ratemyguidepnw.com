@@ -51,10 +51,10 @@ test('ordinary production data contains no synthetic discovery or unapproved con
   await method.selectOption({label:'All methods'});
   assert.doesNotMatch(await page.content(),/Pending Secret Species|Rejected Secret Method|Synthetic test fixture|Fixture Source Outfit|Synthetic Captain Alias|Unapproved editorial preview|__editorial_visual__/);
   for(const marker of pendingMarkers)assert.ok(!(await page.content()).includes(marker),'pending research leaked into directory HTML');
-  // Patch 52: the retired rating finder page redirects permanently to the home search, query kept.
+  // Patch 52: the retired rating finder goes directly to the directory for a search query.
   const retired=await page.request.get(`${origin}/write-review?q=OG.0002254`,{maxRedirects:0});
   assert.equal(retired.status(),308);
-  assert.equal(new URL(retired.headers().location,origin).href,`${origin}/?q=OG.0002254`);
+  assert.equal(new URL(retired.headers().location,origin).href,`${origin}/guides?q=OG.0002254`);
   await page.goto(`${origin}/guides`,{waitUntil:'domcontentloaded'});
   function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)])}
   for(const file of [...files('.next/static'),...files('.next/server')])if(/\.(js|json|html|rsc|body)$/.test(file)){

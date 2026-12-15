@@ -2,15 +2,16 @@
 
 import Link from 'next/link';
 import {useEffect,useRef,useState,type FormEvent} from 'react';
-import AuthPanel,{client} from './AuthPanel';
+import AuthPanel from './AuthPanel';
+import {useAccountScope,type AccountScope} from './useAccountScope';
 
 type StateCode=''|'OR'|'WA';
 type Fields={name:string;state:StateCode;area:string;website:string};
 type Draft=Fields & {requestId:string;entry:string;savedAt:number};
-const draftKey='ryg:listing-suggestion:v1';
+const legacyKey='ryg:listing-suggestion:v1';
 const draftLifetime=24*60*60*1000;
 
-function readDraft(storage:'localStorage'|'sessionStorage'):Draft|null {
+function readDraft(draftKey:string,storage:'localStorage'|'sessionStorage'):Draft|null {
   try {
     const raw=window[storage].getItem(draftKey);
     if(!raw)return null;
@@ -22,17 +23,17 @@ function readDraft(storage:'localStorage'|'sessionStorage'):Draft|null {
   }catch{return null}
 }
 
-function saveDraft(value:Draft):boolean {
+function saveDraft(draftKey:string|null,value:Draft){
+  if(!draftKey)return;
   const raw=JSON.stringify(value);
-  try{window.localStorage.setItem(draftKey,raw);return true}catch{
+  try{window.localStorage.setItem(draftKey,raw);}catch{
     try{window.sessionStorage.setItem(draftKey,raw)}catch{/* Fields remain in this tab. */}
-    return false;
   }
 }
 
-function clearDraft(id:string){
+function clearDraft(draftKey:string,id:string){
   for(const storage of ['localStorage','sessionStorage'] as const){
-    try{if(readDraft(storage)?.requestId===id)window[storage].removeItem(draftKey)}catch{/* Storage is optional. */}
+    try{if(readDraft(draftKey,storage)?.requestId===id)window[storage].removeItem(draftKey)}catch{/* Storage is optional. */}
   }
 }
 
@@ -59,25 +60,37 @@ function fieldError(value:Fields):string {
   return '';
 }
 
-export default function ListingSuggestionForm({initialName,initialState}:{initialName:string;initialState:StateCode}) {
+type SuggestionProps={initialName:string;initialState:StateCode};
+export default function ListingSuggestionForm(props:SuggestionProps){
+  const account=useAccountScope({verifyDraftOwner:true});
+  useEffect(()=>{
+    for(const storage of ['localStorage','sessionStorage'] as const){
+      try{window[storage].removeItem(legacyKey)}catch{/* Storage is optional. */}
+    }
+  },[]);
+  if(!account)return <p role="status">Checking sign-in…</p>;
+  return <SuggestionDraft key={JSON.stringify([account.generation,props.initialName,props.initialState])} {...props} account={account}/>;
+}
+
+function SuggestionDraft({account,initialName,initialState}:SuggestionProps&{account:AccountScope}){
+  const draftKey=account.id?'ryg:listing-suggestion:v2:'+account.id:null;
   const [draft,setDraft]=useState<Draft|null>(null);
   const activeDraft=useRef<Draft|null>(null);
-  const [session,setSession]=useState<'checking'|'in'|'out'>('checking');
+  const session=account.id?'in':'out';
   const [busy,setBusy]=useState(false);
   const [pending,setPending]=useState(false);
   const [error,setError]=useState('');
-  const [sharedStorage,setSharedStorage]=useState(true);
   const submitting=useRef(false);
 
   useEffect(()=>{
     const entry=JSON.stringify([initialName,initialState]);
-    const saved=[readDraft('localStorage'),readDraft('sessionStorage')]
-      .filter((value):value is Draft=>!!value).sort((a,b)=>b.savedAt-a.savedAt)[0];
+    const saved=draftKey?[readDraft(draftKey,'localStorage'),readDraft(draftKey,'sessionStorage')]
+      .filter((value):value is Draft=>!!value).sort((a,b)=>b.savedAt-a.savedAt)[0]:null;
     const restored=saved&&(!(initialName||initialState)||saved.entry===entry);
     const initial=restored?saved:{name:initialName,state:initialState,area:'',website:'',
       entry,requestId:crypto.randomUUID(),savedAt:Date.now()};
     activeDraft.current=initial;setDraft(initial);setPending(false);setError('');
-    if(initial.name||initial.state)setSharedStorage(saveDraft(initial));
+    if(!draftKey)return;
     function storageChanged(event:StorageEvent){
       if(event.key!==draftKey||event.newValue!==null||!event.oldValue)return;
       try{
@@ -88,55 +101,46 @@ export default function ListingSuggestionForm({initialName,initialState}:{initia
     }
     window.addEventListener('storage',storageChanged);
     return()=>window.removeEventListener('storage',storageChanged);
-  },[initialName,initialState]);
-
-  useEffect(()=>{
-    if(!client){setSession('out');return}
-    let active=true,notified=false;
-    const {data:{subscription}}=client.auth.onAuthStateChange((_event,value)=>{
-      if(active){notified=true;setSession(value?'in':'out')}
-    });
-    void client.auth.getSession().then(({data})=>{
-      if(active&&!notified)setSession(data.session?'in':'out');
-    }).catch(()=>{if(active&&!notified)setSession('out')});
-    return()=>{active=false;subscription.unsubscribe()};
-  },[]);
+  },[initialName,initialState,draftKey]);
 
   function edit(updates:Partial<Fields>){
     const old=activeDraft.current;
-    if(!old||submitting.current)return;
+    if(!account.current()||!old||submitting.current)return;
     const next={...old,...updates,savedAt:Date.now()};
     if(JSON.stringify(normalized(next))!==JSON.stringify(normalized(old)))next.requestId=crypto.randomUUID();
-    activeDraft.current=next;setDraft(next);setError('');setSharedStorage(saveDraft(next));
+    activeDraft.current=next;setDraft(next);setError('');saveDraft(draftKey,next);
   }
 
   async function submit(event:FormEvent){
     event.preventDefault();
     const sent=activeDraft.current;
-    if(!sent||submitting.current)return;
+    if(!draftKey||!account.current()||!sent||submitting.current)return;
     const invalid=fieldError(sent);
     if(invalid){setError(invalid);return}
     submitting.current=true;setBusy(true);setError('');
     try{
-      const token=(await client?.auth.getSession())?.data.session?.access_token;
-      if(!token){setSession('out');setError('Sign in to send your suggestion.');return}
+      const token=await account.token();
+      if(!account.current())return;
+      if(!token){account.expire();setError('Sign in to send your suggestion.');return}
       const response=await fetch('/api/listing-suggestions',{
         method:'POST',cache:'no-store',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
         body:JSON.stringify({operation:'submit',requestId:sent.requestId,...normalized(sent)}),
       });
-      if(response.status===401){setSession('out');setError('Sign in again to send your suggestion.');return}
+      if(!account.current())return;
+      if(response.status===401){account.expire();setError('Sign in again to send your suggestion.');return}
       if(response.status===400){setError('Check the guide name, state and optional details, then try again.');return}
       if(response.status===403){setError('This account cannot submit a suggestion.');return}
       if(response.status===429){setError('Too many submissions. Your draft is saved here. Try again later.');return}
       if(response.status===409){
         const next={...sent,requestId:crypto.randomUUID(),savedAt:Date.now()};
-        activeDraft.current=next;setDraft(next);setSharedStorage(saveDraft(next));
+        activeDraft.current=next;setDraft(next);saveDraft(draftKey,next);
         setError('Your draft has changed. Check the details and submit again.');return;
       }
       if(!response.ok)throw new Error();
       const result=await response.json();
+      if(!account.current())return;
       if(typeof result?.id!=='string'||!result.id||result.status!=='pending')throw new Error();
-      clearDraft(sent.requestId);activeDraft.current=null;setDraft(null);setPending(true);
+      clearDraft(draftKey,sent.requestId);activeDraft.current=null;setDraft(null);setPending(true);
     }catch{setError('We couldn’t confirm your submission. Your draft is here to retry.')}
     finally{submitting.current=false;setBusy(false)}
   }
@@ -151,6 +155,7 @@ export default function ListingSuggestionForm({initialName,initialState}:{initia
   if(draft.name.trim())search.set('q',draft.name.trim());
   if(draft.state)search.set('state',draft.state==='OR'?'Oregon':'Washington');
   return <>
+    {session==='out'&&<p>Sign in before entering details. Signing in clears unsigned edits on this device.</p>}
     <form className="launch-form" onSubmit={submit}>
       <label>Guide or business name<input required type="text" value={draft.name} disabled={busy}
         onChange={event=>edit({name:event.target.value})}/></label>
@@ -166,10 +171,8 @@ export default function ListingSuggestionForm({initialName,initialState}:{initia
       {error&&<p role="alert">{error}</p>}
       {session==='in'&&<button type="submit" disabled={busy}>{busy?'Sending…':'Send suggestion'}</button>}
     </form>
-    {session==='checking'&&<p role="status">Checking sign-in…</p>}
     {session==='out'&&<section>
       <h2>Sign in to send your suggestion</h2>
-      {!sharedStorage&&<p>Keep this tab open and return here after signing in.</p>}
       <AuthPanel emailOnly authCheck returnPath="/suggest-guide"/>
     </section>}
   </>;

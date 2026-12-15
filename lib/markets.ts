@@ -52,9 +52,6 @@ export const MARKET_CARD_TOTAL = LIVE_MARKETS.reduce((total, market) => total + 
 // Navigation (patch 10). Plain data derived from the registry; no new list to keep in step.
 // ---------------------------------------------------------------------------
 
-/** Date the market data on the state pages was last refreshed; used as lastmod in the sitemap. */
-export const MARKETS_LASTMOD = '2026-12-07';
-
 /** Oregon and Washington: states with a searchable guide directory (profiles) rather than a card list. */
 export const DIRECTORY_STATES = [
   { state: 'Oregon', href: '/oregon', usRegion: 'West' },
