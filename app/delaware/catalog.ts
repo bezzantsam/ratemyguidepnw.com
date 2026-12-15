@@ -405,6 +405,13 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     species: ["shark","tuna-other","mahi-mahi","marlin","tilefish","wahoo","x-swordfish"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
+  {
+    id: "de-back-bay-tours",
+    name: "Back Bay Tours",
+    region: "indian-river-inlet-and-the-delaware-coast",
+    locations: [{"kind":"base","value":"Ocean View, DE"}],
+    sources: [{"kind":"official","url":"https://backbaytours.com/rates"}],
+  },
 ];
 
 // Filter options. An option matches a card that lists any of its members; an "(any kind)"

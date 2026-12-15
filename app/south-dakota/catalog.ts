@@ -5,7 +5,7 @@ export type SouthDakotaLocationKind = 'departure' | 'base' | 'service-area' | 'l
 export type SouthDakotaLocation = Readonly<{ kind: SouthDakotaLocationKind; value: string }>;
 export type SouthDakotaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type SouthDakotaSource = Readonly<{ kind: SouthDakotaSourceKind; url: `https://${string}`; label?: string }>;
-export type SouthDakotaSpeciesId = 'walleye' | 'northern-pike' | 'perch' | 'smallmouth-bass' | 'crappie' | 'panfish' | 'catfish' | 'x-bass' | 'x-brown-trout' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-rainbow-trout' | 'x-salmon' | 'x-sauger' | 'x-trout' | 'x-white-bass';
+export type SouthDakotaSpeciesId = 'walleye' | 'northern-pike' | 'perch' | 'smallmouth-bass' | 'crappie' | 'panfish' | 'catfish' | 'x-bass' | 'x-brown-trout' | 'x-carp' | 'x-gar' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-rainbow-trout' | 'x-salmon' | 'x-sauger' | 'x-trout' | 'x-white-bass';
 export type SouthDakotaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type SouthDakotaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type SouthDakotaPublicListing = Readonly<{
@@ -191,6 +191,14 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     sources: [{"kind":"official","url":"https://www.northernprairieguide.com/"}],
   },
   {
+    id: "sd-dakota-backroads-guide-service",
+    name: "Dakota Backroads Guide Service",
+    region: "glacial-lakes",
+    locations: [{"kind":"base","value":"Lake Preston, SD"}],
+    sources: [{"kind":"official","url":"https://www.backroadsbait.com/guide-service/"}],
+    species: ["walleye","perch"],
+  },
+  {
     id: "sd-pete-s-guide-service",
     name: "Pete's Guide Service",
     region: "lake-oahe-and-mobridge",
@@ -234,6 +242,14 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     sources: [{"kind":"official","url":"https://www.sdoutdooradventures.net/"}],
     species: ["walleye"],
     waterTypes: ["reservoir"],
+  },
+  {
+    id: "sd-bridge-city-marina-and-resort",
+    name: "Bridge City Marina and Resort",
+    region: "lake-oahe-and-mobridge",
+    locations: [{"kind":"base","value":"Indian Creek Recreation Area, SD"}],
+    sources: [{"kind":"official","url":"https://www.bridgecitymarina.com/bowfishing.html"}],
+    species: ["x-carp","x-gar"],
   },
   {
     id: "sd-dave-spaid-guiding",
@@ -519,6 +535,8 @@ export const southDakotaSpeciesLabels: Readonly<Record<SouthDakotaSpeciesId, str
   'catfish': 'Catfish',
   'x-bass': 'Bass',
   'x-brown-trout': 'Brown trout',
+  'x-carp': 'Carp',
+  'x-gar': 'Gar',
   'x-lake-trout': 'Lake trout',
   'x-largemouth-bass': 'Largemouth bass',
   'x-rainbow-trout': 'Rainbow trout',
@@ -536,7 +554,7 @@ export const southDakotaSpeciesOptions: readonly SouthDakotaFilterOption<SouthDa
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-brown-trout', 'x-lake-trout', 'x-largemouth-bass', 'x-rainbow-trout', 'x-salmon', 'x-sauger', 'x-trout', 'x-white-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-brown-trout', 'x-carp', 'x-gar', 'x-lake-trout', 'x-largemouth-bass', 'x-rainbow-trout', 'x-salmon', 'x-sauger', 'x-trout', 'x-white-bass'] },
 ];
 
 export const southDakotaWaterTypeLabels: Readonly<Record<SouthDakotaWaterTypeId, string>> = {

@@ -5,7 +5,7 @@ export type NewYorkLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type NewYorkLocation = Readonly<{ kind: NewYorkLocationKind; value: string }>;
 export type NewYorkSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type NewYorkSource = Readonly<{ kind: NewYorkSourceKind; url: `https://${string}`; label?: string }>;
-export type NewYorkSpeciesId = 'striped-bass' | 'flounder' | 'bluefish' | 'black-sea-bass' | 'scup' | 'brown-trout' | 'tautog' | 'lake-trout' | 'steelhead' | 'walleye' | 'chinook-salmon' | 'smallmouth-bass' | 'tuna-other' | 'shark' | 'weakfish' | 'cod' | 'salmon-other' | 'rainbow-trout' | 'bass-other' | 'perch' | 'x-albacore-tuna' | 'x-american-eel' | 'x-atlantic-mackerel' | 'x-atlantic-salmon' | 'x-black-drum' | 'x-blue-marlin' | 'x-bluefin-tuna' | 'x-bluegill' | 'x-bonito' | 'x-bowfin' | 'x-brook-trout' | 'x-bullhead' | 'x-carp' | 'x-catfish' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-cobia' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-croaker' | 'x-cusk' | 'x-dogfish' | 'x-freshwater-drum' | 'x-golden-tilefish' | 'x-gray-triggerfish' | 'x-haddock' | 'x-hake' | 'x-halibut' | 'x-herring' | 'x-king-mackerel-kingfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-lobster' | 'x-mackerel' | 'x-mahi-mahi' | 'x-marlin' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-panfish' | 'x-pollock' | 'x-pufferfish-blowfish' | 'x-pumpkinseed' | 'x-red-drum-redfish' | 'x-rock-bass' | 'x-sea-robin' | 'x-skate' | 'x-smooth-dogfish' | 'x-spanish-mackerel' | 'x-spot' | 'x-spotted-seatrout' | 'x-steelhead' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tautog-blackfish' | 'x-tiger-muskie' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-wahoo' | 'x-white-marlin' | 'x-white-perch' | 'x-wreckfish' | 'x-yellowfin-tuna';
+export type NewYorkSpeciesId = 'striped-bass' | 'flounder' | 'bluefish' | 'black-sea-bass' | 'scup' | 'brown-trout' | 'tautog' | 'lake-trout' | 'steelhead' | 'walleye' | 'chinook-salmon' | 'smallmouth-bass' | 'tuna-other' | 'shark' | 'weakfish' | 'cod' | 'salmon-other' | 'bass-other' | 'perch' | 'rainbow-trout' | 'x-albacore-tuna' | 'x-american-eel' | 'x-atlantic-mackerel' | 'x-atlantic-salmon' | 'x-black-drum' | 'x-blue-marlin' | 'x-bluefin-tuna' | 'x-bluegill' | 'x-bonito' | 'x-bowfin' | 'x-brook-trout' | 'x-bullhead' | 'x-carp' | 'x-catfish' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-cobia' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-croaker' | 'x-cusk' | 'x-dogfish' | 'x-freshwater-drum' | 'x-golden-tilefish' | 'x-gray-triggerfish' | 'x-haddock' | 'x-hake' | 'x-halibut' | 'x-herring' | 'x-king-mackerel-kingfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-lobster' | 'x-mackerel' | 'x-mahi-mahi' | 'x-marlin' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-panfish' | 'x-pollock' | 'x-pufferfish-blowfish' | 'x-pumpkinseed' | 'x-red-drum-redfish' | 'x-rock-bass' | 'x-sea-robin' | 'x-skate' | 'x-smelt' | 'x-smooth-dogfish' | 'x-spanish-mackerel' | 'x-spot' | 'x-spotted-seatrout' | 'x-steelhead' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tautog-blackfish' | 'x-tiger-muskie' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-wahoo' | 'x-white-marlin' | 'x-white-perch' | 'x-wreckfish' | 'x-yellowfin-tuna';
 export type NewYorkWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NewYorkFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NewYorkPublicListing = Readonly<{
@@ -364,7 +364,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"service-area","value":"Salmon River, Pulaski, NY"}],
     sources: [{"kind":"official","url":"https://www.cobblecreekoutfitters.com/"}],
-    species: ["brown-trout","lake-trout","steelhead","walleye","chinook-salmon","rainbow-trout","bass-other","perch","x-atlantic-salmon","x-coho-salmon-silver-salmon"],
+    species: ["brown-trout","lake-trout","steelhead","walleye","chinook-salmon","bass-other","perch","rainbow-trout","x-atlantic-salmon","x-coho-salmon-silver-salmon"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -612,7 +612,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"base","value":"Pulaski, NY"}],
     sources: [{"kind":"official","url":"https://healyoutdoors.com/"}],
-    species: ["brown-trout","lake-trout","steelhead","walleye","chinook-salmon","smallmouth-bass","rainbow-trout","perch","x-atlantic-salmon","x-bowfin","x-coho-salmon-silver-salmon","x-crappie","x-freshwater-drum","x-largemouth-bass","x-northern-pike","x-tiger-muskie"],
+    species: ["brown-trout","lake-trout","steelhead","walleye","chinook-salmon","smallmouth-bass","perch","rainbow-trout","x-atlantic-salmon","x-bowfin","x-coho-salmon-silver-salmon","x-crappie","x-freshwater-drum","x-largemouth-bass","x-northern-pike","x-tiger-muskie"],
     waterTypes: ["bay","lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1004,6 +1004,14 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     sources: [{"kind":"official","url":"https://zerolimitadventures.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
   },
   {
+    id: "ny-classic-charters",
+    name: "Classic Charters",
+    region: "lake-ontario-and-thousand-islands",
+    locations: [{"kind":"base","value":"Clayton, NY"}],
+    sources: [{"kind":"official","url":"https://www.1000islandssportfishing.com/"}],
+    species: ["bass-other","x-muskellunge-muskie","x-northern-pike"],
+  },
+  {
     id: "ny-cloudsplitters-outfitters",
     name: "Cloudsplitter Outfitters",
     region: "adirondacks",
@@ -1079,7 +1087,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "adirondacks",
     locations: [{"kind":"service-area","value":"Ausable River"}],
     sources: [{"kind":"official","url":"https://highpeaksangling.com/"}],
-    species: ["brown-trout","rainbow-trout","bass-other","x-northern-pike"],
+    species: ["brown-trout","bass-other","rainbow-trout","x-northern-pike"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1197,7 +1205,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "adirondacks",
     locations: [{"kind":"service-area","value":"Great Sacandaga Lake, NY"}],
     sources: [{"kind":"official","url":"https://greatsacandagadave.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
-    species: ["brown-trout","walleye","rainbow-trout","bass-other","perch","x-bullhead","x-catfish","x-northern-pike","x-white-perch"],
+    species: ["brown-trout","walleye","bass-other","perch","rainbow-trout","x-bullhead","x-catfish","x-northern-pike","x-white-perch"],
   },
   {
     id: "ny-dalton-b-pruiksma",
@@ -1220,7 +1228,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "adirondacks",
     locations: [{"kind":"base","value":"Saranac Lake, NY"}],
     sources: [{"kind":"official","url":"https://mattburnettguiding.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
-    species: ["lake-trout","smallmouth-bass","rainbow-trout","perch","x-northern-pike"],
+    species: ["lake-trout","smallmouth-bass","perch","rainbow-trout","x-northern-pike"],
   },
   {
     id: "ny-outback-outfitters-guiding-service",
@@ -1229,6 +1237,14 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     locations: [{"kind":"service-area","value":"Adirondacks, NY"}],
     sources: [{"kind":"official","url":"https://outbackoutfitter.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
     species: ["lake-trout","x-atlantic-salmon","x-largemouth-bass","x-trout"],
+  },
+  {
+    id: "ny-adirondack-champlain-guide-service",
+    name: "Adirondack-Champlain Guide Service",
+    region: "adirondacks",
+    locations: [{"kind":"base","value":"Willsboro, NY"}],
+    sources: [{"kind":"official","url":"https://adirondackchamplainguideservice.com/"}],
+    species: ["lake-trout","walleye","smallmouth-bass","perch","x-atlantic-salmon","x-crappie","x-largemouth-bass","x-northern-pike","x-smelt"],
   },
   {
     id: "ny-fishoholix-guide-service",
@@ -1559,6 +1575,14 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "new-york-city-and-westchester",
     locations: [{"kind":"service-area","value":"East Branch Croton River, NY"}],
     sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
+  },
+  {
+    id: "ny-sound-fishing-charters-ltd",
+    name: "Sound Fishing Charters Ltd",
+    region: "new-york-city-and-westchester",
+    locations: [{"kind":"departure","value":"Port Chester, NY"}],
+    sources: [{"kind":"official","url":"https://www.snowgoose2.com"},{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+    species: ["flounder"],
   },
   {
     id: "ny-long-island-fishing-charters",
@@ -2588,12 +2612,27 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     sources: [{"kind":"official","url":"https://sagharborfishing.com"},{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
   },
   {
+    id: "ny-major-look",
+    name: "Major Look",
+    region: "montauk-and-the-east-end",
+    locations: [{"kind":"service-area","value":"Montauk, NY"}],
+    sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+  },
+  {
+    id: "ny-fin-chaser",
+    name: "Fin Chaser",
+    region: "montauk-and-the-east-end",
+    locations: [{"kind":"departure","value":"Montauk, NY"}],
+    sources: [{"kind":"official","url":"https://myfinchaser.com/captain-and-vessel/"},{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+    species: ["black-sea-bass","scup","tautog","cod"],
+  },
+  {
     id: "ny-camp-holz-fish-game",
     name: "Camp Holz Fish & Game",
     region: "catskills",
     locations: [{"kind":"base","value":"Phoenicia, NY"}],
     sources: [{"kind":"official","url":"https://www.campholzfishandgame.com/"}],
-    species: ["brown-trout","rainbow-trout","bass-other","x-brook-trout","x-carp"],
+    species: ["brown-trout","bass-other","rainbow-trout","x-brook-trout","x-carp"],
     waterTypes: ["reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2804,6 +2843,13 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
   },
   {
+    id: "ny-bluestone-anglers",
+    name: "Bluestone Anglers",
+    region: "upper-delaware-river",
+    locations: [{"kind":"service-area","value":"Delaware River, NY"}],
+    sources: [{"kind":"official","url":"https://www.flyfishingcatskills.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+  },
+  {
     id: "ny-around-the-bend-fly-fishing",
     name: "Around The Bend Fly Fishing",
     region: "other-new-york-waters",
@@ -2928,7 +2974,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "other-new-york-waters",
     locations: [{"kind":"departure","value":"Skaneateles Lake, NY"}],
     sources: [{"kind":"official","url":"https://luckybuckfishing.com/"}],
-    species: ["lake-trout","walleye","smallmouth-bass","rainbow-trout","perch","x-atlantic-salmon"],
+    species: ["lake-trout","walleye","smallmouth-bass","perch","rainbow-trout","x-atlantic-salmon"],
   },
   {
     id: "ny-north-fork-light-tackle-charters",
@@ -2992,7 +3038,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "other-new-york-waters",
     locations: [{"kind":"departure","value":"Emerson Park, NY"}],
     sources: [{"kind":"official","url":"https://www.markinfishcharter.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
-    species: ["brown-trout","lake-trout","walleye","smallmouth-bass","rainbow-trout","perch","x-atlantic-salmon","x-bullhead","x-carp","x-chain-pickerel","x-largemouth-bass","x-northern-pike","x-pumpkinseed","x-rock-bass"],
+    species: ["brown-trout","lake-trout","walleye","smallmouth-bass","perch","rainbow-trout","x-atlantic-salmon","x-bullhead","x-carp","x-chain-pickerel","x-largemouth-bass","x-northern-pike","x-pumpkinseed","x-rock-bass"],
   },
   {
     id: "ny-the-rising-trout-adventure-company",
@@ -3066,7 +3112,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "other-new-york-waters",
     locations: [{"kind":"base","value":"Geneseo, NY"}],
     sources: [{"kind":"official","url":"https://www.naturaloutfittersny.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
-    species: ["brown-trout","lake-trout","walleye","smallmouth-bass","rainbow-trout","perch","x-atlantic-salmon","x-bluegill","x-crappie","x-largemouth-bass","x-northern-pike"],
+    species: ["brown-trout","lake-trout","walleye","smallmouth-bass","perch","rainbow-trout","x-atlantic-salmon","x-bluegill","x-crappie","x-largemouth-bass","x-northern-pike"],
   },
   {
     id: "ny-crc-fishing-charters",
@@ -4551,9 +4597,9 @@ export const newYorkSpeciesLabels: Readonly<Record<NewYorkSpeciesId, string>> = 
   'weakfish': 'Weakfish',
   'cod': 'Cod',
   'salmon-other': 'Salmon (other)',
-  'rainbow-trout': 'Rainbow trout',
   'bass-other': 'Bass (other)',
   'perch': 'Perch',
+  'rainbow-trout': 'Rainbow trout',
   'x-albacore-tuna': 'Albacore tuna',
   'x-american-eel': 'American eel',
   'x-atlantic-mackerel': 'Atlantic mackerel',
@@ -4600,6 +4646,7 @@ export const newYorkSpeciesLabels: Readonly<Record<NewYorkSpeciesId, string>> = 
   'x-rock-bass': 'Rock bass',
   'x-sea-robin': 'Sea robin',
   'x-skate': 'Skate',
+  'x-smelt': 'Smelt',
   'x-smooth-dogfish': 'Smooth dogfish',
   'x-spanish-mackerel': 'Spanish mackerel',
   'x-spot': 'Spot',
@@ -4637,10 +4684,10 @@ export const newYorkSpeciesOptions: readonly NewYorkFilterOption<NewYorkSpeciesI
   { id: 'weakfish', label: 'Weakfish', members: ['weakfish'] },
   { id: 'cod', label: 'Cod', members: ['cod'] },
   { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
-  { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-american-eel', 'x-atlantic-mackerel', 'x-atlantic-salmon', 'x-black-drum', 'x-blue-marlin', 'x-bluefin-tuna', 'x-bluegill', 'x-bonito', 'x-bowfin', 'x-brook-trout', 'x-bullhead', 'x-carp', 'x-catfish', 'x-chain-pickerel', 'x-channel-catfish', 'x-cobia', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-croaker', 'x-cusk', 'x-dogfish', 'x-freshwater-drum', 'x-golden-tilefish', 'x-gray-triggerfish', 'x-haddock', 'x-hake', 'x-halibut', 'x-herring', 'x-king-mackerel-kingfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-lobster', 'x-mackerel', 'x-mahi-mahi', 'x-marlin', 'x-muskellunge-muskie', 'x-northern-pike', 'x-panfish', 'x-pollock', 'x-pufferfish-blowfish', 'x-pumpkinseed', 'x-red-drum-redfish', 'x-rock-bass', 'x-sea-robin', 'x-skate', 'x-smooth-dogfish', 'x-spanish-mackerel', 'x-spot', 'x-spotted-seatrout', 'x-steelhead', 'x-sunfish-bream', 'x-swordfish', 'x-tautog-blackfish', 'x-tiger-muskie', 'x-tilefish', 'x-triggerfish', 'x-trout', 'x-wahoo', 'x-white-marlin', 'x-white-perch', 'x-wreckfish', 'x-yellowfin-tuna'] },
+  { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-american-eel', 'x-atlantic-mackerel', 'x-atlantic-salmon', 'x-black-drum', 'x-blue-marlin', 'x-bluefin-tuna', 'x-bluegill', 'x-bonito', 'x-bowfin', 'x-brook-trout', 'x-bullhead', 'x-carp', 'x-catfish', 'x-chain-pickerel', 'x-channel-catfish', 'x-cobia', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-croaker', 'x-cusk', 'x-dogfish', 'x-freshwater-drum', 'x-golden-tilefish', 'x-gray-triggerfish', 'x-haddock', 'x-hake', 'x-halibut', 'x-herring', 'x-king-mackerel-kingfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-lobster', 'x-mackerel', 'x-mahi-mahi', 'x-marlin', 'x-muskellunge-muskie', 'x-northern-pike', 'x-panfish', 'x-pollock', 'x-pufferfish-blowfish', 'x-pumpkinseed', 'x-red-drum-redfish', 'x-rock-bass', 'x-sea-robin', 'x-skate', 'x-smelt', 'x-smooth-dogfish', 'x-spanish-mackerel', 'x-spot', 'x-spotted-seatrout', 'x-steelhead', 'x-sunfish-bream', 'x-swordfish', 'x-tautog-blackfish', 'x-tiger-muskie', 'x-tilefish', 'x-triggerfish', 'x-trout', 'x-wahoo', 'x-white-marlin', 'x-white-perch', 'x-wreckfish', 'x-yellowfin-tuna'] },
 ];
 
 export const newYorkWaterTypeLabels: Readonly<Record<NewYorkWaterTypeId, string>> = {

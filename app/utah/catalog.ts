@@ -336,6 +336,14 @@ export const utahPublicListings: readonly UtahPublicListing[] = [
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
+    id: "ut-krome-fishing",
+    name: "Krome Fishing",
+    region: "wasatch-front-park-city-and-heber-valley",
+    locations: [{"kind":"service-area","value":"Strawberry Reservoir, UT"}],
+    sources: [{"kind":"official","url":"https://kromefishing.com/"}],
+    species: ["trout-general","kokanee"],
+  },
+  {
     id: "ut-western-rivers-flyfisher-guides",
     name: "Western Rivers Flyfisher Guides",
     region: "flaming-gorge",
@@ -420,6 +428,14 @@ export const utahPublicListings: readonly UtahPublicListing[] = [
     sources: [{"kind":"official","url":"https://papawoodyscharters.com/"}],
     species: ["rainbow-trout","kokanee","lake-trout","x-smallmouth-bass"],
     waterTypes: ["reservoir"],
+  },
+  {
+    id: "ut-recon-angling",
+    name: "Recon Angling",
+    region: "flaming-gorge",
+    locations: [{"kind":"service-area","value":"Flaming Gorge Reservoir, UT"}],
+    sources: [{"kind":"official","url":"https://www.reconangling.com/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","kokanee","lake-trout","x-smallmouth-bass"],
   },
   {
     id: "ut-s-h-fishing",

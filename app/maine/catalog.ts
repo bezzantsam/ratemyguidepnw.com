@@ -5,7 +5,7 @@ export type MaineLocationKind = 'departure' | 'base' | 'service-area' | 'localit
 export type MaineLocation = Readonly<{ kind: MaineLocationKind; value: string }>;
 export type MaineSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type MaineSource = Readonly<{ kind: MaineSourceKind; url: `https://${string}`; label?: string }>;
-export type MaineSpeciesId = 'striped-bass' | 'mackerel-other' | 'brook-trout' | 'smallmouth-bass' | 'atlantic-salmon' | 'bluefish' | 'pollock' | 'lake-trout' | 'cod' | 'haddock' | 'shark' | 'brown-trout' | 'bluefin-tuna' | 'salmon-other' | 'northern-pike' | 'rainbow-trout' | 'halibut' | 'largemouth-bass' | 'tuna-other' | 'x-acadian-redfish' | 'x-arctic-char' | 'x-bass' | 'x-black-crappie' | 'x-black-sea-bass' | 'x-carp' | 'x-chain-pickerel' | 'x-char' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-cusk' | 'x-dogfish' | 'x-flounder' | 'x-hake' | 'x-herring' | 'x-lobster' | 'x-muskellunge-muskie' | 'x-perch' | 'x-shad' | 'x-trout' | 'x-white-perch' | 'x-whitefish' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-perch';
+export type MaineSpeciesId = 'striped-bass' | 'mackerel-other' | 'brook-trout' | 'smallmouth-bass' | 'bluefish' | 'atlantic-salmon' | 'pollock' | 'cod' | 'lake-trout' | 'haddock' | 'shark' | 'brown-trout' | 'bluefin-tuna' | 'salmon-other' | 'northern-pike' | 'halibut' | 'rainbow-trout' | 'largemouth-bass' | 'tuna-other' | 'x-acadian-redfish' | 'x-arctic-char' | 'x-bass' | 'x-black-crappie' | 'x-black-sea-bass' | 'x-carp' | 'x-chain-pickerel' | 'x-char' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-cusk' | 'x-dogfish' | 'x-flounder' | 'x-hake' | 'x-herring' | 'x-lobster' | 'x-muskellunge-muskie' | 'x-perch' | 'x-shad' | 'x-trout' | 'x-white-perch' | 'x-whitefish' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-perch';
 export type MaineWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MaineFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MainePublicListing = Readonly<{
@@ -414,6 +414,30 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     waterTypes: ["inshore-and-flats","bay","river-or-stream"],
   },
   {
+    id: "me-maine-way-outfitters",
+    name: "Maine Way Outfitters",
+    region: "portland-and-casco-bay",
+    locations: [{"kind":"departure","value":"Scarborough, ME"}],
+    sources: [{"kind":"official","url":"https://mainewayoutfitters.wixsite.com/mainewayoutfitters/services"}],
+    species: ["striped-bass","mackerel-other","bluefish"],
+  },
+  {
+    id: "me-molly-jane-charters",
+    name: "Molly Jane Charters",
+    region: "portland-and-casco-bay",
+    locations: [{"kind":"departure","value":"South Portland, ME"}],
+    sources: [{"kind":"official","url":"https://mainetunacharters.com/"}],
+    species: ["pollock","cod","haddock","shark","bluefin-tuna","halibut","x-acadian-redfish","x-hake"],
+  },
+  {
+    id: "me-reelin-dreams",
+    name: "Reelin Dreams",
+    region: "portland-and-casco-bay",
+    locations: [{"kind":"base","value":"Freeport, ME"}],
+    sources: [{"kind":"official","url":"https://www.reelindreams.com/"}],
+    species: ["striped-bass"],
+  },
+  {
     id: "me-super-fly-charters",
     name: "Super Fly Charters",
     region: "boothbay-harbor-and-midcoast-maine",
@@ -659,6 +683,14 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     sources: [{"kind":"official","url":"https://grandlakelodgemaine.com/"}],
     species: ["brook-trout","smallmouth-bass","atlantic-salmon","lake-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
+  },
+  {
+    id: "me-acadian-boat-tours",
+    name: "Acadian Boat Tours",
+    region: "mount-desert-island-and-downeast-maine",
+    locations: [{"kind":"departure","value":"Bar Harbor, ME"}],
+    sources: [{"kind":"official","url":"https://acadianboattours.com/"}],
+    species: ["mackerel-other","pollock","cod","x-acadian-redfish"],
   },
   {
     id: "me-two-tides-guide-services",
@@ -1076,6 +1108,20 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     sources: [{"kind":"official","url":"https://chandlerlakecamps.com/north-maine-woods-fly-fishing/"}],
     species: ["brook-trout","atlantic-salmon"],
   },
+  {
+    id: "me-the-tamaracks",
+    name: "The Tamaracks",
+    region: "other-maine-waters",
+    locations: [{"kind":"base","value":"Caribou, ME"}],
+    sources: [{"kind":"official","url":"https://tamaracksmaine.com/guided-adventures/"}],
+  },
+  {
+    id: "me-vernons-guide-service",
+    name: "Vernon's Guide Service",
+    region: "other-maine-waters",
+    locations: [{"kind":"service-area","value":"North Maine Woods, ME"}],
+    sources: [{"kind":"official","url":"https://vernonsguideservice.com/"}],
+  },
 ];
 
 // Filter options. An option matches a card that lists any of its members; an "(any kind)"
@@ -1085,19 +1131,19 @@ export const maineSpeciesLabels: Readonly<Record<MaineSpeciesId, string>> = {
   'mackerel-other': 'Mackerel (other)',
   'brook-trout': 'Brook trout',
   'smallmouth-bass': 'Smallmouth bass',
-  'atlantic-salmon': 'Atlantic salmon',
   'bluefish': 'Bluefish',
+  'atlantic-salmon': 'Atlantic salmon',
   'pollock': 'Pollock',
-  'lake-trout': 'Lake trout',
   'cod': 'Cod',
+  'lake-trout': 'Lake trout',
   'haddock': 'Haddock',
   'shark': 'Shark',
   'brown-trout': 'Brown trout',
   'bluefin-tuna': 'Bluefin tuna',
   'salmon-other': 'Salmon (other)',
   'northern-pike': 'Northern pike',
-  'rainbow-trout': 'Rainbow trout',
   'halibut': 'Halibut',
+  'rainbow-trout': 'Rainbow trout',
   'largemouth-bass': 'Largemouth bass',
   'tuna-other': 'Tuna (other)',
   'x-acadian-redfish': 'Acadian redfish',
@@ -1132,19 +1178,19 @@ export const maineSpeciesOptions: readonly MaineFilterOption<MaineSpeciesId>[] =
   { id: 'mackerel-other', label: 'Mackerel (other)', members: ['mackerel-other'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
-  { id: 'atlantic-salmon', label: 'Atlantic salmon', members: ['atlantic-salmon'] },
   { id: 'bluefish', label: 'Bluefish', members: ['bluefish'] },
+  { id: 'atlantic-salmon', label: 'Atlantic salmon', members: ['atlantic-salmon'] },
   { id: 'pollock', label: 'Pollock', members: ['pollock'] },
-  { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'cod', label: 'Cod', members: ['cod'] },
+  { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'haddock', label: 'Haddock', members: ['haddock'] },
   { id: 'shark', label: 'Shark', members: ['shark'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
   { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
   { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
-  { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'halibut', label: 'Halibut', members: ['halibut'] },
+  { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
   { id: 'other-species', label: 'Other species', members: ['x-acadian-redfish', 'x-arctic-char', 'x-bass', 'x-black-crappie', 'x-black-sea-bass', 'x-carp', 'x-chain-pickerel', 'x-char', 'x-chinook-salmon-king-salmon', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-cusk', 'x-dogfish', 'x-flounder', 'x-hake', 'x-herring', 'x-lobster', 'x-muskellunge-muskie', 'x-perch', 'x-shad', 'x-trout', 'x-white-perch', 'x-whitefish', 'x-whiting-kingfish-sea-mullet', 'x-yellow-perch'] },

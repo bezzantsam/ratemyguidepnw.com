@@ -1171,6 +1171,14 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
   },
   {
+    id: "ok-big-fish-adventures",
+    name: "Big Fish Adventures",
+    region: "southern-and-central-oklahoma",
+    locations: [{"kind":"base","value":"Waurika, OK"}],
+    sources: [{"kind":"official","url":"https://www.wecatchbigfish.net/"}],
+    species: ["catfish"],
+  },
+  {
     id: "ok-mcbride-outside-guide-service",
     name: "McBride Outside Guide Service",
     region: "keystone-lake-tulsa-and-north-central-oklahoma",

@@ -5,7 +5,7 @@ export type MississippiLocationKind = 'departure' | 'base' | 'service-area' | 'l
 export type MississippiLocation = Readonly<{ kind: MississippiLocationKind; value: string }>;
 export type MississippiSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type MississippiSource = Readonly<{ kind: MississippiSourceKind; url: `https://${string}`; label?: string }>;
-export type MississippiSpeciesId = 'redfish' | 'speckled-trout' | 'shark' | 'flounder' | 'black-drum' | 'cobia' | 'jack-crevalle' | 'sheepshead' | 'red-snapper' | 'tripletail' | 'crappie' | 'king-mackerel' | 'spanish-mackerel' | 'mangrove-snapper' | 'snapper-other' | 'grouper' | 'mahi-mahi' | 'amberjack' | 'largemouth-bass' | 'kingfish-whiting' | 'x-alligator-gar' | 'x-atlantic-mackerel' | 'x-barracuda' | 'x-blackfin-tuna' | 'x-blue-catfish' | 'x-blue-marlin' | 'x-bluefish' | 'x-bonito' | 'x-catfish' | 'x-ladyfish' | 'x-mackerel' | 'x-marlin' | 'x-pompano-florida-pompano' | 'x-ray' | 'x-sailfish' | 'x-sand-seatrout' | 'x-sauger' | 'x-smallmouth-bass' | 'x-spotted-bass' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tarpon' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-tuna' | 'x-wahoo' | 'x-white-bass' | 'x-yellowfin-tuna';
+export type MississippiSpeciesId = 'redfish' | 'speckled-trout' | 'shark' | 'flounder' | 'black-drum' | 'cobia' | 'jack-crevalle' | 'sheepshead' | 'red-snapper' | 'tripletail' | 'crappie' | 'king-mackerel' | 'spanish-mackerel' | 'mangrove-snapper' | 'snapper-other' | 'grouper' | 'mahi-mahi' | 'amberjack' | 'largemouth-bass' | 'kingfish-whiting' | 'x-alligator-gar' | 'x-atlantic-mackerel' | 'x-barracuda' | 'x-bass' | 'x-blackfin-tuna' | 'x-blue-catfish' | 'x-blue-marlin' | 'x-bluefish' | 'x-bonito' | 'x-catfish' | 'x-ladyfish' | 'x-mackerel' | 'x-marlin' | 'x-pompano-florida-pompano' | 'x-ray' | 'x-sailfish' | 'x-sand-seatrout' | 'x-sauger' | 'x-smallmouth-bass' | 'x-spotted-bass' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tarpon' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-tuna' | 'x-wahoo' | 'x-white-bass' | 'x-yellowfin-tuna';
 export type MississippiWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MississippiFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MississippiPublicListing = Readonly<{
@@ -215,6 +215,14 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "pass-christian-and-bay-st-louis",
     locations: [{"kind":"departure","value":"Shaggy’s Charter Docks, Pass Christian Harbor, Pass Christian, MS"}],
     sources: [{"kind":"official","url":"https://www.fishthepass.com/"}],
+  },
+  {
+    id: "ms-impulsive-charters",
+    name: "Impulsive Charters",
+    region: "pass-christian-and-bay-st-louis",
+    locations: [{"kind":"base","value":"Long Beach, MS"}],
+    sources: [{"kind":"official","url":"https://captainscottsimpson.com/rates.htm"}],
+    species: ["redfish","speckled-trout"],
   },
   {
     id: "ms-captain-rons-charters",
@@ -698,6 +706,14 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     waterTypes: ["inshore-and-flats"],
   },
   {
+    id: "ms-chandeleur-pelican-fishing-charters",
+    name: "Chandeleur Pelican Fishing Charters",
+    region: "biloxi-and-ocean-springs",
+    locations: [{"kind":"departure","value":"Ocean Springs Harbor, MS"}],
+    sources: [{"kind":"official","url":"https://chandeleurpelican.com/chandeleur-fishing/"}],
+    species: ["redfish","speckled-trout","shark","x-pompano-florida-pompano"],
+  },
+  {
     id: "ms-mississippi-charter-and-guide-services",
     name: "Mississippi Charter and Guide Services",
     region: "pascagoula-and-gautier",
@@ -1014,6 +1030,14 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     species: ["x-blue-catfish"],
     waterTypes: ["river-or-stream"],
   },
+  {
+    id: "ms-longleaf-plantation",
+    name: "Longleaf Plantation",
+    region: "other-mississippi-waters",
+    locations: [{"kind":"base","value":"Purvis, MS"}],
+    sources: [{"kind":"official","url":"https://longleafplantation.net/fishing/"}],
+    species: ["x-bass"],
+  },
 ];
 
 // Filter options. An option matches a card that lists any of its members; an "(any kind)"
@@ -1042,6 +1066,7 @@ export const mississippiSpeciesLabels: Readonly<Record<MississippiSpeciesId, str
   'x-alligator-gar': 'Alligator gar',
   'x-atlantic-mackerel': 'Atlantic mackerel',
   'x-barracuda': 'Barracuda',
+  'x-bass': 'Bass',
   'x-blackfin-tuna': 'Blackfin tuna',
   'x-blue-catfish': 'Blue catfish',
   'x-blue-marlin': 'Blue marlin',
@@ -1091,7 +1116,7 @@ export const mississippiSpeciesOptions: readonly MississippiFilterOption<Mississ
   { id: 'amberjack', label: 'Amberjack', members: ['amberjack'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'kingfish-whiting', label: 'Kingfish (whiting)', members: ['kingfish-whiting'] },
-  { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-atlantic-mackerel', 'x-barracuda', 'x-blackfin-tuna', 'x-blue-catfish', 'x-blue-marlin', 'x-bluefish', 'x-bonito', 'x-catfish', 'x-ladyfish', 'x-mackerel', 'x-marlin', 'x-pompano-florida-pompano', 'x-ray', 'x-sailfish', 'x-sand-seatrout', 'x-sauger', 'x-smallmouth-bass', 'x-spotted-bass', 'x-sunfish-bream', 'x-swordfish', 'x-tarpon', 'x-tilefish', 'x-triggerfish', 'x-trout', 'x-tuna', 'x-wahoo', 'x-white-bass', 'x-yellowfin-tuna'] },
+  { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-atlantic-mackerel', 'x-barracuda', 'x-bass', 'x-blackfin-tuna', 'x-blue-catfish', 'x-blue-marlin', 'x-bluefish', 'x-bonito', 'x-catfish', 'x-ladyfish', 'x-mackerel', 'x-marlin', 'x-pompano-florida-pompano', 'x-ray', 'x-sailfish', 'x-sand-seatrout', 'x-sauger', 'x-smallmouth-bass', 'x-spotted-bass', 'x-sunfish-bream', 'x-swordfish', 'x-tarpon', 'x-tilefish', 'x-triggerfish', 'x-trout', 'x-tuna', 'x-wahoo', 'x-white-bass', 'x-yellowfin-tuna'] },
 ];
 
 export const mississippiWaterTypeLabels: Readonly<Record<MississippiWaterTypeId, string>> = {

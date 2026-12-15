@@ -19,16 +19,16 @@ function load(path, imports = {}) {
   return exports;
 }
 
-const expectedIds = ["sd-chasin-tails-south-dakota","sd-fish-hunter-guide-service","sd-glacial-lakes-hunting-lodge-guide-service-llc","sd-reel-therapy-guide-service","sd-waubay-lake-guide-service","sd-spoton-guide-service","sd-tightlinz-fishing-guide-service","sd-jbs-snobear-rentals-and-guide-service","sd-girthy-girls-guide-service-llc","sd-onlyfins-guided-fishing-tours","sd-south-dakotas-elite-guide-service","sd-four-seasons-lodge","sd-hookem-up-dakotas-llc","sd-hidden-hill-lodge-guide-service","sd-double-p-ranch","sd-i-c-y-fishing","sd-shanes-guide-service","sd-south-dakota-fishing-guide","sd-northern-prairie-guide-service","sd-pete-s-guide-service","sd-western-walleyes","sd-dakota-prairie-angling-llc","sd-oahe-wings-walleyes","sd-south-dakota-outdoor-adventures","sd-dave-spaid-guiding","sd-hank-asher-fishing","sd-wades-lake-oahe-adventures","sd-browns-hunting-ranch","sd-forest-city-outdoors","sd-dakota-sky-fishing-guide-service","sd-pike-haven-resort","sd-gunnin-dakota-guide-service","sd-nebraska-john-guide-service","sd-angry-walleye-guide-service","sd-skipper-bros-guiding","sd-pavel-s-walleye-camp","sd-allen-s-missouri-river-guide-service-hillside-mote","sd-qualm-guide-service","sd-dakota-prairie-guide-service","sd-cleland-guide-service","sd-platte-creek-lodge-walleye-guide-service","sd-central-dakota-guide-service","sd-the-walleye-guys","sd-berrys-guide-service","sd-south-dakota-access-guide-service","sd-eazy-e-outfitters","sd-dakota-angler-outfitter","sd-black-hills-fishing-guide","sd-adams-guide-service","sd-river-rat-guide-service","sd-sd-outfitters-unlimited","sd-walleye-assassins-guide-service","sd-wagon-wheel-ranch","sd-pheasant-city-lodge","sd-circle-h-ranch","sd-nedved-guide-service"];
-const expectedCount = 56;
-const expectedLinkCount = 58;
-const expectedDigest = "45d16f32525e65229311bfe9a507f1369759367a4d954efcdf95c44bd465a0eb";
+const expectedIds = ["sd-chasin-tails-south-dakota","sd-fish-hunter-guide-service","sd-glacial-lakes-hunting-lodge-guide-service-llc","sd-reel-therapy-guide-service","sd-waubay-lake-guide-service","sd-spoton-guide-service","sd-tightlinz-fishing-guide-service","sd-jbs-snobear-rentals-and-guide-service","sd-girthy-girls-guide-service-llc","sd-onlyfins-guided-fishing-tours","sd-south-dakotas-elite-guide-service","sd-four-seasons-lodge","sd-hookem-up-dakotas-llc","sd-hidden-hill-lodge-guide-service","sd-double-p-ranch","sd-i-c-y-fishing","sd-shanes-guide-service","sd-south-dakota-fishing-guide","sd-northern-prairie-guide-service","sd-dakota-backroads-guide-service","sd-pete-s-guide-service","sd-western-walleyes","sd-dakota-prairie-angling-llc","sd-oahe-wings-walleyes","sd-south-dakota-outdoor-adventures","sd-bridge-city-marina-and-resort","sd-dave-spaid-guiding","sd-hank-asher-fishing","sd-wades-lake-oahe-adventures","sd-browns-hunting-ranch","sd-forest-city-outdoors","sd-dakota-sky-fishing-guide-service","sd-pike-haven-resort","sd-gunnin-dakota-guide-service","sd-nebraska-john-guide-service","sd-angry-walleye-guide-service","sd-skipper-bros-guiding","sd-pavel-s-walleye-camp","sd-allen-s-missouri-river-guide-service-hillside-mote","sd-qualm-guide-service","sd-dakota-prairie-guide-service","sd-cleland-guide-service","sd-platte-creek-lodge-walleye-guide-service","sd-central-dakota-guide-service","sd-the-walleye-guys","sd-berrys-guide-service","sd-south-dakota-access-guide-service","sd-eazy-e-outfitters","sd-dakota-angler-outfitter","sd-black-hills-fishing-guide","sd-adams-guide-service","sd-river-rat-guide-service","sd-sd-outfitters-unlimited","sd-walleye-assassins-guide-service","sd-wagon-wheel-ranch","sd-pheasant-city-lodge","sd-circle-h-ranch","sd-nedved-guide-service"];
+const expectedCount = 58;
+const expectedLinkCount = 60;
+const expectedDigest = "0e89cd6106c397759d382749ff05a8f97950049a4d54b992db564179367433cd";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["glacial-lakes","Glacial Lakes"],["lake-oahe-and-mobridge","Lake Oahe and Mobridge"],["pierre-and-lake-oahe","Pierre and Lake Oahe"],["chamberlain-and-lake-francis-case","Chamberlain and Lake Francis Case"],["yankton-and-lewis-and-clark-lake","Yankton and Lewis and Clark Lake"],["black-hills","Black Hills"],["other-south-dakota-waters","Other South Dakota waters"]];
-const expectedRegionCounts = {"glacial-lakes":19,"lake-oahe-and-mobridge":5,"pierre-and-lake-oahe":10,"chamberlain-and-lake-francis-case":8,"yankton-and-lewis-and-clark-lake":2,"black-hills":4,"other-south-dakota-waters":8};
-const expectedKindCounts = {"service-area":28,"base":20,"locality":6,"departure":2};
-const expectedSourceCounts = {"tourism-directory":5,"official":50,"state-directory":1,"marketplace":2};
+const expectedRegionCounts = {"glacial-lakes":20,"lake-oahe-and-mobridge":6,"pierre-and-lake-oahe":10,"chamberlain-and-lake-francis-case":8,"yankton-and-lewis-and-clark-lake":2,"black-hills":4,"other-south-dakota-waters":8};
+const expectedKindCounts = {"service-area":28,"base":22,"locality":6,"departure":2};
+const expectedSourceCounts = {"tourism-directory":5,"official":52,"state-directory":1,"marketplace":2};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
 const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","tourism-directory":"Tourism directory listing","state-directory":"State directory listing"};
 const urlPrefixes = {};
@@ -39,9 +39,9 @@ const forbiddenUrl = [/@/, /[?&](?:utm_[a-z]+|fbclid|gclid|msclkid)=/i, /[\s\u00
 const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites, public marketplace listings, tourism directory listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
 const unusedLabels = null;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
-const speciesLabels = {"walleye":"Walleye","northern-pike":"Northern pike","perch":"Perch","smallmouth-bass":"Smallmouth bass","crappie":"Crappie","panfish":"Panfish","catfish":"Catfish","x-bass":"Bass","x-brown-trout":"Brown trout","x-lake-trout":"Lake trout","x-largemouth-bass":"Largemouth bass","x-rainbow-trout":"Rainbow trout","x-salmon":"Salmon","x-sauger":"Sauger","x-trout":"Trout","x-white-bass":"White bass"};
+const speciesLabels = {"walleye":"Walleye","northern-pike":"Northern pike","perch":"Perch","smallmouth-bass":"Smallmouth bass","crappie":"Crappie","panfish":"Panfish","catfish":"Catfish","x-bass":"Bass","x-brown-trout":"Brown trout","x-carp":"Carp","x-gar":"Gar","x-lake-trout":"Lake trout","x-largemouth-bass":"Largemouth bass","x-rainbow-trout":"Rainbow trout","x-salmon":"Salmon","x-sauger":"Sauger","x-trout":"Trout","x-white-bass":"White bass"};
 const waterLabels = {"lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 42;
+const expectedSpeciesCards = 44;
 const expectedWaterCards = 36;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";
@@ -149,7 +149,7 @@ test('South Dakota route groups cards by region and labels location and source f
   assert.equal(metadata.robots.index, true);
   assert.equal(metadata.robots.follow, true);
   assert.equal(metadata.title, "South Dakota fishing guides and charters | Rate Your Guide");
-  assert.equal(metadata.description, "Browse 56 South Dakota fishing guide and charter listings across 7 regions, including 19 listed under Glacial Lakes.");
+  assert.equal(metadata.description, "Browse 58 South Dakota fishing guide and charter listings across 7 regions, including 20 listed under Glacial Lakes.");
   assert.equal(metadata.openGraph.description, metadata.description);
   const collect = (root) => {
     const found = [];

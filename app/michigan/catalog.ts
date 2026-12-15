@@ -339,6 +339,14 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
+    id: "mi-fish-predator-charters",
+    name: "Fish Predator Charters",
+    region: "monroe-detroit-river-and-lake-st-clair",
+    locations: [{"kind":"service-area","value":"Lake St. Clair, MI"}],
+    sources: [{"kind":"official","url":"https://fishpredator.com/"}],
+    species: ["steelhead","chinook-salmon","walleye","coho-salmon","smallmouth-bass","perch","musky"],
+  },
+  {
     id: "mi-kingeyes-charter-fishing",
     name: "KingEyes Charter Fishing",
     region: "saginaw-bay-and-lake-huron",
@@ -1793,6 +1801,14 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     species: ["steelhead","chinook-salmon","walleye","coho-salmon","salmon-other","brown-trout","rainbow-trout","bass-other","brook-trout","panfish"],
   },
   {
+    id: "mi-fish-hunter-charters",
+    name: "Fish Hunter Charters",
+    region: "manistee-and-frankfort",
+    locations: [{"kind":"base","value":"Frankfort, MI"}],
+    sources: [{"kind":"official","url":"https://www.fishhuntercharters.net/"}],
+    species: ["steelhead","chinook-salmon","lake-trout","coho-salmon","brown-trout"],
+  },
+  {
     id: "mi-reel-tales-charters",
     name: "Reel Tales Charters",
     region: "traverse-city-and-the-leelanau-peninsula",
@@ -2156,6 +2172,14 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     locations: [{"kind":"base","value":"Marquette, MI"}],
     sources: [{"kind":"official","url":"https://superioroutfitter.com/guided-trips-v2/"}],
     species: ["steelhead","chinook-salmon","coho-salmon","smallmouth-bass","trout-general","northern-pike","x-muskellunge-muskie"],
+  },
+  {
+    id: "mi-walleyes-choice-charter-service",
+    name: "Walleye's Choice Charter Service",
+    region: "upper-peninsula-and-the-straits-of-mackinac",
+    locations: [{"kind":"service-area","value":"Little Bay de Noc, MI"}],
+    sources: [{"kind":"official","url":"https://www.walleyeschoice.com/"}],
+    species: ["walleye"],
   },
   {
     id: "mi-freshwater-therapy-fishing-guide-service",

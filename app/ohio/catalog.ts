@@ -3322,6 +3322,14 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
   },
   {
+    id: "oh-504-sportfishing",
+    name: "504 Sportfishing",
+    region: "lake-erie-port-not-listed",
+    locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
+    sources: [{"kind":"official","url":"https://504sportfishing.com/"}],
+    species: ["walleye"],
+  },
+  {
     id: "oh-black-h2o-dog-charters",
     name: "Black H2O Dog Charters",
     region: "other-ohio-waters",

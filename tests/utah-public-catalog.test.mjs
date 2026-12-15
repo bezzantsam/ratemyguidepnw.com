@@ -19,16 +19,16 @@ function load(path, imports = {}) {
   return exports;
 }
 
-const expectedIds = ["ut-bear-river-mountain-guides","ut-epic-recreation","ut-wasatch-fly-fisher","ut-blue-water-fishing-charters","ut-jans","ut-utah-pro-fly-fishing","ut-strawberry-bay-marina","ut-kokanee-krew","ut-wasatch-guide-service","ut-rocky-mountain-outfitters","ut-utah-troutfitters","ut-park-city-on-the-fly","ut-park-city-fly-fishing-company","ut-uinta-life","ut-uinta-stillwater-co","ut-utah-fly-guides","ut-salt-lake-fly-fishing-company","ut-jeremy-allan-utah-fly-fishing","ut-trutta-co-fly-fishing","ut-prowest-fishing-llc","ut-fly-fish-with-me-utah","ut-provo-river-guide-service","ut-park-city-outfitters","ut-tk-watersports","ut-utah-ice-fishing","ut-mayfly-guide-service","ut-weber-river-fly-fishing","ut-beehive-fishing-company","ut-kis-outfitters","ut-falcons-ledge","ut-fish-heads-fly-shop","ut-wild-utah-fly-fishing","ut-wilderness-trout-expeditions","ut-provo-river-fly-fishing-guides","ut-trout-bum-2","ut-western-rivers-flyfisher-guides","ut-green-river-drifters","ut-montys-fishing-guide-service","ut-conquest-expeditions","ut-creative-fishing-adventures","ut-spinner-fall-guide-service","ut-flaming-gorge-resort","ut-old-moe-guide-service","ut-dutch-john-resort","ut-papa-woodys-charters","ut-s-h-fishing","ut-fish-lake-outfitters","ut-get-out-and-play","ut-escalante-outfitters","ut-his-way-fishing-guide-service","ut-his-way-bass-fishing-guide-service","ut-west-rim-anglers","ut-backcountry-outfitters","ut-chunky-trout-outfitters","ut-quiet-fly-fisher","ut-circle-valley-anglers","ut-fremont-river-guides","ut-hooked-reel-good","ut-all-seasons-adventures","ut-sundance-mountain-resort","ut-trout-creek-flies","ut-gone-fishin-outfitters"];
-const expectedCount = 62;
-const expectedLinkCount = 62;
-const expectedDigest = "e1d0d66a95f4cc4d960433c437ca1c375b018039cb6e46ab69d9a8afa2feca0a";
+const expectedIds = ["ut-bear-river-mountain-guides","ut-epic-recreation","ut-wasatch-fly-fisher","ut-blue-water-fishing-charters","ut-jans","ut-utah-pro-fly-fishing","ut-strawberry-bay-marina","ut-kokanee-krew","ut-wasatch-guide-service","ut-rocky-mountain-outfitters","ut-utah-troutfitters","ut-park-city-on-the-fly","ut-park-city-fly-fishing-company","ut-uinta-life","ut-uinta-stillwater-co","ut-utah-fly-guides","ut-salt-lake-fly-fishing-company","ut-jeremy-allan-utah-fly-fishing","ut-trutta-co-fly-fishing","ut-prowest-fishing-llc","ut-fly-fish-with-me-utah","ut-provo-river-guide-service","ut-park-city-outfitters","ut-tk-watersports","ut-utah-ice-fishing","ut-mayfly-guide-service","ut-weber-river-fly-fishing","ut-beehive-fishing-company","ut-kis-outfitters","ut-falcons-ledge","ut-fish-heads-fly-shop","ut-wild-utah-fly-fishing","ut-wilderness-trout-expeditions","ut-provo-river-fly-fishing-guides","ut-trout-bum-2","ut-krome-fishing","ut-western-rivers-flyfisher-guides","ut-green-river-drifters","ut-montys-fishing-guide-service","ut-conquest-expeditions","ut-creative-fishing-adventures","ut-spinner-fall-guide-service","ut-flaming-gorge-resort","ut-old-moe-guide-service","ut-dutch-john-resort","ut-papa-woodys-charters","ut-recon-angling","ut-s-h-fishing","ut-fish-lake-outfitters","ut-get-out-and-play","ut-escalante-outfitters","ut-his-way-fishing-guide-service","ut-his-way-bass-fishing-guide-service","ut-west-rim-anglers","ut-backcountry-outfitters","ut-chunky-trout-outfitters","ut-quiet-fly-fisher","ut-circle-valley-anglers","ut-fremont-river-guides","ut-hooked-reel-good","ut-all-seasons-adventures","ut-sundance-mountain-resort","ut-trout-creek-flies","ut-gone-fishin-outfitters"];
+const expectedCount = 64;
+const expectedLinkCount = 64;
+const expectedDigest = "0f38ba396396a28905b798cdd21f87b78a9ac110fce9be8b14ddc2b0e7c8bb0c";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["northern-utah","Northern Utah"],["wasatch-front-park-city-and-heber-valley","Wasatch Front, Park City and Heber Valley"],["flaming-gorge","Flaming Gorge"],["central-and-southern-utah","Central and southern Utah"],["other-utah-waters","Other Utah waters"]];
-const expectedRegionCounts = {"northern-utah":4,"wasatch-front-park-city-and-heber-valley":31,"flaming-gorge":10,"central-and-southern-utah":12,"other-utah-waters":5};
-const expectedKindCounts = {"service-area":42,"base":13,"locality":3,"departure":4};
-const expectedSourceCounts = {"official":61,"tourism-directory":1};
+const expectedRegionCounts = {"northern-utah":4,"wasatch-front-park-city-and-heber-valley":32,"flaming-gorge":11,"central-and-southern-utah":12,"other-utah-waters":5};
+const expectedKindCounts = {"service-area":44,"base":13,"locality":3,"departure":4};
+const expectedSourceCounts = {"official":63,"tourism-directory":1};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
 const sourceLabels = {"official":"Official website","tourism-directory":"Tourism directory listing"};
 const urlPrefixes = {};
@@ -41,7 +41,7 @@ const unusedLabels = /Marketplace listing|State directory listing/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
 const speciesLabels = {"rainbow-trout":"Rainbow trout","trout-general":"Trout (general)","brown-trout":"Brown trout","cutthroat-trout":"Cutthroat trout","kokanee":"Kokanee","lake-trout":"Lake trout","brook-trout":"Brook trout","x-arctic-grayling":"Arctic grayling","x-bass":"Bass","x-black-crappie":"Black crappie","x-bonefish":"Bonefish","x-burbot":"Burbot","x-carp":"Carp","x-catfish":"Catfish","x-giant-trevally-ulua":"Giant trevally (ulua)","x-hybrid-striped-bass":"Hybrid striped bass","x-largemouth-bass":"Largemouth bass","x-milkfish":"Milkfish","x-mountain-whitefish":"Mountain whitefish","x-muskellunge-muskie":"Muskellunge (muskie)","x-perch":"Perch","x-red-drum-redfish":"Red drum (redfish)","x-salmon":"Salmon","x-smallmouth-bass":"Smallmouth bass","x-sunfish-bream":"Sunfish (bream)","x-triggerfish":"Triggerfish","x-walleye":"Walleye","x-white-crappie":"White crappie","x-whitefish":"Whitefish","x-yellow-perch":"Yellow perch"};
 const waterLabels = {"lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 52;
+const expectedSpeciesCards = 54;
 const expectedWaterCards = 46;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";
@@ -149,7 +149,7 @@ test('Utah route groups cards by region and labels location and source fields', 
   assert.equal(metadata.robots.index, true);
   assert.equal(metadata.robots.follow, true);
   assert.equal(metadata.title, "Utah fishing guides and charters | Rate Your Guide");
-  assert.equal(metadata.description, "Browse 62 Utah fishing guide and charter listings across 5 regions, including 31 listed under Wasatch Front, Park City and Heber Valley.");
+  assert.equal(metadata.description, "Browse 64 Utah fishing guide and charter listings across 5 regions, including 32 listed under Wasatch Front, Park City and Heber Valley.");
   assert.equal(metadata.openGraph.description, metadata.description);
   const collect = (root) => {
     const found = [];

@@ -5,7 +5,7 @@ export type MarylandLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type MarylandLocation = Readonly<{ kind: MarylandLocationKind; value: string }>;
 export type MarylandSourceKind = 'official' | 'tourism-directory' | 'state-directory';
 export type MarylandSource = Readonly<{ kind: MarylandSourceKind; url: `https://${string}`; label?: string }>;
-export type MarylandSpeciesId = 'striped-bass' | 'bluefish' | 'spanish-mackerel' | 'cobia' | 'flounder' | 'perch' | 'catfish' | 'redfish' | 'tuna-other' | 'black-sea-bass' | 'marlin' | 'shark' | 'speckled-trout' | 'trout-general' | 'mahi-mahi' | 'tilefish' | 'wahoo' | 'black-drum' | 'bluefin-tuna' | 'tautog' | 'x-albacore-tuna' | 'x-atlantic-croaker' | 'x-atlantic-spadefish' | 'x-bonito' | 'x-brook-trout' | 'x-brown-trout' | 'x-chain-pickerel' | 'x-cod' | 'x-conger-eel' | 'x-crab' | 'x-croaker' | 'x-cunner' | 'x-drum' | 'x-hake' | 'x-king-mackerel-kingfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-mahi-mahi' | 'x-northern-pike' | 'x-pollock' | 'x-rainbow-trout' | 'x-shad' | 'x-sheepshead' | 'x-smallmouth-bass' | 'x-snakehead' | 'x-snowy-grouper' | 'x-spot' | 'x-spotted-seatrout' | 'x-stingray' | 'x-swordfish' | 'x-triggerfish' | 'x-walleye' | 'x-weakfish' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-wreckfish' | 'x-yellowfin-tuna';
+export type MarylandSpeciesId = 'striped-bass' | 'bluefish' | 'spanish-mackerel' | 'cobia' | 'flounder' | 'catfish' | 'perch' | 'redfish' | 'tuna-other' | 'speckled-trout' | 'black-sea-bass' | 'marlin' | 'shark' | 'trout-general' | 'mahi-mahi' | 'tilefish' | 'wahoo' | 'black-drum' | 'bluefin-tuna' | 'tautog' | 'x-albacore-tuna' | 'x-atlantic-croaker' | 'x-atlantic-spadefish' | 'x-bonito' | 'x-brook-trout' | 'x-brown-trout' | 'x-carp' | 'x-chain-pickerel' | 'x-cod' | 'x-conger-eel' | 'x-crab' | 'x-croaker' | 'x-cunner' | 'x-drum' | 'x-gar' | 'x-hake' | 'x-king-mackerel-kingfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-mahi-mahi' | 'x-northern-pike' | 'x-pollock' | 'x-rainbow-trout' | 'x-ray' | 'x-shad' | 'x-sheepshead' | 'x-smallmouth-bass' | 'x-snakehead' | 'x-snowy-grouper' | 'x-southern-stingray' | 'x-spot' | 'x-spotted-seatrout' | 'x-stingray' | 'x-sucker' | 'x-swordfish' | 'x-triggerfish' | 'x-walleye' | 'x-weakfish' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-wreckfish' | 'x-yellowfin-tuna';
 export type MarylandWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'river-or-stream' | 'fly-and-wade-water';
 export type MarylandFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MarylandPublicListing = Readonly<{
@@ -142,7 +142,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"base","value":"Rock Hall, MD"}],
     sources: [{"kind":"official","url":"https://rockhallfishingcharters.com/"}],
-    species: ["striped-bass","bluefish","perch","catfish"],
+    species: ["striped-bass","bluefish","catfish","perch"],
     waterTypes: ["bay"],
   },
   {
@@ -176,7 +176,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"base","value":"Edgewater, MD"}],
     sources: [{"kind":"official","url":"https://www.fishbigworm.com/"}],
-    species: ["striped-bass","bluefish","spanish-mackerel","flounder","catfish","redfish","black-sea-bass","speckled-trout","tilefish","black-drum","x-spot","x-white-perch"],
+    species: ["striped-bass","bluefish","spanish-mackerel","flounder","catfish","redfish","speckled-trout","black-sea-bass","tilefish","black-drum","x-spot","x-white-perch"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -276,7 +276,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"base","value":"Solomons, MD"}],
     sources: [{"kind":"official","url":"https://ljkoutdoors.com/"}],
-    species: ["striped-bass","bluefish","spanish-mackerel","cobia","perch","catfish","redfish","x-croaker","x-spot","x-whiting-kingfish-sea-mullet"],
+    species: ["striped-bass","bluefish","spanish-mackerel","cobia","catfish","perch","redfish","x-croaker","x-spot","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["bay","river-or-stream"],
   },
   {
@@ -303,7 +303,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"base","value":"Havre de Grace, MD"}],
     sources: [{"kind":"official","url":"https://bayraideroutfitters.com/"}],
-    species: ["striped-bass","perch","catfish","x-shad","x-white-perch"],
+    species: ["striped-bass","catfish","perch","x-shad","x-white-perch"],
     waterTypes: ["bay","river-or-stream"],
   },
   {
@@ -312,7 +312,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"service-area","value":"Maryland’s Chesapeake Bay"}],
     sources: [{"kind":"official","url":"https://www.vistaladyfish.com/"}],
-    species: ["striped-bass","perch","catfish","x-white-perch"],
+    species: ["striped-bass","catfish","perch","x-white-perch"],
     waterTypes: ["bay","river-or-stream"],
   },
   {
@@ -321,7 +321,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"base","value":"Crisfield, MD"}],
     sources: [{"kind":"official","url":"https://www.lastcastcharters.com/"}],
-    species: ["striped-bass","bluefish","spanish-mackerel","cobia","redfish","black-sea-bass","speckled-trout"],
+    species: ["striped-bass","bluefish","spanish-mackerel","cobia","redfish","speckled-trout","black-sea-bass"],
     waterTypes: ["inshore-and-flats","bay"],
   },
   {
@@ -330,7 +330,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"departure","value":"Kentmorr Marina, Stevensville, MD"}],
     sources: [{"kind":"official","url":"https://twtfishingcharters.com/"}],
-    species: ["striped-bass","bluefish","spanish-mackerel","cobia","perch","catfish","redfish","shark","speckled-trout","x-spot","x-weakfish"],
+    species: ["striped-bass","bluefish","spanish-mackerel","cobia","catfish","perch","redfish","speckled-trout","shark","x-spot","x-weakfish"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -366,7 +366,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"service-area","value":"Upper Chesapeake Bay"}],
     sources: [{"kind":"official","url":"https://bandtfishingcharters.com/"}],
-    species: ["striped-bass","bluefish","perch","catfish"],
+    species: ["striped-bass","bluefish","catfish","perch"],
     waterTypes: ["bay"],
   },
   {
@@ -384,7 +384,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"locality","value":"Stevensville, MD"}],
     sources: [{"kind":"official","url":"https://marylandfishingandhunting.com/"},{"kind":"tourism-directory","url":"https://www.visitmaryland.org/listing/outdoor-recreation/maryland-fishing-and-hunting-llc"}],
-    species: ["striped-bass","bluefish","spanish-mackerel","cobia","perch","catfish","redfish","speckled-trout","black-drum","x-croaker","x-spot","x-white-perch"],
+    species: ["striped-bass","bluefish","spanish-mackerel","cobia","catfish","perch","redfish","speckled-trout","black-drum","x-croaker","x-spot","x-white-perch"],
     waterTypes: ["bay"],
   },
   {
@@ -508,7 +508,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"service-area","value":"Patuxent River and Chesapeake Bay"}],
     sources: [{"kind":"official","url":"https://www.goreeltime.com/home"},{"kind":"tourism-directory","url":"https://www.visitmaryland.org/listing/fishing/chesapeake-adventures-sportfishing"}],
-    species: ["striped-bass","spanish-mackerel","cobia","perch","catfish","redfish","speckled-trout","x-spot","x-whiting-kingfish-sea-mullet"],
+    species: ["striped-bass","spanish-mackerel","cobia","catfish","perch","redfish","speckled-trout","x-spot","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["bay","river-or-stream"],
   },
   {
@@ -575,7 +575,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"base","value":"Stevensville, MD"}],
     sources: [{"kind":"official","url":"https://mallardcharters.com/"}],
-    species: ["striped-bass","bluefish","spanish-mackerel","perch","catfish","x-croaker","x-spot"],
+    species: ["striped-bass","bluefish","spanish-mackerel","catfish","perch","x-croaker","x-spot"],
     waterTypes: ["bay"],
   },
   {
@@ -841,7 +841,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"departure","value":"Bowley’s Quarters, MD"}],
     sources: [{"kind":"official","url":"https://www.safarigirlcharters.com/"},{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
-    species: ["striped-bass","perch","catfish","x-spot"],
+    species: ["striped-bass","catfish","perch","x-spot"],
   },
   {
     id: "md-sellfish-charters",
@@ -1080,6 +1080,53 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     species: ["striped-bass","x-white-perch"],
   },
   {
+    id: "md-chesapeake-beach-fishing-charters",
+    name: "Chesapeake Beach Fishing Charters",
+    region: "chesapeake-bay",
+    locations: [{"kind":"service-area","value":"Chesapeake Bay, MD"}],
+    sources: [{"kind":"official","url":"https://chesapeakefishingcharters.com/chesapeake-charters-members/"}],
+    species: ["striped-bass","bluefish","spanish-mackerel","x-spot","x-white-perch"],
+  },
+  {
+    id: "md-class-act-charter-fishing",
+    name: "Class Act Charter Fishing",
+    region: "chesapeake-bay",
+    locations: [{"kind":"departure","value":"Tilghman Island, MD"}],
+    sources: [{"kind":"official","url":"https://classactcharterfishing.com"}],
+    species: ["striped-bass","bluefish","spanish-mackerel","flounder","perch","redfish","speckled-trout","x-croaker","x-drum","x-spot"],
+  },
+  {
+    id: "md-harrisons-sport-fishing",
+    name: "Harrison's Sport Fishing",
+    region: "chesapeake-bay",
+    locations: [{"kind":"departure","value":"St. Michaels, MD"}],
+    sources: [{"kind":"official","url":"https://harrisonssportfishing.com/"}],
+    species: ["striped-bass"],
+  },
+  {
+    id: "md-hookset-guide-service",
+    name: "Hookset Guide Service",
+    region: "chesapeake-bay",
+    locations: [{"kind":"service-area","value":"Chesapeake Bay, MD"}],
+    sources: [{"kind":"official","url":"https://www.hooksetguideservicemd.com/"}],
+    species: ["striped-bass","bluefish","spanish-mackerel","cobia","redfish","speckled-trout"],
+  },
+  {
+    id: "md-last-look-outfitters",
+    name: "Last Look Outfitters",
+    region: "chesapeake-bay",
+    locations: [{"kind":"service-area","value":"Patuxent River, MD"}],
+    sources: [{"kind":"official","url":"https://www.lastlookoutfitters.com/"}],
+    species: ["catfish","x-snakehead"],
+  },
+  {
+    id: "md-school-of-rockfish",
+    name: "School of Rockfish",
+    region: "chesapeake-bay",
+    locations: [{"kind":"departure","value":"Trappe, MD"}],
+    sources: [{"kind":"official","url":"https://schoolofrockfish.com/"}],
+  },
+  {
     id: "md-saltwater-adventures",
     name: "Saltwater Adventures",
     region: "ocean-city-and-the-atlantic-coast",
@@ -1282,6 +1329,14 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     sources: [{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
   },
   {
+    id: "md-dusk-to-dawn-bowfishing",
+    name: "Dusk to Dawn Bowfishing",
+    region: "ocean-city-and-the-atlantic-coast",
+    locations: [{"kind":"service-area","value":"Ocean City, MD"}],
+    sources: [{"kind":"official","url":"https://dusktodawnbowfishing.com"}],
+    species: ["catfish","x-carp","x-gar","x-ray","x-snakehead","x-southern-stingray","x-sucker"],
+  },
+  {
     id: "md-great-feathers",
     name: "Great Feathers",
     region: "gunpowder-river",
@@ -1432,6 +1487,14 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     locations: [{"kind":"service-area","value":"Western Maryland, MD"}],
     sources: [{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
   },
+  {
+    id: "md-blackwater-adventures-chesapeake-bay",
+    name: "Blackwater Adventures Chesapeake Bay",
+    region: "other-maryland-waters",
+    locations: [{"kind":"service-area","value":"Little Blackwater River, MD"}],
+    sources: [{"kind":"official","url":"https://blackwateradventuresmd.com/guided-fishing"}],
+    species: ["x-snakehead"],
+  },
 ];
 
 // Filter options. An option matches a card that lists any of its members; an "(any kind)"
@@ -1442,14 +1505,14 @@ export const marylandSpeciesLabels: Readonly<Record<MarylandSpeciesId, string>> 
   'spanish-mackerel': 'Spanish mackerel',
   'cobia': 'Cobia',
   'flounder': 'Flounder',
-  'perch': 'Perch',
   'catfish': 'Catfish',
+  'perch': 'Perch',
   'redfish': 'Redfish',
   'tuna-other': 'Tuna (other)',
+  'speckled-trout': 'Speckled trout',
   'black-sea-bass': 'Black sea bass',
   'marlin': 'Marlin',
   'shark': 'Shark',
-  'speckled-trout': 'Speckled trout',
   'trout-general': 'Trout (general)',
   'mahi-mahi': 'Mahi-mahi',
   'tilefish': 'Tilefish',
@@ -1463,6 +1526,7 @@ export const marylandSpeciesLabels: Readonly<Record<MarylandSpeciesId, string>> 
   'x-bonito': 'Bonito',
   'x-brook-trout': 'Brook trout',
   'x-brown-trout': 'Brown trout',
+  'x-carp': 'Carp',
   'x-chain-pickerel': 'Chain pickerel',
   'x-cod': 'Cod',
   'x-conger-eel': 'Conger eel',
@@ -1470,6 +1534,7 @@ export const marylandSpeciesLabels: Readonly<Record<MarylandSpeciesId, string>> 
   'x-croaker': 'Croaker',
   'x-cunner': 'Cunner',
   'x-drum': 'Drum',
+  'x-gar': 'Gar',
   'x-hake': 'Hake',
   'x-king-mackerel-kingfish': 'King mackerel (kingfish)',
   'x-largemouth-bass': 'Largemouth bass',
@@ -1479,14 +1544,17 @@ export const marylandSpeciesLabels: Readonly<Record<MarylandSpeciesId, string>> 
   'x-northern-pike': 'Northern pike',
   'x-pollock': 'Pollock',
   'x-rainbow-trout': 'Rainbow trout',
+  'x-ray': 'Ray',
   'x-shad': 'Shad',
   'x-sheepshead': 'Sheepshead',
   'x-smallmouth-bass': 'Smallmouth bass',
   'x-snakehead': 'Snakehead',
   'x-snowy-grouper': 'Snowy grouper',
+  'x-southern-stingray': 'Southern stingray',
   'x-spot': 'Spot',
   'x-spotted-seatrout': 'Spotted seatrout',
   'x-stingray': 'Stingray',
+  'x-sucker': 'Sucker',
   'x-swordfish': 'Swordfish',
   'x-triggerfish': 'Triggerfish',
   'x-walleye': 'Walleye',
@@ -1503,14 +1571,14 @@ export const marylandSpeciesOptions: readonly MarylandFilterOption<MarylandSpeci
   { id: 'spanish-mackerel', label: 'Spanish mackerel', members: ['spanish-mackerel'] },
   { id: 'cobia', label: 'Cobia', members: ['cobia'] },
   { id: 'flounder', label: 'Flounder', members: ['flounder'] },
-  { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
+  { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'redfish', label: 'Redfish', members: ['redfish'] },
   { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
+  { id: 'speckled-trout', label: 'Speckled trout', members: ['speckled-trout'] },
   { id: 'black-sea-bass', label: 'Black sea bass', members: ['black-sea-bass'] },
   { id: 'marlin', label: 'Marlin', members: ['marlin'] },
   { id: 'shark', label: 'Shark', members: ['shark'] },
-  { id: 'speckled-trout', label: 'Speckled trout', members: ['speckled-trout'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
   { id: 'tilefish', label: 'Tilefish', members: ['tilefish'] },
@@ -1518,7 +1586,7 @@ export const marylandSpeciesOptions: readonly MarylandFilterOption<MarylandSpeci
   { id: 'black-drum', label: 'Black drum', members: ['black-drum'] },
   { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
   { id: 'tautog', label: 'Tautog', members: ['tautog'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-atlantic-croaker', 'x-atlantic-spadefish', 'x-bonito', 'x-brook-trout', 'x-brown-trout', 'x-chain-pickerel', 'x-cod', 'x-conger-eel', 'x-crab', 'x-croaker', 'x-cunner', 'x-drum', 'x-hake', 'x-king-mackerel-kingfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-mahi-mahi', 'x-northern-pike', 'x-pollock', 'x-rainbow-trout', 'x-shad', 'x-sheepshead', 'x-smallmouth-bass', 'x-snakehead', 'x-snowy-grouper', 'x-spot', 'x-spotted-seatrout', 'x-stingray', 'x-swordfish', 'x-triggerfish', 'x-walleye', 'x-weakfish', 'x-white-perch', 'x-whiting-kingfish-sea-mullet', 'x-wreckfish', 'x-yellowfin-tuna'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-atlantic-croaker', 'x-atlantic-spadefish', 'x-bonito', 'x-brook-trout', 'x-brown-trout', 'x-carp', 'x-chain-pickerel', 'x-cod', 'x-conger-eel', 'x-crab', 'x-croaker', 'x-cunner', 'x-drum', 'x-gar', 'x-hake', 'x-king-mackerel-kingfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-mahi-mahi', 'x-northern-pike', 'x-pollock', 'x-rainbow-trout', 'x-ray', 'x-shad', 'x-sheepshead', 'x-smallmouth-bass', 'x-snakehead', 'x-snowy-grouper', 'x-southern-stingray', 'x-spot', 'x-spotted-seatrout', 'x-stingray', 'x-sucker', 'x-swordfish', 'x-triggerfish', 'x-walleye', 'x-weakfish', 'x-white-perch', 'x-whiting-kingfish-sea-mullet', 'x-wreckfish', 'x-yellowfin-tuna'] },
 ];
 
 export const marylandWaterTypeLabels: Readonly<Record<MarylandWaterTypeId, string>> = {

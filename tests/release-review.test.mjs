@@ -146,7 +146,7 @@ test('all published route titles, profile links, state return links and sitemap 
       for(const href of ['/'+slug+'#'+p.regionId,'/'+slug,'/search?scope='+slug,...p.sources.map(s=>s.url)])assert.ok(links.includes(href),path);
     }
   }
-  assert.deepEqual([paths.size,national,thin],[8988,7803,92]);
+  assert.deepEqual([paths.size,national,thin],[9153,7968,92]);
   const redirects=load('lib/national-profiles/profile-redirects.json').redirects;
   for(const {from,to,status} of redirects){
     assert.equal(status,301);assert.equal(profileRedirectTarget(from),to);
@@ -361,7 +361,7 @@ test('claim entry links resolve to the same profile for all three catalogs',asyn
     ...washingtonGuides.map(g=>[g.id,'/washington/'+g.id]),
     ...load('lib/national-profiles/profile-paths').nationalProfilePaths(),
   ];
-  assert.equal(ids.length,8988);
+  assert.equal(ids.length,9153);
   assert.equal(new Set(ids.map(([id])=>id)).size,ids.length);
   for(const [id,path] of ids){
     const route=new URL('/claim/'+id,'https://offline.invalid');

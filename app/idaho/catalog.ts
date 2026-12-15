@@ -5,7 +5,7 @@ export type IdahoLocationKind = 'departure' | 'base' | 'service-area' | 'localit
 export type IdahoLocation = Readonly<{ kind: IdahoLocationKind; value: string }>;
 export type IdahoSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type IdahoSource = Readonly<{ kind: IdahoSourceKind; url: `https://${string}`; label?: string }>;
-export type IdahoSpeciesId = 'steelhead' | 'cutthroat-trout' | 'smallmouth-bass' | 'rainbow-trout' | 'trout-general' | 'chinook-salmon' | 'brown-trout' | 'kokanee' | 'salmon-other' | 'sturgeon' | 'northern-pike' | 'bass-other' | 'x-brook-trout' | 'x-bull-trout' | 'x-carp' | 'x-catfish' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-mountain-whitefish' | 'x-perch' | 'x-sockeye-salmon' | 'x-tiger-muskie' | 'x-walleye' | 'x-whitefish' | 'x-yellow-perch';
+export type IdahoSpeciesId = 'cutthroat-trout' | 'steelhead' | 'rainbow-trout' | 'smallmouth-bass' | 'trout-general' | 'chinook-salmon' | 'brown-trout' | 'kokanee' | 'salmon-other' | 'sturgeon' | 'northern-pike' | 'bass-other' | 'x-brook-trout' | 'x-bull-trout' | 'x-carp' | 'x-catfish' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-mountain-whitefish' | 'x-perch' | 'x-sockeye-salmon' | 'x-tiger-muskie' | 'x-walleye' | 'x-whitefish' | 'x-yellow-perch';
 export type IdahoWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type IdahoFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type IdahoPublicListing = Readonly<{
@@ -41,7 +41,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "coeur-dalene-and-north-idaho",
     locations: [{"kind":"locality","value":"Coeur d’Alene, ID"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/35097"}],
-    species: ["steelhead","smallmouth-bass","rainbow-trout","chinook-salmon","northern-pike","x-coho-salmon-silver-salmon","x-largemouth-bass","x-sockeye-salmon"],
+    species: ["steelhead","rainbow-trout","smallmouth-bass","chinook-salmon","northern-pike","x-coho-salmon-silver-salmon","x-largemouth-bass","x-sockeye-salmon"],
     waterTypes: ["lake"],
   },
   {
@@ -143,7 +143,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "coeur-dalene-and-north-idaho",
     locations: [{"kind":"base","value":"Moscow, ID"}],
     sources: [{"kind":"official","url":"https://www.whitepine-outfitters.com/"}],
-    species: ["steelhead","cutthroat-trout"],
+    species: ["cutthroat-trout","steelhead"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -230,7 +230,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "clearwater-river-and-dworshak-reservoir",
     locations: [{"kind":"service-area","value":"Clearwater River and Southern Idaho"}],
     sources: [{"kind":"official","url":"https://jonessportfishing.com/"}],
-    species: ["steelhead","cutthroat-trout","smallmouth-bass","rainbow-trout","brown-trout","x-largemouth-bass"],
+    species: ["cutthroat-trout","steelhead","rainbow-trout","smallmouth-bass","brown-trout","x-largemouth-bass"],
     waterTypes: ["reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -239,7 +239,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"service-area","value":"Salmon River, Idaho"}],
     sources: [{"kind":"official","url":"https://www.rawhideoutfitters.com/guided-fishing"}],
-    species: ["steelhead","cutthroat-trout","rainbow-trout","salmon-other"],
+    species: ["cutthroat-trout","steelhead","rainbow-trout","salmon-other"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -248,7 +248,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"service-area","value":"Salmon River near Salmon, Idaho"}],
     sources: [{"kind":"official","url":"https://www.rawhiderivertrips.com/fishing"}],
-    species: ["steelhead","cutthroat-trout","rainbow-trout","salmon-other"],
+    species: ["cutthroat-trout","steelhead","rainbow-trout","salmon-other"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -289,7 +289,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"base","value":"North Fork, ID"}],
     sources: [{"kind":"official","url":"https://www.kingfisherriverco.com/fishing"}],
-    species: ["steelhead","cutthroat-trout","smallmouth-bass","rainbow-trout"],
+    species: ["cutthroat-trout","steelhead","rainbow-trout","smallmouth-bass"],
   },
   {
     id: "id-mackay-wilderness-river-trips",
@@ -422,7 +422,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"service-area","value":"Upper Salmon River near Challis, Idaho"}],
     sources: [{"kind":"official","url":"https://www.milehighoutfitters.com/drift-boat-fishing/"}],
-    species: ["steelhead","cutthroat-trout","rainbow-trout","x-whitefish"],
+    species: ["cutthroat-trout","steelhead","rainbow-trout","x-whitefish"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -431,7 +431,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"base","value":"Salmon, ID"}],
     sources: [{"kind":"official","url":"https://aggipah.com/"}],
-    species: ["steelhead","cutthroat-trout","smallmouth-bass","trout-general","sturgeon"],
+    species: ["cutthroat-trout","steelhead","smallmouth-bass","trout-general","sturgeon"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -466,7 +466,15 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"service-area","value":"Salmon River, ID"}],
     sources: [{"kind":"official","url":"https://www.sheppranch.com/fishing/"}],
-    species: ["steelhead","cutthroat-trout","smallmouth-bass"],
+    species: ["cutthroat-trout","steelhead","smallmouth-bass"],
+  },
+  {
+    id: "id-white-otter-outdoor-adventures",
+    name: "White Otter Outdoor Adventures",
+    region: "salmon-river",
+    locations: [{"kind":"departure","value":"Sunbeam, ID"}],
+    sources: [{"kind":"official","url":"https://www.whiteotter.com/fishing.php"}],
+    species: ["cutthroat-trout","rainbow-trout","trout-general","x-bull-trout","x-mountain-whitefish"],
   },
   {
     id: "id-fly-fish-mccall",
@@ -564,7 +572,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "eastern-idaho",
     locations: [{"kind":"service-area","value":"South Fork and main stem of the Snake River"}],
     sources: [{"kind":"official","url":"https://tlapc.com/guided-fishing/"}],
-    species: ["cutthroat-trout","smallmouth-bass","rainbow-trout","trout-general","brown-trout","x-carp"],
+    species: ["cutthroat-trout","rainbow-trout","smallmouth-bass","trout-general","brown-trout","x-carp"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -659,10 +667,10 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
 // Filter options. An option matches a card that lists any of its members; an "(any kind)"
 // option covers a whole family. Counts are computed from the listings above when the page renders.
 export const idahoSpeciesLabels: Readonly<Record<IdahoSpeciesId, string>> = {
-  'steelhead': 'Steelhead',
   'cutthroat-trout': 'Cutthroat trout',
-  'smallmouth-bass': 'Smallmouth bass',
+  'steelhead': 'Steelhead',
   'rainbow-trout': 'Rainbow trout',
+  'smallmouth-bass': 'Smallmouth bass',
   'trout-general': 'Trout (general)',
   'chinook-salmon': 'Chinook salmon',
   'brown-trout': 'Brown trout',
@@ -689,10 +697,10 @@ export const idahoSpeciesLabels: Readonly<Record<IdahoSpeciesId, string>> = {
 };
 
 export const idahoSpeciesOptions: readonly IdahoFilterOption<IdahoSpeciesId>[] = [
-  { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
   { id: 'cutthroat-trout', label: 'Cutthroat trout', members: ['cutthroat-trout'] },
-  { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
+  { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
+  { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'chinook-salmon', label: 'Chinook salmon', members: ['chinook-salmon'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },

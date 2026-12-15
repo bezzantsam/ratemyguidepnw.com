@@ -19,16 +19,16 @@ function load(path, imports = {}) {
   return exports;
 }
 
-const expectedIds = ["de-captain-jack-fishing-charters","de-formation-inshore","de-shooter-dog-fishing-charters","de-master-sportfishing-charters","de-catterman-adventures","de-kayak-fishing-delmarva","de-bottom-line-sportfishing","de-one-fish-at-a-time","de-chasin-tail-sportfishing","de-skipjack-sportfishing","de-on-delivery-sportfishing","de-anglers-fishing-center","de-katydid-sportfishing","de-mandalu","de-grizzly-sportfishing","de-captain-s-lady-charter","de-fisherman-s-wharf","de-true-to-life-outdoors","de-tide-runner-adventures","de-capt-ike-ii-charters","de-good-company-charters","de-bam-adventures-llc","de-rusty-reel-charters","de-lil-miss-ene-iii","de-crab-burner-charters","de-jade-ii-fishing-charters","de-nomad-charters","de-sea-dog-charters","de-makai-charters","de-sea-monkey-charters","de-blue-collar-man-sport-fishing-charters","de-route-54-watersports","de-fishing-crabbing","de-hook-em-cook-em-outfitters","de-gale-force-charters","de-mobsquad-fishing","de-fishlosophy","de-jay-sea-ii-sportfishing","de-rock-hard-sportfishing","de-action-jackson-sportfishing","de-no-limit-de","de-michael-d-fishing","de-quick-draw-sport-fishing"];
-const expectedCount = 43;
-const expectedLinkCount = 49;
-const expectedDigest = "0e11120e4bc6983f35b9ccead84ee667efae00f27674b192395574a1ae03df67";
+const expectedIds = ["de-captain-jack-fishing-charters","de-formation-inshore","de-shooter-dog-fishing-charters","de-master-sportfishing-charters","de-catterman-adventures","de-kayak-fishing-delmarva","de-bottom-line-sportfishing","de-one-fish-at-a-time","de-chasin-tail-sportfishing","de-skipjack-sportfishing","de-on-delivery-sportfishing","de-anglers-fishing-center","de-katydid-sportfishing","de-mandalu","de-grizzly-sportfishing","de-captain-s-lady-charter","de-fisherman-s-wharf","de-true-to-life-outdoors","de-tide-runner-adventures","de-capt-ike-ii-charters","de-good-company-charters","de-bam-adventures-llc","de-rusty-reel-charters","de-lil-miss-ene-iii","de-crab-burner-charters","de-jade-ii-fishing-charters","de-nomad-charters","de-sea-dog-charters","de-makai-charters","de-sea-monkey-charters","de-blue-collar-man-sport-fishing-charters","de-route-54-watersports","de-fishing-crabbing","de-hook-em-cook-em-outfitters","de-gale-force-charters","de-mobsquad-fishing","de-fishlosophy","de-jay-sea-ii-sportfishing","de-rock-hard-sportfishing","de-action-jackson-sportfishing","de-no-limit-de","de-michael-d-fishing","de-quick-draw-sport-fishing","de-back-bay-tours"];
+const expectedCount = 44;
+const expectedLinkCount = 50;
+const expectedDigest = "9b8f89e292214681e8dfd1384a6c043662a9e6c9be91705ff11989feb722fbe7";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["lewes-and-delaware-bay","Lewes and Delaware Bay"],["indian-river-inlet-and-the-delaware-coast","Indian River Inlet and the Delaware coast"]];
-const expectedRegionCounts = {"lewes-and-delaware-bay":19,"indian-river-inlet-and-the-delaware-coast":24};
-const expectedKindCounts = {"locality":27,"base":10,"service-area":4,"departure":2};
-const expectedSourceCounts = {"marketplace":16,"official":33};
+const expectedRegionCounts = {"lewes-and-delaware-bay":19,"indian-river-inlet-and-the-delaware-coast":25};
+const expectedKindCounts = {"locality":27,"base":11,"service-area":4,"departure":2};
+const expectedSourceCounts = {"marketplace":16,"official":34};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
 const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing"};
 const urlPrefixes = {};
@@ -149,7 +149,7 @@ test('Delaware route groups cards by region and labels location and source field
   assert.equal(metadata.robots.index, true);
   assert.equal(metadata.robots.follow, true);
   assert.equal(metadata.title, "Delaware fishing guides and charters | Rate Your Guide");
-  assert.equal(metadata.description, "Browse 43 Delaware fishing guide and charter listings across 2 regions, including 24 listed under Indian River Inlet and the Delaware coast.");
+  assert.equal(metadata.description, "Browse 44 Delaware fishing guide and charter listings across 2 regions, including 25 listed under Indian River Inlet and the Delaware coast.");
   assert.equal(metadata.openGraph.description, metadata.description);
   const collect = (root) => {
     const found = [];

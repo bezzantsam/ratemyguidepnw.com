@@ -338,6 +338,14 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     waterTypes: ["reservoir","river-or-stream"],
   },
   {
+    id: "tn-usa-carp-guide",
+    name: "USA Carp Guide",
+    region: "nashville-and-middle-tennessee",
+    locations: [{"kind":"service-area","value":"Dale Hollow Lake, TN"}],
+    sources: [{"kind":"official","url":"https://www.usacarpguide.com/fishing-adventures"}],
+    species: ["x-carp"],
+  },
+  {
     id: "tn-platinum-fishing-guides",
     name: "Platinum Fishing Guides",
     region: "chattanooga-and-lake-chickamauga",

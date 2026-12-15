@@ -4101,6 +4101,14 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     species: ["redfish","tarpon","grouper","snook","shark","cobia","king-mackerel","sheepshead","flounder","permit","mangrove-snapper","black-drum","x-catfish","x-grunt","x-hogfish","x-pinfish","x-pompano-florida-pompano","x-spanish-mackerel","x-spotted-seatrout","x-tripletail"],
   },
   {
+    id: "fl-tampa-bay-shark-fishing",
+    name: "Tampa Bay Shark Fishing",
+    region: "nature-coast-and-tampa-bay",
+    locations: [{"kind":"departure","value":"Madeira Beach, FL"}],
+    sources: [{"kind":"official","url":"https://www.tampabaysharksfishing.com/"}],
+    species: ["shark"],
+  },
+  {
     id: "fl-fish-capt-mitch",
     name: "Fish Capt Mitch",
     region: "southwest-florida",

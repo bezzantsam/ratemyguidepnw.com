@@ -5,7 +5,7 @@ export type PennsylvaniaLocationKind = 'departure' | 'base' | 'service-area' | '
 export type PennsylvaniaLocation = Readonly<{ kind: PennsylvaniaLocationKind; value: string }>;
 export type PennsylvaniaSourceKind = 'official' | 'marketplace' | 'state-directory';
 export type PennsylvaniaSource = Readonly<{ kind: PennsylvaniaSourceKind; url: `https://${string}`; label?: string }>;
-export type PennsylvaniaSpeciesId = 'smallmouth-bass' | 'walleye' | 'lake-trout' | 'steelhead' | 'brown-trout' | 'perch' | 'rainbow-trout' | 'trout-general' | 'musky' | 'striped-bass' | 'brook-trout' | 'catfish' | 'bass-other' | 'largemouth-bass' | 'x-american-shad' | 'x-bluefish' | 'x-bluegill' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-hybrid-striped-bass' | 'x-northern-pike' | 'x-panfish' | 'x-redhorse-sucker' | 'x-shad' | 'x-weakfish' | 'x-white-bass' | 'x-white-perch';
+export type PennsylvaniaSpeciesId = 'smallmouth-bass' | 'walleye' | 'steelhead' | 'lake-trout' | 'brown-trout' | 'perch' | 'rainbow-trout' | 'trout-general' | 'musky' | 'striped-bass' | 'brook-trout' | 'catfish' | 'bass-other' | 'largemouth-bass' | 'x-american-shad' | 'x-bluefish' | 'x-bluegill' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-hybrid-striped-bass' | 'x-northern-pike' | 'x-panfish' | 'x-redhorse-sucker' | 'x-shad' | 'x-weakfish' | 'x-white-bass' | 'x-white-perch';
 export type PennsylvaniaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type PennsylvaniaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type PennsylvaniaPublicListing = Readonly<{
@@ -48,7 +48,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"departure","value":"East Canal Basin (Dobbins Landing), Erie, PA"}],
     sources: [{"kind":"official","url":"https://roughhousecharters.com/"}],
-    species: ["walleye","lake-trout","steelhead","perch"],
+    species: ["walleye","steelhead","lake-trout","perch"],
     waterTypes: ["lake"],
   },
   {
@@ -57,7 +57,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.hammerumcharter.com/"}],
-    species: ["walleye","lake-trout","steelhead","perch"],
+    species: ["walleye","steelhead","lake-trout","perch"],
     waterTypes: ["lake"],
   },
   {
@@ -66,7 +66,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://smallprogramcharters.com/"}],
-    species: ["walleye","lake-trout","steelhead"],
+    species: ["walleye","steelhead","lake-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -75,7 +75,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.tellnotalescharters1.com/"}],
-    species: ["smallmouth-bass","walleye","lake-trout","steelhead","perch","catfish","x-white-bass"],
+    species: ["smallmouth-bass","walleye","steelhead","lake-trout","perch","catfish","x-white-bass"],
     waterTypes: ["offshore","lake"],
   },
   {
@@ -84,7 +84,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"departure","value":"Walnut Creek Marina, Fairview, PA; Lampe Marina, Erie, PA"}],
     sources: [{"kind":"official","url":"https://bushwhackerfishingcharters.com/"}],
-    species: ["walleye","lake-trout","steelhead","perch","bass-other"],
+    species: ["walleye","steelhead","lake-trout","perch","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -93,7 +93,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"service-area","value":"Lake Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.reelobsessionfishingcharters.com/"}],
-    species: ["walleye","lake-trout","steelhead","perch"],
+    species: ["walleye","steelhead","lake-trout","perch"],
     waterTypes: ["lake"],
   },
   {
@@ -111,7 +111,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://bayleoutsportfishing.com/"}],
-    species: ["walleye","lake-trout","steelhead","brown-trout","x-chinook-salmon-king-salmon","x-coho-salmon-silver-salmon"],
+    species: ["walleye","steelhead","lake-trout","brown-trout","x-chinook-salmon-king-salmon","x-coho-salmon-silver-salmon"],
     waterTypes: ["lake"],
   },
   {
@@ -120,7 +120,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://ltcharterseriepa.com/"}],
-    species: ["smallmouth-bass","walleye","lake-trout","steelhead","perch"],
+    species: ["smallmouth-bass","walleye","steelhead","lake-trout","perch"],
     waterTypes: ["offshore","nearshore","lake"],
   },
   {
@@ -129,7 +129,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://xtrfishingcharters.com/"}],
-    species: ["smallmouth-bass","walleye","lake-trout","steelhead"],
+    species: ["smallmouth-bass","walleye","steelhead","lake-trout"],
     waterTypes: ["bay","lake"],
   },
   {
@@ -156,7 +156,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://bombercharters.com/"}],
-    species: ["walleye","lake-trout","steelhead"],
+    species: ["walleye","steelhead","lake-trout"],
     waterTypes: ["offshore","lake"],
   },
   {
@@ -183,7 +183,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"departure","value":"Buckets Charters private marina, Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.bucketscharters.com/"}],
-    species: ["smallmouth-bass","walleye","lake-trout","steelhead","perch"],
+    species: ["smallmouth-bass","walleye","steelhead","lake-trout","perch"],
     waterTypes: ["lake"],
   },
   {
@@ -201,7 +201,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://oldtimercharters.com/"}],
-    species: ["walleye","lake-trout","steelhead","perch","x-chinook-salmon-king-salmon"],
+    species: ["walleye","steelhead","lake-trout","perch","x-chinook-salmon-king-salmon"],
     waterTypes: ["offshore","nearshore","bay","lake"],
   },
   {
@@ -389,6 +389,14 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"service-area","value":"Lake Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.jcsportfishingpa.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+  },
+  {
+    id: "pa-a-a-fishing",
+    name: "A&A Fishing",
+    region: "lake-erie-and-presque-isle-bay",
+    locations: [{"kind":"departure","value":"Walnut Creek Marina, Fairview, PA"}],
+    sources: [{"kind":"official","url":"https://sites.google.com/view/aafishingcharterboat"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["walleye","steelhead","perch"],
   },
   {
     id: "pa-brecht-fishing",
@@ -1031,7 +1039,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"service-area","value":"Lake Erie, PA"}],
     sources: [{"kind":"official","url":"https://oneeyeatatimefishing.com/"}],
-    species: ["smallmouth-bass","walleye","lake-trout","steelhead"],
+    species: ["smallmouth-bass","walleye","steelhead","lake-trout"],
   },
   {
     id: "pa-relentless-fly-fishing",
@@ -2510,8 +2518,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
 export const pennsylvaniaSpeciesLabels: Readonly<Record<PennsylvaniaSpeciesId, string>> = {
   'smallmouth-bass': 'Smallmouth bass',
   'walleye': 'Walleye',
-  'lake-trout': 'Lake trout',
   'steelhead': 'Steelhead',
+  'lake-trout': 'Lake trout',
   'brown-trout': 'Brown trout',
   'perch': 'Perch',
   'rainbow-trout': 'Rainbow trout',
@@ -2542,8 +2550,8 @@ export const pennsylvaniaSpeciesLabels: Readonly<Record<PennsylvaniaSpeciesId, s
 export const pennsylvaniaSpeciesOptions: readonly PennsylvaniaFilterOption<PennsylvaniaSpeciesId>[] = [
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
-  { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
+  { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },

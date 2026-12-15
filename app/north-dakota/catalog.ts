@@ -5,7 +5,7 @@ export type NorthDakotaLocationKind = 'base' | 'service-area' | 'locality';
 export type NorthDakotaLocation = Readonly<{ kind: NorthDakotaLocationKind; value: string }>;
 export type NorthDakotaSourceKind = 'official' | 'tourism-directory' | 'state-directory';
 export type NorthDakotaSource = Readonly<{ kind: NorthDakotaSourceKind; url: `https://${string}`; label?: string }>;
-export type NorthDakotaSpeciesId = 'walleye' | 'northern-pike' | 'perch' | 'white-bass' | 'x-channel-catfish' | 'x-chinook-salmon-king-salmon' | 'x-crappie' | 'x-salmon' | 'x-sauger' | 'x-smallmouth-bass';
+export type NorthDakotaSpeciesId = 'walleye' | 'northern-pike' | 'perch' | 'white-bass' | 'x-channel-catfish' | 'x-chinook-salmon-king-salmon' | 'x-crappie' | 'x-muskellunge-muskie' | 'x-salmon' | 'x-sauger' | 'x-smallmouth-bass';
 export type NorthDakotaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream';
 export type NorthDakotaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NorthDakotaPublicListing = Readonly<{
@@ -139,6 +139,14 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     sources: [{"kind":"official","url":"https://fishingnd.com/your-trip/"}],
     species: ["walleye"],
     waterTypes: ["lake"],
+  },
+  {
+    id: "nd-pike-x-fly",
+    name: "Pike x Fly",
+    region: "lake-sakakawea-and-garrison",
+    locations: [{"kind":"service-area","value":"Lake Audubon, ND"}],
+    sources: [{"kind":"official","url":"https://www.pikexfly.com/"}],
+    species: ["northern-pike","x-muskellunge-muskie","x-smallmouth-bass"],
   },
   {
     id: "nd-fin-hunters-guide-service-llc",
@@ -422,6 +430,7 @@ export const northDakotaSpeciesLabels: Readonly<Record<NorthDakotaSpeciesId, str
   'x-channel-catfish': 'Channel catfish',
   'x-chinook-salmon-king-salmon': 'Chinook salmon (king salmon)',
   'x-crappie': 'Crappie',
+  'x-muskellunge-muskie': 'Muskellunge (muskie)',
   'x-salmon': 'Salmon',
   'x-sauger': 'Sauger',
   'x-smallmouth-bass': 'Smallmouth bass',
@@ -432,7 +441,7 @@ export const northDakotaSpeciesOptions: readonly NorthDakotaFilterOption<NorthDa
   { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-channel-catfish', 'x-chinook-salmon-king-salmon', 'x-crappie', 'x-salmon', 'x-sauger', 'x-smallmouth-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-channel-catfish', 'x-chinook-salmon-king-salmon', 'x-crappie', 'x-muskellunge-muskie', 'x-salmon', 'x-sauger', 'x-smallmouth-bass'] },
 ];
 
 export const northDakotaWaterTypeLabels: Readonly<Record<NorthDakotaWaterTypeId, string>> = {

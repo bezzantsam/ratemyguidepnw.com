@@ -5,7 +5,7 @@ export type KentuckyLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type KentuckyLocation = Readonly<{ kind: KentuckyLocationKind; value: string }>;
 export type KentuckySourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type KentuckySource = Readonly<{ kind: KentuckySourceKind; url: `https://${string}`; label?: string }>;
-export type KentuckySpeciesId = 'striped-bass' | 'crappie' | 'catfish' | 'smallmouth-bass' | 'largemouth-bass' | 'panfish' | 'trout-general' | 'white-bass' | 'bass-other' | 'walleye' | 'x-brook-trout' | 'x-brown-trout' | 'x-hybrid-striped-bass' | 'x-longnose-gar' | 'x-muskellunge-muskie' | 'x-perch' | 'x-rainbow-trout' | 'x-sauger';
+export type KentuckySpeciesId = 'striped-bass' | 'crappie' | 'catfish' | 'smallmouth-bass' | 'largemouth-bass' | 'panfish' | 'white-bass' | 'trout-general' | 'bass-other' | 'walleye' | 'x-brook-trout' | 'x-brown-trout' | 'x-hybrid-striped-bass' | 'x-longnose-gar' | 'x-muskellunge-muskie' | 'x-perch' | 'x-rainbow-trout' | 'x-sauger' | 'x-yellow-bass';
 export type KentuckyWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type KentuckyFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type KentuckyPublicListing = Readonly<{
@@ -164,6 +164,21 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     region: "western-kentucky-lakes-and-the-ohio-river",
     locations: [{"kind":"service-area","value":"Kentucky Lake, KY"}],
     sources: [{"kind":"official","url":"https://harlanthomasfishing.com/"},{"kind":"state-directory","url":"https://fw.ky.gov/Licenses/Documents/Commercial_Guide_Info.pdf","label":"Kentucky’s fishing and hunting guide directory"}],
+  },
+  {
+    id: "ky-barken-guide-service",
+    name: "BarKen Guide Service",
+    region: "western-kentucky-lakes-and-the-ohio-river",
+    locations: [{"kind":"service-area","value":"Lake Barkley, KY"}],
+    sources: [{"kind":"official","url":"https://barkenguide.com/"}],
+  },
+  {
+    id: "ky-mad-jack-fishing",
+    name: "Mad Jack Fishing",
+    region: "western-kentucky-lakes-and-the-ohio-river",
+    locations: [{"kind":"service-area","value":"Kentucky Lake, KY"}],
+    sources: [{"kind":"official","url":"https://www.madjackfishing.com/charters"}],
+    species: ["crappie","catfish","smallmouth-bass","largemouth-bass","white-bass","x-sauger","x-yellow-bass"],
   },
   {
     id: "ky-thank-goodness-i-fly-fish-hatchery-creek-ky",
@@ -488,6 +503,14 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     sources: [{"kind":"official","url":"https://www.kymuskie.com/"}],
     species: ["x-muskellunge-muskie"],
     waterTypes: ["lake","reservoir"],
+  },
+  {
+    id: "ky-canoe-kentucky",
+    name: "Canoe Kentucky",
+    region: "central-and-eastern-kentucky",
+    locations: [{"kind":"service-area","value":"Elkhorn Creek, KY"}],
+    sources: [{"kind":"official","url":"https://www.canoeky.com/rentals/fish-with-a-friend"}],
+    species: ["smallmouth-bass"],
   },
   {
     id: "ky-boating-adventures-with-captain-chris",
@@ -858,8 +881,8 @@ export const kentuckySpeciesLabels: Readonly<Record<KentuckySpeciesId, string>> 
   'smallmouth-bass': 'Smallmouth bass',
   'largemouth-bass': 'Largemouth bass',
   'panfish': 'Panfish',
-  'trout-general': 'Trout (general)',
   'white-bass': 'White bass',
+  'trout-general': 'Trout (general)',
   'bass-other': 'Bass (other)',
   'walleye': 'Walleye',
   'x-brook-trout': 'Brook trout',
@@ -870,6 +893,7 @@ export const kentuckySpeciesLabels: Readonly<Record<KentuckySpeciesId, string>> 
   'x-perch': 'Perch',
   'x-rainbow-trout': 'Rainbow trout',
   'x-sauger': 'Sauger',
+  'x-yellow-bass': 'Yellow bass',
 };
 
 export const kentuckySpeciesOptions: readonly KentuckyFilterOption<KentuckySpeciesId>[] = [
@@ -879,11 +903,11 @@ export const kentuckySpeciesOptions: readonly KentuckyFilterOption<KentuckySpeci
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
-  { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
+  { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
-  { id: 'other-species', label: 'Other species', members: ['x-brook-trout', 'x-brown-trout', 'x-hybrid-striped-bass', 'x-longnose-gar', 'x-muskellunge-muskie', 'x-perch', 'x-rainbow-trout', 'x-sauger'] },
+  { id: 'other-species', label: 'Other species', members: ['x-brook-trout', 'x-brown-trout', 'x-hybrid-striped-bass', 'x-longnose-gar', 'x-muskellunge-muskie', 'x-perch', 'x-rainbow-trout', 'x-sauger', 'x-yellow-bass'] },
 ];
 
 export const kentuckyWaterTypeLabels: Readonly<Record<KentuckyWaterTypeId, string>> = {

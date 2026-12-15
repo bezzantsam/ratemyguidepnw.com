@@ -892,6 +892,14 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     species: ["smallmouth-bass","rainbow-trout","brown-trout","x-striped-bass"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
+  {
+    id: "mo-the-wiper-sniper-guide-service",
+    name: "The Wiper Sniper Guide Service",
+    region: "other-missouri-waters",
+    locations: [{"kind":"service-area","value":"Truman Lake, MO"}],
+    sources: [{"kind":"official","url":"https://www.jackvanderpoolguide.net/lessons-and-guides"}],
+    species: ["x-hybrid-striped-bass"],
+  },
 ];
 
 // Filter options. An option matches a card that lists any of its members; an "(any kind)"
