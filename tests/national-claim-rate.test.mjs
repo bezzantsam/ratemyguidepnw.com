@@ -330,9 +330,9 @@ test('patch 23: trips editor, trip cards and the confirmation badge are wired fo
 
 test('publication retains the registered launch identities and withholds unregistered actions', () => {
   const active = profilePaths.engagementProfilePaths();
-  // Hash of the sorted paths with a database identity (all 6,324 once migration(s) 53, 55 and 56 register them). Advance only after verifying database registration.
+  // Hash of the sorted paths with a database identity (all 7,803 once migration(s) 53, 55, 56 and 57 register them). Advance only after verifying database registration.
   assert.equal(createHash('sha256').update([...active.values()].sort().join('\n')).digest('hex'),
-    '40fbacbac455860cdba9e5902ba617216e317fa71469bacfda95bc1f2d373e08');
+    '46a97412a2e14383040dd3d151d17a42c9839cbefa76e1386e623fb937fee44f');
   assert.equal(active.size + pending.pendingEngagementPaths.size, index.length);
   const env = {NEXT_PUBLIC_RMG_LAUNCH_ENABLED: 'true', NEXT_PUBLIC_RMG_CLAIMS_ENABLED: 'true',
     RMG_CLAIMS_ENABLED: 'true', RMG_GUIDE_AMENITIES_ENABLED: 'true', RMG_GUIDE_OFFERINGS_ENABLED: 'true'};
@@ -352,12 +352,12 @@ test('publication retains the registered launch identities and withholds unregis
   }
 });
 
-test('the 6,324 registered listings offer claim and rating; the new batch is withheld until its migration is applied', () => {
+test('all 7,803 registered listings offer claim and rating; none is withheld', () => {
   const active = profilePaths.engagementProfilePaths();
-  assert.equal(active.size, 6324);
-  assert.equal(pending.pendingEngagementPaths.size, index.length - 6324);
+  assert.equal(pending.pendingEngagementPaths.size, 0);
+  assert.equal(active.size, 7803);
   const env = {NEXT_PUBLIC_RMG_LAUNCH_ENABLED: 'true', NEXT_PUBLIC_RMG_CLAIMS_ENABLED: 'true', RMG_CLAIMS_ENABLED: 'true'};
-  const added = ['ak-aniak-river-lodge', 'ca-apollo-charters', 'ca-horizon-charters', 'ca-tribute-sportfishing', 'fl-always-late-charters', 'wi-steve-herbeck-guide-service', 'oh-trolling-eye-fishing-charters', 'al-reel-surprise-charters', 'fl-fly-fish-everglades', 'ca-fishermans-landing', 'ca-shogun-sportfishing'];
+  const added = ['ak-aniak-river-lodge', 'ca-apollo-charters', 'ca-horizon-charters', 'ca-tribute-sportfishing', 'fl-always-late-charters', 'wi-steve-herbeck-guide-service', 'oh-trolling-eye-fishing-charters', 'al-reel-surprise-charters', 'fl-fly-fish-everglades', 'ca-fishermans-landing', 'ca-shogun-sportfishing', 'ok-ross-guide-service', 'oh-sara-j', 'ny-bear-cub-adventures'];
   for (const id of added) {
     const path = profilePaths.nationalProfilePaths().get(id), slug = path.split('/')[1];
     assert.equal(active.get(id), path, id);
@@ -367,7 +367,4 @@ test('the 6,324 registered listings offer claim and rating; the new batch is wit
     assert.notEqual(render.claimSection(profile, path, env), false, id);
     assert.notEqual(flat(render.ProfileEngagement({profile, path, env})), 'Reviews and claims are unavailable for this listing.', id);
   }
-  // None of the pending listings is a registered one.
-  const registered = new Set(active.values());
-  for (const path of pending.pendingEngagementPaths) assert.equal(registered.has(path), false, path);
 });
