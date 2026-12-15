@@ -19,7 +19,7 @@ import type { Card } from '../../lib/guide-finder/types';
 import macro from '../../lib/national-profiles/macro-regions.json';
 import profiles from '../../lib/national-profiles/profiles-index.json';
 import type { IndexedProfile, ScopedQuery } from '../../lib/scoped-search/core';
-import { ALL_US, buildRecords, resolveScope, runScopedSearch, scopedUrl } from '../../lib/scoped-search/core';
+import { ALL_US, buildRecords, resolveScope, runScopedSearch, scopedUrl, speciesGroup } from '../../lib/scoped-search/core';
 
 const catalog = getCatalog();
 const geo = { regions: macro.macro_regions, stateRegion: macro.states };
@@ -100,6 +100,11 @@ test('the model is never given a URL and is only offered choices that have resul
   assert.equal((await call({ scope: 'Narnia' })).isError, true);
   assert.equal((await call({ water: 'moat' })).isError, true);
   assert.equal((await executeTool({ id: 'x', name: 'search_scope', input: { scope: null, species: null, water: null, text: null, limit: null } }, { catalog, directory, registry: new CardRegistry() })).isError, true, 'without a scoped source the tool says so');
+});
+
+test('a listing that names its sharks is found as a shark listing', () => {
+  for (const label of ['Shark', 'Leopard shark', 'Mako shark', 'Smoothhound shark']) assert.equal(speciesGroup(label), 'Shark', label);
+  assert.equal(speciesGroup('Sharkfin soup'), undefined);
 });
 
 test('tool definition: strict schema like the others, and listed once', () => {

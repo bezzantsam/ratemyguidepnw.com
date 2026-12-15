@@ -122,6 +122,8 @@ export function speciesGroup(label: string): string | undefined {
   const direct = groupBySlug.get(plain.replace(/ /g, '-')) ?? groupBySlug.get(full.replace(/ /g, '-'));
   if (direct) return direct;
   if (/rockfish|cabezon/.test(plain)) return 'Rockfish & cabezon';
+  // A page that has no "Shark" choice prints the sharks by name (Leopard shark, Mako shark).
+  if (/ shark$/.test(plain)) return 'Shark';
   const alias = ALIAS[plain] ?? ALIAS[full];
   return alias;
 }
