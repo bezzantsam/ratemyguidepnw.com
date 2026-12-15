@@ -21,6 +21,6 @@ export default function MarylandPage() {
     <StatePage slug="maryland" state="Maryland" macro={{ slug: "mid-atlantic", name: "Mid-Atlantic" }}
       regions={marylandRegions} listings={marylandPublicListings} speciesLabels={marylandSpeciesLabels} speciesOptions={marylandSpeciesOptions}
       waterLabels={marylandWaterTypeLabels} waterOptions={marylandWaterTypeOptions} noProfile={[...noProfile]}
-      footnote={"Listings link to operator official websites and tourism directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
+      footnote={"Listings link to operator official websites, tourism directory listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
   );
 }

@@ -5,7 +5,7 @@ export type IllinoisLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type IllinoisLocation = Readonly<{ kind: IllinoisLocationKind; value: string }>;
 export type IllinoisSourceKind = 'official' | 'marketplace';
 export type IllinoisSource = Readonly<{ kind: IllinoisSourceKind; url: `https://${string}`; label?: string }>;
-export type IllinoisSpeciesId = 'lake-trout' | 'brown-trout' | 'crappie' | 'chinook-salmon' | 'rainbow-trout' | 'coho-salmon' | 'catfish' | 'largemouth-bass' | 'walleye' | 'musky' | 'salmon-other' | 'white-bass' | 'northern-pike' | 'panfish' | 'smallmouth-bass' | 'perch' | 'trout-general' | 'bass-other' | 'steelhead' | 'x-carp' | 'x-freshwater-drum' | 'x-gar' | 'x-sauger' | 'x-striped-bass' | 'x-yellow-bass';
+export type IllinoisSpeciesId = 'lake-trout' | 'brown-trout' | 'chinook-salmon' | 'crappie' | 'rainbow-trout' | 'coho-salmon' | 'catfish' | 'largemouth-bass' | 'walleye' | 'musky' | 'salmon-other' | 'white-bass' | 'northern-pike' | 'panfish' | 'smallmouth-bass' | 'perch' | 'trout-general' | 'bass-other' | 'steelhead' | 'x-carp' | 'x-freshwater-drum' | 'x-gar' | 'x-sauger' | 'x-striped-bass' | 'x-yellow-bass';
 export type IllinoisWaterTypeId = 'offshore' | 'nearshore' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type IllinoisFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type IllinoisPublicListing = Readonly<{
@@ -367,7 +367,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "chicago",
     locations: [{"kind":"locality","value":"Chicago, IL"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/35134"}],
-    species: ["lake-trout","brown-trout","crappie","chinook-salmon","rainbow-trout","coho-salmon","catfish","largemouth-bass","smallmouth-bass","x-freshwater-drum"],
+    species: ["lake-trout","brown-trout","chinook-salmon","crappie","rainbow-trout","coho-salmon","catfish","largemouth-bass","smallmouth-bass","x-freshwater-drum"],
     waterTypes: ["nearshore","river-or-stream"],
   },
   {
@@ -476,6 +476,14 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     sources: [{"kind":"official","url":"https://grabyourflycharters.com/"}],
     species: ["northern-pike","smallmouth-bass","steelhead","x-carp"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
+  },
+  {
+    id: "il-storm-warning-fishing-charters",
+    name: "Storm Warning Fishing Charters",
+    region: "chicago",
+    locations: [{"kind":"departure","value":"Burnham Harbor, IL"}],
+    sources: [{"kind":"official","url":"https://stormwarningcharters.com/"}],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","steelhead"],
   },
   {
     id: "il-heartland-guide-service",
@@ -721,8 +729,8 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
 export const illinoisSpeciesLabels: Readonly<Record<IllinoisSpeciesId, string>> = {
   'lake-trout': 'Lake trout',
   'brown-trout': 'Brown trout',
-  'crappie': 'Crappie',
   'chinook-salmon': 'Chinook salmon',
+  'crappie': 'Crappie',
   'rainbow-trout': 'Rainbow trout',
   'coho-salmon': 'Coho salmon',
   'catfish': 'Catfish',
@@ -749,8 +757,8 @@ export const illinoisSpeciesLabels: Readonly<Record<IllinoisSpeciesId, string>> 
 export const illinoisSpeciesOptions: readonly IllinoisFilterOption<IllinoisSpeciesId>[] = [
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
-  { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'chinook-salmon', label: 'Chinook salmon', members: ['chinook-salmon'] },
+  { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'coho-salmon', label: 'Coho salmon', members: ['coho-salmon'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },

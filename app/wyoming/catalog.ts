@@ -481,6 +481,13 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
+    id: "wy-honey-fly-company",
+    name: "Honey Fly Company",
+    region: "wind-river-country-and-southwest-wyoming",
+    locations: [{"kind":"base","value":"Riverton, WY"}],
+    sources: [{"kind":"official","url":"https://www.honeyfly.co/"}],
+  },
+  {
     id: "wy-north-platte-lodge",
     name: "North Platte Lodge",
     region: "north-platte-river-and-southeast-wyoming",
@@ -669,6 +676,13 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "north-platte-river-and-southeast-wyoming",
     locations: [{"kind":"service-area","value":"Saratoga"}],
     sources: [{"kind":"official","url":"https://www.saratogaflyfishing.com/"}],
+  },
+  {
+    id: "wy-freeflow-outdoors",
+    name: "Freeflow Outdoors",
+    region: "north-platte-river-and-southeast-wyoming",
+    locations: [{"kind":"departure","value":"Laramie, WY"}],
+    sources: [{"kind":"official","url":"https://www.freeflow-outdoors.com/flyfishing"}],
   },
   {
     id: "wy-grand-teton-fly-fishing",

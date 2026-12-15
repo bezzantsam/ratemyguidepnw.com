@@ -21,6 +21,6 @@ export default function OhioPage() {
     <StatePage slug="ohio" state="Ohio" macro={{ slug: "great-lakes-midwest", name: "Great Lakes & Midwest" }}
       regions={ohioRegions} listings={ohioPublicListings} speciesLabels={ohioSpeciesLabels} speciesOptions={ohioSpeciesOptions}
       waterLabels={ohioWaterTypeLabels} waterOptions={ohioWaterTypeOptions} noProfile={[...noProfile]}
-      footnote={"Listings link to operator official websites, public marketplace listings and tourism directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
+      footnote={"Listings link to operator official websites, public marketplace listings, tourism directory listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
   );
 }

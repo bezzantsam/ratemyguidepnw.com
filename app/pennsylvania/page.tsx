@@ -21,6 +21,6 @@ export default function PennsylvaniaPage() {
     <StatePage slug="pennsylvania" state="Pennsylvania" macro={{ slug: "mid-atlantic", name: "Mid-Atlantic" }}
       regions={pennsylvaniaRegions} listings={pennsylvaniaPublicListings} speciesLabels={pennsylvaniaSpeciesLabels} speciesOptions={pennsylvaniaSpeciesOptions}
       waterLabels={pennsylvaniaWaterTypeLabels} waterOptions={pennsylvaniaWaterTypeOptions} noProfile={[...noProfile]}
-      footnote={"Listings link to operator official websites and public marketplace listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
+      footnote={"Listings link to operator official websites, public marketplace listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
   );
 }

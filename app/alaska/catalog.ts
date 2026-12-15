@@ -5,7 +5,7 @@ export type AlaskaLocationKind = 'departure' | 'base' | 'service-area' | 'locali
 export type AlaskaLocation = Readonly<{ kind: AlaskaLocationKind; value: string }>;
 export type AlaskaSourceKind = 'official' | 'tourism-directory';
 export type AlaskaSource = Readonly<{ kind: AlaskaSourceKind; url: `https://${string}`; label?: string }>;
-export type AlaskaSpeciesId = 'coho-salmon' | 'chinook-salmon' | 'halibut' | 'salmon-other' | 'rockfish-cabezon' | 'sockeye-salmon' | 'rainbow-trout' | 'lingcod' | 'char' | 'grayling' | 'cod' | 'steelhead' | 'northern-pike' | 'lake-trout' | 'trout-general' | 'cutthroat-trout' | 'shark' | 'x-bass' | 'x-black-sea-bass' | 'x-burbot' | 'x-dogfish' | 'x-flounder' | 'x-herring' | 'x-irish-lord' | 'x-kokanee-salmon' | 'x-pollock' | 'x-red-snapper' | 'x-sablefish-black-cod' | 'x-sculpin' | 'x-sheefish-inconnu' | 'x-skate' | 'x-snapper' | 'x-sockeye-salmon' | 'x-sole' | 'x-starry-flounder';
+export type AlaskaSpeciesId = 'chinook-salmon' | 'coho-salmon' | 'halibut' | 'salmon-other' | 'rockfish-cabezon' | 'sockeye-salmon' | 'rainbow-trout' | 'lingcod' | 'char' | 'grayling' | 'cod' | 'steelhead' | 'northern-pike' | 'lake-trout' | 'trout-general' | 'cutthroat-trout' | 'shark' | 'x-bass' | 'x-black-sea-bass' | 'x-burbot' | 'x-dogfish' | 'x-flounder' | 'x-herring' | 'x-irish-lord' | 'x-kokanee-salmon' | 'x-pollock' | 'x-red-snapper' | 'x-sablefish-black-cod' | 'x-sculpin' | 'x-sheefish-inconnu' | 'x-skate' | 'x-snapper' | 'x-sockeye-salmon' | 'x-sole' | 'x-starry-flounder';
 export type AlaskaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'river-or-stream' | 'fly-and-wade-water';
 export type AlaskaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type AlaskaPublicListing = Readonly<{
@@ -64,7 +64,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "ketchikan",
     locations: [{"kind":"service-area","value":"Ketchikan"}],
     sources: [{"kind":"official","url":"https://www.ketchikanbigfish.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","x-snapper"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","x-snapper"],
   },
   {
     id: "ak-chasin-tail-charters",
@@ -87,7 +87,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "ketchikan",
     locations: [{"kind":"service-area","value":"Ketchikan"}],
     sources: [{"kind":"official","url":"https://www.fishingchartersketchikan.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","cod","shark"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","cod","shark"],
     waterTypes: ["nearshore"],
   },
   {
@@ -96,7 +96,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "ketchikan",
     locations: [{"kind":"service-area","value":"Ketchikan"}],
     sources: [{"kind":"official","url":"https://ketchikansalmoncharter.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","lingcod"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -129,7 +129,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "ketchikan",
     locations: [{"kind":"base","value":"Ketchikan, AK"}],
     sources: [{"kind":"official","url":"https://alaskakingcharter.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut"],
+    species: ["chinook-salmon","coho-salmon","halibut"],
   },
   {
     id: "ak-to-the-limit-sportfishing",
@@ -137,7 +137,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "ketchikan",
     locations: [{"kind":"base","value":"Ketchikan, AK"}],
     sources: [{"kind":"official","url":"https://tothelimitsportfishing.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","lingcod"],
   },
   {
     id: "ak-alaska-ocean-safaris",
@@ -145,7 +145,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "ketchikan",
     locations: [{"kind":"base","value":"Ketchikan, AK"}],
     sources: [{"kind":"official","url":"https://alaskaoceansafaris.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","cod"],
   },
   {
     id: "ak-go-fish-ketchikan",
@@ -195,7 +195,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "ketchikan",
     locations: [{"kind":"base","value":"Ketchikan, AK"}],
     sources: [{"kind":"official","url":"https://exclusivealaska.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod","cod","shark","x-flounder","x-skate"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod","cod","shark","x-flounder","x-skate"],
   },
   {
     id: "ak-deep-sea-sportfishing",
@@ -203,7 +203,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "ketchikan",
     locations: [{"kind":"departure","value":"Clover Pass Marina, Ketchikan, AK"}],
     sources: [{"kind":"official","url":"https://www.deepseasportfishingketchikan.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","cod"],
     waterTypes: ["nearshore"],
   },
   {
@@ -212,7 +212,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "ketchikan",
     locations: [{"kind":"departure","value":"Clover Pass Marina and Resort, Ketchikan, AK"}],
     sources: [{"kind":"official","url":"https://www.svensonsportfishing.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","sockeye-salmon"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","sockeye-salmon"],
     waterTypes: ["nearshore"],
   },
   {
@@ -221,7 +221,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "ketchikan",
     locations: [{"kind":"service-area","value":"Clover Pass and surrounding waters, Ketchikan, AK"}],
     sources: [{"kind":"official","url":"https://www.oasisalaskacharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other"],
     waterTypes: ["nearshore"],
   },
   {
@@ -238,7 +238,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "craig-and-prince-of-wales-island",
     locations: [{"kind":"locality","value":"Craig, AK"}],
     sources: [{"kind":"official","url":"https://www.pacificparallax.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut"],
+    species: ["chinook-salmon","coho-salmon","halibut"],
     waterTypes: ["nearshore"],
   },
   {
@@ -247,7 +247,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "craig-and-prince-of-wales-island",
     locations: [{"kind":"locality","value":"Craig, AK"}],
     sources: [{"kind":"official","url":"https://eaglerock.fish/guided-ocean-fishing"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
   },
   {
     id: "alaskan-ohana-sport-fishing-craig",
@@ -263,7 +263,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "craig-and-prince-of-wales-island",
     locations: [{"kind":"locality","value":"Craig, AK"}],
     sources: [{"kind":"official","url":"https://princeofwalessportfishing.com/boats.html"}],
-    species: ["coho-salmon","chinook-salmon","halibut"],
+    species: ["chinook-salmon","coho-salmon","halibut"],
   },
   {
     id: "ak-alaska-wide-open-charters",
@@ -271,7 +271,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "craig-and-prince-of-wales-island",
     locations: [{"kind":"service-area","value":"Craig"}],
     sources: [{"kind":"official","url":"https://www.alaskawideopen.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["nearshore"],
   },
   {
@@ -280,7 +280,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "craig-and-prince-of-wales-island",
     locations: [{"kind":"service-area","value":"Craig"}],
     sources: [{"kind":"official","url":"https://blackdogsportfishing.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -289,7 +289,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "craig-and-prince-of-wales-island",
     locations: [{"kind":"service-area","value":"Craig"}],
     sources: [{"kind":"official","url":"https://www.hookedonalaskacharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut"],
+    species: ["chinook-salmon","coho-salmon","halibut"],
   },
   {
     id: "ak-shelter-cove-lodge",
@@ -297,7 +297,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "craig-and-prince-of-wales-island",
     locations: [{"kind":"service-area","value":"Craig"}],
     sources: [{"kind":"official","url":"https://sheltercovefishinglodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["nearshore"],
   },
   {
@@ -306,7 +306,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "craig-and-prince-of-wales-island",
     locations: [{"kind":"service-area","value":"Craig"}],
     sources: [{"kind":"official","url":"https://www.alaskaadventures.fish/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -315,7 +315,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "craig-and-prince-of-wales-island",
     locations: [{"kind":"base","value":"Craig, AK"}],
     sources: [{"kind":"official","url":"https://catchakingcharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","steelhead"],
+    species: ["chinook-salmon","coho-salmon","halibut","steelhead"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -350,8 +350,16 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "craig-and-prince-of-wales-island",
     locations: [{"kind":"base","value":"Klawock, AK"}],
     sources: [{"kind":"official","url":"https://alaskafishingkingsalmon.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["nearshore","river-or-stream"],
+  },
+  {
+    id: "ak-wetherbees-lodge-and-fishing-charter",
+    name: "Wetherbee's Lodge and Fishing Charter",
+    region: "craig-and-prince-of-wales-island",
+    locations: [{"kind":"base","value":"Coffman Cove, AK"}],
+    sources: [{"kind":"official","url":"https://www.wetherbeeslodge.com/"}],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","cod","x-red-snapper"],
   },
   {
     id: "outer-limits-charters-sitka",
@@ -360,7 +368,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "F/V Bad Sport",
     locations: [{"kind":"locality","value":"Sitka, AK"}],
     sources: [{"kind":"official","url":"https://www.outerlimitsalaska.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod","x-sablefish-black-cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod","x-sablefish-black-cod"],
   },
   {
     id: "magic-man-charters-petersburg",
@@ -369,7 +377,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "Capt. Magic",
     locations: [{"kind":"locality","value":"Petersburg, AK"}],
     sources: [{"kind":"official","url":"https://www.magicmansportfishing.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut"],
+    species: ["chinook-salmon","coho-salmon","halibut"],
     waterTypes: ["bay"],
   },
   {
@@ -413,7 +421,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"service-area","value":"Sitka"}],
     sources: [{"kind":"tourism-directory","url":"https://visitsitka.org/member/big-blue-charters"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
   },
   {
     id: "ak-cast-alaska",
@@ -421,7 +429,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"base","value":"Sitka, AK"}],
     sources: [{"kind":"official","url":"https://www.castalaska.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -446,7 +454,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"service-area","value":"Sitka"}],
     sources: [{"kind":"official","url":"https://perilsky.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","lingcod","x-sablefish-black-cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","lingcod","x-sablefish-black-cod"],
     waterTypes: ["offshore"],
   },
   {
@@ -455,7 +463,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"service-area","value":"Sitka"}],
     sources: [{"kind":"tourism-directory","url":"https://visitsitka.org/member/sitka-fishing"}],
-    species: ["coho-salmon","chinook-salmon","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -464,7 +472,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"locality","value":"Sitka, AK"}],
     sources: [{"kind":"official","url":"https://sitkafishingexcursions.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore"],
   },
   {
@@ -474,7 +482,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "Desperado",
     locations: [{"kind":"service-area","value":"Sitka, AK"}],
     sources: [{"kind":"official","url":"https://www.fishingwithlarry.com/alaska-liveaboard-fishing-charter.html"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","rainbow-trout","lingcod","char","steelhead"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","rainbow-trout","lingcod","char","steelhead"],
     waterTypes: ["nearshore","river-or-stream"],
   },
   {
@@ -483,7 +491,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"base","value":"Sitka, AK"}],
     sources: [{"kind":"official","url":"https://islandviewcharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut"],
+    species: ["chinook-salmon","coho-salmon","halibut"],
   },
   {
     id: "ak-khaz-charters",
@@ -491,7 +499,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"base","value":"Sitka, AK"}],
     sources: [{"kind":"official","url":"https://khazchartersak.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut"],
+    species: ["chinook-salmon","coho-salmon","halibut"],
   },
   {
     id: "ak-s-e-alaska-outdoor-adventures",
@@ -508,7 +516,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"base","value":"Sitka, AK"}],
     sources: [{"kind":"official","url":"https://www.a-zsportfishingcharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["nearshore"],
   },
   {
@@ -526,7 +534,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"base","value":"Sitka, AK"}],
     sources: [{"kind":"official","url":"https://sitkafishingcharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod"],
   },
   {
     id: "ak-merkels-sportfishing-charters",
@@ -542,7 +550,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"base","value":"Sitka, AK"}],
     sources: [{"kind":"official","url":"https://flyfishsitka.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","rockfish-cabezon","sockeye-salmon","rainbow-trout","char","steelhead","cutthroat-trout"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","rockfish-cabezon","sockeye-salmon","rainbow-trout","char","steelhead","cutthroat-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -551,7 +559,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"departure","value":"Crescent Harbor, Sitka, AK"}],
     sources: [{"kind":"official","url":"https://www.adventurecharterssitka.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","rockfish-cabezon","lingcod","cod"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","rockfish-cabezon","lingcod","cod"],
     waterTypes: ["nearshore"],
   },
   {
@@ -560,7 +568,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"departure","value":"Sitka Sound Cruise Terminal, Sitka, AK"}],
     sources: [{"kind":"official","url":"https://anglingunlimited.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","shark","x-sablefish-black-cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","shark","x-sablefish-black-cod"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -569,7 +577,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "petersburg-and-sitka",
     locations: [{"kind":"base","value":"Petersburg, AK"}],
     sources: [{"kind":"official","url":"https://tongassonthefly.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","char","steelhead","cutthroat-trout"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","char","steelhead","cutthroat-trout"],
     waterTypes: ["nearshore","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -596,7 +604,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "juneau",
     locations: [{"kind":"service-area","value":"Juneau"}],
     sources: [{"kind":"official","url":"https://49thfathom.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut"],
+    species: ["chinook-salmon","coho-salmon","halibut"],
   },
   {
     id: "ak-bear-creek-outfitters",
@@ -613,7 +621,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "juneau",
     locations: [{"kind":"service-area","value":"Juneau"}],
     sources: [{"kind":"official","url":"https://www.bigjimscharters.com/fishing/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","sockeye-salmon"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","sockeye-salmon"],
     waterTypes: ["nearshore"],
   },
   {
@@ -622,7 +630,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "juneau",
     locations: [{"kind":"service-area","value":"Juneau"}],
     sources: [{"kind":"official","url":"https://chumfun.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other"],
+    species: ["chinook-salmon","coho-salmon","salmon-other"],
     waterTypes: ["nearshore"],
   },
   {
@@ -631,7 +639,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "juneau",
     locations: [{"kind":"service-area","value":"Juneau"}],
     sources: [{"kind":"official","url":"https://www.dialed-outdoor.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","char","cutthroat-trout","x-starry-flounder"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","char","cutthroat-trout","x-starry-flounder"],
     waterTypes: ["inshore-and-flats","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -640,7 +648,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "juneau",
     locations: [{"kind":"departure","value":"Auke Bay, Juneau, AK"}],
     sources: [{"kind":"official","url":"https://juneaucharters.com/faq"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","cod"],
     waterTypes: ["nearshore"],
   },
   {
@@ -649,7 +657,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "juneau",
     locations: [{"kind":"service-area","value":"Juneau"}],
     sources: [{"kind":"tourism-directory","url":"https://www.traveljuneau.com/listing/seak-outfitters/51566/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other"],
+    species: ["chinook-salmon","coho-salmon","salmon-other"],
   },
   {
     id: "ak-tidewater-fly-fishing",
@@ -657,7 +665,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "juneau",
     locations: [{"kind":"service-area","value":"Juneau"}],
     sources: [{"kind":"official","url":"https://tidewaterflyfishing.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","char","cutthroat-trout"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","char","cutthroat-trout"],
     waterTypes: ["nearshore","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -666,7 +674,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "juneau",
     locations: [{"kind":"base","value":"Juneau, AK"}],
     sources: [{"kind":"official","url":"https://www.lostinalaskaadventures.com/juneau-fishing-charters/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other"],
   },
   {
     id: "ak-local-guy-charters",
@@ -674,7 +682,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "juneau",
     locations: [{"kind":"service-area","value":"Juneau, AK"}],
     sources: [{"kind":"official","url":"https://www.localguycharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","x-sablefish-black-cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","x-sablefish-black-cod"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -715,7 +723,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"base","value":"Seward, AK"}],
     sources: [{"kind":"official","url":"https://www.millerslandingak.com/seward-alaska-fishing/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","x-pollock"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","x-pollock"],
     waterTypes: ["offshore","bay","river-or-stream"],
   },
   {
@@ -757,7 +765,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"service-area","value":"Seward"}],
     sources: [{"kind":"official","url":"https://www.blueicealaskacharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -766,7 +774,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"service-area","value":"Seward"}],
     sources: [{"kind":"official","url":"https://www.crackerjackcharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -775,7 +783,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"locality","value":"Seward, AK"}],
     sources: [{"kind":"official","url":"https://fishsewardalaska.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -801,7 +809,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"service-area","value":"Seward"}],
     sources: [{"kind":"official","url":"https://ninilchik.com/seward-alaska-fishing/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","cod","trout-general"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","cod","trout-general"],
     waterTypes: ["bay","river-or-stream"],
   },
   {
@@ -811,7 +819,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "M/V Pursuit; M/V ProFish; M/V Striker; M/V Interceptor",
     locations: [{"kind":"locality","value":"Seward, AK"}],
     sources: [{"kind":"official","url":"https://www.profish-n-sea.com/boats.asp"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -820,7 +828,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"service-area","value":"Seward"}],
     sources: [{"kind":"official","url":"https://puffincharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","cod"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -830,7 +838,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "Legend; Legacy; Renegade",
     locations: [{"kind":"locality","value":"Seward, AK"}],
     sources: [{"kind":"official","url":"https://saltwatersafari.com/vessels.html"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod","shark"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod","shark"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -849,7 +857,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "HOFshore / HofStorm / Josie Whales",
     locations: [{"kind":"service-area","value":"Valdez"}],
     sources: [{"kind":"official","url":"https://www.hofstadfishingco.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore"],
   },
   {
@@ -865,7 +873,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"departure","value":"Valdez Small Boat Harbor, AK"}],
     sources: [{"kind":"official","url":"https://valdezfishingcharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","rockfish-cabezon","lingcod","x-snapper"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","rockfish-cabezon","lingcod","x-snapper"],
     waterTypes: ["bay"],
   },
   {
@@ -910,7 +918,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "Swee' Pea",
     locations: [{"kind":"departure","value":"Whittier, AK"}],
     sources: [{"kind":"official","url":"https://fishwhittier.com/wmctrips/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","cod","shark","x-sablefish-black-cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","cod","shark","x-sablefish-black-cod"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -919,7 +927,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"service-area","value":"Resurrection Bay, AK"}],
     sources: [{"kind":"official","url":"https://www.l60m.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other"],
+    species: ["chinook-salmon","coho-salmon","salmon-other"],
     waterTypes: ["bay"],
   },
   {
@@ -948,7 +956,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "Sentinel / Patriot / Devil Dog / Bold Eagle / Arctic Warrior",
     locations: [{"kind":"base","value":"Valdez, AK"}],
     sources: [{"kind":"official","url":"https://www.valdezsaltwateradventures.com/fishing"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod","cod"],
   },
   {
     id: "ak-big-fish-alaska-charters",
@@ -972,7 +980,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"base","value":"Seward, AK"}],
     sources: [{"kind":"official","url":"https://auroracharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -981,7 +989,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"departure","value":"Seward Harbor, F Dock, Slip 47, Seward, AK"}],
     sources: [{"kind":"official","url":"https://www.alaskacoastalexplorer.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -1006,7 +1014,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai and Kasilof Rivers"}],
     sources: [{"kind":"official","url":"https://mgfalaska.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","rainbow-trout","lingcod","char","cod","steelhead","trout-general"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","rainbow-trout","lingcod","char","cod","steelhead","trout-general"],
     waterTypes: ["offshore","nearshore","bay","lake","river-or-stream"],
   },
   {
@@ -1024,7 +1032,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"locality","value":"Cooper Landing, AK"}],
     sources: [{"kind":"official","url":"https://alaskariveradventures.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","sockeye-salmon","rainbow-trout","lingcod","char","grayling","steelhead"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","sockeye-salmon","rainbow-trout","lingcod","char","grayling","steelhead"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1033,7 +1041,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai and Kasilof Rivers"}],
     sources: [{"kind":"official","url":"https://alaskaslamminsalmoncharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","sockeye-salmon","rainbow-trout"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","sockeye-salmon","rainbow-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1049,7 +1057,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai and Kasilof Rivers"}],
     sources: [{"kind":"official","url":"https://www.alaskananglingadventures.com/guided-fishing"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","steelhead"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","steelhead"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1067,7 +1075,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"locality","value":"Soldotna, AK"}],
     sources: [{"kind":"official","url":"https://chasingtalesalaska.com/about-us/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","steelhead"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","steelhead"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1085,7 +1093,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai River"}],
     sources: [{"kind":"official","url":"https://cooperlandingfishingguide.com/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout","char"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","rainbow-trout","char"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1094,7 +1102,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai and Kasilof Rivers"}],
     sources: [{"kind":"official","url":"https://www.fishingbuddyak.com/services-pricing"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1110,7 +1118,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai and Kasilof Rivers"}],
     sources: [{"kind":"official","url":"https://www.kenaioutfitters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","sockeye-salmon","rainbow-trout"],
+    species: ["chinook-salmon","coho-salmon","halibut","sockeye-salmon","rainbow-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1128,7 +1136,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Cooper Landing"}],
     sources: [{"kind":"official","url":"https://drifterslodge.com/our-guides/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout","char"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","rainbow-trout","char"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1137,7 +1145,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai River"}],
     sources: [{"kind":"official","url":"https://kenaisportfishing.com/faq/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","sockeye-salmon","rainbow-trout","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","sockeye-salmon","rainbow-trout","lingcod"],
     waterTypes: ["offshore","nearshore","bay","river-or-stream"],
   },
   {
@@ -1146,7 +1154,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai and Kasilof Rivers"}],
     sources: [{"kind":"official","url":"https://kingoftheriver.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","sockeye-salmon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","sockeye-salmon","lingcod"],
     waterTypes: ["offshore","river-or-stream"],
   },
   {
@@ -1155,7 +1163,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kasilof River"}],
     sources: [{"kind":"official","url":"https://riverrisefishing.com/fishing-in-alaska/kasilof-river-fishing-trips-and-guides/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout","steelhead"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","rainbow-trout","steelhead"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1164,7 +1172,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"locality","value":"Soldotna, AK"}],
     sources: [{"kind":"official","url":"https://soldotnafishingguides.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1173,7 +1181,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"departure","value":"Sterling, AK"}],
     sources: [{"kind":"official","url":"https://kenaicowboys.com/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout","char"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","rainbow-trout","char"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1182,7 +1190,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"base","value":"Kenai, AK"}],
     sources: [{"kind":"official","url":"https://www.alaskahalibutfishingcharter.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod","trout-general","x-sockeye-salmon"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod","trout-general","x-sockeye-salmon"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1209,7 +1217,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai River, AK"}],
     sources: [{"kind":"official","url":"https://outdoors-international.com/kenai-wildlife-refuge-fishing/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout","char","steelhead"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","rainbow-trout","char","steelhead"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1235,7 +1243,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai and Kasilof rivers"}],
     sources: [{"kind":"official","url":"https://explorekenai.net/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","rainbow-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1244,7 +1252,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"base","value":"Soldotna, AK"}],
     sources: [{"kind":"official","url":"https://chadwicksfishing.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1253,7 +1261,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"base","value":"Cooper Landing, AK"}],
     sources: [{"kind":"official","url":"https://kenaicache.com/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","rainbow-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1262,7 +1270,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai and Kasilof Rivers"}],
     sources: [{"kind":"official","url":"https://www.bairalaskafishing.com/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","trout-general"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","trout-general"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1271,7 +1279,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai Peninsula and Homer, AK"}],
     sources: [{"kind":"official","url":"https://russellfishingcompany.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","sockeye-salmon","lingcod","trout-general"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","sockeye-salmon","lingcod","trout-general"],
     waterTypes: ["offshore","lake","river-or-stream"],
   },
   {
@@ -1280,7 +1288,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai and Kasilof Rivers, AK"}],
     sources: [{"kind":"official","url":"https://kenaifishingcompany.com/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout","char"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","rainbow-trout","char"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1289,7 +1297,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"base","value":"Soldotna, AK"}],
     sources: [{"kind":"official","url":"https://kenaimethods.com/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout","char"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","rainbow-trout","char"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1298,7 +1306,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kasilof and Kenai Rivers, AK"}],
     sources: [{"kind":"official","url":"https://www.kasilofsalmonguide.com/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","steelhead"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","steelhead"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1307,7 +1315,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai Peninsula, AK"}],
     sources: [{"kind":"official","url":"https://www.nateofthenorth.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","sockeye-salmon","rainbow-trout","char","grayling","cod","lake-trout","x-dogfish","x-flounder","x-irish-lord","x-kokanee-salmon","x-sculpin","x-skate"],
+    species: ["chinook-salmon","coho-salmon","halibut","sockeye-salmon","rainbow-trout","char","grayling","cod","lake-trout","x-dogfish","x-flounder","x-irish-lord","x-kokanee-salmon","x-sculpin","x-skate"],
     waterTypes: ["nearshore","lake","river-or-stream"],
   },
   {
@@ -1343,7 +1351,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai Peninsula"}],
     sources: [{"kind":"official","url":"https://ericloomisfishingalaska.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","rainbow-trout","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","rainbow-trout","lingcod"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1361,7 +1369,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai Peninsula, AK"}],
     sources: [{"kind":"official","url":"https://kenaiwildfishing.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","rainbow-trout","char"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","rainbow-trout","char"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1370,7 +1378,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"base","value":"Soldotna, AK"}],
     sources: [{"kind":"official","url":"https://www.salmonherdercharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","rainbow-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1379,7 +1387,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"departure","value":"Homer Harbor, Homer, AK"}],
     sources: [{"kind":"official","url":"https://kenaiguide.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","sockeye-salmon","rainbow-trout","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","sockeye-salmon","rainbow-trout","cod"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1388,7 +1396,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kenai and Kasilof Rivers, AK"}],
     sources: [{"kind":"official","url":"https://alaskasalmonguide.net/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout","char"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","rainbow-trout","char"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1406,7 +1414,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"base","value":"Cooper Landing, AK"}],
     sources: [{"kind":"official","url":"https://www.mysticfishing.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1433,8 +1441,16 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"base","value":"Soldotna, AK"}],
     sources: [{"kind":"official","url":"https://akfishology.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","rainbow-trout","lingcod","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","rainbow-trout","lingcod","cod"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
+  },
+  {
+    id: "ak-beaver-creek-cabins-guide-service",
+    name: "Beaver Creek Cabins & Guide Service",
+    region: "kenai-and-kasilof-rivers",
+    locations: [{"kind":"service-area","value":"Kenai River, AK"}],
+    sources: [{"kind":"official","url":"https://www.beavercreekcabins.com/"}],
+    species: ["coho-salmon","x-sockeye-salmon"],
   },
   {
     id: "homer-ocean-charters-homer",
@@ -1450,7 +1466,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "homer",
     locations: [{"kind":"service-area","value":"Anchor River near Homer"}],
     sources: [{"kind":"official","url":"https://alaskaflyfishingtours.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","steelhead"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","steelhead"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1460,7 +1476,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "Sea Hunter",
     locations: [{"kind":"locality","value":"Homer Harbor, AK"}],
     sources: [{"kind":"official","url":"https://www.fishandflyalaska.com/fishing-charters"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","rainbow-trout","lingcod","char","grayling"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","rainbow-trout","lingcod","char","grayling"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1469,7 +1485,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "homer",
     locations: [{"kind":"service-area","value":"Homer"}],
     sources: [{"kind":"official","url":"https://badchickencharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -1479,7 +1495,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "Ashtikan",
     locations: [{"kind":"locality","value":"Homer, AK"}],
     sources: [{"kind":"official","url":"https://fishinghomeralaska.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -1489,7 +1505,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "M/V Alaska Endeavor; M/V Wilderness Explorer; M/V Legacy; Current Lady",
     locations: [{"kind":"locality","value":"Homer, AK"}],
     sources: [{"kind":"official","url":"https://www.deepstrikeak.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon"],
     waterTypes: ["offshore"],
   },
   {
@@ -1508,7 +1524,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "homer",
     locations: [{"kind":"service-area","value":"Homer"}],
     sources: [{"kind":"official","url":"https://in2fishin.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","cod"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -1518,7 +1534,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "The Patriot; The West Wind; Top Teal; Sweet Action",
     locations: [{"kind":"locality","value":"Homer, AK"}],
     sources: [{"kind":"official","url":"https://halibutcharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -1528,7 +1544,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "The Julia Lynn; The Outrageous; The Ultimate",
     locations: [{"kind":"locality","value":"Homer, AK"}],
     sources: [{"kind":"official","url":"https://www.maverickcharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["bay"],
   },
   {
@@ -1555,7 +1571,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "homer",
     locations: [{"kind":"service-area","value":"Homer"}],
     sources: [{"kind":"official","url":"https://www.oceanhuntercharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","cod"],
   },
   {
     id: "ak-rainbow-tours",
@@ -1595,7 +1611,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "homer",
     locations: [{"kind":"departure","value":"Homer Boat Harbor, Homer, AK"}],
     sources: [{"kind":"official","url":"https://bigdansfishing.com/alaska-fishing-trip-rates/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","sockeye-salmon","lingcod","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","sockeye-salmon","lingcod","cod"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1604,7 +1620,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "homer",
     locations: [{"kind":"service-area","value":"Homer, AK"}],
     sources: [{"kind":"official","url":"https://www.blountadventurecruises.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","lingcod","cod","x-sockeye-salmon"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","lingcod","cod","x-sockeye-salmon"],
   },
   {
     id: "ak-d-g-charters",
@@ -1620,7 +1636,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "homer",
     locations: [{"kind":"departure","value":"Homer, AK"}],
     sources: [{"kind":"official","url":"https://catchalotcharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","rainbow-trout"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","rainbow-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1664,7 +1680,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "homer",
     locations: [{"kind":"base","value":"Homer, AK"}],
     sources: [{"kind":"official","url":"https://bobstrophycharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod","cod"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -1673,8 +1689,16 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "homer",
     locations: [{"kind":"departure","value":"Ramp 6, Homer Harbor Marina, Homer, AK"}],
     sources: [{"kind":"official","url":"https://homerhalibuthunters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore","nearshore","bay"],
+  },
+  {
+    id: "ak-sweet-action-charters",
+    name: "Sweet Action Charters",
+    region: "homer",
+    locations: [{"kind":"departure","value":"Homer, AK"}],
+    sources: [{"kind":"official","url":"https://www.aksweetactioncharters.com/"}],
+    species: ["chinook-salmon","halibut","rockfish-cabezon","lingcod","x-black-sea-bass"],
   },
   {
     id: "kodiak-marine-charters-kodiak",
@@ -1699,7 +1723,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Naknek River"}],
     sources: [{"kind":"official","url":"https://kingsalmonlodge.com/fishing-rates/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1716,7 +1740,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Kodiak"}],
     sources: [{"kind":"official","url":"https://www.happyhookercharters.net/fishing"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod","cod"],
     waterTypes: ["nearshore"],
   },
   {
@@ -1736,7 +1760,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "Lana J",
     locations: [{"kind":"service-area","value":"Kodiak"}],
     sources: [{"kind":"official","url":"https://kodiakislandadventures.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","x-black-sea-bass"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","x-black-sea-bass"],
   },
   {
     id: "ak-kodiak-island-charters",
@@ -1744,7 +1768,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Kodiak"}],
     sources: [{"kind":"official","url":"https://www.kodiakislandcharters.com/fishing"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","lingcod","cod"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","lingcod","cod"],
     waterTypes: ["nearshore"],
   },
   {
@@ -1763,7 +1787,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"base","value":"Kodiak, AK"}],
     sources: [{"kind":"official","url":"https://www.salmoncrazyadventures.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","cod","steelhead","trout-general"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","cod","steelhead","trout-general"],
     waterTypes: ["nearshore"],
   },
   {
@@ -1789,7 +1813,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Bristol Bay, AK"}],
     sources: [{"kind":"official","url":"https://beartraillodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1822,7 +1846,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"departure","value":"Kodiak, AK"}],
     sources: [{"kind":"official","url":"https://www.kodiakkings.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","rockfish-cabezon","lingcod","cod"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","rockfish-cabezon","lingcod","cod"],
   },
   {
     id: "ak-kodiak-raspberry-island-remote-lodge",
@@ -1838,7 +1862,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Nushagak River, AK"}],
     sources: [{"kind":"official","url":"https://jakesnushagaksalmoncamp.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1856,7 +1880,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"base","value":"Dillingham, AK"}],
     sources: [{"kind":"official","url":"https://fishthenush.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","lake-trout"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","lake-trout"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1874,7 +1898,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Nushagak River, AK"}],
     sources: [{"kind":"official","url":"https://nushagaklodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1883,7 +1907,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"departure","value":"Brad’s Igiugig Lodge, Igiugig, AK"}],
     sources: [{"kind":"official","url":"https://alaskaslodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1901,7 +1925,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"base","value":"King Salmon, AK"}],
     sources: [{"kind":"official","url":"https://rapidscamplodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1918,7 +1942,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"base","value":"Togiak, AK"}],
     sources: [{"kind":"official","url":"https://togiaklodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","sockeye-salmon","rainbow-trout","char"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","sockeye-salmon","rainbow-trout","char"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1927,7 +1951,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Bristol Bay, AK"}],
     sources: [{"kind":"official","url":"https://tikchiklodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","lake-trout"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","lake-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1936,7 +1960,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"base","value":"King Salmon, AK"}],
     sources: [{"kind":"official","url":"https://crystalcreeklodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","rainbow-trout","char","grayling"],
+    species: ["chinook-salmon","coho-salmon","rainbow-trout","char","grayling"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1945,7 +1969,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Bristol Bay, AK"}],
     sources: [{"kind":"official","url":"https://www.thelodgeat58north.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1954,7 +1978,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Alagnak River, AK"}],
     sources: [{"kind":"official","url":"https://www.anglersalibi.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1963,7 +1987,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Iliamna Lake and Bristol Bay, AK"}],
     sources: [{"kind":"official","url":"https://guthslodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","cod","steelhead","northern-pike"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","cod","steelhead","northern-pike"],
     waterTypes: ["nearshore","lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1972,7 +1996,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"base","value":"Iliamna, AK"}],
     sources: [{"kind":"official","url":"https://legendlodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","steelhead","northern-pike"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","steelhead","northern-pike"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1999,7 +2023,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Copper River, Lake Iliamna watershed, AK"}],
     sources: [{"kind":"official","url":"https://rainbowriverlodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2008,7 +2032,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"base","value":"Port Alsworth, AK"}],
     sources: [{"kind":"official","url":"https://www.alaskabackcountryfishing.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","lake-trout"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","lake-trout"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -2017,7 +2041,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Lake Clark and Nushagak River, AK"}],
     sources: [{"kind":"official","url":"https://stonewoodexpeditions.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","cod","northern-pike","lake-trout","shark"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","cod","northern-pike","lake-trout","shark"],
     waterTypes: ["nearshore","bay","lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2026,7 +2050,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Kodiak Island, AK"}],
     sources: [{"kind":"official","url":"https://kodiaksalmonriders.com/"}],
-    species: ["coho-salmon","chinook-salmon","rockfish-cabezon","lingcod","cod"],
+    species: ["chinook-salmon","coho-salmon","rockfish-cabezon","lingcod","cod"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2060,8 +2084,32 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"departure","value":"Mission Lodge floatplane dock, Aleknagik, AK"}],
     sources: [{"kind":"official","url":"https://missionlodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","lake-trout"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","lake-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
+  },
+  {
+    id: "ak-kodiak-big-timber-lodge",
+    name: "Kodiak Big Timber Lodge",
+    region: "kodiak-and-bristol-bay",
+    locations: [{"kind":"departure","value":"Raspberry Island, AK"}],
+    sources: [{"kind":"official","url":"https://bigtimberkodiak.com/"}],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","char","cod","trout-general"],
+  },
+  {
+    id: "ak-alaskas-bearclaw-lodge",
+    name: "Alaska’s Bearclaw Lodge",
+    region: "kodiak-and-bristol-bay",
+    locations: [{"kind":"base","value":"Lake Aleknagik, AK"}],
+    sources: [{"kind":"official","url":"https://bearclawlodge.com/"}],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike"],
+  },
+  {
+    id: "ak-no-see-um-lodge",
+    name: "No See Um Lodge",
+    region: "kodiak-and-bristol-bay",
+    locations: [{"kind":"base","value":"Kvichak River, AK"}],
+    sources: [{"kind":"official","url":"https://noseeumlodge.com/"}],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","lake-trout"],
   },
   {
     id: "ak-ak-expeditions",
@@ -2121,7 +2169,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "copper-river-valley",
     locations: [{"kind":"service-area","value":"Mat-Su and Copper Valley"}],
     sources: [{"kind":"official","url":"https://millersriverboat.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","rainbow-trout","grayling"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","rainbow-trout","grayling"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2130,7 +2178,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "talkeetna",
     locations: [{"kind":"service-area","value":"Deshka River, AK"}],
     sources: [{"kind":"official","url":"https://alaskachinookcharters.com/"}],
-    species: ["coho-salmon","chinook-salmon"],
+    species: ["chinook-salmon","coho-salmon"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -2139,7 +2187,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "talkeetna",
     locations: [{"kind":"departure","value":"Talkeetna, AK"}],
     sources: [{"kind":"official","url":"https://www.fishhoundexpeditions.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2157,7 +2205,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "talkeetna",
     locations: [{"kind":"base","value":"Talkeetna, AK"}],
     sources: [{"kind":"official","url":"https://www.davefishalaska.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","x-sheefish-inconnu"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","x-sheefish-inconnu"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2191,7 +2239,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "yakutat",
     locations: [{"kind":"base","value":"Yakutat, AK"}],
     sources: [{"kind":"official","url":"https://yakutatlodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","sockeye-salmon","lingcod","steelhead"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","sockeye-salmon","lingcod","steelhead"],
     waterTypes: ["offshore","nearshore","bay","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2209,7 +2257,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "yakutat",
     locations: [{"kind":"base","value":"Yakutat, AK"}],
     sources: [{"kind":"official","url":"https://yakutatcharters.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod","shark","x-red-snapper"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod","shark","x-red-snapper"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -2218,7 +2266,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "yakutat",
     locations: [{"kind":"base","value":"Yakutat, AK"}],
     sources: [{"kind":"official","url":"https://yakutatbayadventures.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -2235,7 +2283,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "yakutat",
     locations: [{"kind":"base","value":"Yakutat, AK"}],
     sources: [{"kind":"official","url":"https://glacierbearlodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","steelhead"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","steelhead"],
     waterTypes: ["bay","river-or-stream"],
   },
   {
@@ -2253,7 +2301,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "wrangell",
     locations: [{"kind":"base","value":"Wrangell, AK"}],
     sources: [{"kind":"official","url":"https://www.chromechasers.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","char","steelhead","cutthroat-trout"],
+    species: ["chinook-salmon","coho-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","char","steelhead","cutthroat-trout"],
     waterTypes: ["offshore","nearshore","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2280,7 +2328,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "other-alaska-waters",
     locations: [{"kind":"service-area","value":"Wasilla, AK"}],
     sources: [{"kind":"official","url":"https://bergsfrontierfishingguides.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","x-burbot"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","x-burbot"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -2332,7 +2380,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "other-alaska-waters",
     locations: [{"kind":"service-area","value":"Kanektok River, AK"}],
     sources: [{"kind":"official","url":"https://www.alaskaflyfishingcamps.com/"}],
-    species: ["coho-salmon","chinook-salmon","rainbow-trout","char","grayling"],
+    species: ["chinook-salmon","coho-salmon","rainbow-trout","char","grayling"],
   },
   {
     id: "ak-fishtale-river-guides",
@@ -2380,7 +2428,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "other-alaska-waters",
     locations: [{"kind":"departure","value":"Craig, AK"}],
     sources: [{"kind":"official","url":"https://alaskakingfisherlodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
   },
   {
     id: "ak-north-pacific-saltwater",
@@ -2388,7 +2436,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "other-alaska-waters",
     locations: [{"kind":"service-area","value":"Sitka, AK"}],
     sources: [{"kind":"official","url":"https://northpacificsaltwater.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","rockfish-cabezon","lingcod"],
   },
   {
     id: "ak-reel-action-alaska-lodge",
@@ -2428,7 +2476,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "other-alaska-waters",
     locations: [{"kind":"departure","value":"Noyes Island, AK"}],
     sources: [{"kind":"official","url":"https://steamboatbay.com/fishing/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","lingcod"],
+    species: ["chinook-salmon","coho-salmon","halibut","lingcod"],
   },
   {
     id: "ak-talaheim-fishing-lodge",
@@ -2436,7 +2484,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "other-alaska-waters",
     locations: [{"kind":"service-area","value":"Talachulitna River, AK"}],
     sources: [{"kind":"official","url":"https://alaskatalaheimlodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","sockeye-salmon","rainbow-trout"],
+    species: ["chinook-salmon","coho-salmon","sockeye-salmon","rainbow-trout"],
   },
   {
     id: "ak-whalers-cove-lodge",
@@ -2460,7 +2508,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "other-alaska-waters",
     locations: [{"kind":"service-area","value":"Southwest Alaska"}],
     sources: [{"kind":"official","url":"https://akrainbow.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2469,7 +2517,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "other-alaska-waters",
     locations: [{"kind":"service-area","value":"Crescent Lake, AK"}],
     sources: [{"kind":"official","url":"https://redoubtlodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","char","lake-trout"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","char","lake-trout"],
     waterTypes: ["lake","fly-and-wade-water"],
   },
   {
@@ -2487,16 +2535,32 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "other-alaska-waters",
     locations: [{"kind":"service-area","value":"Upper Susitna Valley, AK"}],
     sources: [{"kind":"official","url":"https://www.talkeetnaflyfishing.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling"],
+    species: ["chinook-salmon","coho-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
+  },
+  {
+    id: "ak-reel-salty-charters",
+    name: "Reel Salty Charters",
+    region: "other-alaska-waters",
+    locations: [{"kind":"base","value":"Ninilchik, AK"}],
+    sources: [{"kind":"official","url":"https://reelsaltycharters.com/"}],
+    species: ["chinook-salmon","halibut"],
+  },
+  {
+    id: "ak-arctic-fishing-adventures",
+    name: "Arctic Fishing Adventures",
+    region: "other-alaska-waters",
+    locations: [{"kind":"service-area","value":"Kotzebue Sound, AK"}],
+    sources: [{"kind":"official","url":"https://arcticfishingadventures.com/"}],
+    species: ["x-sheefish-inconnu"],
   },
 ];
 
 // Filter options. An option matches a card that lists any of its members; an "(any kind)"
 // option covers a whole family. Counts are computed from the listings above when the page renders.
 export const alaskaSpeciesLabels: Readonly<Record<AlaskaSpeciesId, string>> = {
-  'coho-salmon': 'Coho salmon',
   'chinook-salmon': 'Chinook salmon',
+  'coho-salmon': 'Coho salmon',
   'halibut': 'Halibut',
   'salmon-other': 'Salmon (other)',
   'rockfish-cabezon': 'Rockfish & cabezon',
@@ -2533,8 +2597,8 @@ export const alaskaSpeciesLabels: Readonly<Record<AlaskaSpeciesId, string>> = {
 };
 
 export const alaskaSpeciesOptions: readonly AlaskaFilterOption<AlaskaSpeciesId>[] = [
-  { id: 'coho-salmon', label: 'Coho salmon', members: ['coho-salmon'] },
   { id: 'chinook-salmon', label: 'Chinook salmon', members: ['chinook-salmon'] },
+  { id: 'coho-salmon', label: 'Coho salmon', members: ['coho-salmon'] },
   { id: 'halibut', label: 'Halibut', members: ['halibut'] },
   { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
   { id: 'rockfish-cabezon', label: 'Rockfish & cabezon', members: ['rockfish-cabezon'] },

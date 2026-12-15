@@ -453,6 +453,22 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     waterTypes: ["river-or-stream"],
   },
   {
+    id: "id-middle-fork-adventures",
+    name: "Middle Fork Adventures",
+    region: "salmon-river",
+    locations: [{"kind":"service-area","value":"Middle Fork Salmon River, ID"}],
+    sources: [{"kind":"official","url":"https://www.middleforkadventures.com/fall-fishing-trips"}],
+    species: ["trout-general"],
+  },
+  {
+    id: "id-shepp-ranch",
+    name: "Shepp Ranch",
+    region: "salmon-river",
+    locations: [{"kind":"service-area","value":"Salmon River, ID"}],
+    sources: [{"kind":"official","url":"https://www.sheppranch.com/fishing/"}],
+    species: ["steelhead","cutthroat-trout","smallmouth-bass"],
+  },
+  {
     id: "id-fly-fish-mccall",
     name: "Fly Fish McCall",
     region: "boise-and-southwest-idaho",
@@ -602,6 +618,14 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     sources: [{"kind":"official","url":"https://saddlehornoutfitters.com/"}],
     species: ["cutthroat-trout","brown-trout","kokanee","x-lake-trout"],
     waterTypes: ["reservoir","fly-and-wade-water"],
+  },
+  {
+    id: "id-lazy-triple-creek-ranch",
+    name: "Lazy Triple Creek Ranch",
+    region: "eastern-idaho",
+    locations: [{"kind":"base","value":"Newdale, ID"}],
+    sources: [{"kind":"official","url":"https://www.lazytriplecreek.com/idaho-fly-fishing-lodge/"}],
+    species: ["cutthroat-trout","rainbow-trout","brown-trout"],
   },
   {
     id: "id-the-last-resort-outfitter-and-guides-llc",

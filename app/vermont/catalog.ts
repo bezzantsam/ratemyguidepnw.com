@@ -5,7 +5,7 @@ export type VermontLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type VermontLocation = Readonly<{ kind: VermontLocationKind; value: string }>;
 export type VermontSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type VermontSource = Readonly<{ kind: VermontSourceKind; url: `https://${string}`; label?: string }>;
-export type VermontSpeciesId = 'brown-trout' | 'northern-pike' | 'smallmouth-bass' | 'lake-trout' | 'rainbow-trout' | 'trout-general' | 'bass-other' | 'brook-trout' | 'atlantic-salmon' | 'salmon-other' | 'largemouth-bass' | 'panfish' | 'perch' | 'steelhead' | 'striped-bass' | 'walleye' | 'x-bonefish' | 'x-bowfin' | 'x-burbot' | 'x-carp' | 'x-chain-pickerel' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-lake-whitefish' | 'x-longnose-gar' | 'x-rock-bass';
+export type VermontSpeciesId = 'brown-trout' | 'northern-pike' | 'smallmouth-bass' | 'lake-trout' | 'rainbow-trout' | 'trout-general' | 'atlantic-salmon' | 'bass-other' | 'brook-trout' | 'salmon-other' | 'largemouth-bass' | 'panfish' | 'perch' | 'steelhead' | 'striped-bass' | 'walleye' | 'x-bonefish' | 'x-bowfin' | 'x-burbot' | 'x-carp' | 'x-chain-pickerel' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-lake-whitefish' | 'x-longnose-gar' | 'x-rock-bass';
 export type VermontWaterTypeId = 'offshore' | 'nearshore' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type VermontFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type VermontPublicListing = Readonly<{
@@ -279,7 +279,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "northern-and-central-vermont-rivers",
     locations: [{"kind":"service-area","value":"Stowe area"}],
     sources: [{"kind":"official","url":"https://greatdrakefishing.com/"}],
-    species: ["brown-trout","northern-pike","rainbow-trout","bass-other","brook-trout","atlantic-salmon","steelhead","x-chain-pickerel","x-chinook-salmon-king-salmon","x-coho-salmon-silver-salmon"],
+    species: ["brown-trout","northern-pike","rainbow-trout","atlantic-salmon","bass-other","brook-trout","steelhead","x-chain-pickerel","x-chinook-salmon-king-salmon","x-coho-salmon-silver-salmon"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -295,6 +295,14 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "northern-and-central-vermont-rivers",
     locations: [{"kind":"locality","value":"Reading, VT"}],
     sources: [{"kind":"official","url":"https://lupoflyfishing.com/"}],
+  },
+  {
+    id: "vt-broadside-school-of-fly-fishing",
+    name: "Broadside School of Fly Fishing",
+    region: "northern-and-central-vermont-rivers",
+    locations: [{"kind":"service-area","value":"Upper Connecticut River, VT"}],
+    sources: [{"kind":"official","url":"https://www.broadsideschoolofflyfishing.com/"}],
+    species: ["trout-general","atlantic-salmon"],
   },
   {
     id: "vt-green-mountain-fishing-guide-service",
@@ -418,9 +426,9 @@ export const vermontSpeciesLabels: Readonly<Record<VermontSpeciesId, string>> = 
   'lake-trout': 'Lake trout',
   'rainbow-trout': 'Rainbow trout',
   'trout-general': 'Trout (general)',
+  'atlantic-salmon': 'Atlantic salmon',
   'bass-other': 'Bass (other)',
   'brook-trout': 'Brook trout',
-  'atlantic-salmon': 'Atlantic salmon',
   'salmon-other': 'Salmon (other)',
   'largemouth-bass': 'Largemouth bass',
   'panfish': 'Panfish',
@@ -448,9 +456,9 @@ export const vermontSpeciesOptions: readonly VermontFilterOption<VermontSpeciesI
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
+  { id: 'atlantic-salmon', label: 'Atlantic salmon', members: ['atlantic-salmon'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
-  { id: 'atlantic-salmon', label: 'Atlantic salmon', members: ['atlantic-salmon'] },
   { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },

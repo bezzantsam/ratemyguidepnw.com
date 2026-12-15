@@ -5,7 +5,7 @@ export type ColoradoLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type ColoradoLocation = Readonly<{ kind: ColoradoLocationKind; value: string }>;
 export type ColoradoSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type ColoradoSource = Readonly<{ kind: ColoradoSourceKind; url: `https://${string}`; label?: string }>;
-export type ColoradoSpeciesId = 'rainbow-trout' | 'brown-trout' | 'trout-general' | 'cutthroat-trout' | 'kokanee' | 'northern-pike' | 'smallmouth-bass' | 'lake-trout' | 'walleye' | 'largemouth-bass' | 'brook-trout' | 'perch' | 'carp' | 'x-arctic-char' | 'x-black-crappie' | 'x-bluegill' | 'x-catfish' | 'x-channel-catfish' | 'x-crappie' | 'x-cutbow-trout' | 'x-flathead-catfish' | 'x-hybrid-striped-bass' | 'x-saugeye' | 'x-spotted-bass' | 'x-tiger-muskie' | 'x-white-bass' | 'x-whitefish';
+export type ColoradoSpeciesId = 'rainbow-trout' | 'brown-trout' | 'trout-general' | 'cutthroat-trout' | 'kokanee' | 'northern-pike' | 'smallmouth-bass' | 'lake-trout' | 'largemouth-bass' | 'walleye' | 'brook-trout' | 'perch' | 'carp' | 'x-arctic-char' | 'x-arctic-grayling' | 'x-black-crappie' | 'x-bluegill' | 'x-catfish' | 'x-channel-catfish' | 'x-crappie' | 'x-cutbow-trout' | 'x-flathead-catfish' | 'x-hybrid-striped-bass' | 'x-mountain-whitefish' | 'x-saugeye' | 'x-spotted-bass' | 'x-tiger-muskie' | 'x-white-bass' | 'x-whitefish';
 export type ColoradoWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type ColoradoFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type ColoradoPublicListing = Readonly<{
@@ -57,7 +57,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "colorado-front-range",
     locations: [{"kind":"locality","value":"Loveland, CO"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/15942"}],
-    species: ["rainbow-trout","smallmouth-bass","walleye","largemouth-bass","x-white-bass"],
+    species: ["rainbow-trout","smallmouth-bass","largemouth-bass","walleye","x-white-bass"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -66,7 +66,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "colorado-front-range",
     locations: [{"kind":"locality","value":"Fort Collins, CO"}],
     sources: [{"kind":"official","url":"https://www.joefishguiding.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/37751"}],
-    species: ["smallmouth-bass","walleye","largemouth-bass","x-crappie","x-spotted-bass","x-white-bass"],
+    species: ["smallmouth-bass","largemouth-bass","walleye","x-crappie","x-spotted-bass","x-white-bass"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -170,7 +170,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "colorado-front-range",
     locations: [{"kind":"service-area","value":"Fort Collins, Loveland, Red Feather Lakes, and Walden, CO"}],
     sources: [{"kind":"official","url":"https://nocofishing.com/"}],
-    species: ["rainbow-trout","brown-trout","cutthroat-trout","smallmouth-bass","walleye","largemouth-bass","x-catfish","x-white-bass"],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","smallmouth-bass","largemouth-bass","walleye","x-catfish","x-white-bass"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -258,6 +258,44 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     sources: [{"kind":"official","url":"https://anglessports.com/"}],
   },
   {
+    id: "co-natural-drift-anglers",
+    name: "Natural Drift Anglers",
+    region: "colorado-front-range",
+    locations: [{"kind":"base","value":"Fort Collins, CO"}],
+    sources: [{"kind":"official","url":"https://www.naturaldriftanglers.com/activities-rates"}],
+  },
+  {
+    id: "co-peak-to-plains-guide-service",
+    name: "Peak to Plains Guide Service",
+    region: "colorado-front-range",
+    locations: [{"kind":"base","value":"Estes Park, CO"}],
+    sources: [{"kind":"official","url":"https://peaktoplainsguideservice.com/guided-fly-fishing-in-colorado/"}],
+    species: ["rainbow-trout","brown-trout","trout-general","cutthroat-trout","smallmouth-bass","largemouth-bass","walleye","brook-trout","carp","x-hybrid-striped-bass"],
+  },
+  {
+    id: "co-colorado-wilderness-rides-and-guides",
+    name: "Colorado Wilderness Rides and Guides",
+    region: "colorado-front-range",
+    locations: [{"kind":"departure","value":"Boulder, CO"}],
+    sources: [{"kind":"official","url":"https://www.coloradowildernessridesandguides.com/guided-adventures/fly-fishing"}],
+    species: ["cutthroat-trout","smallmouth-bass","largemouth-bass","x-spotted-bass"],
+  },
+  {
+    id: "co-the-canyon-fly-shop",
+    name: "The Canyon Fly Shop",
+    region: "colorado-front-range",
+    locations: [{"kind":"base","value":"Wheat Ridge, CO"}],
+    sources: [{"kind":"official","url":"https://thecanyonflyshop.com/blogs/news/fly-fishing-near-me"}],
+  },
+  {
+    id: "co-wanderland-outdoors",
+    name: "Wanderland Outdoors",
+    region: "colorado-front-range",
+    locations: [{"kind":"service-area","value":"Deckers, CO"}],
+    sources: [{"kind":"official","url":"https://wanderlandoutdoors.com/the-wanderland-outdoors-fly-fishing-in-colorado/"}],
+    species: ["rainbow-trout","cutthroat-trout"],
+  },
+  {
     id: "co-steamboat-flyfisher",
     name: "Steamboat Flyfisher",
     region: "northwest-colorado",
@@ -285,12 +323,20 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     waterTypes: ["fly-and-wade-water"],
   },
   {
+    id: "co-vista-verde-ranch",
+    name: "Vista Verde Ranch",
+    region: "northwest-colorado",
+    locations: [{"kind":"service-area","value":"Elk River, CO"}],
+    sources: [{"kind":"official","url":"https://www.vistaverde.com/project/fly-fishing/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","brook-trout","x-arctic-grayling","x-mountain-whitefish"],
+  },
+  {
     id: "co-apex-sport-fishing",
     name: "Apex Sport Fishing",
     region: "roaring-fork-vail-and-colorado-river-valley",
     locations: [{"kind":"locality","value":"Silt, CO"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38263"}],
-    species: ["rainbow-trout","northern-pike","smallmouth-bass","walleye","largemouth-bass","perch"],
+    species: ["rainbow-trout","northern-pike","smallmouth-bass","largemouth-bass","walleye","perch"],
     waterTypes: ["reservoir"],
   },
   {
@@ -701,7 +747,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "gunnison-and-southwest-colorado",
     locations: [{"kind":"base","value":"Bayfield, CO"}],
     sources: [{"kind":"official","url":"https://fisherguideservicevallecito.com/"}],
-    species: ["rainbow-trout","brown-trout","kokanee","northern-pike","smallmouth-bass","walleye","largemouth-bass","perch","x-black-crappie","x-bluegill","x-channel-catfish"],
+    species: ["rainbow-trout","brown-trout","kokanee","northern-pike","smallmouth-bass","largemouth-bass","walleye","perch","x-black-crappie","x-bluegill","x-channel-catfish"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -732,6 +778,14 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
+    id: "co-dans-fly-shop",
+    name: "Dan's Fly Shop",
+    region: "gunnison-and-southwest-colorado",
+    locations: [{"kind":"base","value":"Lake City, CO"}],
+    sources: [{"kind":"official","url":"https://dansflyshop.com/"}],
+    species: ["rainbow-trout","brown-trout","trout-general","cutthroat-trout"],
+  },
+  {
     id: "co-rocky-mountain-outfitters-of-colorado",
     name: "Rocky Mountain Outfitters Of Colorado",
     region: "southern-and-central-colorado",
@@ -753,7 +807,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "southern-and-central-colorado",
     locations: [{"kind":"service-area","value":"Spinney Mountain Reservoir, Eleven Mile Reservoir, Antero Reservoir and Williams Fork Reservoir, CO"}],
     sources: [{"kind":"official","url":"https://tightlineoutdoors.com/guided-trips"}],
-    species: ["rainbow-trout","brown-trout","trout-general","cutthroat-trout","kokanee","northern-pike","smallmouth-bass","lake-trout","walleye","largemouth-bass","perch","carp","x-bluegill","x-crappie"],
+    species: ["rainbow-trout","brown-trout","trout-general","cutthroat-trout","kokanee","northern-pike","smallmouth-bass","lake-trout","largemouth-bass","walleye","perch","carp","x-bluegill","x-crappie"],
     waterTypes: ["lake","reservoir","fly-and-wade-water"],
   },
   {
@@ -830,7 +884,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "southern-and-central-colorado",
     locations: [{"kind":"base","value":"Cañon City, CO"}],
     sources: [{"kind":"official","url":"https://www.atmoreoutfitters.com/"}],
-    species: ["rainbow-trout","trout-general","kokanee","northern-pike","smallmouth-bass","lake-trout","walleye","largemouth-bass","perch","x-bluegill","x-channel-catfish","x-crappie","x-flathead-catfish","x-hybrid-striped-bass","x-saugeye"],
+    species: ["rainbow-trout","trout-general","kokanee","northern-pike","smallmouth-bass","lake-trout","largemouth-bass","walleye","perch","x-bluegill","x-channel-catfish","x-crappie","x-flathead-catfish","x-hybrid-striped-bass","x-saugeye"],
     waterTypes: ["reservoir"],
   },
   {
@@ -1023,6 +1077,22 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     species: ["rainbow-trout","brown-trout","trout-general","cutthroat-trout"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
+  {
+    id: "co-trout-tricks",
+    name: "Trout Tricks",
+    region: "other-colorado-waters",
+    locations: [{"kind":"service-area","value":"Chase Gulch Reservoir, CO"}],
+    sources: [{"kind":"official","url":"https://trouttricks.com/trip.html"}],
+    species: ["rainbow-trout","brown-trout","lake-trout"],
+  },
+  {
+    id: "co-valholl-ranch",
+    name: "Valholl Ranch",
+    region: "other-colorado-waters",
+    locations: [{"kind":"base","value":"Como, CO"}],
+    sources: [{"kind":"official","url":"https://www.valhollranch.com/fishing"}],
+    species: ["rainbow-trout"],
+  },
 ];
 
 // Filter options. An option matches a card that lists any of its members; an "(any kind)"
@@ -1036,12 +1106,13 @@ export const coloradoSpeciesLabels: Readonly<Record<ColoradoSpeciesId, string>> 
   'northern-pike': 'Northern pike',
   'smallmouth-bass': 'Smallmouth bass',
   'lake-trout': 'Lake trout',
-  'walleye': 'Walleye',
   'largemouth-bass': 'Largemouth bass',
+  'walleye': 'Walleye',
   'brook-trout': 'Brook trout',
   'perch': 'Perch',
   'carp': 'Carp',
   'x-arctic-char': 'Arctic char',
+  'x-arctic-grayling': 'Arctic grayling',
   'x-black-crappie': 'Black crappie',
   'x-bluegill': 'Bluegill',
   'x-catfish': 'Catfish',
@@ -1050,6 +1121,7 @@ export const coloradoSpeciesLabels: Readonly<Record<ColoradoSpeciesId, string>> 
   'x-cutbow-trout': 'Cutbow trout',
   'x-flathead-catfish': 'Flathead catfish',
   'x-hybrid-striped-bass': 'Hybrid striped bass',
+  'x-mountain-whitefish': 'Mountain whitefish',
   'x-saugeye': 'Saugeye',
   'x-spotted-bass': 'Spotted bass',
   'x-tiger-muskie': 'Tiger muskie',
@@ -1066,12 +1138,12 @@ export const coloradoSpeciesOptions: readonly ColoradoFilterOption<ColoradoSpeci
   { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
-  { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
+  { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'carp', label: 'Carp', members: ['carp'] },
-  { id: 'other-species', label: 'Other species', members: ['x-arctic-char', 'x-black-crappie', 'x-bluegill', 'x-catfish', 'x-channel-catfish', 'x-crappie', 'x-cutbow-trout', 'x-flathead-catfish', 'x-hybrid-striped-bass', 'x-saugeye', 'x-spotted-bass', 'x-tiger-muskie', 'x-white-bass', 'x-whitefish'] },
+  { id: 'other-species', label: 'Other species', members: ['x-arctic-char', 'x-arctic-grayling', 'x-black-crappie', 'x-bluegill', 'x-catfish', 'x-channel-catfish', 'x-crappie', 'x-cutbow-trout', 'x-flathead-catfish', 'x-hybrid-striped-bass', 'x-mountain-whitefish', 'x-saugeye', 'x-spotted-bass', 'x-tiger-muskie', 'x-white-bass', 'x-whitefish'] },
 ];
 
 export const coloradoWaterTypeLabels: Readonly<Record<ColoradoWaterTypeId, string>> = {

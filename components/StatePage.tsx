@@ -23,6 +23,10 @@ const sourceLabel: Readonly<Record<string, string>> = {
   'state-directory': 'State directory listing',
 };
 
+/** Link text. A labelled state directory is an agency's public list that names this guide, so the link says which list it is. */
+const sourceText = (source: Readonly<{ kind: string; label?: string }>): string => !source.label ? sourceLabel[source.kind]!
+  : source.kind === 'state-directory' ? `Listed in ${source.label}` : `${sourceLabel[source.kind]}: ${source.label}`;
+
 export type StatePageProps = Readonly<{
   slug: string;
   state: string;
@@ -93,7 +97,7 @@ export default function StatePage({ slug, state, macro, regions, listings, speci
                 {(listing.vessel || listing.waterTypes) && <p className="spec">{[...(listing.vessel ? [`Vessel: ${listing.vessel}`] : []), ...(listing.waterTypes ?? []).map((id) => waterLabels[id])].join(' • ')}</p>}
                 {listing.species && <ul className="chips" aria-label="Species" dangerouslySetInnerHTML={{ __html: chipItems(listing.species.map((id) => speciesLabels[id])) }} />}
                 <p className="catalog-links">{listing.sources.map((source) => (
-                  <a key={source.url} href={source.url} rel="noreferrer">{source.label ? `${sourceLabel[source.kind]}: ${source.label}` : sourceLabel[source.kind]}</a>
+                  <a key={source.url} href={source.url} rel="noreferrer">{sourceText(source)}</a>
                 ))}</p>
               </article>
             ))}

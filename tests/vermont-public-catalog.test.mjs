@@ -19,16 +19,16 @@ function load(path, imports = {}) {
   return exports;
 }
 
-const expectedIds = ["vt-green-mountain-adventures","vt-stream-and-brook-fly-fishing","vt-vermont-fishing-adventures-llc","vt-captain-thorny-s-fishing-charters","vt-swilly-s-charters","vt-fine-line-fishing-adventures","vt-3rd-alarm-charters","vt-northside-charters-llc","vt-lake-champlain-trout-scout-charters","vt-francisco-fly-fishing","vt-uncle-jammers-guide-service","vt-sure-strike-charters","vt-fish-hounds-outdoors","vt-last-cast-bass-charters","vt-cloud-nine-charters","vt-northern-edge-vt","vt-gibbs-guides","vt-maple-country-anglers","vt-first-stop-board-barn","vt-woodstock-inn-resort","vt-catamount-fishing-adventures","vt-the-fly-rod-shop","vt-kdb-bass-fishing-llc","vt-trout-bum-guide-services","vt-vermont-capital-fishing","vt-flow-state-fly-fishing","vt-matt-applebaum","vt-great-drake-angling-outdoor-adventures","vt-stay-bent-fishing-tours","vt-lupo-fly-fishing","vt-green-mountain-fishing-guide-service","vt-the-fly-haus","vt-savage-anglers","vt-mcguiness-guide-service","vt-peacock-outfitters","vt-cold-river-outfitters","vt-woodard-marine","vt-green-mountain-angler","vt-trico-unlimited-fly-fishing-adventures-instruction","vt-cedar-mountain-fishing","vt-battenkill-outfitters","vt-vermont-fishing-trips","vt-brattlefly"];
-const expectedCount = 43;
-const expectedLinkCount = 46;
-const expectedDigest = "352bd828f3e069787720175c42174b9aa3404cbbdd1cef298c09c4b635ae1412";
+const expectedIds = ["vt-green-mountain-adventures","vt-stream-and-brook-fly-fishing","vt-vermont-fishing-adventures-llc","vt-captain-thorny-s-fishing-charters","vt-swilly-s-charters","vt-fine-line-fishing-adventures","vt-3rd-alarm-charters","vt-northside-charters-llc","vt-lake-champlain-trout-scout-charters","vt-francisco-fly-fishing","vt-uncle-jammers-guide-service","vt-sure-strike-charters","vt-fish-hounds-outdoors","vt-last-cast-bass-charters","vt-cloud-nine-charters","vt-northern-edge-vt","vt-gibbs-guides","vt-maple-country-anglers","vt-first-stop-board-barn","vt-woodstock-inn-resort","vt-catamount-fishing-adventures","vt-the-fly-rod-shop","vt-kdb-bass-fishing-llc","vt-trout-bum-guide-services","vt-vermont-capital-fishing","vt-flow-state-fly-fishing","vt-matt-applebaum","vt-great-drake-angling-outdoor-adventures","vt-stay-bent-fishing-tours","vt-lupo-fly-fishing","vt-broadside-school-of-fly-fishing","vt-green-mountain-fishing-guide-service","vt-the-fly-haus","vt-savage-anglers","vt-mcguiness-guide-service","vt-peacock-outfitters","vt-cold-river-outfitters","vt-woodard-marine","vt-green-mountain-angler","vt-trico-unlimited-fly-fishing-adventures-instruction","vt-cedar-mountain-fishing","vt-battenkill-outfitters","vt-vermont-fishing-trips","vt-brattlefly"];
+const expectedCount = 44;
+const expectedLinkCount = 47;
+const expectedDigest = "a56033c01a5ed25a097e5f9dd5cf63eab1242687306b32608ea4e74a6e0cfbad";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["lake-champlain","Lake Champlain"],["northern-and-central-vermont-rivers","Northern and central Vermont rivers"],["southwestern-vermont-and-the-battenkill","Southwestern Vermont and the Battenkill"],["other-vermont-waters","Other Vermont waters"]];
-const expectedRegionCounts = {"lake-champlain":15,"northern-and-central-vermont-rivers":15,"southwestern-vermont-and-the-battenkill":12,"other-vermont-waters":1};
-const expectedKindCounts = {"base":9,"service-area":19,"locality":13,"departure":2};
-const expectedSourceCounts = {"official":41,"marketplace":4,"tourism-directory":1};
+const expectedRegionCounts = {"lake-champlain":15,"northern-and-central-vermont-rivers":16,"southwestern-vermont-and-the-battenkill":12,"other-vermont-waters":1};
+const expectedKindCounts = {"base":9,"service-area":20,"locality":13,"departure":2};
+const expectedSourceCounts = {"official":42,"marketplace":4,"tourism-directory":1};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
 const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","tourism-directory":"Tourism directory listing"};
 const urlPrefixes = {"marketplace":"https://fishingbooker.com/charters/view/"};
@@ -39,9 +39,9 @@ const forbiddenUrl = [/@/, /[?&](?:utm_[a-z]+|fbclid|gclid|msclkid)=/i, /[\s\u00
 const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites, public marketplace listings and tourism directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
 const unusedLabels = /State directory listing/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
-const speciesLabels = {"brown-trout":"Brown trout","northern-pike":"Northern pike","smallmouth-bass":"Smallmouth bass","lake-trout":"Lake trout","rainbow-trout":"Rainbow trout","trout-general":"Trout (general)","bass-other":"Bass (other)","brook-trout":"Brook trout","atlantic-salmon":"Atlantic salmon","salmon-other":"Salmon (other)","largemouth-bass":"Largemouth bass","panfish":"Panfish","perch":"Perch","steelhead":"Steelhead","striped-bass":"Striped bass","walleye":"Walleye","x-bonefish":"Bonefish","x-bowfin":"Bowfin","x-burbot":"Burbot","x-carp":"Carp","x-chain-pickerel":"Chain pickerel","x-chinook-salmon-king-salmon":"Chinook salmon (king salmon)","x-coho-salmon-silver-salmon":"Coho salmon (silver salmon)","x-crappie":"Crappie","x-lake-whitefish":"Lake whitefish","x-longnose-gar":"Longnose gar","x-rock-bass":"Rock bass"};
+const speciesLabels = {"brown-trout":"Brown trout","northern-pike":"Northern pike","smallmouth-bass":"Smallmouth bass","lake-trout":"Lake trout","rainbow-trout":"Rainbow trout","trout-general":"Trout (general)","atlantic-salmon":"Atlantic salmon","bass-other":"Bass (other)","brook-trout":"Brook trout","salmon-other":"Salmon (other)","largemouth-bass":"Largemouth bass","panfish":"Panfish","perch":"Perch","steelhead":"Steelhead","striped-bass":"Striped bass","walleye":"Walleye","x-bonefish":"Bonefish","x-bowfin":"Bowfin","x-burbot":"Burbot","x-carp":"Carp","x-chain-pickerel":"Chain pickerel","x-chinook-salmon-king-salmon":"Chinook salmon (king salmon)","x-coho-salmon-silver-salmon":"Coho salmon (silver salmon)","x-crappie":"Crappie","x-lake-whitefish":"Lake whitefish","x-longnose-gar":"Longnose gar","x-rock-bass":"Rock bass"};
 const waterLabels = {"offshore":"Offshore","nearshore":"Nearshore","bay":"Bay","lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 37;
+const expectedSpeciesCards = 38;
 const expectedWaterCards = 37;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";
@@ -149,7 +149,7 @@ test('Vermont route groups cards by region and labels location and source fields
   assert.equal(metadata.robots.index, true);
   assert.equal(metadata.robots.follow, true);
   assert.equal(metadata.title, "Vermont fishing guides and charters | Rate Your Guide");
-  assert.equal(metadata.description, "Browse 43 Vermont fishing guide and charter listings across 4 regions, including 15 listed under Lake Champlain.");
+  assert.equal(metadata.description, "Browse 44 Vermont fishing guide and charter listings across 4 regions, including 16 listed under Northern and central Vermont rivers.");
   assert.equal(metadata.openGraph.description, metadata.description);
   const collect = (root) => {
     const found = [];

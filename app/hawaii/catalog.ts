@@ -5,7 +5,7 @@ export type HawaiiLocationKind = 'departure' | 'base' | 'service-area' | 'locali
 export type HawaiiLocation = Readonly<{ kind: HawaiiLocationKind; value: string }>;
 export type HawaiiSourceKind = 'official' | 'marketplace';
 export type HawaiiSource = Readonly<{ kind: HawaiiSourceKind; url: `https://${string}`; label?: string }>;
-export type HawaiiSpeciesId = 'mahi-mahi' | 'marlin' | 'wahoo' | 'tuna-other' | 'yellowfin-tuna' | 'trevally' | 'sailfish' | 'snapper-other' | 'barracuda' | 'bonefish' | 'amberjack' | 'mangrove-snapper' | 'x-albacore-tuna' | 'x-bigeye-scad-akule' | 'x-billfish' | 'x-goatfish' | 'x-grouper' | 'x-hawaiian-grouper-hapuupuu' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-milkfish' | 'x-parrotfish' | 'x-peacock-bass' | 'x-peacock-razorfish' | 'x-rainbow-runner' | 'x-red-snapper' | 'x-shark' | 'x-shortbill-spearfish' | 'x-smallmouth-bass' | 'x-swordfish' | 'x-triggerfish' | 'x-uku-green-jobfish' | 'x-wrasse' | 'x-yellowedge-grouper';
+export type HawaiiSpeciesId = 'marlin' | 'mahi-mahi' | 'wahoo' | 'tuna-other' | 'yellowfin-tuna' | 'trevally' | 'sailfish' | 'barracuda' | 'bonefish' | 'snapper-other' | 'amberjack' | 'mangrove-snapper' | 'x-albacore-tuna' | 'x-bigeye-scad-akule' | 'x-billfish' | 'x-goatfish' | 'x-grouper' | 'x-hawaiian-grouper-hapuupuu' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-mahi-mahi' | 'x-milkfish' | 'x-parrotfish' | 'x-peacock-bass' | 'x-peacock-razorfish' | 'x-rainbow-runner' | 'x-red-snapper' | 'x-shark' | 'x-shortbill-spearfish' | 'x-smallmouth-bass' | 'x-swordfish' | 'x-triggerfish' | 'x-uku-green-jobfish' | 'x-wrasse' | 'x-yellowedge-grouper';
 export type HawaiiWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'fly-and-wade-water';
 export type HawaiiFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type HawaiiPublicListing = Readonly<{
@@ -49,7 +49,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Connie Claire",
     locations: [{"kind":"departure","value":"Port Allen Small Boat Harbor, HI"}],
     sources: [{"kind":"official","url":"https://deepseafishingkauai.com/faqs/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","trevally","sailfish","barracuda","x-little-tunny-false-albacore","x-shortbill-spearfish","x-swordfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","trevally","sailfish","barracuda","x-little-tunny-false-albacore","x-shortbill-spearfish","x-swordfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -59,7 +59,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Emma Nalani",
     locations: [{"kind":"departure","value":"Nāwiliwili Small Boat Harbor, HI"}],
     sources: [{"kind":"official","url":"https://www.gofishkauai.com/private-charter"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna"],
     waterTypes: ["offshore"],
   },
   {
@@ -76,7 +76,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kauai",
     locations: [{"kind":"departure","value":"Nāwiliwili Small Boat Harbor, HI"}],
     sources: [{"kind":"official","url":"https://www.imuafishingcharters.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -86,7 +86,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Even Keel",
     locations: [{"kind":"departure","value":"Nāwiliwili Small Boat Harbor or Anini Beach Park (seasonal), HI"}],
     sources: [{"kind":"official","url":"https://kauai-fishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -96,7 +96,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Lahela",
     locations: [{"kind":"base","value":"Lihue, HI"}],
     sources: [{"kind":"official","url":"https://sportfishkauai.com/frequently-asked-questions/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","trevally","snapper-other","amberjack","mangrove-snapper","x-goatfish","x-shark","x-wrasse"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","trevally","snapper-other","amberjack","mangrove-snapper","x-goatfish","x-shark","x-wrasse"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -131,7 +131,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kauai",
     locations: [{"kind":"base","value":"Eleele, HI"}],
     sources: [{"kind":"official","url":"https://www.bluewaterfishingkauai.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -147,7 +147,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kauai",
     locations: [{"kind":"base","value":"Kapaa, HI"}],
     sources: [{"kind":"official","url":"https://www.islandfishingkauai.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -156,7 +156,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kauai",
     locations: [{"kind":"departure","value":"Kapaʻa, HI"}],
     sources: [{"kind":"official","url":"https://alohakauaifishing.com/"}],
-    species: ["mahi-mahi","marlin"],
+    species: ["marlin","mahi-mahi"],
     waterTypes: ["offshore"],
   },
   {
@@ -165,7 +165,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kauai",
     locations: [{"kind":"service-area","value":"Kauai, HI"}],
     sources: [{"kind":"official","url":"https://www.fishinginkauai.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","barracuda","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","barracuda","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -174,7 +174,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kauai",
     locations: [{"kind":"departure","value":"Nawiliwili Small Boat Harbor, Lihue, HI"}],
     sources: [{"kind":"official","url":"https://www.kauaifishingcharters.com/"}],
-    species: ["mahi-mahi","marlin","tuna-other"],
+    species: ["marlin","mahi-mahi","tuna-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -200,7 +200,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Tortuga; Waiopai",
     locations: [{"kind":"base","value":"Honolulu, HI"}],
     sources: [{"kind":"official","url":"https://www.blueoceanhawaii.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","trevally","sailfish","snapper-other","amberjack","mangrove-snapper","x-hawaiian-grouper-hapuupuu","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","trevally","sailfish","snapper-other","amberjack","mangrove-snapper","x-hawaiian-grouper-hapuupuu","x-shortbill-spearfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -209,7 +209,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"service-area","value":"West Oahu"}],
     sources: [{"kind":"official","url":"https://boomboomsportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","sailfish","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","sailfish","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -219,7 +219,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Deep Sea",
     locations: [{"kind":"base","value":"Haleiwa Small Boat Harbor, HI"}],
     sources: [{"kind":"official","url":"https://www.fishdeepsea.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna"],
     waterTypes: ["offshore"],
   },
   {
@@ -246,7 +246,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"departure","value":"Haleiwa Harbor, HI"}],
     sources: [{"kind":"official","url":"https://www.fishoahu.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","trevally","snapper-other","amberjack","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","trevally","snapper-other","amberjack","x-shortbill-spearfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -255,7 +255,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"base","value":"Haleiwa, HI"}],
     sources: [{"kind":"official","url":"https://www.gofishinghawaii.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","sailfish","barracuda","amberjack","x-bigeye-scad-akule"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","sailfish","barracuda","amberjack","x-bigeye-scad-akule"],
     waterTypes: ["offshore"],
   },
   {
@@ -291,7 +291,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Live Bait",
     locations: [{"kind":"base","value":"Waiʻanae Boat Harbor, HI"}],
     sources: [{"kind":"official","url":"https://live-bait.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","sailfish","barracuda","amberjack","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","sailfish","barracuda","amberjack","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -308,7 +308,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"service-area","value":"Honolulu"}],
     sources: [{"kind":"official","url":"https://magicsportfishing.com/"}],
-    species: ["mahi-mahi","marlin","yellowfin-tuna"],
+    species: ["marlin","mahi-mahi","yellowfin-tuna"],
     waterTypes: ["offshore"],
   },
   {
@@ -337,7 +337,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Pamela Pearl",
     locations: [{"kind":"base","value":"Haleiwa Boat Harbor, HI"}],
     sources: [{"kind":"official","url":"https://pearlfishingoahu.com/about/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -346,7 +346,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"service-area","value":"Oahu"}],
     sources: [{"kind":"official","url":"https://www.playnhookysportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -366,7 +366,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Renegade",
     locations: [{"kind":"service-area","value":"Oahu"}],
     sources: [{"kind":"official","url":"https://www.waikikisportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -375,7 +375,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"service-area","value":"Oahu"}],
     sources: [{"kind":"official","url":"https://whipsawsportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","sailfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","sailfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -384,7 +384,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"departure","value":"Haleiwa Harbor, Haleiwa, HI"}],
     sources: [{"kind":"official","url":"https://www.bobmarlincharters.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna"],
     waterTypes: ["offshore"],
   },
   {
@@ -393,7 +393,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"base","value":"Haleiwa, HI"}],
     sources: [{"kind":"official","url":"https://www.tothemaxcharters.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna"],
     waterTypes: ["offshore"],
   },
   {
@@ -402,7 +402,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"base","value":"Haleiwa, HI"}],
     sources: [{"kind":"official","url":"https://www.hawaiioceanadventuretours.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna"],
     waterTypes: ["offshore"],
   },
   {
@@ -420,7 +420,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"base","value":"Honolulu, HI"}],
     sources: [{"kind":"official","url":"https://www.captainjimsportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","trevally","mangrove-snapper","x-parrotfish","x-red-snapper"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","trevally","mangrove-snapper","x-parrotfish","x-red-snapper"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -436,7 +436,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"service-area","value":"Waianae, HI"}],
     sources: [{"kind":"official","url":"https://www.ultimateboatinghawaii.com/"}],
-    species: ["marlin","yellowfin-tuna","trevally","snapper-other","barracuda","x-goatfish","x-triggerfish"],
+    species: ["marlin","yellowfin-tuna","trevally","barracuda","snapper-other","x-goatfish","x-triggerfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -454,7 +454,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"locality","value":"Honolulu, HI"}],
     sources: [{"kind":"official","url":"https://nowhinerssportfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/36785"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","x-albacore-tuna","x-rainbow-runner","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","x-albacore-tuna","x-rainbow-runner","x-shortbill-spearfish"],
   },
   {
     id: "hi-five-star-sportfishing-hawaii",
@@ -462,7 +462,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"departure","value":"Kewalo Basin, Honolulu, HI"}],
     sources: [{"kind":"official","url":"https://fivestarsportfishinghawaii.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/16732"}],
-    species: ["mahi-mahi","marlin","tuna-other"],
+    species: ["marlin","mahi-mahi","tuna-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -472,7 +472,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Hula",
     locations: [{"kind":"locality","value":"Haleiwa, HI"}],
     sources: [{"kind":"official","url":"https://hula.fish/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -496,7 +496,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Reel Life",
     locations: [{"kind":"base","value":"Kewalo Basin Harbor, Honolulu, HI"}],
     sources: [{"kind":"official","url":"https://ohanadeepseafishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/25521"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -507,6 +507,22 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     sources: [{"kind":"official","url":"https://bonefishhawaii.com/hawaii-flyfishing-guide/"}],
     species: ["tuna-other","trevally","sailfish","bonefish","x-milkfish","x-triggerfish"],
     waterTypes: ["offshore","inshore-and-flats","fly-and-wade-water"],
+  },
+  {
+    id: "hi-reel-addiction-iii",
+    name: "Reel Addiction III",
+    region: "oahu",
+    locations: [{"kind":"departure","value":"Ko Olina Marina, HI"}],
+    sources: [{"kind":"official","url":"https://reeladdictioniii.com/"}],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna"],
+  },
+  {
+    id: "hi-hi-tide-fly-fishing",
+    name: "HI Tide Fly Fishing",
+    region: "oahu",
+    locations: [{"kind":"service-area","value":"Oahu, HI"}],
+    sources: [{"kind":"official","url":"https://hitidefishing.com/"}],
+    species: ["trevally","bonefish"],
   },
   {
     id: "hi-lanai-ocean-adventures",
@@ -521,7 +537,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "molokai-and-lanai",
     locations: [{"kind":"service-area","value":"Lanai"}],
     sources: [{"kind":"official","url":"https://www.lanaioceanexperiences.com/fishing"}],
-    species: ["mahi-mahi","marlin","tuna-other"],
+    species: ["marlin","mahi-mahi","tuna-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -538,7 +554,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "molokai-and-lanai",
     locations: [{"kind":"service-area","value":"Molokai"}],
     sources: [{"kind":"official","url":"https://alycecsportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -569,6 +585,14 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     waterTypes: ["inshore-and-flats"],
   },
   {
+    id: "hi-four-seasons-resort-lanai",
+    name: "Four Seasons Resort Lanai",
+    region: "molokai-and-lanai",
+    locations: [{"kind":"departure","value":"Lānaʻi, HI"}],
+    sources: [{"kind":"official","url":"https://www.fourseasons.com/lanai/experiences/aquatic-escapades/private-sportfishing/"}],
+    species: ["marlin","wahoo","tuna-other","yellowfin-tuna","barracuda","x-mahi-mahi"],
+  },
+  {
     id: "hi-808-fishing-tale",
     name: "808 Fishing Tale",
     region: "maui",
@@ -590,7 +614,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "maui",
     locations: [{"kind":"service-area","value":"South Maui"}],
     sources: [{"kind":"official","url":"https://www.greenislandcharters.com/fishing/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","trevally","snapper-other","x-goatfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","trevally","snapper-other","x-goatfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -600,7 +624,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Mjölnir",
     locations: [{"kind":"departure","value":"Maʻalaea Harbor, HI"}],
     sources: [{"kind":"official","url":"https://lahainamaritime.com/fishing-options"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","trevally","snapper-other","mangrove-snapper","x-goatfish","x-shortbill-spearfish","x-triggerfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","trevally","snapper-other","mangrove-snapper","x-goatfish","x-shortbill-spearfish","x-triggerfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -635,7 +659,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "maui",
     locations: [{"kind":"base","value":"Wailuku, HI"}],
     sources: [{"kind":"official","url":"https://alohabluecharters.com/"}],
-    species: ["mahi-mahi","tuna-other","trevally","snapper-other","barracuda","amberjack","x-hawaiian-grouper-hapuupuu"],
+    species: ["mahi-mahi","tuna-other","trevally","barracuda","snapper-other","amberjack","x-hawaiian-grouper-hapuupuu"],
     waterTypes: ["offshore"],
   },
   {
@@ -644,7 +668,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "maui",
     locations: [{"kind":"service-area","value":"Maui, HI"}],
     sources: [{"kind":"official","url":"https://www.strikezonemaui.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -653,7 +677,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "maui",
     locations: [{"kind":"departure","value":"Maʻalaea Harbor, Maʻalaea, HI"}],
     sources: [{"kind":"official","url":"https://mauisportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna"],
     waterTypes: ["offshore"],
   },
   {
@@ -662,7 +686,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "maui",
     locations: [{"kind":"service-area","value":"Maui, HI"}],
     sources: [{"kind":"official","url":"https://finestkindsportfishingmaui.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","sailfish","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","sailfish","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -681,7 +705,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Ambush",
     locations: [{"kind":"departure","value":"Honokōhau Small Boat Harbor, HI"}],
     sources: [{"kind":"official","url":"https://ambushkona.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -697,7 +721,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"service-area","value":"Kona Coast"}],
     sources: [{"kind":"official","url":"https://bigislandsportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -715,7 +739,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Camelot",
     locations: [{"kind":"service-area","value":"Kailua-Kona"}],
     sources: [{"kind":"official","url":"https://www.camelotsportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -725,7 +749,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Fire Hatt",
     locations: [{"kind":"service-area","value":"Kona Coast"}],
     sources: [{"kind":"official","url":"https://firehattsportfishing.com/kona-sportfishing-charter-rates/"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -735,7 +759,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "High Noon, Maggie Joe, Kuuipo, Sundowner",
     locations: [{"kind":"departure","value":"Honokōhau Harbor, HI"}],
     sources: [{"kind":"official","url":"https://fishingcharterskona.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna","sailfish","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna","sailfish","x-shortbill-spearfish"],
   },
   {
     id: "hi-hooked-up-sportfishing",
@@ -760,7 +784,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Humdinger",
     locations: [{"kind":"departure","value":"Honokōhau Small Boat Harbor, HI"}],
     sources: [{"kind":"official","url":"https://www.humdingersportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna","sailfish","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna","sailfish","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -770,7 +794,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Huntress",
     locations: [{"kind":"service-area","value":"Kailua-Kona"}],
     sources: [{"kind":"official","url":"https://www.thekonahuntress.com/charters"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna"],
     waterTypes: ["offshore"],
   },
   {
@@ -788,7 +812,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Sun Seeker, Marlin Grando, Medusa, Miss Mojo, Hanamana, Silky",
     locations: [{"kind":"departure","value":"Honokōhau Harbor, HI"}],
     sources: [{"kind":"official","url":"https://www.konafamilyfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","sailfish","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","sailfish","x-shortbill-spearfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -823,7 +847,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"service-area","value":"Kona Coast"}],
     sources: [{"kind":"official","url":"https://www.lepikasportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -863,7 +887,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"departure","value":"Honokōhau Small Boat Harbor, HI"}],
     sources: [{"kind":"official","url":"https://playtimesportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -873,7 +897,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Reel Havoc",
     locations: [{"kind":"departure","value":"Honokōhau Small Boat Harbor, HI"}],
     sources: [{"kind":"official","url":"https://reelhavocsportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","sailfish","barracuda","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","sailfish","barracuda","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -883,7 +907,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     vessel: "Sea Strike",
     locations: [{"kind":"service-area","value":"Kona Coast"}],
     sources: [{"kind":"official","url":"https://www.konadeepsea.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","sailfish","x-shortbill-spearfish","x-swordfish"],
+    species: ["marlin","mahi-mahi","wahoo","sailfish","x-shortbill-spearfish","x-swordfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -892,7 +916,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"service-area","value":"Kona Coast"}],
     sources: [{"kind":"official","url":"https://www.sweetsadiekona.com/fishing"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -901,7 +925,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"base","value":"Kona, HI"}],
     sources: [{"kind":"official","url":"https://konacowboysportfishing.com/"}],
-    species: ["mahi-mahi","marlin"],
+    species: ["marlin","mahi-mahi"],
   },
   {
     id: "hi-night-runner-sportfishing",
@@ -909,7 +933,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"base","value":"Kailua-Kona, HI"}],
     sources: [{"kind":"official","url":"https://www.fishingkonastyle.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna","trevally","snapper-other","amberjack","x-shark"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna","trevally","snapper-other","amberjack","x-shark"],
     waterTypes: ["offshore"],
   },
   {
@@ -918,7 +942,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"base","value":"Kailua-Kona, HI"}],
     sources: [{"kind":"official","url":"https://krakenfishco.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -934,7 +958,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"base","value":"Kailua-Kona, HI"}],
     sources: [{"kind":"official","url":"https://www.vixenbiggamesportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","x-shortbill-spearfish","x-swordfish","x-yellowedge-grouper"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","x-shortbill-spearfish","x-swordfish","x-yellowedge-grouper"],
     waterTypes: ["offshore"],
   },
   {
@@ -943,7 +967,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"service-area","value":"Kona Coast, HI"}],
     sources: [{"kind":"official","url":"https://www.silkysportfishing.com/"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","trevally","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","trevally","x-shortbill-spearfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -952,7 +976,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"base","value":"Kailua-Kona, HI"}],
     sources: [{"kind":"official","url":"https://reelescapeshawaii.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/35737"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna","x-shortbill-spearfish"],
   },
   {
     id: "hi-konadice-sportfishing",
@@ -960,7 +984,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"departure","value":"Kailua-Kona, HI"}],
     sources: [{"kind":"official","url":"https://www.konadicesportfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/6674"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna","trevally","amberjack","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna","trevally","amberjack","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -985,7 +1009,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"locality","value":"Kailua-Kona, HI"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/18706"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -994,7 +1018,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"base","value":"Kailua-Kona, HI"}],
     sources: [{"kind":"official","url":"https://msconductsportfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/35463"}],
-    species: ["mahi-mahi","marlin","wahoo","tuna-other","yellowfin-tuna","x-albacore-tuna","x-shortbill-spearfish"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","x-albacore-tuna","x-shortbill-spearfish"],
   },
   {
     id: "hilo-ocean-adventures-hilo",
@@ -1002,7 +1026,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "hilo-and-hawaii-island",
     locations: [{"kind":"locality","value":"Wailoa Harbor, Hilo, HI"}],
     sources: [{"kind":"official","url":"https://www.hilooceanadventures.com/boat-tours/big-game-fishing-charter/"}],
-    species: ["mahi-mahi","marlin","wahoo","yellowfin-tuna"],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna"],
     waterTypes: ["offshore"],
   },
   {
@@ -1017,16 +1041,16 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
 // Filter options. An option matches a card that lists any of its members; an "(any kind)"
 // option covers a whole family. Counts are computed from the listings above when the page renders.
 export const hawaiiSpeciesLabels: Readonly<Record<HawaiiSpeciesId, string>> = {
-  'mahi-mahi': 'Mahi-mahi',
   'marlin': 'Marlin',
+  'mahi-mahi': 'Mahi-mahi',
   'wahoo': 'Wahoo',
   'tuna-other': 'Tuna (other)',
   'yellowfin-tuna': 'Yellowfin tuna',
   'trevally': 'Trevally',
   'sailfish': 'Sailfish',
-  'snapper-other': 'Snapper (other)',
   'barracuda': 'Barracuda',
   'bonefish': 'Bonefish',
+  'snapper-other': 'Snapper (other)',
   'amberjack': 'Amberjack',
   'mangrove-snapper': 'Mangrove snapper',
   'x-albacore-tuna': 'Albacore tuna',
@@ -1037,6 +1061,7 @@ export const hawaiiSpeciesLabels: Readonly<Record<HawaiiSpeciesId, string>> = {
   'x-hawaiian-grouper-hapuupuu': 'Hawaiian grouper (hapuupuu)',
   'x-largemouth-bass': 'Largemouth bass',
   'x-little-tunny-false-albacore': 'Little tunny (false albacore)',
+  'x-mahi-mahi': 'Mahi-mahi',
   'x-milkfish': 'Milkfish',
   'x-parrotfish': 'Parrotfish',
   'x-peacock-bass': 'Peacock bass',
@@ -1054,19 +1079,19 @@ export const hawaiiSpeciesLabels: Readonly<Record<HawaiiSpeciesId, string>> = {
 };
 
 export const hawaiiSpeciesOptions: readonly HawaiiFilterOption<HawaiiSpeciesId>[] = [
-  { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
   { id: 'marlin', label: 'Marlin', members: ['marlin'] },
+  { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
   { id: 'wahoo', label: 'Wahoo', members: ['wahoo'] },
   { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
   { id: 'yellowfin-tuna', label: 'Yellowfin tuna', members: ['yellowfin-tuna'] },
   { id: 'trevally', label: 'Trevally', members: ['trevally'] },
   { id: 'sailfish', label: 'Sailfish', members: ['sailfish'] },
-  { id: 'snapper-other', label: 'Snapper (other)', members: ['snapper-other'] },
   { id: 'barracuda', label: 'Barracuda', members: ['barracuda'] },
   { id: 'bonefish', label: 'Bonefish', members: ['bonefish'] },
+  { id: 'snapper-other', label: 'Snapper (other)', members: ['snapper-other'] },
   { id: 'amberjack', label: 'Amberjack', members: ['amberjack'] },
   { id: 'mangrove-snapper', label: 'Mangrove snapper', members: ['mangrove-snapper'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-bigeye-scad-akule', 'x-billfish', 'x-goatfish', 'x-grouper', 'x-hawaiian-grouper-hapuupuu', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-milkfish', 'x-parrotfish', 'x-peacock-bass', 'x-peacock-razorfish', 'x-rainbow-runner', 'x-red-snapper', 'x-shark', 'x-shortbill-spearfish', 'x-smallmouth-bass', 'x-swordfish', 'x-triggerfish', 'x-uku-green-jobfish', 'x-wrasse', 'x-yellowedge-grouper'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-bigeye-scad-akule', 'x-billfish', 'x-goatfish', 'x-grouper', 'x-hawaiian-grouper-hapuupuu', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-mahi-mahi', 'x-milkfish', 'x-parrotfish', 'x-peacock-bass', 'x-peacock-razorfish', 'x-rainbow-runner', 'x-red-snapper', 'x-shark', 'x-shortbill-spearfish', 'x-smallmouth-bass', 'x-swordfish', 'x-triggerfish', 'x-uku-green-jobfish', 'x-wrasse', 'x-yellowedge-grouper'] },
 ];
 
 export const hawaiiWaterTypeLabels: Readonly<Record<HawaiiWaterTypeId, string>> = {

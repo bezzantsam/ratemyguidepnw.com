@@ -19,25 +19,25 @@ function load(path, imports = {}) {
   return exports;
 }
 
-const expectedIds = ["nm-born-n-raised-on-the-san-juan-river","nm-angler-management","nm-fishing-jack-guide-service","nm-fish-and-fungi-guide-service","nm-arcom-outfitting-and-guide","nm-bone-fly-fishing","nm-desert-drifts-angling","nm-down-2-fish","nm-flatt-out-fishing","nm-cut-bank-outfitters","nm-leplatt-lodge","nm-resolution-guide-service","nm-ichthys-guide-service","nm-southwest-anglers","nm-rio-epic-outfitters","nm-soaring-eagle-lodge","nm-elite-fly-fishing","nm-faithful-pursuits","nm-reel-deal","nm-san-juan-river-outfitters","nm-zia-anglers","nm-blue-sky-fly-fishing-guide-service","nm-about-trout","nm-fisheads-san-juan-river-lodge","nm-float-n-fish","nm-jude-duran-fly-fishing","nm-chama-trout-stalkers","nm-mayfly-fly-fishing","nm-sitzmark-sports-lodge","nm-fagan-s-guided-fly-fishing","nm-ramblin-fly-fishing","nm-artful-angler","nm-la-joya-outfitters","nm-eagle-nest-fishing","nm-turquoise-trout-charter-fishing-guide-service","nm-dancing-desert-fishing-charter","nm-eagle-nest-cabins-marina","nm-truchas-outdoors","nm-cutthroat-fly-fishing","nm-santa-fe-guiding-company","nm-high-desert-angler","nm-the-reel-life","nm-eagle-nest-fly-shack-lodge","nm-dos-amigos-anglers","nm-high-country-anglers","nm-eagle-nest-outfitters","nm-land-of-enchantment-guides","nm-the-solitary-angler","nm-jewell-expeditions","nm-sky-island-adventures","nm-rio-grande-guide-service","nm-southwest-expeditions","nm-dave-s-fishing-guide-services","nm-land-of-enchantment-fishing-adventures"];
-const expectedCount = 54;
-const expectedLinkCount = 55;
-const expectedDigest = "114d36c815114654a1c47a0a3acd19f0159f287f40d09031007c171926b60ff1";
+const expectedIds = ["nm-born-n-raised-on-the-san-juan-river","nm-angler-management","nm-fishing-jack-guide-service","nm-fish-and-fungi-guide-service","nm-arcom-outfitting-and-guide","nm-bone-fly-fishing","nm-desert-drifts-angling","nm-down-2-fish","nm-flatt-out-fishing","nm-cut-bank-outfitters","nm-leplatt-lodge","nm-resolution-guide-service","nm-ichthys-guide-service","nm-southwest-anglers","nm-rio-epic-outfitters","nm-soaring-eagle-lodge","nm-elite-fly-fishing","nm-faithful-pursuits","nm-reel-deal","nm-san-juan-river-outfitters","nm-zia-anglers","nm-blue-sky-fly-fishing-guide-service","nm-about-trout","nm-fisheads-san-juan-river-lodge","nm-float-n-fish","nm-jude-duran-fly-fishing","nm-absolute-anglers","nm-andy-kim-s-fly-fishing","nm-badger-tours","nm-colorado-trails-ranch","nm-cottonwood-anglers","nm-crystal-creek-fly-company-llc","nm-enchantment-guides-and-flyfishers-llc","nm-fish-on-san-juan","nm-fishing-services-llc","nm-fly-freaks","nm-forrest-outdoors-and-sports","nm-high-plains-anglers","nm-jarvis-fishing-llc","nm-lrhf-on-the-fly-llc","nm-mountaineer-outdoors-guide-service-llc","nm-osprey-angler","nm-out-west-anglers","nm-red-dog-outfitters-llc","nm-sedalltroutfitters-llc","nm-spencer-schreiber-ltd","nm-stone-angling-service","nm-tatted-fly-guide-services","nm-the-kokopelli-angler-llc","nm-tie-and-fly-llc","nm-time-flies-angling-llc","nm-trout-tempter-fly-fishing","nm-twisted-tackle","nm-urban-fly-fishing-llc","nm-vance-fishing","nm-wieser-on-the-water-llc","nm-wilderness-outfitter-productions","nm-chama-trout-stalkers","nm-mayfly-fly-fishing","nm-sitzmark-sports-lodge","nm-fagan-s-guided-fly-fishing","nm-ramblin-fly-fishing","nm-artful-angler","nm-la-joya-outfitters","nm-eagle-nest-fishing","nm-turquoise-trout-charter-fishing-guide-service","nm-dancing-desert-fishing-charter","nm-eagle-nest-cabins-marina","nm-truchas-outdoors","nm-cutthroat-fly-fishing","nm-santa-fe-guiding-company","nm-high-desert-angler","nm-the-reel-life","nm-eagle-nest-fly-shack-lodge","nm-dos-amigos-anglers","nm-high-country-anglers","nm-eagle-nest-outfitters","nm-land-of-enchantment-guides","nm-the-solitary-angler","nm-mesa-point-strategies-llc-dba-nm-trout-hunter","nm-rivers-and-mountains-llc","nm-jewell-expeditions","nm-sky-island-adventures","nm-rio-grande-guide-service","nm-southwest-expeditions","nm-dave-s-fishing-guide-services","nm-land-of-enchantment-fishing-adventures","nm-fish-on-guide-service","nm-fish-the-butte-guide-service-llc","nm-legends-of-the-bawl","nm-muddy-river-catfishing-llc","nm-one-more-cast","nm-southwest-fishing-guide-services"];
+const expectedCount = 93;
+const expectedLinkCount = 94;
+const expectedDigest = "3bc0b69f6d8f804c2c79bc1f60f1b2361cc7680bdd52423481e8d436cd088e71";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["san-juan-river-and-navajo-lake","San Juan River and Navajo Lake"],["santa-fe-taos-and-northern-new-mexico","Santa Fe, Taos and northern New Mexico"],["elephant-butte-and-southern-new-mexico","Elephant Butte and southern New Mexico"]];
-const expectedRegionCounts = {"san-juan-river-and-navajo-lake":26,"santa-fe-taos-and-northern-new-mexico":22,"elephant-butte-and-southern-new-mexico":6};
-const expectedKindCounts = {"service-area":37,"locality":2,"base":14,"departure":1};
-const expectedSourceCounts = {"official":53,"marketplace":1,"tourism-directory":1};
+const expectedRegionCounts = {"san-juan-river-and-navajo-lake":57,"santa-fe-taos-and-northern-new-mexico":24,"elephant-butte-and-southern-new-mexico":12};
+const expectedKindCounts = {"service-area":76,"locality":2,"base":14,"departure":1};
+const expectedSourceCounts = {"official":53,"marketplace":1,"state-directory":39,"tourism-directory":1};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
-const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","tourism-directory":"Tourism directory listing"};
+const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","tourism-directory":"Tourism directory listing","state-directory":"State directory listing"};
 const urlPrefixes = {"marketplace":"https://fishingbooker.com/charters/view/"};
 const locationSuffix = ", NM";
 const replacedSpellings = ["'"];
 const forbiddenText = [/@/, /(?:\+?1[\s.-]?)?(?:\(\d{3}\)\s?|\b\d{3}[\s.-])\d{3}[\s.-]\d{4}\b/, /\b\d{3}[-.]\d{4}\b/, /(?<!\d)\d{10,11}(?!\d)/, /\b(?:tel|mailto|sms):/i, /[$€£¥]\s?\d/, /\b\d[\d,]*(?:\.\d{1,2})?\s?(?:USD|dollars?|bucks)\b/i, /\bUSD\s?\d/i, /[\u0000-\u001f\u007f<>]/];
 const forbiddenUrl = [/@/, /[?&](?:utm_[a-z]+|fbclid|gclid|msclkid)=/i, /[\s\u0000-\u001f\u007f<>"'`\\]/];
-const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites, public marketplace listings and tourism directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
-const unusedLabels = /State directory listing/;
+const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites, public marketplace listings, tourism directory listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
+const unusedLabels = null;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
 const speciesLabels = {"rainbow-trout":"Rainbow trout","brown-trout":"Brown trout","trout-general":"Trout (general)","cutthroat-trout":"Cutthroat trout","northern-pike":"Northern pike","smallmouth-bass":"Smallmouth bass","brook-trout":"Brook trout","largemouth-bass":"Largemouth bass","perch":"Perch","walleye":"Walleye","bass-other":"Bass (other)","kokanee":"Kokanee","x-blue-catfish":"Blue catfish","x-bluegill":"Bluegill","x-carp":"Carp","x-catfish":"Catfish","x-crappie":"Crappie","x-salmon":"Salmon","x-striped-bass":"Striped bass","x-white-bass":"White bass"};
 const waterLabels = {"lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
@@ -64,7 +64,8 @@ const checkOptions = (options, labels, rows, field) => {
   for (const id of Object.keys(labels)) assert.ok(options.some(option => option.members.includes(id)), id);
 };
 const count = (values) => values.reduce((totals, value) => ({...totals, [value]: (totals[value] ?? 0) + 1}), {});
-const linkText = (source) => sourceLabels[source.kind] + (source.label ? ': ' + source.label : '');
+// Batch 5: a labelled state directory names the state's list. Many guides share that one page.
+const linkText = (source) => source.kind === 'state-directory' && source.label ? 'Listed in ' + source.label : sourceLabels[source.kind] + (source.label ? ': ' + source.label : '');
 const cleanText = (value, where) => {
   assert.ok(typeof value === 'string' && value.length > 0 && value.trim() === value, where);
   for (const pattern of forbiddenText) assert.doesNotMatch(value, pattern, where);
@@ -79,7 +80,8 @@ test('New Mexico catalog contains exactly the approved cards and public fields',
   assert.equal(new Set(rows.map(x => x.name)).size, expectedCount);
   const urls = rows.flatMap(x => x.sources.map(s => s.url));
   assert.equal(urls.length, expectedLinkCount);
-  assert.equal(new Set(urls).size, expectedLinkCount);
+  const ownUrls = rows.flatMap(x => x.sources.filter(s => s.kind !== 'state-directory').map(s => s.url));
+  assert.equal(new Set(ownUrls).size, ownUrls.length);
   assert.deepEqual(JSON.parse(JSON.stringify(newMexicoRegions)).map(x => [x.id, x.title]), expectedRegions);
   assert.deepEqual(count(rows.map(x => x.region)), expectedRegionCounts);
   assert.deepEqual(count(rows.flatMap(x => x.locations.map(l => l.kind))), expectedKindCounts);
@@ -149,7 +151,7 @@ test('New Mexico route groups cards by region and labels location and source fie
   assert.equal(metadata.robots.index, true);
   assert.equal(metadata.robots.follow, true);
   assert.equal(metadata.title, "New Mexico fishing guides and charters | Rate Your Guide");
-  assert.equal(metadata.description, "Browse 54 New Mexico fishing guide and charter listings across 3 regions, including 26 listed under San Juan River and Navajo Lake.");
+  assert.equal(metadata.description, "Browse 93 New Mexico fishing guide and charter listings across 3 regions, including 57 listed under San Juan River and Navajo Lake.");
   assert.equal(metadata.openGraph.description, metadata.description);
   const collect = (root) => {
     const found = [];
@@ -256,7 +258,8 @@ test('New Mexico route groups cards by region and labels location and source fie
   assert.match(speciesNote, /not verified by Rate Your Guide/);
   const rendered = nodes.filter(n=>n.type==='p').map(n=>flatten(n.props.children)).join(' ');
   for (const label of Object.values(locationLabels)) assert.ok(rendered.includes(label + ': '), label);
-  for (const label of Object.values(sourceLabels)) assert.ok(rendered.includes(label), label);
+  for (const label of new Set(rows.flatMap(x => x.sources.map(linkText)))) assert.ok(rendered.includes(label), label);
+  assert.doesNotMatch(rendered, /\b(?:verified|licensed|endorsed) (?:guide|captain|by the state)/i);
   if (unusedLabels) assert.doesNotMatch(rendered, unusedLabels);
   assert.doesNotMatch(rendered,/Book now|Claim listing|Claim your|Write a review|Checkout|Price:|Species:|Phone:|Email:/i);
   for (const pattern of forbiddenText) assert.doesNotMatch(rendered, pattern);

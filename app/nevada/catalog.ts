@@ -3,9 +3,9 @@
 export type NevadaRegionId = 'lake-tahoe' | 'reno-carson-valley-and-the-east-walker-river' | 'pyramid-lake' | 'elko-the-ruby-mountains-and-northeast-nevada' | 'lake-mead-and-laughlin';
 export type NevadaLocationKind = 'departure' | 'base' | 'service-area' | 'locality';
 export type NevadaLocation = Readonly<{ kind: NevadaLocationKind; value: string }>;
-export type NevadaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
+export type NevadaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type NevadaSource = Readonly<{ kind: NevadaSourceKind; url: `https://${string}`; label?: string }>;
-export type NevadaSpeciesId = 'cutthroat-trout' | 'brown-trout' | 'rainbow-trout' | 'trout-general' | 'lake-trout' | 'smallmouth-bass' | 'striped-bass' | 'kokanee' | 'x-bass' | 'x-bonefish' | 'x-brook-trout' | 'x-carp' | 'x-catfish' | 'x-largemouth-bass' | 'x-peacock-bass' | 'x-permit' | 'x-shad' | 'x-tarpon' | 'x-whitefish';
+export type NevadaSpeciesId = 'cutthroat-trout' | 'brown-trout' | 'rainbow-trout' | 'trout-general' | 'lake-trout' | 'kokanee' | 'smallmouth-bass' | 'striped-bass' | 'x-bass' | 'x-bonefish' | 'x-brook-trout' | 'x-carp' | 'x-catfish' | 'x-largemouth-bass' | 'x-peacock-bass' | 'x-permit' | 'x-shad' | 'x-tarpon' | 'x-whitefish';
 export type NevadaWaterTypeId = 'inshore-and-flats' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NevadaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NevadaPublicListing = Readonly<{
@@ -77,6 +77,21 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     sources: [{"kind":"official","url":"https://fishingintahoe.com/faqs/"}],
     species: ["kokanee"],
     waterTypes: ["lake"],
+  },
+  {
+    id: "nv-tahoe-trophy-trout",
+    name: "Tahoe Trophy Trout",
+    region: "lake-tahoe",
+    locations: [{"kind":"service-area","value":"Lake Tahoe, NV"}],
+    sources: [{"kind":"official","url":"https://www.tahoetrophytrout.com/"}],
+    species: ["brown-trout","rainbow-trout","lake-trout","kokanee"],
+  },
+  {
+    id: "nv-tahoe-topliners-sportfishing",
+    name: "Tahoe Topliners Sportfishing",
+    region: "lake-tahoe",
+    locations: [{"kind":"service-area","value":"Lake Tahoe, NV"}],
+    sources: [{"kind":"state-directory","url":"https://www.ndow.org/wp-content/uploads/2026/06/2026-Licensed-Masterguides.pdf","label":"Nevada’s guide directory"}],
   },
   {
     id: "nv-great-basin-guide-service",
@@ -416,9 +431,9 @@ export const nevadaSpeciesLabels: Readonly<Record<NevadaSpeciesId, string>> = {
   'rainbow-trout': 'Rainbow trout',
   'trout-general': 'Trout (general)',
   'lake-trout': 'Lake trout',
+  'kokanee': 'Kokanee',
   'smallmouth-bass': 'Smallmouth bass',
   'striped-bass': 'Striped bass',
-  'kokanee': 'Kokanee',
   'x-bass': 'Bass',
   'x-bonefish': 'Bonefish',
   'x-brook-trout': 'Brook trout',
@@ -438,9 +453,9 @@ export const nevadaSpeciesOptions: readonly NevadaFilterOption<NevadaSpeciesId>[
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
+  { id: 'kokanee', label: 'Kokanee', members: ['kokanee'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
-  { id: 'kokanee', label: 'Kokanee', members: ['kokanee'] },
   { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bonefish', 'x-brook-trout', 'x-carp', 'x-catfish', 'x-largemouth-bass', 'x-peacock-bass', 'x-permit', 'x-shad', 'x-tarpon', 'x-whitefish'] },
 ];
 

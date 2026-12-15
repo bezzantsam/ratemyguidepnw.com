@@ -19,29 +19,29 @@ function load(path, imports = {}) {
   return exports;
 }
 
-const expectedIds = ["nv-tahoe-sport-fishing","nv-tessies-guide-service","nv-reel-lentless-fishing-charters","nv-sierra-fin-addicts","nv-nor-cal-charters","nv-great-basin-guide-service","nv-arlos-fly-fishing","nv-gilligans-guide-service","nv-sweetwater-outpost","nv-matt-heron-fly-fishing","nv-walker-river-outfitters","nv-the-anglers-edge","nv-current-fly-fishing","nv-reno-fly-shop","nv-bucking-trout-outfitters","nv-jd-richey-sportfishing","nv-pyramid-fly-guy","nv-trout-creek-outfitters","nv-sierra-drifters-guide-service","nv-pyramid-lake-fishing-trips","nv-pyramid-lake-fly-fishing","nv-pyramid-fly-co","nv-pilot-peak-guide-service","nv-pyramid-lake-anglers","nv-lacey-s-guide-service","nv-off-the-hook-fly-fishing","nv-chrome-charters","nv-paba-pa-a-pakwega","nv-kooyooe-pa-a-guides","nv-sierra-troutdoorsman","nv-lake-tahoe-fishing-trips","nv-nevada-high-desert-outfitters","nv-jarbidge-wilderness-guide-and-packing","nv-hidden-lake-outfitters","nv-g-j-outdoors","nv-elko-guide-service","nv-western-wildlife-adventures","nv-flies-by-vickie","nv-steckel-fishing","nv-hooked-on-stripers","nv-las-vegas-sportfishing","nv-fishfinders-guide-service","nv-las-vegas-fishing-tours"];
-const expectedCount = 43;
-const expectedLinkCount = 45;
-const expectedDigest = "762412666395c145c4cd3194dce65192524421a3b7af78f065ea9173050cd5c2";
+const expectedIds = ["nv-tahoe-sport-fishing","nv-tessies-guide-service","nv-reel-lentless-fishing-charters","nv-sierra-fin-addicts","nv-nor-cal-charters","nv-tahoe-trophy-trout","nv-tahoe-topliners-sportfishing","nv-great-basin-guide-service","nv-arlos-fly-fishing","nv-gilligans-guide-service","nv-sweetwater-outpost","nv-matt-heron-fly-fishing","nv-walker-river-outfitters","nv-the-anglers-edge","nv-current-fly-fishing","nv-reno-fly-shop","nv-bucking-trout-outfitters","nv-jd-richey-sportfishing","nv-pyramid-fly-guy","nv-trout-creek-outfitters","nv-sierra-drifters-guide-service","nv-pyramid-lake-fishing-trips","nv-pyramid-lake-fly-fishing","nv-pyramid-fly-co","nv-pilot-peak-guide-service","nv-pyramid-lake-anglers","nv-lacey-s-guide-service","nv-off-the-hook-fly-fishing","nv-chrome-charters","nv-paba-pa-a-pakwega","nv-kooyooe-pa-a-guides","nv-sierra-troutdoorsman","nv-lake-tahoe-fishing-trips","nv-nevada-high-desert-outfitters","nv-jarbidge-wilderness-guide-and-packing","nv-hidden-lake-outfitters","nv-g-j-outdoors","nv-elko-guide-service","nv-western-wildlife-adventures","nv-flies-by-vickie","nv-steckel-fishing","nv-hooked-on-stripers","nv-las-vegas-sportfishing","nv-fishfinders-guide-service","nv-las-vegas-fishing-tours"];
+const expectedCount = 45;
+const expectedLinkCount = 47;
+const expectedDigest = "a48d5a5254e57cd988cf5e10e19e1c4c7c85c0df9e3ea9a2f9843865401be08b";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["lake-tahoe","Lake Tahoe"],["reno-carson-valley-and-the-east-walker-river","Reno, Carson Valley and the East Walker River"],["pyramid-lake","Pyramid Lake"],["elko-the-ruby-mountains-and-northeast-nevada","Elko, the Ruby Mountains and northeast Nevada"],["lake-mead-and-laughlin","Lake Mead and Laughlin"]];
-const expectedRegionCounts = {"lake-tahoe":5,"reno-carson-valley-and-the-east-walker-river":9,"pyramid-lake":17,"elko-the-ruby-mountains-and-northeast-nevada":7,"lake-mead-and-laughlin":5};
-const expectedKindCounts = {"locality":8,"service-area":32,"departure":1,"base":2};
-const expectedSourceCounts = {"official":40,"tourism-directory":2,"marketplace":3};
+const expectedRegionCounts = {"lake-tahoe":7,"reno-carson-valley-and-the-east-walker-river":9,"pyramid-lake":17,"elko-the-ruby-mountains-and-northeast-nevada":7,"lake-mead-and-laughlin":5};
+const expectedKindCounts = {"locality":8,"service-area":34,"departure":1,"base":2};
+const expectedSourceCounts = {"official":41,"state-directory":1,"tourism-directory":2,"marketplace":3};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
-const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","tourism-directory":"Tourism directory listing"};
+const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","tourism-directory":"Tourism directory listing","state-directory":"State directory listing"};
 const urlPrefixes = {"marketplace":"https://fishingbooker.com/charters/view/"};
 const locationSuffix = ", NV";
 const replacedSpellings = ["'"];
 const forbiddenText = [/@/, /(?:\+?1[\s.-]?)?(?:\(\d{3}\)\s?|\b\d{3}[\s.-])\d{3}[\s.-]\d{4}\b/, /\b\d{3}[-.]\d{4}\b/, /(?<!\d)\d{10,11}(?!\d)/, /\b(?:tel|mailto|sms):/i, /[$€£¥]\s?\d/, /\b\d[\d,]*(?:\.\d{1,2})?\s?(?:USD|dollars?|bucks)\b/i, /\bUSD\s?\d/i, /[\u0000-\u001f\u007f<>]/];
 const forbiddenUrl = [/@/, /[?&](?:utm_[a-z]+|fbclid|gclid|msclkid)=/i, /[\s\u0000-\u001f\u007f<>"'`\\]/];
-const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites, public marketplace listings and tourism directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
-const unusedLabels = /State directory listing/;
+const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites, public marketplace listings, tourism directory listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
+const unusedLabels = null;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
-const speciesLabels = {"cutthroat-trout":"Cutthroat trout","brown-trout":"Brown trout","rainbow-trout":"Rainbow trout","trout-general":"Trout (general)","lake-trout":"Lake trout","smallmouth-bass":"Smallmouth bass","striped-bass":"Striped bass","kokanee":"Kokanee","x-bass":"Bass","x-bonefish":"Bonefish","x-brook-trout":"Brook trout","x-carp":"Carp","x-catfish":"Catfish","x-largemouth-bass":"Largemouth bass","x-peacock-bass":"Peacock bass","x-permit":"Permit","x-shad":"Shad","x-tarpon":"Tarpon","x-whitefish":"Whitefish"};
+const speciesLabels = {"cutthroat-trout":"Cutthroat trout","brown-trout":"Brown trout","rainbow-trout":"Rainbow trout","trout-general":"Trout (general)","lake-trout":"Lake trout","kokanee":"Kokanee","smallmouth-bass":"Smallmouth bass","striped-bass":"Striped bass","x-bass":"Bass","x-bonefish":"Bonefish","x-brook-trout":"Brook trout","x-carp":"Carp","x-catfish":"Catfish","x-largemouth-bass":"Largemouth bass","x-peacock-bass":"Peacock bass","x-permit":"Permit","x-shad":"Shad","x-tarpon":"Tarpon","x-whitefish":"Whitefish"};
 const waterLabels = {"inshore-and-flats":"Inshore and flats","lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 36;
+const expectedSpeciesCards = 37;
 const expectedWaterCards = 36;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";
@@ -64,7 +64,8 @@ const checkOptions = (options, labels, rows, field) => {
   for (const id of Object.keys(labels)) assert.ok(options.some(option => option.members.includes(id)), id);
 };
 const count = (values) => values.reduce((totals, value) => ({...totals, [value]: (totals[value] ?? 0) + 1}), {});
-const linkText = (source) => sourceLabels[source.kind] + (source.label ? ': ' + source.label : '');
+// Batch 5: a labelled state directory names the state's list. Many guides share that one page.
+const linkText = (source) => source.kind === 'state-directory' && source.label ? 'Listed in ' + source.label : sourceLabels[source.kind] + (source.label ? ': ' + source.label : '');
 const cleanText = (value, where) => {
   assert.ok(typeof value === 'string' && value.length > 0 && value.trim() === value, where);
   for (const pattern of forbiddenText) assert.doesNotMatch(value, pattern, where);
@@ -79,7 +80,8 @@ test('Nevada catalog contains exactly the approved cards and public fields', () 
   assert.equal(new Set(rows.map(x => x.name)).size, expectedCount);
   const urls = rows.flatMap(x => x.sources.map(s => s.url));
   assert.equal(urls.length, expectedLinkCount);
-  assert.equal(new Set(urls).size, expectedLinkCount);
+  const ownUrls = rows.flatMap(x => x.sources.filter(s => s.kind !== 'state-directory').map(s => s.url));
+  assert.equal(new Set(ownUrls).size, ownUrls.length);
   assert.deepEqual(JSON.parse(JSON.stringify(nevadaRegions)).map(x => [x.id, x.title]), expectedRegions);
   assert.deepEqual(count(rows.map(x => x.region)), expectedRegionCounts);
   assert.deepEqual(count(rows.flatMap(x => x.locations.map(l => l.kind))), expectedKindCounts);
@@ -149,7 +151,7 @@ test('Nevada route groups cards by region and labels location and source fields'
   assert.equal(metadata.robots.index, true);
   assert.equal(metadata.robots.follow, true);
   assert.equal(metadata.title, "Nevada fishing guides and charters | Rate Your Guide");
-  assert.equal(metadata.description, "Browse 43 Nevada fishing guide and charter listings across 5 regions, including 17 listed under Pyramid Lake.");
+  assert.equal(metadata.description, "Browse 45 Nevada fishing guide and charter listings across 5 regions, including 17 listed under Pyramid Lake.");
   assert.equal(metadata.openGraph.description, metadata.description);
   const collect = (root) => {
     const found = [];
@@ -256,7 +258,8 @@ test('Nevada route groups cards by region and labels location and source fields'
   assert.match(speciesNote, /not verified by Rate Your Guide/);
   const rendered = nodes.filter(n=>n.type==='p').map(n=>flatten(n.props.children)).join(' ');
   for (const label of Object.values(locationLabels)) assert.ok(rendered.includes(label + ': '), label);
-  for (const label of Object.values(sourceLabels)) assert.ok(rendered.includes(label), label);
+  for (const label of new Set(rows.flatMap(x => x.sources.map(linkText)))) assert.ok(rendered.includes(label), label);
+  assert.doesNotMatch(rendered, /\b(?:verified|licensed|endorsed) (?:guide|captain|by the state)/i);
   if (unusedLabels) assert.doesNotMatch(rendered, unusedLabels);
   assert.doesNotMatch(rendered,/Book now|Claim listing|Claim your|Write a review|Checkout|Price:|Species:|Phone:|Email:/i);
   for (const pattern of forbiddenText) assert.doesNotMatch(rendered, pattern);

@@ -21,6 +21,6 @@ export default function NewYorkPage() {
     <StatePage slug="new-york" state="New York" macro={{ slug: "mid-atlantic", name: "Mid-Atlantic" }}
       regions={newYorkRegions} listings={newYorkPublicListings} speciesLabels={newYorkSpeciesLabels} speciesOptions={newYorkSpeciesOptions}
       waterLabels={newYorkWaterTypeLabels} waterOptions={newYorkWaterTypeOptions} noProfile={[...noProfile]}
-      footnote={"Listings link to operator official websites, public marketplace listings and tourism directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
+      footnote={"Listings link to operator official websites, public marketplace listings, tourism directory listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
   );
 }

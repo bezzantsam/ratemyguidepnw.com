@@ -21,6 +21,6 @@ export default function ConnecticutPage() {
     <StatePage slug="connecticut" state="Connecticut" macro={{ slug: "new-england", name: "New England" }}
       regions={connecticutRegions} listings={connecticutPublicListings} speciesLabels={connecticutSpeciesLabels} speciesOptions={connecticutSpeciesOptions}
       waterLabels={connecticutWaterTypeLabels} waterOptions={connecticutWaterTypeOptions} noProfile={[...noProfile]}
-      footnote={"Listings link to operator official websites and public marketplace listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
+      footnote={"Listings link to operator official websites, public marketplace listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
   );
 }

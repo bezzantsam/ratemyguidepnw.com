@@ -39,6 +39,10 @@ export const sourceLabel: Readonly<Record<SourceKind, string>> = {
   'tourism-directory': 'Tourism directory listing',
   'state-directory': 'State directory listing',
 };
+
+/** Link text. A labelled state directory is an agency's public list that names this guide, so the link says which list it is. */
+export const sourceText = (source: NationalProfile['sources'][number]): string => !source.label ? sourceLabel[source.kind]
+  : source.kind === 'state-directory' ? `Listed in ${source.label}` : `${sourceLabel[source.kind]}: ${source.label}`;
 export const speciesLine = 'Species listed on the linked page';
 export const waterLine = 'Water types listed on the linked page';
 export const speciesNote = "Species and water types come from the listing's linked page and are not verified by Rate Your Guide.";
@@ -181,7 +185,7 @@ export function ProfilePage({ data, profile, env = process.env }: { data: StateP
         {profile.species && <p>{speciesLine}: {profile.species.join(', ')}</p>}
         {profile.waterTypes && <p>{waterLine}: {profile.waterTypes.join(', ')}</p>}
         <p className="catalog-links">{profile.sources.map((source) => (
-          <a key={source.url} href={source.url} rel="noreferrer">{source.label ? `${sourceLabel[source.kind]}: ${source.label}` : sourceLabel[source.kind]}</a>
+          <a key={source.url} href={source.url} rel="noreferrer">{sourceText(source)}</a>
         ))}</p>
       </article>
       {flags.amenities && <GuideAmenitiesLine jurisdiction="US" sourceId={profile.id} listing={profileListing(profile)} />}

@@ -146,7 +146,7 @@ test('all published route titles, profile links, state return links and sitemap 
       for(const href of ['/'+slug+'#'+p.regionId,'/'+slug,'/search?scope='+slug,...p.sources.map(s=>s.url)])assert.ok(links.includes(href),path);
     }
   }
-  assert.deepEqual([paths.size,national,thin],[7509,6324,92]);
+  assert.deepEqual([paths.size,national,thin],[8988,7803,92]);
   const redirects=load('lib/national-profiles/profile-redirects.json').redirects;
   for(const {from,to,status} of redirects){
     assert.equal(status,301);assert.equal(profileRedirectTarget(from),to);
@@ -338,13 +338,15 @@ test('profile and moderation switches individually, with missing dependencies an
   t.diagnostic(keys.length+' switches, '+cases.length+' configurations');
 });
 
+const pendingPaths=load('lib/national-profiles/pending-engagement').pendingEngagementPaths;
 test('every search card links to its own route and only offers a rating when open',()=>{
   for(const value of ['false','true']){
     const {ResultCard}=modules({RMG_LAUNCH_ENABLED:value,NEXT_PUBLIC_RMG_LAUNCH_ENABLED:value,RMG_WA_CATALOG_REVIEWS_ENABLED:value})('components/ScopedSearchView.tsx');
     for(const record of records){
       const links=nodes(ResultCard({record})).map(n=>n.props.href);
       assert.ok(links.includes(record.href),record.id);
-      assert.equal(links.includes(record.href+'?intent=review#write-review'),value==='true',record.id);
+      // A listing awaiting registration offers no rating yet.
+      assert.equal(links.includes(record.href+'?intent=review#write-review'),value==='true'&&!pendingPaths.has(record.href),record.id);
     }
   }
 });
@@ -359,12 +361,12 @@ test('claim entry links resolve to the same profile for all three catalogs',asyn
     ...washingtonGuides.map(g=>[g.id,'/washington/'+g.id]),
     ...load('lib/national-profiles/profile-paths').nationalProfilePaths(),
   ];
-  assert.equal(ids.length,7509);
+  assert.equal(ids.length,8988);
   assert.equal(new Set(ids.map(([id])=>id)).size,ids.length);
   for(const [id,path] of ids){
     const route=new URL('/claim/'+id,'https://offline.invalid');
     const props={params:Promise.resolve({id:route.pathname.slice('/claim/'.length)})};
-    await assert.rejects(claim(props),{message:'Redirect '+path+'?intent=claim#claim-profile'});
+    await assert.rejects(claim(props),{message:'Redirect '+path+(pendingPaths.has(path)?'':'?intent=claim#claim-profile')});
     if(path.startsWith('/guides/')||path.startsWith('/washington/')){
       const entry=nodes(await off(props));
       assert.ok(entry.some(e=>e.props.href===path),path);

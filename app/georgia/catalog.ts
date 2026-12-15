@@ -290,6 +290,14 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     waterTypes: ["reservoir"],
   },
   {
+    id: "ga-captain-josh-crappie-fishing",
+    name: "Captain Josh Crappie Fishing",
+    region: "lake-lanier",
+    locations: [{"kind":"service-area","value":"Lake Lanier, GA"}],
+    sources: [{"kind":"official","url":"https://www.crappieonlanier.com/"}],
+    species: ["crappie"],
+  },
+  {
     id: "ga-wild-side-fishing-guide-service",
     name: "Wild Side Fishing Guide Service",
     region: "lakes-oconee-and-sinclair",

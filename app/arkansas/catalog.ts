@@ -5,7 +5,7 @@ export type ArkansasLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type ArkansasLocation = Readonly<{ kind: ArkansasLocationKind; value: string }>;
 export type ArkansasSourceKind = 'official' | 'marketplace';
 export type ArkansasSource = Readonly<{ kind: ArkansasSourceKind; url: `https://${string}`; label?: string }>;
-export type ArkansasSpeciesId = 'crappie' | 'brown-trout' | 'rainbow-trout' | 'striped-bass' | 'bass-other' | 'trout-general' | 'largemouth-bass' | 'walleye' | 'smallmouth-bass' | 'catfish' | 'hybrid-striped-bass' | 'panfish' | 'cutthroat-trout' | 'white-bass' | 'x-brook-trout' | 'x-chinook-salmon-king-salmon' | 'x-paddlefish-spoonbill' | 'x-peacock-bass' | 'x-salmon' | 'x-saugeye';
+export type ArkansasSpeciesId = 'brown-trout' | 'crappie' | 'rainbow-trout' | 'striped-bass' | 'bass-other' | 'trout-general' | 'largemouth-bass' | 'walleye' | 'smallmouth-bass' | 'catfish' | 'hybrid-striped-bass' | 'panfish' | 'cutthroat-trout' | 'white-bass' | 'x-brook-trout' | 'x-chinook-salmon-king-salmon' | 'x-paddlefish-spoonbill' | 'x-peacock-bass' | 'x-salmon' | 'x-saugeye';
 export type ArkansasWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type ArkansasFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type ArkansasPublicListing = Readonly<{
@@ -39,7 +39,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "beaver-lake-and-northwest-arkansas",
     locations: [{"kind":"locality","value":"Eureka Springs, AR"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/29125"}],
-    species: ["crappie","brown-trout","rainbow-trout","largemouth-bass","walleye"],
+    species: ["brown-trout","crappie","rainbow-trout","largemouth-bass","walleye"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -161,7 +161,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "beaver-lake-and-northwest-arkansas",
     locations: [{"kind":"service-area","value":"Beaver Lake and White River, Northwest Arkansas"}],
     sources: [{"kind":"official","url":"https://riverpirateguideservice.com/"}],
-    species: ["crappie","brown-trout","rainbow-trout","walleye","smallmouth-bass"],
+    species: ["brown-trout","crappie","rainbow-trout","walleye","smallmouth-bass"],
     waterTypes: ["reservoir","river-or-stream"],
   },
   {
@@ -609,6 +609,14 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     waterTypes: ["reservoir"],
   },
   {
+    id: "ar-reel-good-fishing-guide-service",
+    name: "Reel Good Fishing Guide Service",
+    region: "little-red-river-and-greers-ferry-lake",
+    locations: [{"kind":"service-area","value":"Little Red River, AR"}],
+    sources: [{"kind":"official","url":"https://reelgoodfishingar.com/"}],
+    species: ["brown-trout","rainbow-trout","largemouth-bass","smallmouth-bass"],
+  },
+  {
     id: "ar-jed-harper-guide-service",
     name: "Jed Harper Guide Service",
     region: "lake-ouachita-and-hot-springs",
@@ -844,8 +852,8 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
 // Filter options. An option matches a card that lists any of its members; an "(any kind)"
 // option covers a whole family. Counts are computed from the listings above when the page renders.
 export const arkansasSpeciesLabels: Readonly<Record<ArkansasSpeciesId, string>> = {
-  'crappie': 'Crappie',
   'brown-trout': 'Brown trout',
+  'crappie': 'Crappie',
   'rainbow-trout': 'Rainbow trout',
   'striped-bass': 'Striped bass',
   'bass-other': 'Bass (other)',
@@ -867,8 +875,8 @@ export const arkansasSpeciesLabels: Readonly<Record<ArkansasSpeciesId, string>> 
 };
 
 export const arkansasSpeciesOptions: readonly ArkansasFilterOption<ArkansasSpeciesId>[] = [
-  { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
+  { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },

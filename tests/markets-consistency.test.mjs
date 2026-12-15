@@ -41,7 +41,8 @@ test('no card link is shared by two markets except the listed cross-state operat
   for (const slug of marketSlugs()) {
     const listings = JSON.parse(JSON.stringify(run(readFileSync(`app/${slug}/catalog.ts`, 'utf8'), `app/${slug}/catalog.ts`)[camel(slug) + 'PublicListings']));
     cards += listings.length;
-    for (const listing of listings) for (const source of listing.sources) {
+    // A state agency's list is one page for every guide on it, including guides based in a neighbouring state.
+    for (const listing of listings) for (const source of listing.sources.filter(entry => entry.kind !== 'state-directory')) {
       const key = canonical(source.url);
       if (!seen.has(key)) seen.set(key, []);
       seen.get(key).push({market: slug, id: listing.id, name: listing.name});

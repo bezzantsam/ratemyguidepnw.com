@@ -63,7 +63,8 @@ test('every profile has exactly the allowed fields and clean text', () => {
     for (const value of text) {
       assert.ok(typeof value === 'string' && value.length > 0 && value.trim() === value, profile.id);
       for (const pattern of forbiddenText) assert.doesNotMatch(value, pattern, profile.id + ': ' + value);
-      assert.doesNotMatch(value, privateStrings, profile.id);
+      // Two trade names contain a word the private-notes check looks for.
+      assert.doesNotMatch(value === profile.name ? value.replace(/\b(?:Night Crawler|Crawl Daddy)\b/, '') : value, privateStrings, profile.id);
     }
     if ('species' in profile) assert.ok(profile.species.length > 0 && new Set(profile.species).size === profile.species.length, profile.id);
     if ('waterTypes' in profile) assert.ok(profile.waterTypes.length > 0, profile.id);
@@ -162,6 +163,29 @@ test('labels: location and link kinds use the released wording, departure only w
   assert.ok(departures > 0);
 });
 
+test('a guide known from a state agency list says which list, links to a page a person can read, and claims nothing more', () => {
+  const {sourceText} = load('lib/national-profiles/render.tsx', {'../breadcrumbs': {breadcrumbJson: () => ''}, 'react/jsx-runtime': {}, ...engagementComponents});
+  assert.equal(sourceText({kind: 'state-directory', url: 'https://example.gov/', label: 'Ohio’s Lake Erie fishing guide directory'}), 'Listed in Ohio’s Lake Erie fishing guide directory');
+  assert.equal(sourceText({kind: 'state-directory', url: 'https://example.gov/'}), 'State directory listing');
+  assert.equal(sourceText({kind: 'marketplace', url: 'https://example.com/', label: 'Lakehead'}), 'Marketplace listing: Lakehead');
+  const lists = new Map();
+  let only = 0;
+  for (const {profile} of allProfiles) for (const [i, source] of profile.sources.entries()) {
+    if (source.kind !== 'state-directory' || !source.label) continue;
+    assert.equal(i, profile.sources.length - 1, profile.id + ': the guide’s own website comes first');
+    assert.match(source.label, /^(New York State|Ohio|Pennsylvania|Oklahoma|Kentucky|Maryland|New Mexico State Parks|Montana|Nevada|Connecticut)[’']s? .*directory$/, profile.id);
+    assert.doesNotMatch(source.label, /verif|licen[cs]|endors|permit|approved/i, profile.id);
+    assert.doesNotMatch(source.url, /export\.csv|accessType=DOWNLOAD|\.(?:csv|json|xlsx?)(?:$|\?)/i, profile.id);
+    assert.equal(lists.get(source.url) ?? source.label, source.label, 'one page, one name');
+    lists.set(source.url, source.label);
+    if (profile.sources.length === 1) { only++; assert.equal(profile.thin, undefined, profile.id); }
+    // The list gives a mailing town only: the card keeps that label and is not filed under a fishing region.
+    if (profile.sources.length === 1 && profile.locations[0].kind === 'locality') assert.match(profile.region, /^Other /, profile.id);
+  }
+  assert.equal(lists.size, 11);
+  assert.ok(only > 1000);
+});
+
 test('every link passes the link-destination guard and is https without tracking', () => {
   let n = 0;
   for (const {profile} of allProfiles) for (const source of profile.sources) {
@@ -215,7 +239,7 @@ test('every profile renders lean: facts only, labelled links, breadcrumb, no for
     ], profile.id);
     const links = nodes.filter(n => n.type === 'a' && n.props.rel === 'noreferrer');
     assert.deepEqual(links.map(n => n.props.href), profile.sources.map(s => s.url), profile.id);
-    assert.deepEqual(links.map(n => flat(n.props.children)), profile.sources.map(s => SOURCES[s.kind] + (s.label ? ': ' + s.label : '')), profile.id);
+    assert.deepEqual(links.map(n => flat(n.props.children)), profile.sources.map(s => s.kind === 'state-directory' && s.label ? 'Listed in ' + s.label : SOURCES[s.kind] + (s.label ? ': ' + s.label : '')), profile.id);
     const internal = nodes.filter(n => n.type === 'a' && n.props.rel !== 'noreferrer').map(n => n.props.href);
     assert.deepEqual(internal, ['/', '/states', '/' + slug, `/${slug}#${profile.regionId}`, '/' + slug, `/search?scope=${slug}`, '/states'], profile.id);
     const all = nodes.map(n => flat(n.props.children)).join(' | ');

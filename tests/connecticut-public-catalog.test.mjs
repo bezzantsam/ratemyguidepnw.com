@@ -19,29 +19,29 @@ function load(path, imports = {}) {
   return exports;
 }
 
-const expectedIds = ["ct-deborah-ann-iv","ct-baytime-charters","ct-viking-fly-llc","ct-rising-tide-fishing","ct-hudson-fishing-charters","ct-apex-angling-ct","ct-ct-angler-fishing-llc","ct-light-bite-charters","ct-rod-reel-charters","ct-gilman-outdoor-adventures","ct-larrys-fishing-charters","ct-reel-mayhem-outfitters","ct-pelagic-beast-fishing-charters","ct-elser-guide-services","ct-middlebank-sport-fishing","ct-rock-and-roll","ct-flyingconnie","ct-one-more-drift-charters-ct","ct-mudslides-charters-llc","ct-fishing-and-nature-llc","ct-seaside-charters","ct-bent-rod-charters","ct-codfather-sportfishing","ct-fishnut-charters","ct-islander-sport-fishing-charters","ct-twenty4seven-guide-service","ct-kingfisher-fishing-charter","ct-sea-sprite-sportfishing","ct-nightjack-sportfishing","ct-reel-cast-charters","ct-lucky-hook-charters","ct-black-hawk-ii","ct-marlintini","ct-helen-iii","ct-good-company-ii","ct-weidele-s-hunting-fishing","ct-lady-jo-sportfishing-charters","ct-flylight-charters","ct-fv-kelly-marie-charters","ct-sound-charters","ct-steal-your-fish-charters","ct-starship-charters","ct-captain-mike-smith-fishing-adventures","ct-wil-ril-fishing-adventures-llc","ct-my-time-charters","ct-double-trouble-sportfishing","ct-chips-ahoy-sport-fishing","ct-lauren-b-charters","ct-wild-bills-action-sports","ct-reels-up-guide-service","ct-hooked-on-sound","ct-joe-diorio-guide-service","ct-melissa-ann-fishing-charters","ct-captain-seth-sportfishing","ct-sunbeam-fleet","ct-lucky-strike-charters","ct-magic-sportfishing-charters","ct-drifter-charters","ct-striper-snax","ct-reel-one-in-sport-fishing","ct-tartan-ii-fishing","ct-osprey-fishing-charters","ct-fish-guides","ct-chocolate-dog-fly-fishing","ct-housatonic-river-guide-bert-ouellette","ct-housatonic-river-guides","ct-candlewood-lake-guide-service","ct-dave-miller-fishing","ct-fishing-with-sam","ct-bassman-fishing-tours","ct-connecticut-watersports","ct-fishing-quiet-waters","ct-river-valley-guides","ct-farmington-river-trading-company","ct-flippinflies-guide-service","ct-fly-fish-farmington","ct-ct-pin-fishing-guide-service","ct-fly-fishing-connecticut","ct-sportsmens-connection","ct-the-local-fly-co","ct-ct-fishing-company","ct-ct-fish-nerd","ct-waypoint-anchor","ct-eastern-ct-fly-fishing"];
-const expectedCount = 84;
-const expectedLinkCount = 94;
-const expectedDigest = "6a41dc8b86f80f4804b1a855c4bf27223e78174ca74d020ab5ee84f97e9a2f4a";
+const expectedIds = ["ct-deborah-ann-iv","ct-baytime-charters","ct-viking-fly-llc","ct-rising-tide-fishing","ct-hudson-fishing-charters","ct-apex-angling-ct","ct-ct-angler-fishing-llc","ct-light-bite-charters","ct-rod-reel-charters","ct-gilman-outdoor-adventures","ct-larrys-fishing-charters","ct-reel-mayhem-outfitters","ct-pelagic-beast-fishing-charters","ct-elser-guide-services","ct-middlebank-sport-fishing","ct-tambass-charters","ct-rock-and-roll","ct-flyingconnie","ct-one-more-drift-charters-ct","ct-mudslides-charters-llc","ct-fishing-and-nature-llc","ct-seaside-charters","ct-bent-rod-charters","ct-codfather-sportfishing","ct-fishnut-charters","ct-islander-sport-fishing-charters","ct-twenty4seven-guide-service","ct-kingfisher-fishing-charter","ct-sea-sprite-sportfishing","ct-nightjack-sportfishing","ct-reel-cast-charters","ct-lucky-hook-charters","ct-black-hawk-ii","ct-marlintini","ct-helen-iii","ct-good-company-ii","ct-weidele-s-hunting-fishing","ct-lady-jo-sportfishing-charters","ct-flylight-charters","ct-fv-kelly-marie-charters","ct-sound-charters","ct-steal-your-fish-charters","ct-starship-charters","ct-captain-mike-smith-fishing-adventures","ct-wil-ril-fishing-adventures-llc","ct-my-time-charters","ct-double-trouble-sportfishing","ct-chips-ahoy-sport-fishing","ct-lauren-b-charters","ct-wild-bills-action-sports","ct-reels-up-guide-service","ct-hooked-on-sound","ct-joe-diorio-guide-service","ct-melissa-ann-fishing-charters","ct-captain-seth-sportfishing","ct-sunbeam-fleet","ct-lucky-strike-charters","ct-magic-sportfishing-charters","ct-drifter-charters","ct-striper-snax","ct-reel-one-in-sport-fishing","ct-tartan-ii-fishing","ct-osprey-fishing-charters","ct-reelin","ct-fish-guides","ct-chocolate-dog-fly-fishing","ct-housatonic-river-guide-bert-ouellette","ct-housatonic-river-guides","ct-candlewood-lake-guide-service","ct-dave-miller-fishing","ct-fishing-with-sam","ct-bassman-fishing-tours","ct-connecticut-watersports","ct-fishing-quiet-waters","ct-river-valley-guides","ct-farmington-river-trading-company","ct-flippinflies-guide-service","ct-fly-fish-farmington","ct-ct-pin-fishing-guide-service","ct-fly-fishing-connecticut","ct-david-machowski","ct-john-stratton","ct-zach-st-amand","ct-ron-merlys-fishing-guide-service","ct-housatonic-anglers","ct-benjamin-bilello","ct-noah-winslow","ct-river-keeper-guide-service","ct-sportsmens-connection","ct-the-local-fly-co","ct-ct-fishing-company","ct-ct-fish-nerd","ct-waypoint-anchor","ct-eastern-ct-fly-fishing","ct-cote-kosak","ct-nathan-camp","ct-stem-to-stern-kayak-fishing","ct-phillip-sheffield","ct-connecticut-fly-angler","ct-m-m","ct-rum-runner"];
+const expectedCount = 101;
+const expectedLinkCount = 114;
+const expectedDigest = "b03f1b590dd0c3718e176bad0baf432c698a7bcdbe625c3ed1c665cae3f65d08";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["western-connecticut-shoreline","Western Connecticut Shoreline"],["central-connecticut-shoreline","Central Connecticut Shoreline"],["southeastern-connecticut-shoreline","Southeastern Connecticut Shoreline"],["farmington-river-and-western-connecticut","Farmington River and Western Connecticut"],["other-connecticut-waters","Other Connecticut waters"]];
-const expectedRegionCounts = {"western-connecticut-shoreline":15,"central-connecticut-shoreline":16,"southeastern-connecticut-shoreline":31,"farmington-river-and-western-connecticut":16,"other-connecticut-waters":6};
-const expectedKindCounts = {"base":32,"locality":21,"service-area":25,"departure":6};
-const expectedSourceCounts = {"official":73,"marketplace":21};
+const expectedRegionCounts = {"western-connecticut-shoreline":16,"central-connecticut-shoreline":16,"southeastern-connecticut-shoreline":32,"farmington-river-and-western-connecticut":24,"other-connecticut-waters":13};
+const expectedKindCounts = {"base":33,"locality":25,"service-area":36,"departure":7};
+const expectedSourceCounts = {"official":76,"marketplace":21,"state-directory":17};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
-const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing"};
+const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","state-directory":"State directory listing"};
 const urlPrefixes = {"marketplace":"https://fishingbooker.com/charters/view/"};
 const locationSuffix = ", CT";
 const replacedSpellings = ["'"];
 const forbiddenText = [/@/, /(?:\+?1[\s.-]?)?(?:\(\d{3}\)\s?|\b\d{3}[\s.-])\d{3}[\s.-]\d{4}\b/, /\b\d{3}[-.]\d{4}\b/, /(?<!\d)\d{10,11}(?!\d)/, /\b(?:tel|mailto|sms):/i, /[$€£¥]\s?\d/, /\b\d[\d,]*(?:\.\d{1,2})?\s?(?:USD|dollars?|bucks)\b/i, /\bUSD\s?\d/i, /[\u0000-\u001f\u007f<>]/];
 const forbiddenUrl = [/@/, /[?&](?:utm_[a-z]+|fbclid|gclid|msclkid)=/i, /[\s\u0000-\u001f\u007f<>"'`\\]/];
-const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites and public marketplace listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
-const unusedLabels = /Tourism directory listing|State directory listing/;
+const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites, public marketplace listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
+const unusedLabels = /Tourism directory listing/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
-const speciesLabels = {"striped-bass":"Striped bass","bluefish":"Bluefish","flounder":"Flounder","black-sea-bass":"Black sea bass","tautog":"Tautog","scup":"Scup","shark":"Shark","smallmouth-bass":"Smallmouth bass","tuna-other":"Tuna (other)","false-albacore":"False albacore","northern-pike":"Northern pike","bonito":"Bonito","bluefin-tuna":"Bluefin tuna","largemouth-bass":"Largemouth bass","trout-general":"Trout (general)","brown-trout":"Brown trout","weakfish":"Weakfish","brook-trout":"Brook trout","crappie":"Crappie","marlin":"Marlin","x-albacore-tuna":"Albacore tuna","x-american-eel":"American eel","x-atlantic-salmon":"Atlantic salmon","x-bass":"Bass","x-bluegill":"Bluegill","x-bullhead":"Bullhead","x-carp":"Carp","x-chain-pickerel":"Chain pickerel","x-channel-catfish":"Channel catfish","x-cod":"Cod","x-dogfish":"Dogfish","x-kokanee-salmon":"Kokanee salmon","x-lake-trout":"Lake trout","x-mahi-mahi":"Mahi-mahi","x-muskellunge-muskie":"Muskellunge (muskie)","x-rainbow-smelt":"Rainbow smelt","x-rainbow-trout":"Rainbow trout","x-rock-bass":"Rock bass","x-sea-robin":"Sea robin","x-shad":"Shad","x-smooth-dogfish":"Smooth dogfish","x-spanish-mackerel":"Spanish mackerel","x-sunfish-bream":"Sunfish (bream)","x-swordfish":"Swordfish","x-wahoo":"Wahoo","x-walleye":"Walleye","x-white-perch":"White perch","x-yellow-perch":"Yellow perch","x-yellowfin-tuna":"Yellowfin tuna"};
+const speciesLabels = {"striped-bass":"Striped bass","bluefish":"Bluefish","flounder":"Flounder","tautog":"Tautog","black-sea-bass":"Black sea bass","scup":"Scup","smallmouth-bass":"Smallmouth bass","shark":"Shark","tuna-other":"Tuna (other)","false-albacore":"False albacore","northern-pike":"Northern pike","trout-general":"Trout (general)","bonito":"Bonito","bluefin-tuna":"Bluefin tuna","largemouth-bass":"Largemouth bass","brown-trout":"Brown trout","weakfish":"Weakfish","brook-trout":"Brook trout","crappie":"Crappie","marlin":"Marlin","x-albacore-tuna":"Albacore tuna","x-american-eel":"American eel","x-atlantic-salmon":"Atlantic salmon","x-bass":"Bass","x-bluegill":"Bluegill","x-bowfin":"Bowfin","x-bullhead":"Bullhead","x-carp":"Carp","x-chain-pickerel":"Chain pickerel","x-channel-catfish":"Channel catfish","x-cod":"Cod","x-dogfish":"Dogfish","x-kokanee-salmon":"Kokanee salmon","x-lake-trout":"Lake trout","x-mahi-mahi":"Mahi-mahi","x-muskellunge-muskie":"Muskellunge (muskie)","x-rainbow-smelt":"Rainbow smelt","x-rainbow-trout":"Rainbow trout","x-rock-bass":"Rock bass","x-sea-robin":"Sea robin","x-shad":"Shad","x-smooth-dogfish":"Smooth dogfish","x-spanish-mackerel":"Spanish mackerel","x-sunfish-bream":"Sunfish (bream)","x-swordfish":"Swordfish","x-wahoo":"Wahoo","x-walleye":"Walleye","x-white-perch":"White perch","x-yellow-perch":"Yellow perch","x-yellowfin-tuna":"Yellowfin tuna"};
 const waterLabels = {"offshore":"Offshore","nearshore":"Nearshore","inshore-and-flats":"Inshore and flats","bay":"Bay","lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 75;
+const expectedSpeciesCards = 77;
 const expectedWaterCards = 65;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";
@@ -64,7 +64,8 @@ const checkOptions = (options, labels, rows, field) => {
   for (const id of Object.keys(labels)) assert.ok(options.some(option => option.members.includes(id)), id);
 };
 const count = (values) => values.reduce((totals, value) => ({...totals, [value]: (totals[value] ?? 0) + 1}), {});
-const linkText = (source) => sourceLabels[source.kind] + (source.label ? ': ' + source.label : '');
+// Batch 5: a labelled state directory names the state's list. Many guides share that one page.
+const linkText = (source) => source.kind === 'state-directory' && source.label ? 'Listed in ' + source.label : sourceLabels[source.kind] + (source.label ? ': ' + source.label : '');
 const cleanText = (value, where) => {
   assert.ok(typeof value === 'string' && value.length > 0 && value.trim() === value, where);
   for (const pattern of forbiddenText) assert.doesNotMatch(value, pattern, where);
@@ -79,7 +80,8 @@ test('Connecticut catalog contains exactly the approved cards and public fields'
   assert.equal(new Set(rows.map(x => x.name)).size, expectedCount);
   const urls = rows.flatMap(x => x.sources.map(s => s.url));
   assert.equal(urls.length, expectedLinkCount);
-  assert.equal(new Set(urls).size, expectedLinkCount);
+  const ownUrls = rows.flatMap(x => x.sources.filter(s => s.kind !== 'state-directory').map(s => s.url));
+  assert.equal(new Set(ownUrls).size, ownUrls.length);
   assert.deepEqual(JSON.parse(JSON.stringify(connecticutRegions)).map(x => [x.id, x.title]), expectedRegions);
   assert.deepEqual(count(rows.map(x => x.region)), expectedRegionCounts);
   assert.deepEqual(count(rows.flatMap(x => x.locations.map(l => l.kind))), expectedKindCounts);
@@ -149,7 +151,7 @@ test('Connecticut route groups cards by region and labels location and source fi
   assert.equal(metadata.robots.index, true);
   assert.equal(metadata.robots.follow, true);
   assert.equal(metadata.title, "Connecticut fishing guides and charters | Rate Your Guide");
-  assert.equal(metadata.description, "Browse 84 Connecticut fishing guide and charter listings across 5 regions, including 31 listed under Southeastern Connecticut Shoreline.");
+  assert.equal(metadata.description, "Browse 101 Connecticut fishing guide and charter listings across 5 regions, including 32 listed under Southeastern Connecticut Shoreline.");
   assert.equal(metadata.openGraph.description, metadata.description);
   const collect = (root) => {
     const found = [];
@@ -256,7 +258,8 @@ test('Connecticut route groups cards by region and labels location and source fi
   assert.match(speciesNote, /not verified by Rate Your Guide/);
   const rendered = nodes.filter(n=>n.type==='p').map(n=>flatten(n.props.children)).join(' ');
   for (const label of Object.values(locationLabels)) assert.ok(rendered.includes(label + ': '), label);
-  for (const label of Object.values(sourceLabels)) assert.ok(rendered.includes(label), label);
+  for (const label of new Set(rows.flatMap(x => x.sources.map(linkText)))) assert.ok(rendered.includes(label), label);
+  assert.doesNotMatch(rendered, /\b(?:verified|licensed|endorsed) (?:guide|captain|by the state)/i);
   if (unusedLabels) assert.doesNotMatch(rendered, unusedLabels);
   assert.doesNotMatch(rendered,/Book now|Claim listing|Claim your|Write a review|Checkout|Price:|Species:|Phone:|Email:/i);
   for (const pattern of forbiddenText) assert.doesNotMatch(rendered, pattern);

@@ -493,6 +493,14 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
+    id: "mn-rainy-lake-houseboats",
+    name: "Rainy Lake Houseboats",
+    region: "lake-of-the-woods-and-northern-minnesota",
+    locations: [{"kind":"service-area","value":"Rainy Lake, MN"}],
+    sources: [{"kind":"official","url":"https://www.rainylakehouseboats.com/fishing-guide/"}],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","x-muskellunge-muskie"],
+  },
+  {
     id: "mn-angler-management-charters",
     name: "Angler Management Charters",
     region: "duluth-and-lake-superior",
@@ -930,6 +938,14 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     sources: [{"kind":"official","url":"https://alexandriafishing.com/"}],
     species: ["walleye","northern-pike","crappie","largemouth-bass"],
     waterTypes: ["lake"],
+  },
+  {
+    id: "mn-fishtraxx-guide-service",
+    name: "FishTraxx Guide Service",
+    region: "brainerd-lakes-and-central-minnesota",
+    locations: [{"kind":"base","value":"Nisswa, MN"}],
+    sources: [{"kind":"official","url":"https://www.fishtraxx.com/"}],
+    species: ["walleye","northern-pike","crappie","bass-other"],
   },
   {
     id: "mn-1st-k-guide-service",
@@ -1534,6 +1550,30 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"base","value":"Starbuck, MN"}],
     sources: [{"kind":"official","url":"https://www.lastcastbaitandtackle.com/"}],
+  },
+  {
+    id: "mn-front-20-outfitters",
+    name: "Front 20 Outfitters",
+    region: "other-minnesota-waters",
+    locations: [{"kind":"service-area","value":"Otter Tail River, MN"}],
+    sources: [{"kind":"official","url":"https://www.front20outfitters.com/"}],
+    species: ["northern-pike","crappie","smallmouth-bass","panfish","largemouth-bass","rainbow-trout","x-muskellunge-muskie"],
+  },
+  {
+    id: "mn-lake-life-angling",
+    name: "Lake Life Angling",
+    region: "other-minnesota-waters",
+    locations: [{"kind":"service-area","value":"Woman Lake, MN"}],
+    sources: [{"kind":"official","url":"https://www.lakelifeangling.com/"}],
+    species: ["walleye","panfish","perch","bass-other"],
+  },
+  {
+    id: "mn-birch-forest-lodge",
+    name: "Birch Forest Lodge",
+    region: "other-minnesota-waters",
+    locations: [{"kind":"service-area","value":"Pelican Lake, MN"}],
+    sources: [{"kind":"official","url":"https://birchforestlodge.com/fishing-guides/"}],
+    species: ["walleye","crappie","bass-other"],
   },
 ];
 

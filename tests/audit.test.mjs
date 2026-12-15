@@ -28,8 +28,8 @@ async function route(load,file,params){
  return {title:meta.title,url:new URL(meta.alternates.canonical,PUBLIC_ORIGIN).href,
   heading:list.filter(n=>n.type==='h1').map(n=>n.props.children),links:list.map(n=>n.props.href).filter(h=>typeof h==='string')};
 }
-test('0528cc0 profile URLs, exact titles and H1s survive the release',async t=>{
- assert.equal(profiles.size,7509);
+test('published profile URLs, exact titles and H1s survive the release',async t=>{
+ assert.equal(profiles.size,8988);
  const groups={national:[],OR:[],WA:[]};
  const other=new Set();let external=0;
  for(const [path,[file,params]] of profiles){
@@ -53,7 +53,7 @@ test('0528cc0 profile URLs, exact titles and H1s survive the release',async t=>{
  }
  const hashes=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,digest(v)]));
  assert.deepEqual(hashes,{
-  "national": "c441e131d060aecfe7ae983d004790aa9aede456f835c73997e7da1500e070eb",
+  "national": "703781edb36b6264d5ec3ae3f51697ed3031cc77c0578001de6397e49e9ceed0",
   "OR": "7b0ed3067d32648b13a4e3672c0006609c8958c7e3036dda4c822826c22aa2d6",
   "WA": "52ca19cd12d39cc16ed796c729d73c459199ec1f52b23aafcc519ccc5da4cb53"
  });
@@ -62,7 +62,7 @@ test('sitemap contains exactly the indexable paths and middleware leaves them al
  const next=modules({mocks:{'next/server':{NextResponse:{redirect:(url,status)=>({url,status}),next:()=>({headers:new Headers()})}}}});
  const mid=path=>{const nextUrl=new URL(path,PUBLIC_ORIGIN);return next('middleware').middleware({nextUrl,url:nextUrl.href,headers:new Headers({host:nextUrl.host})})};
  const site=await after('app/sitemap').default(),urls=new Set(site.map(s=>s.url));
- assert.equal(digest([...urls]),'dbcf10ad33670ecc485edb015de62d121ec35ddc3fa897e7fa1c00ea509f4d6b');
+ assert.equal(digest([...urls]),'2a5a96fa87c58deff9566d191cd5adcf669ba9c81f82ec48e3d9b6316bdd2cc1');
  assert.equal(urls.size,site.length);
  for(const url of urls){
   const u=new URL(url);
@@ -97,7 +97,7 @@ test('real /search route after redirects, without live updates',async t=>{
   t.diagnostic(JSON.stringify([q,r.query.scope.name,r.total,r.rows[0]?.name]));
   assert.deepEqual([r.query.scope.name,r.query.q,r.query.species],[state,text,fish]);
   assert.ok(r.total&&new Set(r.ids).size===r.total);
-  const totals={'Portland OR':2,'Portland ME':16,'Michigan City salmon':6,'Delaware River':20,'Miami tarpon':9,'':7507};
+  const totals={'Portland OR':2,'Portland ME':16,'Michigan City salmon':6,'Delaware River':30,'Miami tarpon':11,'':8986};
   if(q in totals)assert.equal(r.total,totals[q]);
   if(boat)assert.equal(r.rows[0].name,boat);
   if(!q)assert.equal(r.total,after('lib/scoped-search/live').scopedRecords().length);

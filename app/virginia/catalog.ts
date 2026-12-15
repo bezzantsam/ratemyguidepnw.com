@@ -5,7 +5,7 @@ export type VirginiaLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type VirginiaLocation = Readonly<{ kind: VirginiaLocationKind; value: string }>;
 export type VirginiaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type VirginiaSource = Readonly<{ kind: VirginiaSourceKind; url: `https://${string}`; label?: string }>;
-export type VirginiaSpeciesId = 'cobia' | 'redfish' | 'striped-bass' | 'spanish-mackerel' | 'bluefish' | 'flounder' | 'black-drum' | 'spadefish' | 'black-sea-bass' | 'mahi-mahi' | 'speckled-trout' | 'shark' | 'sheepshead' | 'tautog' | 'smallmouth-bass' | 'marlin' | 'bluefin-tuna' | 'king-mackerel' | 'catfish' | 'tilefish' | 'x-albacore-tuna' | 'x-amberjack' | 'x-american-shad' | 'x-atlantic-croaker' | 'x-atlantic-mackerel' | 'x-barracuda' | 'x-bass' | 'x-bigeye-tuna' | 'x-blackbelly-rosefish' | 'x-blackfin-tuna' | 'x-bluegill' | 'x-brook-trout' | 'x-brown-trout' | 'x-carp' | 'x-chain-pickerel' | 'x-clam' | 'x-crab' | 'x-crappie' | 'x-croaker' | 'x-dogfish' | 'x-drum' | 'x-freshwater-drum' | 'x-gray-triggerfish' | 'x-grouper' | 'x-horse-eye-jack' | 'x-hybrid-striped-bass' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-mullet' | 'x-muskellunge-muskie' | 'x-rainbow-trout' | 'x-ray' | 'x-ribbonfish-cutlassfish' | 'x-sailfish' | 'x-scup' | 'x-shad' | 'x-skate' | 'x-snakehead' | 'x-snowy-grouper' | 'x-spot' | 'x-spotted-bass' | 'x-sturgeon' | 'x-sunfish-bream' | 'x-swordfish' | 'x-triggerfish' | 'x-trout' | 'x-tuna' | 'x-wahoo' | 'x-walleye' | 'x-weakfish' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-perch' | 'x-yellowfin-tuna';
+export type VirginiaSpeciesId = 'cobia' | 'redfish' | 'striped-bass' | 'spanish-mackerel' | 'bluefish' | 'flounder' | 'black-drum' | 'spadefish' | 'black-sea-bass' | 'mahi-mahi' | 'speckled-trout' | 'shark' | 'sheepshead' | 'tautog' | 'smallmouth-bass' | 'marlin' | 'bluefin-tuna' | 'catfish' | 'king-mackerel' | 'largemouth-bass' | 'x-albacore-tuna' | 'x-amberjack' | 'x-american-shad' | 'x-atlantic-croaker' | 'x-atlantic-mackerel' | 'x-barracuda' | 'x-bass' | 'x-bigeye-tuna' | 'x-blackbelly-rosefish' | 'x-blackfin-tuna' | 'x-bluegill' | 'x-blueline-tilefish' | 'x-brook-trout' | 'x-brown-trout' | 'x-carp' | 'x-chain-pickerel' | 'x-clam' | 'x-crab' | 'x-crappie' | 'x-croaker' | 'x-dogfish' | 'x-drum' | 'x-freshwater-drum' | 'x-golden-tilefish' | 'x-gray-triggerfish' | 'x-grouper' | 'x-hickory-shad' | 'x-horse-eye-jack' | 'x-hybrid-striped-bass' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-mullet' | 'x-muskellunge-muskie' | 'x-perch' | 'x-rainbow-trout' | 'x-ray' | 'x-ribbonfish-cutlassfish' | 'x-sailfish' | 'x-scup' | 'x-shad' | 'x-skate' | 'x-snakehead' | 'x-snowy-grouper' | 'x-spot' | 'x-spotted-bass' | 'x-sturgeon' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-tuna' | 'x-wahoo' | 'x-walleye' | 'x-weakfish' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-perch' | 'x-yellowfin-tuna';
 export type VirginiaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type VirginiaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type VirginiaPublicListing = Readonly<{
@@ -96,7 +96,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "virginia-beach",
     locations: [{"kind":"departure","value":"Rudee Inlet, Virginia Beach, VA"}],
     sources: [{"kind":"official","url":"https://knotwishncustomcharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/4700"}],
-    species: ["cobia","redfish","spanish-mackerel","bluefish","speckled-trout","sheepshead","bluefin-tuna","king-mackerel","x-crappie","x-largemouth-bass","x-sunfish-bream"],
+    species: ["cobia","redfish","spanish-mackerel","bluefish","speckled-trout","sheepshead","bluefin-tuna","king-mackerel","largemouth-bass","x-crappie","x-sunfish-bream"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -114,7 +114,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "virginia-beach",
     locations: [{"kind":"service-area","value":"Virginia Beach, VA"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/41503"}],
-    species: ["redfish","flounder","speckled-trout","x-largemouth-bass"],
+    species: ["redfish","flounder","speckled-trout","largemouth-bass"],
   },
   {
     id: "va-old-school-fishing-charters",
@@ -138,7 +138,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "virginia-beach",
     locations: [{"kind":"departure","value":"Virginia Beach, VA"}],
     sources: [{"kind":"official","url":"https://smokeshowsportfishing.com/charters/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/26991"}],
-    species: ["cobia","redfish","spanish-mackerel","spadefish","black-sea-bass","marlin","tilefish","x-bigeye-tuna","x-blackfin-tuna","x-wahoo","x-yellowfin-tuna"],
+    species: ["cobia","redfish","spanish-mackerel","spadefish","black-sea-bass","marlin","x-bigeye-tuna","x-blackfin-tuna","x-tilefish","x-wahoo","x-yellowfin-tuna"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -180,7 +180,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "virginia-beach",
     locations: [{"kind":"service-area","value":"Virginia Beach, VA"}],
     sources: [{"kind":"official","url":"https://reelreleasesportfishingvirginiabeach.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/7499"}],
-    species: ["cobia","redfish","striped-bass","spanish-mackerel","bluefish","flounder","black-drum","spadefish","black-sea-bass","speckled-trout","shark","tautog","marlin","tilefish","x-amberjack","x-yellowfin-tuna"],
+    species: ["cobia","redfish","striped-bass","spanish-mackerel","bluefish","flounder","black-drum","spadefish","black-sea-bass","speckled-trout","shark","tautog","marlin","x-amberjack","x-tilefish","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -215,7 +215,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "virginia-beach",
     locations: [{"kind":"service-area","value":"Virginia Beach, VA"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/47934"}],
-    species: ["cobia","redfish","striped-bass","spanish-mackerel","bluefish","flounder","black-drum","spadefish","black-sea-bass","mahi-mahi","tautog","marlin","bluefin-tuna","tilefish","x-sailfish","x-yellowfin-tuna"],
+    species: ["cobia","redfish","striped-bass","spanish-mackerel","bluefish","flounder","black-drum","spadefish","black-sea-bass","mahi-mahi","tautog","marlin","bluefin-tuna","x-sailfish","x-tilefish","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -233,7 +233,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "virginia-beach",
     locations: [{"kind":"departure","value":"Rudee Inlet, Virginia Beach, VA"}],
     sources: [{"kind":"official","url":"https://paybacksportfishing.com/charters/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/28785"}],
-    species: ["flounder","black-drum","spadefish","black-sea-bass","mahi-mahi","tautog","marlin","bluefin-tuna","tilefish","x-amberjack","x-swordfish","x-wahoo"],
+    species: ["flounder","black-drum","spadefish","black-sea-bass","mahi-mahi","tautog","marlin","bluefin-tuna","x-amberjack","x-swordfish","x-tilefish","x-wahoo"],
     waterTypes: ["offshore"],
   },
   {
@@ -251,7 +251,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "virginia-beach",
     locations: [{"kind":"service-area","value":"Virginia Beach, VA"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/8439"}],
-    species: ["cobia","redfish","striped-bass","spanish-mackerel","bluefish","flounder","black-drum","black-sea-bass","mahi-mahi","sheepshead","tautog","marlin","bluefin-tuna","tilefish","x-sailfish","x-swordfish"],
+    species: ["cobia","redfish","striped-bass","spanish-mackerel","bluefish","flounder","black-drum","black-sea-bass","mahi-mahi","sheepshead","tautog","marlin","bluefin-tuna","x-sailfish","x-swordfish","x-tilefish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -294,7 +294,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "virginia-beach",
     locations: [{"kind":"service-area","value":"Virginia Beach, VA"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/36462"}],
-    species: ["x-crappie","x-largemouth-bass","x-sunfish-bream","x-yellow-perch"],
+    species: ["largemouth-bass","x-crappie","x-sunfish-bream","x-yellow-perch"],
     waterTypes: ["bay"],
   },
   {
@@ -328,7 +328,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "virginia-beach",
     locations: [{"kind":"departure","value":"Rudee Inlet, Virginia Beach, VA"}],
     sources: [{"kind":"official","url":"https://playinhookeycharters.com/"}],
-    species: ["cobia","redfish","striped-bass","spanish-mackerel","bluefish","flounder","spadefish","black-sea-bass","mahi-mahi","shark","tautog","marlin","bluefin-tuna","king-mackerel","tilefish","x-drum","x-swordfish","x-triggerfish","x-trout","x-tuna","x-wahoo"],
+    species: ["cobia","redfish","striped-bass","spanish-mackerel","bluefish","flounder","spadefish","black-sea-bass","mahi-mahi","shark","tautog","marlin","bluefin-tuna","king-mackerel","x-blueline-tilefish","x-drum","x-golden-tilefish","x-swordfish","x-triggerfish","x-trout","x-tuna","x-wahoo"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -359,12 +359,19 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
+    id: "va-dockside-seafood-fishing-center",
+    name: "Dockside Seafood & Fishing Center",
+    region: "virginia-beach",
+    locations: [{"kind":"service-area","value":"Virginia Beach, VA"}],
+    sources: [{"kind":"official","url":"https://www.fishingvabeach.com/fishing/"}],
+  },
+  {
     id: "va-prowler-fishing-charter",
     name: "Prowler Fishing Charter",
     region: "norfolk-and-hampton-roads",
     locations: [{"kind":"service-area","value":"Norfolk, VA"}],
     sources: [{"kind":"official","url":"https://www.prowlerfishingcharter.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/5363"}],
-    species: ["cobia","redfish","striped-bass","spanish-mackerel","bluefish","black-drum","spadefish","black-sea-bass","mahi-mahi","speckled-trout","shark","tautog","marlin","bluefin-tuna","king-mackerel","tilefish","x-amberjack","x-croaker","x-snowy-grouper","x-spot","x-swordfish","x-triggerfish","x-yellowfin-tuna"],
+    species: ["cobia","redfish","striped-bass","spanish-mackerel","bluefish","black-drum","spadefish","black-sea-bass","mahi-mahi","speckled-trout","shark","tautog","marlin","bluefin-tuna","king-mackerel","x-amberjack","x-croaker","x-snowy-grouper","x-spot","x-swordfish","x-tilefish","x-triggerfish","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -551,7 +558,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "hampton-roads-and-york-river",
     locations: [{"kind":"service-area","value":"Poquoson, VA"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/2394"}],
-    species: ["cobia","redfish","striped-bass","flounder","spadefish","black-sea-bass","mahi-mahi","sheepshead","tautog","marlin","tilefish","x-trout","x-tuna","x-wahoo"],
+    species: ["cobia","redfish","striped-bass","flounder","spadefish","black-sea-bass","mahi-mahi","sheepshead","tautog","marlin","x-tilefish","x-trout","x-tuna","x-wahoo"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -753,7 +760,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "eastern-shore",
     locations: [{"kind":"locality","value":"Chincoteague, VA"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/35665"}],
-    species: ["cobia","redfish","striped-bass","bluefish","flounder","black-drum","speckled-trout","shark","x-crab","x-crappie","x-croaker","x-largemouth-bass","x-yellow-perch"],
+    species: ["cobia","redfish","striped-bass","bluefish","flounder","black-drum","speckled-trout","shark","largemouth-bass","x-crab","x-crappie","x-croaker","x-yellow-perch"],
     waterTypes: ["inshore-and-flats","bay","river-or-stream"],
   },
   {
@@ -763,7 +770,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     vessel: "RYMACA",
     locations: [{"kind":"locality","value":"Chincoteague, VA"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/37239"}],
-    species: ["flounder","black-sea-bass","mahi-mahi","shark","marlin","bluefin-tuna","tilefish","x-bigeye-tuna","x-swordfish","x-yellowfin-tuna"],
+    species: ["flounder","black-sea-bass","mahi-mahi","shark","marlin","bluefin-tuna","x-bigeye-tuna","x-swordfish","x-tilefish","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -936,6 +943,22 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     waterTypes: ["river-or-stream"],
   },
   {
+    id: "va-osprey-fishing-charters",
+    name: "Osprey Fishing Charters",
+    region: "tidal-potomac-river",
+    locations: [{"kind":"departure","value":"Occoquan River, VA"}],
+    sources: [{"kind":"official","url":"https://www.fishwithofc.com/"}],
+    species: ["smallmouth-bass","catfish","largemouth-bass","x-hickory-shad","x-walleye"],
+  },
+  {
+    id: "va-reel-m-n-fishing-charters",
+    name: "Reel M N Fishing Charters",
+    region: "tidal-potomac-river",
+    locations: [{"kind":"departure","value":"Colonial Beach, VA"}],
+    sources: [{"kind":"official","url":"https://www.reelmncharters.com/"}],
+    species: ["cobia","redfish","striped-bass","bluefish","catfish","x-croaker","x-mackerel","x-perch"],
+  },
+  {
     id: "va-drag-taker-fishing-charter",
     name: "Drag Taker Fishing Charter",
     region: "richmond-the-james-river-and-lake-anna",
@@ -993,7 +1016,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "richmond-the-james-river-and-lake-anna",
     locations: [{"kind":"service-area","value":"Lake Anna and the James River"}],
     sources: [{"kind":"official","url":"https://www.lakeannafishingcharters.com/"}],
-    species: ["striped-bass","smallmouth-bass","x-carp","x-crappie","x-largemouth-bass"],
+    species: ["striped-bass","smallmouth-bass","largemouth-bass","x-carp","x-crappie"],
     waterTypes: ["reservoir","river-or-stream"],
   },
   {
@@ -1002,7 +1025,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "richmond-the-james-river-and-lake-anna",
     locations: [{"kind":"service-area","value":"James River, Chickahominy River and Lake Anna"}],
     sources: [{"kind":"official","url":"https://fishinva.com/"}],
-    species: ["x-largemouth-bass","x-spotted-bass"],
+    species: ["largemouth-bass","x-spotted-bass"],
     waterTypes: ["reservoir","river-or-stream"],
   },
   {
@@ -1047,7 +1070,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "shenandoah-valley-and-smith-mountain-lake",
     locations: [{"kind":"locality","value":"Penhook, VA"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/41383"}],
-    species: ["striped-bass","smallmouth-bass","x-crappie","x-largemouth-bass"],
+    species: ["striped-bass","smallmouth-bass","largemouth-bass","x-crappie"],
     waterTypes: ["lake"],
   },
   {
@@ -1065,7 +1088,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "shenandoah-valley-and-smith-mountain-lake",
     locations: [{"kind":"service-area","value":"Shenandoah Valley, VA"}],
     sources: [{"kind":"official","url":"https://mossycreekflyfishing.com/pages/virginia-fly-fishing-guides"}],
-    species: ["smallmouth-bass","catfish","x-brook-trout","x-brown-trout","x-carp","x-largemouth-bass","x-muskellunge-muskie","x-sunfish-bream"],
+    species: ["smallmouth-bass","catfish","largemouth-bass","x-brook-trout","x-brown-trout","x-carp","x-muskellunge-muskie","x-sunfish-bream"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1268,7 +1291,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "other-virginia-waters",
     locations: [{"kind":"departure","value":"Rudee Inlet, VA"}],
     sources: [{"kind":"official","url":"https://www.rudeetours.com/fishing-trips/"}],
-    species: ["black-sea-bass","tilefish","x-blackbelly-rosefish","x-grouper"],
+    species: ["black-sea-bass","x-blackbelly-rosefish","x-blueline-tilefish","x-golden-tilefish","x-grouper"],
   },
   {
     id: "va-slack-tide-kayak-fishing",
@@ -1284,7 +1307,7 @@ export const virginiaPublicListings: readonly VirginiaPublicListing[] = [
     region: "other-virginia-waters",
     locations: [{"kind":"base","value":"Huddleston, VA"}],
     sources: [{"kind":"official","url":"https://www.smithmountainlakefishing.com/"}],
-    species: ["smallmouth-bass","x-bluegill","x-largemouth-bass"],
+    species: ["smallmouth-bass","largemouth-bass","x-bluegill"],
   },
   {
     id: "va-new-river-fly-fishing",
@@ -1342,9 +1365,9 @@ export const virginiaSpeciesLabels: Readonly<Record<VirginiaSpeciesId, string>> 
   'smallmouth-bass': 'Smallmouth bass',
   'marlin': 'Marlin',
   'bluefin-tuna': 'Bluefin tuna',
-  'king-mackerel': 'King mackerel',
   'catfish': 'Catfish',
-  'tilefish': 'Tilefish',
+  'king-mackerel': 'King mackerel',
+  'largemouth-bass': 'Largemouth bass',
   'x-albacore-tuna': 'Albacore tuna',
   'x-amberjack': 'Amberjack',
   'x-american-shad': 'American shad',
@@ -1356,6 +1379,7 @@ export const virginiaSpeciesLabels: Readonly<Record<VirginiaSpeciesId, string>> 
   'x-blackbelly-rosefish': 'Blackbelly rosefish',
   'x-blackfin-tuna': 'Blackfin tuna',
   'x-bluegill': 'Bluegill',
+  'x-blueline-tilefish': 'Blueline tilefish',
   'x-brook-trout': 'Brook trout',
   'x-brown-trout': 'Brown trout',
   'x-carp': 'Carp',
@@ -1367,15 +1391,17 @@ export const virginiaSpeciesLabels: Readonly<Record<VirginiaSpeciesId, string>> 
   'x-dogfish': 'Dogfish',
   'x-drum': 'Drum',
   'x-freshwater-drum': 'Freshwater drum',
+  'x-golden-tilefish': 'Golden tilefish',
   'x-gray-triggerfish': 'Gray triggerfish',
   'x-grouper': 'Grouper',
+  'x-hickory-shad': 'Hickory shad',
   'x-horse-eye-jack': 'Horse-eye jack',
   'x-hybrid-striped-bass': 'Hybrid striped bass',
-  'x-largemouth-bass': 'Largemouth bass',
   'x-little-tunny-false-albacore': 'Little tunny (false albacore)',
   'x-mackerel': 'Mackerel',
   'x-mullet': 'Mullet',
   'x-muskellunge-muskie': 'Muskellunge (muskie)',
+  'x-perch': 'Perch',
   'x-rainbow-trout': 'Rainbow trout',
   'x-ray': 'Ray',
   'x-ribbonfish-cutlassfish': 'Ribbonfish (cutlassfish)',
@@ -1390,6 +1416,7 @@ export const virginiaSpeciesLabels: Readonly<Record<VirginiaSpeciesId, string>> 
   'x-sturgeon': 'Sturgeon',
   'x-sunfish-bream': 'Sunfish (bream)',
   'x-swordfish': 'Swordfish',
+  'x-tilefish': 'Tilefish',
   'x-triggerfish': 'Triggerfish',
   'x-trout': 'Trout',
   'x-tuna': 'Tuna',
@@ -1420,10 +1447,10 @@ export const virginiaSpeciesOptions: readonly VirginiaFilterOption<VirginiaSpeci
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'marlin', label: 'Marlin', members: ['marlin'] },
   { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
-  { id: 'king-mackerel', label: 'King mackerel', members: ['king-mackerel'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
-  { id: 'tilefish', label: 'Tilefish', members: ['tilefish'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-amberjack', 'x-american-shad', 'x-atlantic-croaker', 'x-atlantic-mackerel', 'x-barracuda', 'x-bass', 'x-bigeye-tuna', 'x-blackbelly-rosefish', 'x-blackfin-tuna', 'x-bluegill', 'x-brook-trout', 'x-brown-trout', 'x-carp', 'x-chain-pickerel', 'x-clam', 'x-crab', 'x-crappie', 'x-croaker', 'x-dogfish', 'x-drum', 'x-freshwater-drum', 'x-gray-triggerfish', 'x-grouper', 'x-horse-eye-jack', 'x-hybrid-striped-bass', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-mullet', 'x-muskellunge-muskie', 'x-rainbow-trout', 'x-ray', 'x-ribbonfish-cutlassfish', 'x-sailfish', 'x-scup', 'x-shad', 'x-skate', 'x-snakehead', 'x-snowy-grouper', 'x-spot', 'x-spotted-bass', 'x-sturgeon', 'x-sunfish-bream', 'x-swordfish', 'x-triggerfish', 'x-trout', 'x-tuna', 'x-wahoo', 'x-walleye', 'x-weakfish', 'x-white-perch', 'x-whiting-kingfish-sea-mullet', 'x-yellow-perch', 'x-yellowfin-tuna'] },
+  { id: 'king-mackerel', label: 'King mackerel', members: ['king-mackerel'] },
+  { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-amberjack', 'x-american-shad', 'x-atlantic-croaker', 'x-atlantic-mackerel', 'x-barracuda', 'x-bass', 'x-bigeye-tuna', 'x-blackbelly-rosefish', 'x-blackfin-tuna', 'x-bluegill', 'x-blueline-tilefish', 'x-brook-trout', 'x-brown-trout', 'x-carp', 'x-chain-pickerel', 'x-clam', 'x-crab', 'x-crappie', 'x-croaker', 'x-dogfish', 'x-drum', 'x-freshwater-drum', 'x-golden-tilefish', 'x-gray-triggerfish', 'x-grouper', 'x-hickory-shad', 'x-horse-eye-jack', 'x-hybrid-striped-bass', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-mullet', 'x-muskellunge-muskie', 'x-perch', 'x-rainbow-trout', 'x-ray', 'x-ribbonfish-cutlassfish', 'x-sailfish', 'x-scup', 'x-shad', 'x-skate', 'x-snakehead', 'x-snowy-grouper', 'x-spot', 'x-spotted-bass', 'x-sturgeon', 'x-sunfish-bream', 'x-swordfish', 'x-tilefish', 'x-triggerfish', 'x-trout', 'x-tuna', 'x-wahoo', 'x-walleye', 'x-weakfish', 'x-white-perch', 'x-whiting-kingfish-sea-mullet', 'x-yellow-perch', 'x-yellowfin-tuna'] },
 ];
 
 export const virginiaWaterTypeLabels: Readonly<Record<VirginiaWaterTypeId, string>> = {

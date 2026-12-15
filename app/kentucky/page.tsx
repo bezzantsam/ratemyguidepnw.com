@@ -21,6 +21,6 @@ export default function KentuckyPage() {
     <StatePage slug="kentucky" state="Kentucky" macro={{ slug: "southeast-atlantic", name: "Southeast Atlantic" }}
       regions={kentuckyRegions} listings={kentuckyPublicListings} speciesLabels={kentuckySpeciesLabels} speciesOptions={kentuckySpeciesOptions}
       waterLabels={kentuckyWaterTypeLabels} waterOptions={kentuckyWaterTypeOptions} noProfile={[...noProfile]}
-      footnote={"Listings link to operator official websites, public marketplace listings and tourism directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
+      footnote={"Listings link to operator official websites, public marketplace listings, tourism directory listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
   );
 }

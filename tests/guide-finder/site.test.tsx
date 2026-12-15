@@ -135,7 +135,7 @@ test('no JavaScript: /guide-finder?q= renders the ranked cards on the server', a
       assert.match(card, /<dt>(Trip departure|Operator base|Service area|Listed locality \(not a confirmed departure\))<\/dt><dd>[^<]+<\/dd>/, 'location label');
       assert.match(card, /<dt>Species listed on the linked page<\/dt><dd>[^<]*Tarpon[^<]*<\/dd>/, 'species line, tarpon listings first');
       assert.match(card, /<a href="\/florida#[a-z0-9-]+-heading">See it on the Florida page<\/a>/, 'state page anchor link');
-      assert.match(card, /<a href="https:\/\/[^"]+" rel="noreferrer">(Official website|Marketplace listing|Tourism directory listing|State directory listing)<span class="srOnly">: [^<]+<\/span><\/a>/, 'labelled listing link');
+      assert.match(card, /<a href="https:\/\/[^"]+" rel="noreferrer">(Official website|Marketplace listing|Tourism directory listing|State directory listing|Listed in [^<]+)<span class="srOnly">: [^<]+<\/span><\/a>/, 'labelled listing link');
     }
     assert.match(html, /Species and water types come from each listing’s linked page and are not verified by Rate Your Guide\./);
     assert.match(html, /<a href="\/florida">All Florida listings<\/a>/);

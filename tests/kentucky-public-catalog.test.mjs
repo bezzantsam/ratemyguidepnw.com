@@ -19,29 +19,29 @@ function load(path, imports = {}) {
   return exports;
 }
 
-const expectedIds = ["ky-twin-eagles-catfish-charters","ky-shelldivers-guide-service","ky-angling-adventures-john-morgan","ky-weakleys-guide-service","ky-captain-kirks-guide-service","ky-brandon-hunter-fishing","ky-crappie-gills-n-more","ky-big-kahuna-fishing-guide-service","ky-hooked-on-cats-guide-service","ky-salt-river-boys-guide-service","ky-mitchell-fort-fishing","ky-between-the-rivers-guide-service","ky-brad-weakleys-guide-service","ky-rodney-hairgrove-guide-service","ky-thank-goodness-i-fly-fish-hatchery-creek-ky","ky-kerneys-old-outlaw-guide-service","ky-striper-slayers-ky","ky-cumberland-bottom-ticklers","ky-cumberland-trout-fishing-guide-service","ky-fish-on-guide-service","ky-lake-days-guide-service","ky-stars-stripers-guide-service","ky-stevens-fishing-guide-service","ky-striperfun-guide-service","ky-vickers-guide-service","ky-central-kentucky-crappie-guides","ky-top-predator-guide-service","ky-green-river-lake-crappie-trips","ky-striper-time-guide-service","ky-burtons-guide-service","ky-haulin-bass","ky-cumberland-trout-guide","ky-greg-williams-cumberland-river-fly-fishing","ky-cumberland-troutfitters","ky-laker-guide-service","ky-striperking","ky-morgans-guide-service","ky-rainbow-guide-service","ky-cumberland-trout-bum","ky-tims-catching-crappie","ky-anger-management-guide-service","ky-sassers-guide-service","ky-lushers-east-end-guide-services","ky-bourbon-country-outfitter","ky-kentucky-wild-outdoors","ky-fly-upstream-outfitters-llc","ky-boone-creek-outdoors","ky-goldfish-charters","ky-ky-muskie"];
-const expectedCount = 49;
-const expectedLinkCount = 51;
-const expectedDigest = "5820b9f000505d7e1fb30d6926634dc8c315e10b1df3cfbd110d54bd72f5f957";
+const expectedIds = ["ky-twin-eagles-catfish-charters","ky-shelldivers-guide-service","ky-angling-adventures-john-morgan","ky-weakleys-guide-service","ky-captain-kirks-guide-service","ky-brandon-hunter-fishing","ky-crappie-gills-n-more","ky-big-kahuna-fishing-guide-service","ky-hooked-on-cats-guide-service","ky-salt-river-boys-guide-service","ky-mitchell-fort-fishing","ky-between-the-rivers-guide-service","ky-brad-weakleys-guide-service","ky-rodney-hairgrove-guide-service","ky-fins-to-feathers-outfitter","ky-harlan-thomas-fishing-llc","ky-thank-goodness-i-fly-fish-hatchery-creek-ky","ky-kerneys-old-outlaw-guide-service","ky-striper-slayers-ky","ky-cumberland-bottom-ticklers","ky-cumberland-trout-fishing-guide-service","ky-fish-on-guide-service","ky-lake-days-guide-service","ky-stars-stripers-guide-service","ky-stevens-fishing-guide-service","ky-striperfun-guide-service","ky-vickers-guide-service","ky-central-kentucky-crappie-guides","ky-top-predator-guide-service","ky-green-river-lake-crappie-trips","ky-striper-time-guide-service","ky-burtons-guide-service","ky-haulin-bass","ky-cumberland-trout-guide","ky-greg-williams-cumberland-river-fly-fishing","ky-cumberland-troutfitters","ky-laker-guide-service","ky-striperking","ky-morgans-guide-service","ky-rainbow-guide-service","ky-cumberland-trout-bum","ky-tims-catching-crappie","ky-anger-management-guide-service","ky-sassers-guide-service","ky-lushers-east-end-guide-services","ky-affordable-boat-rentals-llc","ky-jerry-sasser-fishing","ky-bourbon-country-outfitter","ky-kentucky-wild-outdoors","ky-fly-upstream-outfitters-llc","ky-boone-creek-outdoors","ky-goldfish-charters","ky-ky-muskie","ky-boating-adventures-with-captain-chris","ky-barren-river-fishing-charters","ky-battle-the-beast-guide-service","ky-big-t-guide-service-llc","ky-buckles-guide-service","ky-carson-fitzgerald-fishing","ky-centeral-ky-outfitters","ky-cleary-kentucky-fishing","ky-cochran-crappie-charters","ky-cook-s-guide-service","ky-crappie-stomper-guide-service","ky-double-d-outfitters","ky-extended-arms-fishing-guide-llc","ky-fishing-with-dave-tater-knob-pottery","ky-grateful-flyfisher","ky-hipsher-s-guide-service","ky-hooked-on-kentucky-outdoors-with-jesse-carrier","ky-jb-s-guide-service","ky-john-kirby-crappie-guide","ky-kenneth-burgess-guide-service","ky-kentucky-guide-service","ky-kentucky-tailwaters","ky-ky-hand-grabbin","ky-ky-tn-tophy-fishing","ky-lamb-fishing-llc","ky-lucas-abner","ky-matt-morgan-s-guide-service","ky-mega-bytes-charters","ky-nimrod-fly-fishing","ky-perkins-guide-service","ky-pin-point-crappie-company","ky-reel-faith-crappie-guide-llc","ky-reel-pursuit","ky-reel-therapy","ky-river-refuge-outfitters","ky-rodney-s-guide-service","ky-roger-s-boy-guide-service","ky-saf-guide-services-llc","ky-sam-moll-guide-service","ky-sheppards-guide-service","ky-simmons-guide-service","ky-south-kentucky-outdoor-adventures","ky-tallent-guide-service","ky-tennesse-valley-adventures","ky-the-geary-s-llc","ky-the-ridgeline-outdoor-company","ky-tip-up-charters","ky-twin-lakes-guide-service","ky-tyler-s-guide-service","ky-wyatt-pearman-fishing","ky-zeke-reynolds-fishing"];
+const expectedCount = 104;
+const expectedLinkCount = 110;
+const expectedDigest = "a2b047017a6d0e99d659bf1beb5a9a99ae3c5279d5cd52f11214bdc1a6d059bc";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
-const expectedRegions = [["western-kentucky-lakes-and-the-ohio-river","Western Kentucky lakes and the Ohio River"],["lake-cumberland-and-the-cumberland-river","Lake Cumberland and the Cumberland River"],["central-and-eastern-kentucky","Central and eastern Kentucky"]];
-const expectedRegionCounts = {"western-kentucky-lakes-and-the-ohio-river":14,"lake-cumberland-and-the-cumberland-river":29,"central-and-eastern-kentucky":6};
-const expectedKindCounts = {"base":10,"locality":19,"service-area":19,"departure":1};
-const expectedSourceCounts = {"marketplace":6,"official":30,"tourism-directory":15};
+const expectedRegions = [["western-kentucky-lakes-and-the-ohio-river","Western Kentucky lakes and the Ohio River"],["lake-cumberland-and-the-cumberland-river","Lake Cumberland and the Cumberland River"],["central-and-eastern-kentucky","Central and eastern Kentucky"],["other-kentucky-waters","Other Kentucky waters"]];
+const expectedRegionCounts = {"western-kentucky-lakes-and-the-ohio-river":16,"lake-cumberland-and-the-cumberland-river":31,"central-and-eastern-kentucky":6,"other-kentucky-waters":51};
+const expectedKindCounts = {"base":11,"locality":69,"service-area":23,"departure":1};
+const expectedSourceCounts = {"marketplace":6,"official":35,"tourism-directory":15,"state-directory":54};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
-const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","tourism-directory":"Tourism directory listing"};
+const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","tourism-directory":"Tourism directory listing","state-directory":"State directory listing"};
 const urlPrefixes = {"marketplace":"https://fishingbooker.com/charters/view/"};
 const locationSuffix = ", KY";
 const replacedSpellings = ["'"];
 const forbiddenText = [/@/, /(?:\+?1[\s.-]?)?(?:\(\d{3}\)\s?|\b\d{3}[\s.-])\d{3}[\s.-]\d{4}\b/, /\b\d{3}[-.]\d{4}\b/, /(?<!\d)\d{10,11}(?!\d)/, /\b(?:tel|mailto|sms):/i, /[$€£¥]\s?\d/, /\b\d[\d,]*(?:\.\d{1,2})?\s?(?:USD|dollars?|bucks)\b/i, /\bUSD\s?\d/i, /[\u0000-\u001f\u007f<>]/];
 const forbiddenUrl = [/@/, /[?&](?:utm_[a-z]+|fbclid|gclid|msclkid)=/i, /[\s\u0000-\u001f\u007f<>"'`\\]/];
-const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites, public marketplace listings and tourism directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
-const unusedLabels = /State directory listing/;
+const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites, public marketplace listings, tourism directory listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
+const unusedLabels = null;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
-const speciesLabels = {"striped-bass":"Striped bass","crappie":"Crappie","catfish":"Catfish","smallmouth-bass":"Smallmouth bass","panfish":"Panfish","largemouth-bass":"Largemouth bass","trout-general":"Trout (general)","walleye":"Walleye","white-bass":"White bass","x-bass":"Bass","x-brook-trout":"Brook trout","x-brown-trout":"Brown trout","x-longnose-gar":"Longnose gar","x-muskellunge-muskie":"Muskellunge (muskie)","x-perch":"Perch","x-rainbow-trout":"Rainbow trout","x-sauger":"Sauger"};
+const speciesLabels = {"striped-bass":"Striped bass","crappie":"Crappie","catfish":"Catfish","smallmouth-bass":"Smallmouth bass","largemouth-bass":"Largemouth bass","panfish":"Panfish","trout-general":"Trout (general)","white-bass":"White bass","bass-other":"Bass (other)","walleye":"Walleye","x-brook-trout":"Brook trout","x-brown-trout":"Brown trout","x-hybrid-striped-bass":"Hybrid striped bass","x-longnose-gar":"Longnose gar","x-muskellunge-muskie":"Muskellunge (muskie)","x-perch":"Perch","x-rainbow-trout":"Rainbow trout","x-sauger":"Sauger"};
 const waterLabels = {"lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 43;
+const expectedSpeciesCards = 47;
 const expectedWaterCards = 40;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";
@@ -64,7 +64,8 @@ const checkOptions = (options, labels, rows, field) => {
   for (const id of Object.keys(labels)) assert.ok(options.some(option => option.members.includes(id)), id);
 };
 const count = (values) => values.reduce((totals, value) => ({...totals, [value]: (totals[value] ?? 0) + 1}), {});
-const linkText = (source) => sourceLabels[source.kind] + (source.label ? ': ' + source.label : '');
+// Batch 5: a labelled state directory names the state's list. Many guides share that one page.
+const linkText = (source) => source.kind === 'state-directory' && source.label ? 'Listed in ' + source.label : sourceLabels[source.kind] + (source.label ? ': ' + source.label : '');
 const cleanText = (value, where) => {
   assert.ok(typeof value === 'string' && value.length > 0 && value.trim() === value, where);
   for (const pattern of forbiddenText) assert.doesNotMatch(value, pattern, where);
@@ -79,7 +80,8 @@ test('Kentucky catalog contains exactly the approved cards and public fields', (
   assert.equal(new Set(rows.map(x => x.name)).size, expectedCount);
   const urls = rows.flatMap(x => x.sources.map(s => s.url));
   assert.equal(urls.length, expectedLinkCount);
-  assert.equal(new Set(urls).size, expectedLinkCount);
+  const ownUrls = rows.flatMap(x => x.sources.filter(s => s.kind !== 'state-directory').map(s => s.url));
+  assert.equal(new Set(ownUrls).size, ownUrls.length);
   assert.deepEqual(JSON.parse(JSON.stringify(kentuckyRegions)).map(x => [x.id, x.title]), expectedRegions);
   assert.deepEqual(count(rows.map(x => x.region)), expectedRegionCounts);
   assert.deepEqual(count(rows.flatMap(x => x.locations.map(l => l.kind))), expectedKindCounts);
@@ -149,7 +151,7 @@ test('Kentucky route groups cards by region and labels location and source field
   assert.equal(metadata.robots.index, true);
   assert.equal(metadata.robots.follow, true);
   assert.equal(metadata.title, "Kentucky fishing guides and charters | Rate Your Guide");
-  assert.equal(metadata.description, "Browse 49 Kentucky fishing guide and charter listings across 3 regions, including 29 listed under Lake Cumberland and the Cumberland River.");
+  assert.equal(metadata.description, "Browse 104 Kentucky fishing guide and charter listings across 4 regions, including 31 listed under Lake Cumberland and the Cumberland River.");
   assert.equal(metadata.openGraph.description, metadata.description);
   const collect = (root) => {
     const found = [];
@@ -256,7 +258,8 @@ test('Kentucky route groups cards by region and labels location and source field
   assert.match(speciesNote, /not verified by Rate Your Guide/);
   const rendered = nodes.filter(n=>n.type==='p').map(n=>flatten(n.props.children)).join(' ');
   for (const label of Object.values(locationLabels)) assert.ok(rendered.includes(label + ': '), label);
-  for (const label of Object.values(sourceLabels)) assert.ok(rendered.includes(label), label);
+  for (const label of new Set(rows.flatMap(x => x.sources.map(linkText)))) assert.ok(rendered.includes(label), label);
+  assert.doesNotMatch(rendered, /\b(?:verified|licensed|endorsed) (?:guide|captain|by the state)/i);
   if (unusedLabels) assert.doesNotMatch(rendered, unusedLabels);
   assert.doesNotMatch(rendered,/Book now|Claim listing|Claim your|Write a review|Checkout|Price:|Species:|Phone:|Email:/i);
   for (const pattern of forbiddenText) assert.doesNotMatch(rendered, pattern);
