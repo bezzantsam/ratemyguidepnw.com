@@ -618,6 +618,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "knoxville-and-east-tennessee",
     locations: [{"kind":"service-area","value":"East Tennessee Tailwaters"}],
     sources: [{"kind":"official","url":"https://www.mikeboneflyfishing.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "tn-thank-goodness-i-fly-fish",

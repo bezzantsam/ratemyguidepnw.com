@@ -858,6 +858,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "other-georgia-waters",
     locations: [{"kind":"base","value":"Hartwell, GA"}],
     sources: [{"kind":"official","url":"https://www.spotchaserguideservice.com/"}],
+    species: ["bass-other","largemouth-bass"],
   },
   {
     id: "ga-jerry-kotals-fishing-guide-service",
@@ -937,6 +938,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "other-georgia-waters",
     locations: [{"kind":"base","value":"Clayton, GA"}],
     sources: [{"kind":"official","url":"https://shadycreekexpeditions.com/"}],
+    species: ["trout-general"],
   },
 ];
 

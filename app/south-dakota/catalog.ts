@@ -40,7 +40,8 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     name: "Chasin' Tails South Dakota",
     region: "glacial-lakes",
     locations: [{"kind":"service-area","value":"Waubay area"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.sdglaciallakes.com/directory/chasin-tails-south-dakota/"}],
+    sources: [{"kind":"official","url":"https://www.chasintailssd.com/"},{"kind":"tourism-directory","url":"https://www.sdglaciallakes.com/directory/chasin-tails-south-dakota/"}],
+    species: ["walleye","perch","crappie"],
   },
   {
     id: "sd-fish-hunter-guide-service",
@@ -115,6 +116,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "glacial-lakes",
     locations: [{"kind":"service-area","value":"Northeast South Dakota / Glacial Lakes region"}],
     sources: [{"kind":"official","url":"https://www.northeastretreats.com/home"}],
+    species: ["walleye","northern-pike","perch","crappie","panfish"],
   },
   {
     id: "sd-south-dakotas-elite-guide-service",
@@ -189,6 +191,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "glacial-lakes",
     locations: [{"kind":"base","value":"Arlington, SD"}],
     sources: [{"kind":"official","url":"https://www.northernprairieguide.com/"}],
+    species: ["walleye","perch"],
   },
   {
     id: "sd-dakota-backroads-guide-service",
@@ -265,6 +268,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "pierre-and-lake-oahe",
     locations: [{"kind":"base","value":"Pierre, SD"}],
     sources: [{"kind":"official","url":"https://hankasherfishing.com/"}],
+    species: ["walleye"],
   },
   {
     id: "sd-wades-lake-oahe-adventures",
@@ -384,6 +388,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "chamberlain-and-lake-francis-case",
     locations: [{"kind":"base","value":"Chamberlain, SD"}],
     sources: [{"kind":"official","url":"https://www.clelandguideservice.com/"}],
+    species: ["walleye"],
   },
   {
     id: "sd-platte-creek-lodge-walleye-guide-service",
@@ -391,6 +396,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "chamberlain-and-lake-francis-case",
     locations: [{"kind":"service-area","value":"Lake Francis Case, SD"}],
     sources: [{"kind":"official","url":"https://www.plattecreek.com/rates/"}],
+    species: ["walleye","smallmouth-bass"],
   },
   {
     id: "sd-central-dakota-guide-service",
@@ -398,6 +404,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "chamberlain-and-lake-francis-case",
     locations: [{"kind":"base","value":"Chamberlain, SD"}],
     sources: [{"kind":"official","url":"https://www.centraldakotaguideservice.com/"}],
+    species: ["walleye"],
   },
   {
     id: "sd-the-walleye-guys",

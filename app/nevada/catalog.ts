@@ -329,6 +329,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "elko-the-ruby-mountains-and-northeast-nevada",
     locations: [{"kind":"service-area","value":"Alpine lakes in the Ruby Mountains, Nevada"}],
     sources: [{"kind":"official","url":"https://nhdo.com/summer_pack_trips.html"}],
+    species: ["rainbow-trout","x-brook-trout"],
   },
   {
     id: "nv-jarbidge-wilderness-guide-and-packing",
@@ -411,6 +412,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "lake-mead-and-laughlin",
     locations: [{"kind":"locality","value":"Las Vegas, NV"}],
     sources: [{"kind":"official","url":"https://www.lakemeadfishingguide.com/"}],
+    species: ["striped-bass"],
   },
   {
     id: "nv-las-vegas-fishing-tours",

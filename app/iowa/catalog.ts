@@ -65,6 +65,7 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "iowa-great-lakes-and-okoboji",
     locations: [{"kind":"service-area","value":"Iowa Great Lakes / Okoboji region"}],
     sources: [{"kind":"official","url":"https://www.fishokoboji.com/"}],
+    species: ["walleye","panfish","musky","largemouth-bass","smallmouth-bass","northern-pike","perch"],
   },
   {
     id: "ia-iowa-angler-guide-service-llc",

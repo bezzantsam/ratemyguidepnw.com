@@ -357,6 +357,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Oswego, NY"}],
     sources: [{"kind":"official","url":"https://www.fishwithzack.com/"}],
+    species: ["brown-trout","steelhead","chinook-salmon"],
   },
   {
     id: "ny-cobble-creek-outfitters",
@@ -701,14 +702,16 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "A-Bay Fishing Charters",
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Alexandria Bay, NY"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/a-bay-fishing-charters/8934/"}],
+    sources: [{"kind":"official","url":"https://www.a-bayfishing.com/"},{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/a-bay-fishing-charters/8934/"}],
+    species: ["walleye","bass-other","perch","x-muskellunge-muskie","x-northern-pike"],
   },
   {
     id: "ny-thrillseeker-sportfishing-charters",
     name: "Thrillseeker Sportfishing Charters",
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Newfane, NY"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/thrillseeker-sportfishing-charters/6855/"}],
+    sources: [{"kind":"official","url":"https://www.teamthrillseeker.com/"},{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/thrillseeker-sportfishing-charters/6855/"}],
+    species: ["salmon-other","x-trout"],
   },
   {
     id: "ny-1000-islands-seaway-charters",
@@ -733,7 +736,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "Searcher Charters",
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Kent, NY"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/searcher-charters/136841/"}],
+    sources: [{"kind":"official","url":"https://searchercharters.com/"},{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/searcher-charters/136841/"}],
+    species: ["brown-trout","lake-trout","steelhead","chinook-salmon","perch","x-bluegill","x-coho-salmon-silver-salmon","x-white-perch"],
   },
   {
     id: "ny-mccrea-s-fishing-charters",
@@ -748,7 +752,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "Moby Dick Charters",
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Henderson Harbor, NY"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/moby-dick-charters/8648/"}],
+    sources: [{"kind":"official","url":"https://www.mobydickcharters.com/"},{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/moby-dick-charters/8648/"}],
+    species: ["brown-trout","lake-trout","walleye","chinook-salmon","bass-other","x-muskellunge-muskie","x-northern-pike"],
   },
   {
     id: "ny-mit-she-fishing-charters",
@@ -764,7 +769,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "Gone Coastal Fishing Charters",
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Kent, NY"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/gone-coastal-fishing-charters/136715/"}],
+    sources: [{"kind":"official","url":"https://www.gonecoastalfishingcharters.com/"},{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/gone-coastal-fishing-charters/136715/"}],
+    species: ["chinook-salmon"],
   },
   {
     id: "ny-cold-steel-sportfishing",
@@ -1342,6 +1348,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "hudson-valley",
     locations: [{"kind":"service-area","value":"Hudson River and Lake Ontario, NY"}],
     sources: [{"kind":"official","url":"https://www.reel-addictedfishing.com/"}],
+    species: ["striped-bass","brown-trout","lake-trout","steelhead","x-atlantic-salmon"],
   },
   {
     id: "ny-west-mountain-guide-co",
@@ -1400,6 +1407,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "new-york-city-and-westchester",
     locations: [{"kind":"departure","value":"Pier 7, Sheepshead Bay, Brooklyn, NY"}],
     sources: [{"kind":"official","url":"https://nycfishingboat.com/"}],
+    species: ["striped-bass","cod"],
   },
   {
     id: "ny-midnight-fleet",
@@ -1526,6 +1534,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "new-york-city-and-westchester",
     locations: [{"kind":"service-area","value":"New York City, NY"}],
     sources: [{"kind":"official","url":"https://www.jrodchartersny.com/"}],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tuna-other","shark","cod","x-mahi-mahi"],
   },
   {
     id: "ny-rockaway-fishing-charters",
@@ -1838,6 +1847,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"Captree, NY"}],
     sources: [{"kind":"official","url":"https://www.captreefishing.com/"}],
+    species: ["striped-bass","flounder"],
   },
   {
     id: "ny-captree-king-cod",
@@ -1889,6 +1899,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"Center Moriches, NY"}],
     sources: [{"kind":"official","url":"https://rosiefishing.net/"}],
+    species: ["flounder"],
   },
   {
     id: "ny-sea-rogue-fishing-charters",
@@ -2145,6 +2156,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"Freeport, NY"}],
     sources: [{"kind":"official","url":"https://www.freeportcharterboat.com/private-fishing-charters/freeport-gem-fishing/"}],
+    species: ["flounder","black-sea-bass","scup","tuna-other","cod"],
   },
   {
     id: "ny-keep-it-tight-fishing-charters",
@@ -2161,6 +2173,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"East Moriches, NY"}],
     sources: [{"kind":"official","url":"https://www.morichesfishing.com/"}],
+    species: ["flounder","black-sea-bass","scup","tuna-other","shark"],
   },
   {
     id: "ny-mission-fisheries",
@@ -2459,6 +2472,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"locality","value":"Greenport, NY"}],
     sources: [{"kind":"official","url":"https://www.tidehustle.com/"}],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","weakfish"],
   },
   {
     id: "ny-trophy-hunter-montauk-charters",
@@ -2482,6 +2496,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"locality","value":"Montauk, NY"}],
     sources: [{"kind":"official","url":"https://www.captkeith.com/"}],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tuna-other","shark"],
   },
   {
     id: "ny-sarah-grace-charters",
@@ -2548,6 +2563,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"locality","value":"Southold, NY"}],
     sources: [{"kind":"official","url":"https://www.fishwithgratitude.com/"}],
+    species: ["flounder","black-sea-bass","tuna-other","shark"],
   },
   {
     id: "ny-open-water-charters",
@@ -2903,6 +2919,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "other-new-york-waters",
     locations: [{"kind":"base","value":"Phoenicia, NY"}],
     sources: [{"kind":"official","url":"https://www.esopuscreel.com/"}],
+    species: ["rainbow-trout"],
   },
   {
     id: "ny-finhooker-charters",

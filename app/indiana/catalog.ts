@@ -156,6 +156,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "lake-michigan",
     locations: [{"kind":"service-area","value":"Portage, IN"}],
     sources: [{"kind":"official","url":"https://www.spoonfedcharters.com/"}],
+    species: ["coho-salmon","lake-trout","brown-trout","steelhead"],
   },
   {
     id: "in-fish-master-guide",
@@ -359,6 +360,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "southern-indiana-lakes",
     locations: [{"kind":"base","value":"Bloomington, IN"}],
     sources: [{"kind":"official","url":"https://crappiecatcharter.com/"}],
+    species: ["crappie","catfish"],
   },
   {
     id: "in-good-times-charter",

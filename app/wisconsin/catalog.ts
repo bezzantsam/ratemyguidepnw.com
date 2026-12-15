@@ -5,7 +5,7 @@ export type WisconsinLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type WisconsinLocation = Readonly<{ kind: WisconsinLocationKind; value: string }>;
 export type WisconsinSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type WisconsinSource = Readonly<{ kind: WisconsinSourceKind; url: `https://${string}`; label?: string }>;
-export type WisconsinSpeciesId = 'walleye' | 'chinook-salmon' | 'brown-trout' | 'lake-trout' | 'coho-salmon' | 'salmon-other' | 'trout-general' | 'musky' | 'northern-pike' | 'smallmouth-bass' | 'perch' | 'panfish' | 'rainbow-trout' | 'crappie' | 'steelhead' | 'largemouth-bass' | 'bass-other' | 'catfish' | 'x-brook-trout' | 'x-carp' | 'x-cisco' | 'x-hybrid-striped-bass' | 'x-lake-sturgeon' | 'x-muskellunge-muskie' | 'x-sauger' | 'x-white-bass' | 'x-whitefish';
+export type WisconsinSpeciesId = 'walleye' | 'chinook-salmon' | 'brown-trout' | 'lake-trout' | 'coho-salmon' | 'salmon-other' | 'trout-general' | 'musky' | 'northern-pike' | 'smallmouth-bass' | 'perch' | 'panfish' | 'rainbow-trout' | 'crappie' | 'steelhead' | 'largemouth-bass' | 'bass-other' | 'catfish' | 'x-brook-trout' | 'x-burbot' | 'x-carp' | 'x-cisco' | 'x-hybrid-striped-bass' | 'x-lake-sturgeon' | 'x-muskellunge-muskie' | 'x-sauger' | 'x-white-bass' | 'x-whitefish';
 export type WisconsinWaterTypeId = 'offshore' | 'nearshore' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type WisconsinFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type WisconsinPublicListing = Readonly<{
@@ -69,6 +69,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "kenosha-and-racine",
     locations: [{"kind":"base","value":"Kenosha, WI"}],
     sources: [{"kind":"official","url":"https://southportcharter.com/"}],
+    species: ["chinook-salmon","brown-trout","lake-trout","coho-salmon","rainbow-trout"],
   },
   {
     id: "wi-fishing-bug-charter",
@@ -250,6 +251,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "milwaukee-and-port-washington",
     locations: [{"kind":"base","value":"Port Washington, WI"}],
     sources: [{"kind":"official","url":"https://harborcitycharters.com/"}],
+    species: ["salmon-other","trout-general"],
   },
   {
     id: "wi-outcast-sport-fishing-charters",
@@ -378,7 +380,8 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     name: "Nicky Boy Charters",
     region: "milwaukee-and-port-washington",
     locations: [{"kind":"locality","value":"Port Washington, WI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.travelwisconsin.com/outdoors/fishing/nicky-boy-charters"}],
+    sources: [{"kind":"official","url":"https://nickyboycharters.com/"},{"kind":"tourism-directory","url":"https://www.travelwisconsin.com/outdoors/fishing/nicky-boy-charters"}],
+    species: ["chinook-salmon","brown-trout","lake-trout","coho-salmon","rainbow-trout"],
   },
   {
     id: "wi-livin-the-dream-fishing-charters",
@@ -508,7 +511,8 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     name: "Happy Hooker Sportfishing Charters",
     region: "sheboygan-and-two-rivers",
     locations: [{"kind":"locality","value":"Sheboygan, WI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.travelwisconsin.com/outdoors/fishing/happy-hooker-sportfishing-charters"}],
+    sources: [{"kind":"official","url":"https://www.charterhappyhooker.com/"},{"kind":"tourism-directory","url":"https://www.travelwisconsin.com/outdoors/fishing/happy-hooker-sportfishing-charters"}],
+    species: ["chinook-salmon","brown-trout","lake-trout","coho-salmon","rainbow-trout"],
   },
   {
     id: "wi-omega-3-sport-fishing",
@@ -674,6 +678,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "algoma-and-kewaunee",
     locations: [{"kind":"locality","value":"Kewaunee, WI"}],
     sources: [{"kind":"official","url":"https://predatorcharterservices.com/"}],
+    species: ["chinook-salmon","rainbow-trout"],
   },
   {
     id: "wi-rv-charters",
@@ -803,7 +808,8 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     name: "Hook Em & Cook Em LLC",
     region: "door-county",
     locations: [{"kind":"locality","value":"Sturgeon Bay, WI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.doorcounty.com/business-directory/recreation/hook-em-cook-em-llc/"}],
+    sources: [{"kind":"official","url":"https://www.hookemcookemguideservice.com/"},{"kind":"tourism-directory","url":"https://www.doorcounty.com/business-directory/recreation/hook-em-cook-em-llc/"}],
+    species: ["salmon-other","trout-general"],
   },
   {
     id: "wi-sturgeon-bay-charter-fishing-llc",
@@ -867,7 +873,8 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     name: "First Choice Charter Fishing",
     region: "door-county",
     locations: [{"kind":"locality","value":"Baileys Harbor, WI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.travelwisconsin.com/outdoors/fishing/first-choice-charter-fishing"}],
+    sources: [{"kind":"official","url":"https://www.fishingdoorcounty.com/"},{"kind":"tourism-directory","url":"https://www.travelwisconsin.com/outdoors/fishing/first-choice-charter-fishing"}],
+    species: ["walleye","chinook-salmon","brown-trout","lake-trout","northern-pike","perch","steelhead","x-burbot"],
   },
   {
     id: "wi-diehard-angling-guide-service",
@@ -989,6 +996,7 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     region: "green-bay-and-inland-waters",
     locations: [{"kind":"service-area","value":"Vilas, Oneida, and Iron counties, WI"}],
     sources: [{"kind":"official","url":"https://allwatersguideservice.com/"}],
+    species: ["walleye","musky","smallmouth-bass"],
   },
   {
     id: "wi-mr-bluegill-guide-service",
@@ -1593,6 +1601,7 @@ export const wisconsinSpeciesLabels: Readonly<Record<WisconsinSpeciesId, string>
   'bass-other': 'Bass (other)',
   'catfish': 'Catfish',
   'x-brook-trout': 'Brook trout',
+  'x-burbot': 'Burbot',
   'x-carp': 'Carp',
   'x-cisco': 'Cisco',
   'x-hybrid-striped-bass': 'Hybrid striped bass',
@@ -1622,7 +1631,7 @@ export const wisconsinSpeciesOptions: readonly WisconsinFilterOption<WisconsinSp
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
-  { id: 'other-species', label: 'Other species', members: ['x-brook-trout', 'x-carp', 'x-cisco', 'x-hybrid-striped-bass', 'x-lake-sturgeon', 'x-muskellunge-muskie', 'x-sauger', 'x-white-bass', 'x-whitefish'] },
+  { id: 'other-species', label: 'Other species', members: ['x-brook-trout', 'x-burbot', 'x-carp', 'x-cisco', 'x-hybrid-striped-bass', 'x-lake-sturgeon', 'x-muskellunge-muskie', 'x-sauger', 'x-white-bass', 'x-whitefish'] },
 ];
 
 export const wisconsinWaterTypeLabels: Readonly<Record<WisconsinWaterTypeId, string>> = {

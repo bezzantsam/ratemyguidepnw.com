@@ -386,6 +386,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "greater-boston",
     locations: [{"kind":"base","value":"Salem, MA"}],
     sources: [{"kind":"official","url":"https://www.cityhawkcharters.com/"}],
+    species: ["striped-bass","bluefish","bluefin-tuna","haddock","cod","shark","flounder","black-sea-bass","pollock","mackerel-other","halibut","x-cusk","x-hake","x-red-drum-redfish"],
   },
   {
     id: "ma-fishing-charter-marblehead",
@@ -611,6 +612,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"departure","value":"Chatham Bars Inn private dock, Chatham, MA"}],
     sources: [{"kind":"official","url":"https://www.chathambarsinn.com/"}],
+    species: ["striped-bass","bluefish"],
   },
   {
     id: "ma-bloodline-charters",
@@ -680,6 +682,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"departure","value":"Cordage Park, Plymouth, MA"}],
     sources: [{"kind":"official","url":"https://www.blackfin-charters.com/"}],
+    species: ["striped-bass","bluefish","bluefin-tuna"],
   },
   {
     id: "ma-wavelength-fishing-charters",
@@ -759,6 +762,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"service-area","value":"Cape Cod and Boston Harbor, MA"}],
     sources: [{"kind":"official","url":"https://www.thefishbandit.com/"}],
+    species: ["striped-bass","bluefish","flounder","black-sea-bass","scup","bonito","false-albacore","x-king-mackerel-kingfish"],
   },
   {
     id: "ma-chasn-tails-fishing-charters",
@@ -909,6 +913,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"departure","value":"Rock Harbor, Orleans, MA"}],
     sources: [{"kind":"official","url":"https://www.unchainedfishing.com/"}],
+    species: ["striped-bass","bluefish","bluefin-tuna","shark"],
   },
   {
     id: "ma-wellfleet-charters",
@@ -1265,6 +1270,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "newburyport-and-the-merrimack-river",
     locations: [{"kind":"base","value":"Newburyport, MA"}],
     sources: [{"kind":"official","url":"https://www.easternambitions.com/"}],
+    species: ["striped-bass","haddock","cod","shark"],
   },
   {
     id: "ma-mass-charter-fishing",

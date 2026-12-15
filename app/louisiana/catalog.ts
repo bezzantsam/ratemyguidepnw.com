@@ -5,7 +5,7 @@ export type LouisianaLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type LouisianaLocation = Readonly<{ kind: LouisianaLocationKind; value: string }>;
 export type LouisianaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type LouisianaSource = Readonly<{ kind: LouisianaSourceKind; url: `https://${string}`; label?: string }>;
-export type LouisianaSpeciesId = 'redfish' | 'speckled-trout' | 'flounder' | 'black-drum' | 'sheepshead' | 'red-snapper' | 'cobia' | 'yellowfin-tuna' | 'grouper' | 'wahoo' | 'mahi-mahi' | 'mangrove-snapper' | 'amberjack' | 'snapper-other' | 'tripletail' | 'tuna-other' | 'marlin' | 'shark' | 'swordfish' | 'bass-other' | 'x-alligator-gar' | 'x-atlantic-croaker' | 'x-atlantic-spadefish' | 'x-barrelfish' | 'x-black-sea-bass' | 'x-blue-catfish' | 'x-bonito' | 'x-carp' | 'x-catfish' | 'x-channel-catfish' | 'x-crappie' | 'x-crevalle-jack-jack-crevalle' | 'x-gar' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-pompano-florida-pompano' | 'x-sand-seatrout' | 'x-spanish-mackerel' | 'x-spotted-seatrout' | 'x-sunfish-bream' | 'x-tarpon' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-weakfish';
+export type LouisianaSpeciesId = 'redfish' | 'speckled-trout' | 'flounder' | 'black-drum' | 'sheepshead' | 'red-snapper' | 'cobia' | 'yellowfin-tuna' | 'grouper' | 'wahoo' | 'mahi-mahi' | 'mangrove-snapper' | 'amberjack' | 'snapper-other' | 'tripletail' | 'tuna-other' | 'marlin' | 'shark' | 'swordfish' | 'bass-other' | 'x-alligator-gar' | 'x-atlantic-croaker' | 'x-atlantic-spadefish' | 'x-barrelfish' | 'x-black-sea-bass' | 'x-blue-catfish' | 'x-bonito' | 'x-carp' | 'x-catfish' | 'x-channel-catfish' | 'x-crappie' | 'x-crevalle-jack-jack-crevalle' | 'x-gar' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-mahi-mahi' | 'x-pompano-florida-pompano' | 'x-sand-seatrout' | 'x-spanish-mackerel' | 'x-spotted-seatrout' | 'x-striped-bass' | 'x-sunfish-bream' | 'x-tarpon' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-weakfish';
 export type LouisianaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'river-or-stream' | 'fly-and-wade-water';
 export type LouisianaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type LouisianaPublicListing = Readonly<{
@@ -495,6 +495,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "grand-isle-and-bayou-lafourche",
     locations: [{"kind":"base","value":"Grand Isle, LA"}],
     sources: [{"kind":"official","url":"https://www.lafishingcharters.net/"}],
+    species: ["redfish","speckled-trout","flounder","sheepshead"],
   },
   {
     id: "la-keep-n-it-reel-charters",
@@ -550,7 +551,8 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     name: "Gotta Go Fishing Charters",
     region: "grand-isle-and-bayou-lafourche",
     locations: [{"kind":"locality","value":"Grand Isle, LA"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.explorelouisiana.com/fishing/gotta-go-fishing-charters"}],
+    sources: [{"kind":"official","url":"https://gottagofishingcharters.com/"},{"kind":"tourism-directory","url":"https://www.explorelouisiana.com/fishing/gotta-go-fishing-charters"}],
+    species: ["redfish","speckled-trout","flounder","black-drum","sheepshead","cobia","snapper-other","shark","x-crevalle-jack-jack-crevalle","x-sand-seatrout"],
   },
   {
     id: "la-laid-back-charter",
@@ -558,6 +560,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "grand-isle-and-bayou-lafourche",
     locations: [{"kind":"base","value":"Grand Isle, LA"}],
     sources: [{"kind":"official","url":"https://www.laidbackcharter.com/"}],
+    species: ["redfish","speckled-trout","black-drum"],
   },
   {
     id: "la-reel-screamers-guide-service",
@@ -821,6 +824,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "lafitte-and-greater-new-orleans",
     locations: [{"kind":"locality","value":"Jean Lafitte, LA"}],
     sources: [{"kind":"official","url":"https://www.dufoursfishing.com/"}],
+    species: ["redfish","speckled-trout"],
   },
   {
     id: "la-fishunter-guide-service",
@@ -837,6 +841,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "lafitte-and-greater-new-orleans",
     locations: [{"kind":"locality","value":"Lafitte, LA"}],
     sources: [{"kind":"official","url":"https://getthenetchartersllc.com/"},{"kind":"tourism-directory","url":"https://www.explorelouisiana.com/fishing/get-net-charters"}],
+    species: ["redfish","speckled-trout"],
   },
   {
     id: "la-joe-s-landing",
@@ -1075,6 +1080,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "venice-and-the-mississippi-river-delta",
     locations: [{"kind":"base","value":"Venice, LA"}],
     sources: [{"kind":"official","url":"https://www.nativeadventuresllc.com/"}],
+    species: ["redfish","speckled-trout","flounder","sheepshead","red-snapper"],
   },
   {
     id: "la-southern-adventures",
@@ -1144,7 +1150,8 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     name: "Fish Venice Charters",
     region: "venice-and-the-mississippi-river-delta",
     locations: [{"kind":"locality","value":"Venice, LA"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.explorelouisiana.com/fishing/fish-venice-charters"}],
+    sources: [{"kind":"official","url":"https://fishvenicecharters.com/"},{"kind":"tourism-directory","url":"https://www.explorelouisiana.com/fishing/fish-venice-charters"}],
+    species: ["redfish","flounder","sheepshead","red-snapper","cobia","yellowfin-tuna","grouper","wahoo","mangrove-snapper","snapper-other","tripletail","tuna-other","marlin","swordfish","x-mahi-mahi","x-tarpon","x-trout"],
   },
   {
     id: "la-rod-benders-charters",
@@ -1160,7 +1167,8 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     name: "Louisiana Offshore Fishing Charters",
     region: "venice-and-the-mississippi-river-delta",
     locations: [{"kind":"locality","value":"Venice, LA"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.explorelouisiana.com/fishing/louisiana-offshore-fishing-charters"}],
+    sources: [{"kind":"official","url":"https://www.captaintroywetzel.com/"},{"kind":"tourism-directory","url":"https://www.explorelouisiana.com/fishing/louisiana-offshore-fishing-charters"}],
+    species: ["redfish","speckled-trout","flounder","black-drum","sheepshead","red-snapper","cobia","yellowfin-tuna","grouper","wahoo","mahi-mahi","amberjack"],
   },
   {
     id: "la-gringo-fishing-services",
@@ -1210,7 +1218,8 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     name: "Venice Outdoors",
     region: "venice-and-the-mississippi-river-delta",
     locations: [{"kind":"locality","value":"Venice, LA"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.explorelouisiana.com/fishing/venice-outdoors"}],
+    sources: [{"kind":"official","url":"https://www.veniceoutdoors.com/"},{"kind":"tourism-directory","url":"https://www.explorelouisiana.com/fishing/venice-outdoors"}],
+    species: ["redfish","speckled-trout","flounder","black-drum","sheepshead","cobia","shark","x-crevalle-jack-jack-crevalle","x-largemouth-bass","x-striped-bass","x-tarpon"],
   },
   {
     id: "la-paradise-outfitters",
@@ -1707,10 +1716,12 @@ export const louisianaSpeciesLabels: Readonly<Record<LouisianaSpeciesId, string>
   'x-king-mackerel-kingfish': 'King mackerel (kingfish)',
   'x-ladyfish': 'Ladyfish',
   'x-largemouth-bass': 'Largemouth bass',
+  'x-mahi-mahi': 'Mahi-mahi',
   'x-pompano-florida-pompano': 'Pompano (Florida pompano)',
   'x-sand-seatrout': 'Sand seatrout',
   'x-spanish-mackerel': 'Spanish mackerel',
   'x-spotted-seatrout': 'Spotted seatrout',
+  'x-striped-bass': 'Striped bass',
   'x-sunfish-bream': 'Sunfish (bream)',
   'x-tarpon': 'Tarpon',
   'x-tilefish': 'Tilefish',
@@ -1740,7 +1751,7 @@ export const louisianaSpeciesOptions: readonly LouisianaFilterOption<LouisianaSp
   { id: 'shark', label: 'Shark', members: ['shark'] },
   { id: 'swordfish', label: 'Swordfish', members: ['swordfish'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
-  { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-atlantic-croaker', 'x-atlantic-spadefish', 'x-barrelfish', 'x-black-sea-bass', 'x-blue-catfish', 'x-bonito', 'x-carp', 'x-catfish', 'x-channel-catfish', 'x-crappie', 'x-crevalle-jack-jack-crevalle', 'x-gar', 'x-king-mackerel-kingfish', 'x-ladyfish', 'x-largemouth-bass', 'x-pompano-florida-pompano', 'x-sand-seatrout', 'x-spanish-mackerel', 'x-spotted-seatrout', 'x-sunfish-bream', 'x-tarpon', 'x-tilefish', 'x-triggerfish', 'x-trout', 'x-weakfish'] },
+  { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-atlantic-croaker', 'x-atlantic-spadefish', 'x-barrelfish', 'x-black-sea-bass', 'x-blue-catfish', 'x-bonito', 'x-carp', 'x-catfish', 'x-channel-catfish', 'x-crappie', 'x-crevalle-jack-jack-crevalle', 'x-gar', 'x-king-mackerel-kingfish', 'x-ladyfish', 'x-largemouth-bass', 'x-mahi-mahi', 'x-pompano-florida-pompano', 'x-sand-seatrout', 'x-spanish-mackerel', 'x-spotted-seatrout', 'x-striped-bass', 'x-sunfish-bream', 'x-tarpon', 'x-tilefish', 'x-triggerfish', 'x-trout', 'x-weakfish'] },
 ];
 
 export const louisianaWaterTypeLabels: Readonly<Record<LouisianaWaterTypeId, string>> = {

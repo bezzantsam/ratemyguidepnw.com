@@ -22,7 +22,7 @@ function load(path, imports = {}) {
 const expectedIds = ["az-lees-ferry-anglers","az-fly-fishing-specialties-at-lees-ferry","az-ambassador-guides","az-lake-powell-guide-services","az-lake-powell-fishing-guide-service","az-kelly-outfitters-at-lees-ferry","az-lees-ferry-on-the-fly","az-nick-young-outdoors","az-capt-kenne-charters-llc","az-rons-fishing-guide-service-lake-havasu-arizona","az-g2-fishing-guide-service","az-hooked-on-stripers","az-lake-havasu-experience","az-az-great-adventure-fishing-llc","az-arizona-sport-fishing-charters","az-fish-with-nate","az-reddy-guide-service","az-no-limit-fishing","az-the-arizona-fishing-guides","az-jack-s-bank-guided-fishing-trips","az-days-in-the-wild","az-fishin48","az-totally-hooked-fishing-guides","az-az-boat-rentals-and-tours-llc","az-gary-senft-fishing-arizona","az-matt-shura-fishing","az-az-fishing-101","az-justin-patti-outdoors","az-vinny-terranova-fishing","az-arizona-fly-fishing-adventures","az-addicted-bass-guides","az-phoenix-fishing-guides","az-desert-fishing-guides","az-reelem-in-adventures","az-arizona-great-adventure-fishing","az-lo-water-guide-service","az-az-legend-adventures-kayak-fishing","az-az-mountain-ventures-llc","az-sedona-fly-fishing-adventures","az-tailwater-fly-co","az-dirty-verde-outfitters","az-frenchie-fly-fishing","az-hannagan-meadow-lodge","az-fly-fish-arizona-and-beyond","az-pirch-outdoors","az-arizona-fly-fishing-outfitters","az-brown-rhodes-fishing-co","az-az-mountain-adventures","az-az-legend-adventures","az-south-aspect-outfitters","az-josh-bertrand","az-yuma-outfitter"];
 const expectedCount = 52;
 const expectedLinkCount = 54;
-const expectedDigest = "fb39a2c6db393edd2baa8316e37dcdcad850799ef1c1c98e72a9473cc4e70b33";
+const expectedDigest = "f82b7fdb22439f365392160601bc1247771a7bd5941a16330cd2a14c59d65958";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["lees-ferry-lake-powell-and-page","Lees Ferry, Lake Powell and Page"],["colorado-river-and-lake-mohave","Colorado River and Lake Mohave"],["phoenix-and-lake-pleasant","Phoenix and Lake Pleasant"],["mogollon-rim-and-white-mountains","Mogollon Rim and White Mountains"],["other-arizona-waters","Other Arizona waters"]];
@@ -41,7 +41,7 @@ const unusedLabels = /State directory listing/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
 const speciesLabels = {"largemouth-bass":"Largemouth bass","striped-bass":"Striped bass","bass-other":"Bass (other)","trout-general":"Trout (general)","smallmouth-bass":"Smallmouth bass","crappie":"Crappie","catfish":"Catfish","rainbow-trout":"Rainbow trout","white-bass":"White bass","brown-trout":"Brown trout","x-bluegill":"Bluegill","x-brook-trout":"Brook trout","x-carp":"Carp","x-gizzard-shad":"Gizzard shad","x-grass-carp":"Grass carp","x-redear-sunfish-shellcracker":"Redear sunfish (shellcracker)","x-sonoran-sucker":"Sonoran sucker","x-sunfish-bream":"Sunfish (bream)","x-walleye":"Walleye","x-yellow-bass":"Yellow bass"};
 const waterLabels = {"lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 43;
+const expectedSpeciesCards = 46;
 const expectedWaterCards = 39;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";

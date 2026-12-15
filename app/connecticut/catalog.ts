@@ -139,6 +139,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "western-connecticut-shoreline",
     locations: [{"kind":"departure","value":"Byram River dock behind Rudy’s Tacklebarn, Greenwich, CT"}],
     sources: [{"kind":"official","url":"https://www.reelmayhemoutfitters.com/"}],
+    species: ["striped-bass","flounder","tautog","black-sea-bass","scup"],
   },
   {
     id: "ct-pelagic-beast-fishing-charters",
@@ -146,6 +147,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "western-connecticut-shoreline",
     locations: [{"kind":"base","value":"Greenwich and Norwalk, CT"}],
     sources: [{"kind":"official","url":"https://pelagicbeast.com/"}],
+    species: ["tautog"],
   },
   {
     id: "ct-elser-guide-services",
@@ -334,6 +336,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "southeastern-connecticut-shoreline",
     locations: [{"kind":"base","value":"Groton, CT"}],
     sources: [{"kind":"official","url":"https://www.heleniii.com/"}],
+    species: ["striped-bass","bluefish","flounder","tautog","black-sea-bass","scup"],
   },
   {
     id: "ct-good-company-ii",
@@ -691,6 +694,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "farmington-river-and-western-connecticut",
     locations: [{"kind":"base","value":"New Hartford, CT"}],
     sources: [{"kind":"official","url":"https://farmingtonriverfishing.com/"}],
+    species: ["brown-trout","x-rainbow-trout"],
   },
   {
     id: "ct-farmington-river-trading-company",

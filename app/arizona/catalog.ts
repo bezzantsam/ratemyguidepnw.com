@@ -66,6 +66,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "lees-ferry-lake-powell-and-page",
     locations: [{"kind":"service-area","value":"Page, AZ"}],
     sources: [{"kind":"official","url":"https://lakepowellguideservices.com/fishing-trips/"}],
+    species: ["largemouth-bass","striped-bass","smallmouth-bass","catfish","x-bluegill","x-carp","x-walleye"],
   },
   {
     id: "az-lake-powell-fishing-guide-service",
@@ -403,6 +404,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "mogollon-rim-and-white-mountains",
     locations: [{"kind":"base","value":"Alpine, AZ"}],
     sources: [{"kind":"official","url":"https://www.hannaganmeadow.com/fishing"}],
+    species: ["trout-general","rainbow-trout","brown-trout"],
   },
   {
     id: "az-fly-fish-arizona-and-beyond",
@@ -469,6 +471,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "other-arizona-waters",
     locations: [{"kind":"service-area","value":"Roosevelt Lake, AZ"}],
     sources: [{"kind":"official","url":"https://joshbertrandfishing.com/arizona-guided-bass-fishing/"}],
+    species: ["largemouth-bass","smallmouth-bass"],
   },
   {
     id: "az-yuma-outfitter",

@@ -316,6 +316,7 @@ export const newHampshirePublicListings: readonly NewHampshirePublicListing[] = 
     region: "lakes-region-and-southern-new-hampshire",
     locations: [{"kind":"base","value":"Gilford, NH"}],
     sources: [{"kind":"official","url":"https://www.lakewinnifishingcharters.com/"}],
+    species: ["salmon-other"],
   },
   {
     id: "nh-west-hill-outfitters",
@@ -578,6 +579,7 @@ export const newHampshirePublicListings: readonly NewHampshirePublicListing[] = 
     region: "other-new-hampshire-waters",
     locations: [{"kind":"base","value":"Hanover, NH"}],
     sources: [{"kind":"official","url":"https://www.tbcguides.fish/"}],
+    species: ["smallmouth-bass","northern-pike","largemouth-bass"],
   },
   {
     id: "nh-live-free-and-guide",

@@ -21,14 +21,14 @@ function load(path, imports = {}) {
 
 const expectedIds = ["ks-paradise-adventures","ks-millers-guide-service","ks-lil-toledo-lodge","ks-flint-oak","ks-rivers-lodge-hunt-club","ks-resilient-pursuit-outdoors","ks-kansas-angling-experience-guide-service","ks-kc-flats-co","ks-middle-creek-outdoors","ks-crappie-kirby","ks-2-nolans-outfitting","ks-whiskers","ks-fish-n-tales-go","ks-scattered-acres-outfitting","ks-blue-catters-guide-service","ks-mr-gs-fish-on","ks-lakeside-ranch-kansas","ks-no-catch-no-fee","ks-reel-1-n-fishing-charter","ks-two-fishin-fools","ks-kansas-outdoor-sports","ks-livin-water-fishing","ks-rader-lodge","ks-fins-grins-guide-service","ks-all-american-fishing-tours","ks-dons-guide-service","ks-elite-guide-services","ks-don-cunningham-guide-service","ks-central-kansas-walleyes","ks-madd-jack-striper-guide","ks-flatslander-guide-service","ks-level-creek-outfitters","ks-guide-lines-guide-service","ks-old-school-guide-service","ks-cat-daddys-catfishin-adventures","ks-ark-river-anglers","ks-hookem-guide","ks-b-r-guide-service","ks-grandpa-boones-fishing-guides","ks-on-the-x-guide-service","ks-fishtech-guide-service","ks-fishers-guide-service"];
 const expectedCount = 42;
-const expectedLinkCount = 42;
-const expectedDigest = "5840e3c802b81f0bbdd8f1d46c1780795b8612516bcdb0646cb4d1414c56fbc9";
+const expectedLinkCount = 43;
+const expectedDigest = "cb1927c2b40622b4930233d802198a69eded1a9b5df1aa65a51a67cbfe1e8f57";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["eastern-kansas","Eastern Kansas"],["milford-lake","Milford Lake"],["central-kansas-reservoirs","Central Kansas reservoirs"],["kansas-city-area","Kansas City area"],["central-kansas","Central Kansas"],["topeka-and-northeast-kansas","Topeka and Northeast Kansas"],["wichita-and-south-central-kansas","Wichita and South Central Kansas"],["other-kansas-waters","Other Kansas waters"]];
 const expectedRegionCounts = {"eastern-kansas":10,"milford-lake":5,"central-kansas-reservoirs":11,"kansas-city-area":2,"central-kansas":2,"topeka-and-northeast-kansas":5,"wichita-and-south-central-kansas":2,"other-kansas-waters":5};
 const expectedKindCounts = {"locality":18,"service-area":21,"base":3};
-const expectedSourceCounts = {"marketplace":17,"official":25};
+const expectedSourceCounts = {"marketplace":17,"official":26};
 const locationLabels = {"base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
 const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing"};
 const urlPrefixes = {};
@@ -41,7 +41,7 @@ const unusedLabels = /Trip departure:|Tourism directory listing|State directory 
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
 const speciesLabels = {"catfish":"Catfish","crappie":"Crappie","walleye":"Walleye","hybrid-striped-bass":"Hybrid striped bass","white-bass":"White bass","bass-other":"Bass (other)","largemouth-bass":"Largemouth bass","striped-bass":"Striped bass","x-bluegill":"Bluegill","x-carp":"Carp","x-muskellunge-muskie":"Muskellunge (muskie)","x-rainbow-trout":"Rainbow trout","x-smallmouth-bass":"Smallmouth bass","x-sunfish-bream":"Sunfish (bream)","x-trout":"Trout"};
 const waterLabels = {"lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 21;
+const expectedSpeciesCards = 23;
 const expectedWaterCards = 20;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";

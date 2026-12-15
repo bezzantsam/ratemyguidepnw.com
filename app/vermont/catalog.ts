@@ -295,6 +295,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "northern-and-central-vermont-rivers",
     locations: [{"kind":"locality","value":"Reading, VT"}],
     sources: [{"kind":"official","url":"https://lupoflyfishing.com/"}],
+    species: ["smallmouth-bass","trout-general"],
   },
   {
     id: "vt-broadside-school-of-fly-fishing",
@@ -414,6 +415,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "other-vermont-waters",
     locations: [{"kind":"base","value":"Brattleboro, VT"}],
     sources: [{"kind":"official","url":"https://www.brattlefly.com/"}],
+    species: ["northern-pike","smallmouth-bass","trout-general","panfish"],
   },
 ];
 

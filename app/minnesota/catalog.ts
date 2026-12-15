@@ -50,6 +50,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Rainy Lake, MN"}],
     sources: [{"kind":"official","url":"https://www.rainylakeguiding.com/"}],
+    species: ["walleye","northern-pike","smallmouth-bass","crappie","panfish","perch","sturgeon"],
   },
   {
     id: "mn-jpep-guiding",
@@ -272,6 +273,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Lake Vermilion, MN"}],
     sources: [{"kind":"official","url":"https://www.vermilionexpeditions.com/"}],
+    species: ["walleye","crappie"],
   },
   {
     id: "mn-lake-vermilion-fishing-guides",
@@ -333,6 +335,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Lake Vermilion"}],
     sources: [{"kind":"official","url":"https://www.haysbaldwinfishing.com/"}],
+    species: ["walleye","smallmouth-bass","crappie","musky","panfish","bass-other"],
   },
   {
     id: "mn-walleye-wylies-guide-service",
@@ -374,6 +377,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Bemidji, MN"}],
     sources: [{"kind":"official","url":"https://www.woodhavenresort-mn.com/"}],
+    species: ["walleye","crappie","panfish","bass-other"],
   },
   {
     id: "mn-driftwood-lodge-resort",
@@ -653,6 +657,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "duluth-and-lake-superior",
     locations: [{"kind":"base","value":"Grand Marais, MN"}],
     sources: [{"kind":"official","url":"https://flyboxmn.com/"}],
+    species: ["steelhead","trout-general","brook-trout"],
   },
   {
     id: "mn-waters-edge-guide-service",
@@ -783,7 +788,8 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     name: "Leisure Outdoor Adventures",
     region: "leech-lake",
     locations: [{"kind":"base","value":"Walker, MN"}],
-    sources: [{"kind":"tourism-directory","url":"https://leech-lake.com/listing/leisure-outdoor-adventures/"}],
+    sources: [{"kind":"official","url":"https://leisureoutdooradventures.com/"},{"kind":"tourism-directory","url":"https://leech-lake.com/listing/leisure-outdoor-adventures/"}],
+    species: ["walleye","northern-pike","smallmouth-bass","musky","panfish","largemouth-bass"],
   },
   {
     id: "mn-hooked-up-llc",
@@ -967,6 +973,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "brainerd-lakes-and-central-minnesota",
     locations: [{"kind":"base","value":"Otter Tail County, MN"}],
     sources: [{"kind":"official","url":"https://www.thalmannsguideservice.com/"}],
+    species: ["walleye","panfish","bass-other"],
   },
   {
     id: "mn-steve-carney-outdoors",
@@ -1477,6 +1484,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"base","value":"Detroit Lakes, MN"}],
     sources: [{"kind":"official","url":"https://www.baxstarfishing.com/"}],
+    species: ["walleye","northern-pike","crappie","panfish","bass-other"],
   },
   {
     id: "mn-fishing-with-z-guide-service",

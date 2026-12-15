@@ -46,6 +46,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"San Juan River"}],
     sources: [{"kind":"official","url":"https://www.flyfishsanjuan.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "nm-fishing-jack-guide-service",
@@ -236,6 +237,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"San Juan River, NM"}],
     sources: [{"kind":"official","url":"https://www.fisheadsofthesanjuan.com/san-juan-river-fishing-guides/"}],
+    species: ["brown-trout"],
   },
   {
     id: "nm-float-n-fish",
@@ -537,6 +539,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "santa-fe-taos-and-northern-new-mexico",
     locations: [{"kind":"base","value":"Eagle Nest, NM"}],
     sources: [{"kind":"official","url":"https://eaglenest-fishing.com/"}],
+    species: ["rainbow-trout"],
   },
   {
     id: "nm-turquoise-trout-charter-fishing-guide-service",

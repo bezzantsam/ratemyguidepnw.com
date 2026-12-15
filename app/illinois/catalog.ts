@@ -186,6 +186,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "waukegan-and-winthrop-harbor",
     locations: [{"kind":"base","value":"Waukegan, IL"}],
     sources: [{"kind":"official","url":"https://spendthriftcharters.com/"}],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","steelhead"],
   },
   {
     id: "il-windy-city-salmon",
@@ -580,6 +581,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "central-illinois-lakes",
     locations: [{"kind":"service-area","value":"Lake Shelbyville, IL"}],
     sources: [{"kind":"official","url":"https://ramblingroseguideservice.com/"}],
+    species: ["crappie"],
   },
   {
     id: "il-mitchs-guide-service",
@@ -640,6 +642,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "rend-lake",
     locations: [{"kind":"locality","value":"Benton / Rend Lake, IL"}],
     sources: [{"kind":"official","url":"https://rendlakecrappieguides.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/55005"}],
+    species: ["crappie","panfish"],
   },
   {
     id: "il-rend-lake-fishing-trips",

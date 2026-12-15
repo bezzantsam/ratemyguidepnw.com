@@ -22,7 +22,7 @@ function load(path, imports = {}) {
 const expectedIds = ["ia-great-lakes-guide-service","ia-jigmup-guide-service-of-okoboji-llc","ia-hennings-guide-service","ia-jtg-expeditions","ia-iowa-angler-guide-service-llc","ia-the-iowa-guide-service","ia-hookworx-guide-service","ia-blue-water-guide-service","ia-big-fin-guide-service","ia-wonderlich-outdoors","ia-let-s-go-fishing-guide-service","ia-kevan-paul-s-guide-service","ia-holiday-guide-service","ia-northeast-iowa-fly-fishing","ia-driftless-on-the-fly-llc","ia-bear-creek-anglers","ia-rod-rivet","ia-xicanx-fly","ia-driftless-dreamers","ia-1guide-flyfishing","ia-o-f-f-the-driftless-wellness-and-adventure-company","ia-spirit-streams","ia-woods-and-waters-project","ia-j-j-fly-fishing-adventures","ia-james-garrison-s-guide-service-llc","ia-matt-vavroch-fishing","ia-hersh-fishing","ia-steve-jonesi-fishing","ia-hot-rod-baits-guide-service","ia-fly-fish-iowa","ia-chasin-cats-guide-service","ia-anglers-edge-guide-service","ia-515-fishing-guides","ia-river-certified-outdoor-adventures","ia-todds-southeast-iowa-mississippi-fishing-guide-service","ia-legends-guide-service","ia-pecks-pool-9-guide-service"];
 const expectedCount = 37;
 const expectedLinkCount = 37;
-const expectedDigest = "8f374dd2dd27b0a46b11e8597ee0d075d8568099ebc5d6067d613c382ac37aae";
+const expectedDigest = "2bf25a1429953db7247bde6a776dbf6427a04067a7cf45260be5acc8b74d6441";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["iowa-great-lakes-and-okoboji","Iowa Great Lakes and Okoboji"],["clear-lake","Clear Lake"],["northeast-iowa-driftless","Northeast Iowa Driftless"],["iowa-city-and-coralville","Iowa City and Coralville"],["central-and-southeast-iowa","Central and Southeast Iowa"],["other-iowa-waters","Other Iowa waters"]];
@@ -41,7 +41,7 @@ const unusedLabels = /Trip departure:|State directory listing/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
 const speciesLabels = {"walleye":"Walleye","crappie":"Crappie","panfish":"Panfish","bass-other":"Bass (other)","musky":"Musky","trout-general":"Trout (general)","largemouth-bass":"Largemouth bass","smallmouth-bass":"Smallmouth bass","brown-trout":"Brown trout","catfish":"Catfish","northern-pike":"Northern pike","brook-trout":"Brook trout","perch":"Perch","rainbow-trout":"Rainbow trout","white-bass":"White bass","x-hybrid-striped-bass":"Hybrid striped bass","x-yellow-bass":"Yellow bass"};
 const waterLabels = {"lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 31;
+const expectedSpeciesCards = 32;
 const expectedWaterCards = 26;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";

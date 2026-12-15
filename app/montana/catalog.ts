@@ -254,6 +254,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "missoula-flathead-and-western-montana",
     locations: [{"kind":"locality","value":"Missoula, MT"}],
     sources: [{"kind":"official","url":"https://blackfootriver.com/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","brook-trout","walleye","x-bull-trout","x-carp","x-cutbow-trout","x-kokanee-salmon","x-mountain-whitefish"],
   },
   {
     id: "mt-joe-cantrell-outfitting",
@@ -340,6 +341,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "missoula-flathead-and-western-montana",
     locations: [{"kind":"service-area","value":"Western Montana"}],
     sources: [{"kind":"official","url":"https://www.mtriversandridges.com/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout"],
   },
   {
     id: "mt-freestone-fly-shop",
@@ -437,6 +439,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "missoula-flathead-and-western-montana",
     locations: [{"kind":"service-area","value":"Western Montana"}],
     sources: [{"kind":"official","url":"https://www.missoulaflyguy.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "mt-missoula-fly-water",
@@ -786,6 +789,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"base","value":"Gardiner, MT"}],
     sources: [{"kind":"official","url":"https://parksflyshop.com/all-guided-trips/"}],
+    species: ["trout-general"],
   },
   {
     id: "mt-madison-river-outfitters",
@@ -829,6 +833,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"base","value":"Livingston, MT"}],
     sources: [{"kind":"official","url":"https://brokenoaroutfitters.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "mt-greater-yellowstone-outfitters",
@@ -863,6 +868,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"service-area","value":"Madison River near Ennis, MT"}],
     sources: [{"kind":"official","url":"https://www.campcreekoutfitters.com/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","x-mountain-whitefish"],
   },
   {
     id: "mt-edge-outfitting",
@@ -870,6 +876,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"base","value":"Ennis, MT"}],
     sources: [{"kind":"official","url":"https://www.edgeoutfitting.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "mt-river-borne-outfitters",
@@ -1210,6 +1217,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"base","value":"Butte, MT"}],
     sources: [{"kind":"official","url":"https://www.thestonefly.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "mt-gallatin-river-guides",
@@ -1394,6 +1402,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "fort-peck-and-northeast-montana",
     locations: [{"kind":"service-area","value":"Fort Peck Lake, MT"}],
     sources: [{"kind":"official","url":"https://fortpeckguide.com/"}],
+    species: ["lake-trout","northern-pike","walleye","smallmouth-bass"],
   },
   {
     id: "mt-get-the-net-outfitters",
@@ -1437,6 +1446,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "fort-peck-and-northeast-montana",
     locations: [{"kind":"service-area","value":"Fort Peck, MT"}],
     sources: [{"kind":"official","url":"https://www.fortpeckfishing.net/"}],
+    species: ["lake-trout","northern-pike","walleye","smallmouth-bass","x-chinook-salmon-king-salmon"],
   },
   {
     id: "mt-fort-peck-marina",
@@ -1508,6 +1518,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "other-montana-waters",
     locations: [{"kind":"departure","value":"The Flagship Lodge near Absarokee, MT"}],
     sources: [{"kind":"official","url":"https://montanaflyfishinglodge.com/day-fishing-trips/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","brook-trout"],
   },
   {
     id: "mt-montana-flyfishing-connection",

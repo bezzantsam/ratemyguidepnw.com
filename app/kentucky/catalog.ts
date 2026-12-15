@@ -54,6 +54,7 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     region: "western-kentucky-lakes-and-the-ohio-river",
     locations: [{"kind":"base","value":"Murray, KY"}],
     sources: [{"kind":"official","url":"https://www.jmorganfishing.com/"}],
+    species: ["crappie"],
   },
   {
     id: "ky-weakleys-guide-service",
@@ -115,6 +116,7 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     region: "western-kentucky-lakes-and-the-ohio-river",
     locations: [{"kind":"locality","value":"Falls of Rough, KY"}],
     sources: [{"kind":"official","url":"https://www.saltriverboys.com/charters"}],
+    species: ["crappie","catfish","smallmouth-bass","largemouth-bass","white-bass","x-hybrid-striped-bass"],
   },
   {
     id: "ky-mitchell-fort-fishing",
@@ -476,6 +478,7 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     region: "central-and-eastern-kentucky",
     locations: [{"kind":"service-area","value":"Louisville and Lexington, KY"}],
     sources: [{"kind":"official","url":"https://www.flyupstream.net/"}],
+    species: ["x-rainbow-trout"],
   },
   {
     id: "ky-boone-creek-outdoors",

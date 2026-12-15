@@ -80,6 +80,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "The Four Fins",
     locations: [{"kind":"service-area","value":"Ketchikan"}],
     sources: [{"kind":"official","url":"https://www.fishabilityalaska.com/"}],
+    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","cod","x-dogfish","x-pollock","x-sablefish-black-cod","x-skate"],
   },
   {
     id: "ak-ketchikan-fishing-company",
@@ -866,6 +867,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"locality","value":"Valdez Boat Harbor, AK"}],
     sources: [{"kind":"official","url":"https://www.legacyadventures907.com/service-page/rockfish-squid-cod-combo"}],
+    species: ["coho-salmon","salmon-other","rockfish-cabezon","cod"],
   },
   {
     id: "ak-valdez-fishing-charters",
@@ -1007,6 +1009,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"service-area","value":"Whittier, AK"}],
     sources: [{"kind":"official","url":"https://www.highadventurecharters.com/"}],
+    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
   },
   {
     id: "ak-alaska-fishing-with-mark-glassmaker",
@@ -1111,6 +1114,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kasilof River"}],
     sources: [{"kind":"official","url":"https://fishws.com/trips/kasilof-river/"}],
+    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","sockeye-salmon","rainbow-trout","char","steelhead"],
   },
   {
     id: "ak-kenai-outfitters",
@@ -1554,6 +1558,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "Irish Mist; Longshot; Tuff Stuff; Beau Soleil",
     locations: [{"kind":"locality","value":"Homer, AK"}],
     sources: [{"kind":"official","url":"https://www.northcountrycharters.com/captains-boats"}],
+    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
   },
   {
     id: "ak-o-fish-ial-charters-of-alaska",
@@ -1579,6 +1584,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "homer",
     locations: [{"kind":"service-area","value":"Homer"}],
     sources: [{"kind":"official","url":"https://www.rainbowtours.net/fishing-charters/"}],
+    species: ["halibut"],
   },
   {
     id: "ak-wild-coast-alaska",
@@ -2149,6 +2155,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "copper-river-valley",
     locations: [{"kind":"base","value":"Chitina, AK"}],
     sources: [{"kind":"official","url":"https://ak-x.com/"}],
+    species: ["salmon-other"],
   },
   {
     id: "ak-klutina-salmon-charters-campground",

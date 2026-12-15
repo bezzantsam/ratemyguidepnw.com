@@ -582,6 +582,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "central-pennsylvania-trout-streams-and-raystown-lake",
     locations: [{"kind":"service-area","value":"Central Pennsylvania"}],
     sources: [{"kind":"official","url":"https://www.pafishingguides.com/"}],
+    species: ["smallmouth-bass","steelhead","brown-trout","rainbow-trout","brook-trout"],
   },
   {
     id: "pa-oak-hall-outfitters",
@@ -657,6 +658,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "central-pennsylvania-trout-streams-and-raystown-lake",
     locations: [{"kind":"service-area","value":"Pine Creek Valley, PA"}],
     sources: [{"kind":"official","url":"https://slateruntackleshop.com/pages/guide-service"}],
+    species: ["trout-general"],
   },
   {
     id: "pa-clappers-guide-service",
@@ -825,6 +827,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "susquehanna-river-and-the-endless-mountains",
     locations: [{"kind":"base","value":"Hershey, PA"}],
     sources: [{"kind":"official","url":"https://www.chocolatetownriverguide.com/"}],
+    species: ["smallmouth-bass"],
   },
   {
     id: "pa-reel-river-adventures",
@@ -832,6 +835,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "susquehanna-river-and-the-endless-mountains",
     locations: [{"kind":"service-area","value":"Susquehanna River, PA"}],
     sources: [{"kind":"official","url":"https://reelriveradventure.com/"}],
+    species: ["smallmouth-bass"],
   },
   {
     id: "pa-koinonia-guide-service",
@@ -959,6 +963,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "poconos-lehigh-valley-and-the-delaware-river",
     locations: [{"kind":"service-area","value":"Lehigh River, Susquehanna River, Juniata River, Lehigh Valley"}],
     sources: [{"kind":"official","url":"https://www.patroutfitters.fish/"}],
+    species: ["smallmouth-bass","brown-trout","trout-general"],
   },
   {
     id: "pa-anglers-refuge",

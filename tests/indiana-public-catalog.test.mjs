@@ -22,7 +22,7 @@ function load(path, imports = {}) {
 const expectedIds = ["in-rodfather-charter-fishing","in-originator-fishing-charter","in-fowl-hooked-fishing-charters","in-boatre-dame-fishing-charters","in-colorblind-fishing-charters-llc","in-tightline-fishing-charters","in-fin-addict-charter-fishing","in-angry-pirate-fishing-charters","in-whitecap-outfitters-llc","in-fish-on-llc","in-just-1-more-charters","in-fire-drill-fishing-charters","in-schellfish-charters","in-spoonfed-charters","in-fish-master-guide","in-far-out-fishing-charters","in-voirol-charters","in-webster-lake-guide-service","in-mj-s-sport-fishing-charters","in-gills-n-bills","in-indiana-steelhead-guide","in-the-amish-trout-outfitters","in-reelin-family-fun","in-on-point-guide-service","in-moving-water-outfitters","in-indiana-fly-fishing-guides","in-sugar-creek-anglers","in-indy-fly-guide-service","in-go-fishin-with-clint","in-two-forks-guide-service","in-wild-cat-guide-service","in-brookville-lake-guide-service","in-isaacs-guiding-service","in-chuck-s-walleye-guide-service","in-bourbon-country-outfitter","in-maven-charters","in-wiper-sniper-fishing","in-crappie-cat-charter-service","in-good-times-charter","in-sweet-creek-fly-guides"];
 const expectedCount = 40;
 const expectedLinkCount = 43;
-const expectedDigest = "fd99e363d06bcd2fe2d898ab2174fe9dd2344ee7915c2a7a994b87eb138551ae";
+const expectedDigest = "3714408c0bcf1f17fbfa577253d7f8a17277ae3190684a1f234177c35fdbbdb9";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["lake-michigan","Lake Michigan"],["northern-indiana-lakes-and-rivers","Northern Indiana lakes and rivers"],["central-indiana-rivers","Central Indiana Rivers"],["brookville-lake-and-whitewater-river","Brookville Lake and Whitewater River"],["southern-indiana-lakes","Southern Indiana lakes"],["other-indiana-waters","Other Indiana waters"]];
@@ -41,7 +41,7 @@ const unusedLabels = /State directory listing/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
 const speciesLabels = {"coho-salmon":"Coho salmon","lake-trout":"Lake trout","brown-trout":"Brown trout","chinook-salmon":"Chinook salmon","steelhead":"Steelhead","salmon-other":"Salmon (other)","smallmouth-bass":"Smallmouth bass","crappie":"Crappie","trout-general":"Trout (general)","walleye":"Walleye","musky":"Musky","panfish":"Panfish","catfish":"Catfish","largemouth-bass":"Largemouth bass","rainbow-trout":"Rainbow trout","hybrid-striped-bass":"Hybrid striped bass","striped-bass":"Striped bass","x-bass":"Bass","x-bowfin":"Bowfin","x-carp":"Carp","x-gar":"Gar","x-northern-pike":"Northern pike","x-perch":"Perch","x-sauger":"Sauger","x-shad":"Shad","x-sucker":"Sucker"};
 const waterLabels = {"offshore":"Offshore","nearshore":"Nearshore","inshore-and-flats":"Inshore and flats","bay":"Bay","lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 32;
+const expectedSpeciesCards = 34;
 const expectedWaterCards = 31;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";

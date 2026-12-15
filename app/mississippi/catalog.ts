@@ -215,6 +215,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "pass-christian-and-bay-st-louis",
     locations: [{"kind":"departure","value":"Shaggy’s Charter Docks, Pass Christian Harbor, Pass Christian, MS"}],
     sources: [{"kind":"official","url":"https://www.fishthepass.com/"}],
+    species: ["redfish","speckled-trout","shark","flounder","sheepshead"],
   },
   {
     id: "ms-impulsive-charters",
@@ -377,14 +378,16 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     name: "Skipper Charters",
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Biloxi Small Craft Harbor, MS"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/skipper-charters/"}],
+    sources: [{"kind":"official","url":"https://www.skipperchartersms.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/skipper-charters/"}],
+    species: ["cobia","king-mackerel","spanish-mackerel","x-bluefish"],
   },
   {
     id: "ms-due-south-charters",
     name: "Due South Charters",
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Point Cadet Marina, Biloxi, MS"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/due-south-charters/"}],
+    sources: [{"kind":"official","url":"https://duesouthcharters.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/due-south-charters/"}],
+    species: ["redfish","speckled-trout","jack-crevalle","snapper-other","x-bonito","x-mackerel"],
   },
   {
     id: "ms-subdude-charters",
@@ -426,7 +429,8 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     name: "Double Ace Fishing Charters",
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"base","value":"Point Cadet Marina, Biloxi, MS"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/double-ace-fishing-charters/"}],
+    sources: [{"kind":"official","url":"https://doubleacecharters.godaddysites.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/double-ace-fishing-charters/"}],
+    species: ["redfish","shark","flounder","black-drum","cobia","jack-crevalle","red-snapper","king-mackerel","spanish-mackerel","x-pompano-florida-pompano"],
   },
   {
     id: "ms-mega-bite-fishing-charters-llc",
@@ -458,7 +462,8 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     vessel: "Amberjack",
     locations: [{"kind":"base","value":"Biloxi Small Craft Harbor, Biloxi, MS"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/amberjack-charters/"}],
+    sources: [{"kind":"official","url":"https://amberjackcharters.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/amberjack-charters/"}],
+    species: ["redfish","red-snapper","king-mackerel"],
   },
   {
     id: "ms-three-sons-iv",
@@ -784,7 +789,8 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     name: "Fish Assassin Charters",
     region: "mississippi-gulf-coast",
     locations: [{"kind":"locality","value":"Mississippi Gulf Coast, MS"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/fish-assassin-charters/"}],
+    sources: [{"kind":"official","url":"https://fishassassincharters.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/fish-assassin-charters/"}],
+    species: ["redfish","speckled-trout","shark","flounder","cobia","jack-crevalle","sheepshead","tripletail","x-mackerel"],
   },
   {
     id: "ms-mr-champ-charters",
@@ -798,7 +804,8 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     name: "Goin’ Coastal Charters",
     region: "mississippi-gulf-coast",
     locations: [{"kind":"locality","value":"Mississippi Gulf Coast, MS"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/goin-coastal-charters/"}],
+    sources: [{"kind":"official","url":"https://www.goincoastalcharters.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/goin-coastal-charters/"}],
+    species: ["cobia","snapper-other"],
   },
   {
     id: "ms-coastal-waters-outfitters",
@@ -806,6 +813,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "mississippi-gulf-coast",
     locations: [{"kind":"service-area","value":"Biloxi and Gulfport, MS"}],
     sources: [{"kind":"official","url":"https://www.fishcoastalwaters.com/"}],
+    species: ["redfish","speckled-trout","shark","flounder","black-drum","cobia","jack-crevalle","sheepshead","red-snapper","tripletail","king-mackerel","spanish-mackerel","mangrove-snapper","largemouth-bass","x-alligator-gar","x-sand-seatrout","x-tarpon"],
   },
   {
     id: "ms-barton-outfitters-29067",

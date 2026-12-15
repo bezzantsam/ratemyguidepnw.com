@@ -5,7 +5,7 @@ export type ColoradoLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type ColoradoLocation = Readonly<{ kind: ColoradoLocationKind; value: string }>;
 export type ColoradoSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type ColoradoSource = Readonly<{ kind: ColoradoSourceKind; url: `https://${string}`; label?: string }>;
-export type ColoradoSpeciesId = 'rainbow-trout' | 'brown-trout' | 'trout-general' | 'cutthroat-trout' | 'northern-pike' | 'smallmouth-bass' | 'kokanee' | 'lake-trout' | 'largemouth-bass' | 'walleye' | 'brook-trout' | 'perch' | 'carp' | 'crappie' | 'x-arctic-char' | 'x-arctic-grayling' | 'x-bluegill' | 'x-catfish' | 'x-channel-catfish' | 'x-cutbow-trout' | 'x-flathead-catfish' | 'x-hybrid-striped-bass' | 'x-mountain-whitefish' | 'x-saugeye' | 'x-spotted-bass' | 'x-tiger-muskie' | 'x-white-bass' | 'x-whitefish';
+export type ColoradoSpeciesId = 'rainbow-trout' | 'brown-trout' | 'trout-general' | 'cutthroat-trout' | 'northern-pike' | 'smallmouth-bass' | 'kokanee' | 'lake-trout' | 'largemouth-bass' | 'walleye' | 'brook-trout' | 'perch' | 'carp' | 'crappie' | 'x-arctic-char' | 'x-arctic-grayling' | 'x-bass' | 'x-bluegill' | 'x-catfish' | 'x-channel-catfish' | 'x-cutbow-trout' | 'x-flathead-catfish' | 'x-hybrid-striped-bass' | 'x-mountain-whitefish' | 'x-saugeye' | 'x-spotted-bass' | 'x-tiger-muskie' | 'x-white-bass' | 'x-whitefish';
 export type ColoradoWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type ColoradoFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type ColoradoPublicListing = Readonly<{
@@ -197,6 +197,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "colorado-front-range",
     locations: [{"kind":"service-area","value":"Denver, CO"}],
     sources: [{"kind":"official","url":"https://denvercharterfishing.com/"}],
+    species: ["trout-general","smallmouth-bass","largemouth-bass","walleye","perch","x-channel-catfish","x-hybrid-striped-bass"],
   },
   {
     id: "co-fly-fish-estes-park",
@@ -240,6 +241,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "colorado-front-range",
     locations: [{"kind":"service-area","value":"Estes Park and Rocky Mountain National Park, CO"}],
     sources: [{"kind":"official","url":"https://estesangler.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "co-scots-sporting-goods",
@@ -256,6 +258,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "colorado-front-range",
     locations: [{"kind":"base","value":"Longmont, CO"}],
     sources: [{"kind":"official","url":"https://anglessports.com/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","brook-trout"],
   },
   {
     id: "co-natural-drift-anglers",
@@ -470,6 +473,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "roaring-fork-vail-and-colorado-river-valley",
     locations: [{"kind":"service-area","value":"Roaring Fork Valley"}],
     sources: [{"kind":"official","url":"https://www.thunderriveroutfitters.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "co-breckenridge-outfitters",
@@ -495,6 +499,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "roaring-fork-vail-and-colorado-river-valley",
     locations: [{"kind":"departure","value":"Cutthroat Anglers fly shop, Silverthorne, CO"}],
     sources: [{"kind":"official","url":"https://fishcolorado.com/"}],
+    species: ["rainbow-trout","brown-trout","trout-general","lake-trout"],
   },
   {
     id: "co-colorado-angler",
@@ -582,6 +587,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "gunnison-and-southwest-colorado",
     locations: [{"kind":"locality","value":"Gunnison, CO"}],
     sources: [{"kind":"official","url":"https://gunnisonflyfishingoutfitters.com/"}],
+    species: ["rainbow-trout","brown-trout","trout-general","cutthroat-trout","brook-trout"],
   },
   {
     id: "co-black-canyon-anglers",
@@ -652,6 +658,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "gunnison-and-southwest-colorado",
     locations: [{"kind":"base","value":"Gunnison, CO"}],
     sources: [{"kind":"official","url":"https://gunnisonvalleyanglers.com/"}],
+    species: ["rainbow-trout","brown-trout"],
   },
   {
     id: "co-crested-butte-angler",
@@ -677,6 +684,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "gunnison-and-southwest-colorado",
     locations: [{"kind":"departure","value":"Taylor River Anglers Fly Shop at Harmels on the Taylor, Almont, CO"}],
     sources: [{"kind":"official","url":"https://www.taylorriveranglers.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "co-aei-outfitter",
@@ -693,6 +701,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "gunnison-and-southwest-colorado",
     locations: [{"kind":"base","value":"Almont, CO"}],
     sources: [{"kind":"official","url":"https://3riversresort.com/"}],
+    species: ["rainbow-trout","brown-trout","kokanee","lake-trout","perch"],
   },
   {
     id: "co-gunnison-river-guides",
@@ -754,6 +763,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "gunnison-and-southwest-colorado",
     locations: [{"kind":"base","value":"Durango, CO"}],
     sources: [{"kind":"official","url":"https://www.optimisticoutfitters.com/"}],
+    species: ["trout-general","northern-pike","x-bass"],
   },
   {
     id: "co-sport-fish-colorado",
@@ -854,6 +864,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "southern-and-central-colorado",
     locations: [{"kind":"base","value":"Buena Vista and Salida, CO"}],
     sources: [{"kind":"official","url":"https://arkanglers.com/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout"],
   },
   {
     id: "co-colorado-fly-fishing-guides",
@@ -915,6 +926,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "southern-and-central-colorado",
     locations: [{"kind":"base","value":"Lake George, CO"}],
     sources: [{"kind":"official","url":"https://www.11milesports.com/"}],
+    species: ["trout-general","northern-pike","kokanee"],
   },
   {
     id: "co-atmore-outfitters",
@@ -983,6 +995,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "other-colorado-waters",
     locations: [{"kind":"service-area","value":"Lake San Cristobal, CO"}],
     sources: [{"kind":"official","url":"https://www.alpineoutfitterscolorado.com/fishing/ice-fishing-lake-city/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","kokanee","perch"],
   },
   {
     id: "co-colorado-angling-company",
@@ -998,6 +1011,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "other-colorado-waters",
     locations: [{"kind":"departure","value":"Kremmling, CO"}],
     sources: [{"kind":"official","url":"https://raftcoloradowhitewater.com/fishing-trips/"}],
+    species: ["rainbow-trout","brown-trout"],
   },
   {
     id: "co-eagle-river-outfitter",
@@ -1005,6 +1019,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "other-colorado-waters",
     locations: [{"kind":"base","value":"Avon, CO"}],
     sources: [{"kind":"official","url":"https://eagleriveroutfitter.com/"}],
+    species: ["rainbow-trout"],
   },
   {
     id: "co-eds-fly-shop",
@@ -1103,6 +1118,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "other-colorado-waters",
     locations: [{"kind":"base","value":"Steamboat Springs, CO"}],
     sources: [{"kind":"official","url":"https://www.straightlinesports.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "co-yampa-river-outfitters",
@@ -1175,6 +1191,7 @@ export const coloradoSpeciesLabels: Readonly<Record<ColoradoSpeciesId, string>> 
   'crappie': 'Crappie',
   'x-arctic-char': 'Arctic char',
   'x-arctic-grayling': 'Arctic grayling',
+  'x-bass': 'Bass',
   'x-bluegill': 'Bluegill',
   'x-catfish': 'Catfish',
   'x-channel-catfish': 'Channel catfish',
@@ -1204,7 +1221,7 @@ export const coloradoSpeciesOptions: readonly ColoradoFilterOption<ColoradoSpeci
   { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'carp', label: 'Carp', members: ['carp'] },
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
-  { id: 'other-species', label: 'Other species', members: ['x-arctic-char', 'x-arctic-grayling', 'x-bluegill', 'x-catfish', 'x-channel-catfish', 'x-cutbow-trout', 'x-flathead-catfish', 'x-hybrid-striped-bass', 'x-mountain-whitefish', 'x-saugeye', 'x-spotted-bass', 'x-tiger-muskie', 'x-white-bass', 'x-whitefish'] },
+  { id: 'other-species', label: 'Other species', members: ['x-arctic-char', 'x-arctic-grayling', 'x-bass', 'x-bluegill', 'x-catfish', 'x-channel-catfish', 'x-cutbow-trout', 'x-flathead-catfish', 'x-hybrid-striped-bass', 'x-mountain-whitefish', 'x-saugeye', 'x-spotted-bass', 'x-tiger-muskie', 'x-white-bass', 'x-whitefish'] },
 ];
 
 export const coloradoWaterTypeLabels: Readonly<Record<ColoradoWaterTypeId, string>> = {

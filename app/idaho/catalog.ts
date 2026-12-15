@@ -95,6 +95,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "coeur-dalene-and-north-idaho",
     locations: [{"kind":"base","value":"Coeur d’Alene, ID"}],
     sources: [{"kind":"official","url":"https://www.rowadventurecenter.com/river-fishing"}],
+    species: ["cutthroat-trout","bass-other","x-mountain-whitefish"],
   },
   {
     id: "id-go-fish-charters",
@@ -136,6 +137,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "coeur-dalene-and-north-idaho",
     locations: [{"kind":"service-area","value":"Lake Pend Oreille"}],
     sources: [{"kind":"official","url":"https://www.thenorthstarcharters.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "id-white-pine-outfitters",
@@ -152,6 +154,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "coeur-dalene-and-north-idaho",
     locations: [{"kind":"service-area","value":"Kootenai River, ID"}],
     sources: [{"kind":"official","url":"https://longdriftoutfitters.com/"}],
+    species: ["cutthroat-trout","rainbow-trout"],
   },
   {
     id: "id-clearwater-river-outfitters",
@@ -257,6 +260,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"departure","value":"Stanley, ID"}],
     sources: [{"kind":"official","url":"https://sawtoothadventure.com/fly-fishing/"}],
+    species: ["cutthroat-trout","rainbow-trout"],
   },
   {
     id: "id-idaho-river-adventures",
@@ -282,6 +286,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"departure","value":"Salmon, ID"}],
     sources: [{"kind":"official","url":"https://idahoriverjourneys.com/middle-fork-salmon-river-fly-fishing/"}],
+    species: ["rainbow-trout"],
   },
   {
     id: "id-kingfisher-river-company",

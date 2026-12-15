@@ -74,6 +74,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "beaver-lake-and-northwest-arkansas",
     locations: [{"kind":"locality","value":"Eureka Springs, AR"}],
     sources: [{"kind":"official","url":"https://www.daytrippineureka.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/52793"}],
+    species: ["trout-general"],
   },
   {
     id: "ar-hooked-on-fishing",
@@ -457,6 +458,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "white-river-and-bull-shoals",
     locations: [{"kind":"service-area","value":"Dry Run Creek and Spring River, AR"}],
     sources: [{"kind":"official","url":"https://www.pondprobaits.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "ar-rileys-outfitter",
@@ -807,6 +809,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "other-arkansas-waters",
     locations: [{"kind":"base","value":"Little Rock, AR"}],
     sources: [{"kind":"official","url":"https://arfishingguide.com/"}],
+    species: ["crappie","striped-bass","trout-general","largemouth-bass","walleye","catfish","panfish"],
   },
   {
     id: "ar-fishing-with-tammy-guide-service",

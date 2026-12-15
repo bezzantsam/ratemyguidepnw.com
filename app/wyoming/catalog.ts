@@ -186,6 +186,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "jackson-hole-and-pinedale",
     locations: [{"kind":"service-area","value":"Jackson Hole, WY"}],
     sources: [{"kind":"official","url":"https://www.westernriveranglers.com/"}],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","brook-trout","lake-trout"],
   },
   {
     id: "wy-bald-mountain-outfitters",
@@ -315,6 +316,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "cody-and-the-bighorn-basin",
     locations: [{"kind":"base","value":"Thermopolis, WY"}],
     sources: [{"kind":"official","url":"https://www.riversongflyfishing.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "wy-wysco-anglers-outfitters",
@@ -495,6 +497,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "wind-river-country-and-southwest-wyoming",
     locations: [{"kind":"base","value":"Lander, WY"}],
     sources: [{"kind":"official","url":"https://www.sweetwaterfishing.com/"}],
+    species: ["brown-trout","trout-general"],
   },
   {
     id: "wy-cottonwood-fly-fishing",
@@ -502,6 +505,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "wind-river-country-and-southwest-wyoming",
     locations: [{"kind":"service-area","value":"Cokeville area"}],
     sources: [{"kind":"official","url":"https://www.cwrflyfishing.com/"}],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","trout-general","x-mountain-whitefish"],
   },
   {
     id: "wy-dunoir-fishing-adventures",
@@ -707,6 +711,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "north-platte-river-and-southeast-wyoming",
     locations: [{"kind":"base","value":"Laramie, WY"}],
     sources: [{"kind":"official","url":"https://twodogsfishing.com/about-us/"}],
+    species: ["brown-trout","rainbow-trout","x-walleye"],
   },
   {
     id: "wy-live-water-anglers",
@@ -761,6 +766,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "other-wyoming-waters",
     locations: [{"kind":"base","value":"Afton, WY"}],
     sources: [{"kind":"official","url":"https://altitudeoutdoors.com/"}],
+    species: ["brown-trout","cutthroat-trout"],
   },
   {
     id: "wy-bighorn-wilderness-tours",

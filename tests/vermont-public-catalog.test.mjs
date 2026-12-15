@@ -22,7 +22,7 @@ function load(path, imports = {}) {
 const expectedIds = ["vt-green-mountain-adventures","vt-stream-and-brook-fly-fishing","vt-vermont-fishing-adventures-llc","vt-captain-thorny-s-fishing-charters","vt-swilly-s-charters","vt-fine-line-fishing-adventures","vt-3rd-alarm-charters","vt-northside-charters-llc","vt-lake-champlain-trout-scout-charters","vt-francisco-fly-fishing","vt-uncle-jammers-guide-service","vt-sure-strike-charters","vt-fish-hounds-outdoors","vt-last-cast-bass-charters","vt-cloud-nine-charters","vt-northern-edge-vt","vt-gibbs-guides","vt-maple-country-anglers","vt-first-stop-board-barn","vt-woodstock-inn-resort","vt-catamount-fishing-adventures","vt-the-fly-rod-shop","vt-kdb-bass-fishing-llc","vt-trout-bum-guide-services","vt-vermont-capital-fishing","vt-flow-state-fly-fishing","vt-matt-applebaum","vt-great-drake-angling-outdoor-adventures","vt-stay-bent-fishing-tours","vt-lupo-fly-fishing","vt-broadside-school-of-fly-fishing","vt-green-mountain-fishing-guide-service","vt-the-fly-haus","vt-savage-anglers","vt-mcguiness-guide-service","vt-peacock-outfitters","vt-cold-river-outfitters","vt-woodard-marine","vt-green-mountain-angler","vt-trico-unlimited-fly-fishing-adventures-instruction","vt-cedar-mountain-fishing","vt-battenkill-outfitters","vt-vermont-fishing-trips","vt-brattlefly"];
 const expectedCount = 44;
 const expectedLinkCount = 47;
-const expectedDigest = "a56033c01a5ed25a097e5f9dd5cf63eab1242687306b32608ea4e74a6e0cfbad";
+const expectedDigest = "916ae0591613ddc3e1a1f264d41dd043cd14bcbc5a4c051f95ba071d9afd3797";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["lake-champlain","Lake Champlain"],["northern-and-central-vermont-rivers","Northern and central Vermont rivers"],["southwestern-vermont-and-the-battenkill","Southwestern Vermont and the Battenkill"],["other-vermont-waters","Other Vermont waters"]];
@@ -41,7 +41,7 @@ const unusedLabels = /State directory listing/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
 const speciesLabels = {"brown-trout":"Brown trout","northern-pike":"Northern pike","smallmouth-bass":"Smallmouth bass","lake-trout":"Lake trout","rainbow-trout":"Rainbow trout","trout-general":"Trout (general)","atlantic-salmon":"Atlantic salmon","bass-other":"Bass (other)","brook-trout":"Brook trout","salmon-other":"Salmon (other)","largemouth-bass":"Largemouth bass","panfish":"Panfish","perch":"Perch","steelhead":"Steelhead","striped-bass":"Striped bass","walleye":"Walleye","x-bonefish":"Bonefish","x-bowfin":"Bowfin","x-burbot":"Burbot","x-carp":"Carp","x-chain-pickerel":"Chain pickerel","x-chinook-salmon-king-salmon":"Chinook salmon (king salmon)","x-coho-salmon-silver-salmon":"Coho salmon (silver salmon)","x-crappie":"Crappie","x-lake-whitefish":"Lake whitefish","x-longnose-gar":"Longnose gar","x-rock-bass":"Rock bass"};
 const waterLabels = {"offshore":"Offshore","nearshore":"Nearshore","bay":"Bay","lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 38;
+const expectedSpeciesCards = 40;
 const expectedWaterCards = 37;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";

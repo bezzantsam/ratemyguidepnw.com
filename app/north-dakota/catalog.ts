@@ -5,7 +5,7 @@ export type NorthDakotaLocationKind = 'base' | 'service-area' | 'locality';
 export type NorthDakotaLocation = Readonly<{ kind: NorthDakotaLocationKind; value: string }>;
 export type NorthDakotaSourceKind = 'official' | 'tourism-directory' | 'state-directory';
 export type NorthDakotaSource = Readonly<{ kind: NorthDakotaSourceKind; url: `https://${string}`; label?: string }>;
-export type NorthDakotaSpeciesId = 'walleye' | 'northern-pike' | 'perch' | 'white-bass' | 'x-channel-catfish' | 'x-chinook-salmon-king-salmon' | 'x-crappie' | 'x-muskellunge-muskie' | 'x-salmon' | 'x-sauger' | 'x-smallmouth-bass';
+export type NorthDakotaSpeciesId = 'walleye' | 'northern-pike' | 'perch' | 'white-bass' | 'x-bass' | 'x-channel-catfish' | 'x-chinook-salmon-king-salmon' | 'x-crappie' | 'x-muskellunge-muskie' | 'x-salmon' | 'x-sauger' | 'x-smallmouth-bass' | 'x-trout';
 export type NorthDakotaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream';
 export type NorthDakotaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NorthDakotaPublicListing = Readonly<{
@@ -48,6 +48,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     region: "lake-sakakawea-and-garrison",
     locations: [{"kind":"service-area","value":"New Town / Parshall area on Lake Sakakawea, ND"}],
     sources: [{"kind":"official","url":"https://www.liebelsguideservice.com/rates-and-services"}],
+    species: ["walleye","x-sauger","x-smallmouth-bass"],
   },
   {
     id: "nd-bloemendaal-guide-service-llc",
@@ -105,6 +106,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     region: "lake-sakakawea-and-garrison",
     locations: [{"kind":"service-area","value":"Lake Sakakawea / Lake Audubon near Garrison"}],
     sources: [{"kind":"official","url":"https://www.finsandfeathersguiding.com/"}],
+    species: ["walleye","northern-pike","perch","x-bass","x-salmon","x-trout"],
   },
   {
     id: "nd-3a3-outdoors-guide-service-llc",
@@ -179,6 +181,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     region: "central-and-eastern-north-dakota",
     locations: [{"kind":"service-area","value":"Lake Sakakawea and Missouri River (Lake Oahe), ND"}],
     sources: [{"kind":"official","url":"https://reelfishingguides.com/"},{"kind":"state-directory","url":"https://www.ndtourism.com/bismarck/guides-outfitters/fishing-outfitters/reel-fishing-guides-llc"}],
+    species: ["walleye"],
   },
   {
     id: "nd-mike-peluso-outdoors",
@@ -194,7 +197,8 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     name: "Open Country Outfitters",
     region: "central-and-eastern-north-dakota",
     locations: [{"kind":"locality","value":"Spiritwood, ND"}],
-    sources: [{"kind":"state-directory","url":"https://www.ndtourism.com/spiritwood/guides-outfitters/fishing-outfitters/open-country-outfitters"}],
+    sources: [{"kind":"official","url":"https://www.opencountryoutfitters.com/"},{"kind":"state-directory","url":"https://www.ndtourism.com/spiritwood/guides-outfitters/fishing-outfitters/open-country-outfitters"}],
+    species: ["walleye","northern-pike"],
   },
   {
     id: "nd-gone-fishin-taxidermy-guide-service",
@@ -241,6 +245,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     region: "devils-lake",
     locations: [{"kind":"base","value":"Minnewaukan, ND"}],
     sources: [{"kind":"official","url":"https://www.dakotasunsetresort.com/fishing-report/"},{"kind":"state-directory","url":"https://www.ndtourism.com/minnewaukan/guides-outfitters/fishing-outfitters/dakota-sunset-resort"}],
+    species: ["walleye"],
   },
   {
     id: "nd-k-m-bison-lodge-and-outfitters-llc",
@@ -334,6 +339,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     region: "devils-lake",
     locations: [{"kind":"service-area","value":"Devils Lake, ND"}],
     sources: [{"kind":"official","url":"https://devilslakeguide.com/"}],
+    species: ["walleye","northern-pike","perch"],
   },
   {
     id: "nd-stringers-outfitters",
@@ -341,6 +347,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     region: "devils-lake",
     locations: [{"kind":"base","value":"Devils Lake, ND"}],
     sources: [{"kind":"official","url":"https://www.stringersoutfitters.com/"}],
+    species: ["walleye","perch"],
   },
   {
     id: "nd-varileks-guide-service",
@@ -427,6 +434,7 @@ export const northDakotaSpeciesLabels: Readonly<Record<NorthDakotaSpeciesId, str
   'northern-pike': 'Northern pike',
   'perch': 'Perch',
   'white-bass': 'White bass',
+  'x-bass': 'Bass',
   'x-channel-catfish': 'Channel catfish',
   'x-chinook-salmon-king-salmon': 'Chinook salmon (king salmon)',
   'x-crappie': 'Crappie',
@@ -434,6 +442,7 @@ export const northDakotaSpeciesLabels: Readonly<Record<NorthDakotaSpeciesId, str
   'x-salmon': 'Salmon',
   'x-sauger': 'Sauger',
   'x-smallmouth-bass': 'Smallmouth bass',
+  'x-trout': 'Trout',
 };
 
 export const northDakotaSpeciesOptions: readonly NorthDakotaFilterOption<NorthDakotaSpeciesId>[] = [
@@ -441,7 +450,7 @@ export const northDakotaSpeciesOptions: readonly NorthDakotaFilterOption<NorthDa
   { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-channel-catfish', 'x-chinook-salmon-king-salmon', 'x-crappie', 'x-muskellunge-muskie', 'x-salmon', 'x-sauger', 'x-smallmouth-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-channel-catfish', 'x-chinook-salmon-king-salmon', 'x-crappie', 'x-muskellunge-muskie', 'x-salmon', 'x-sauger', 'x-smallmouth-bass', 'x-trout'] },
 ];
 
 export const northDakotaWaterTypeLabels: Readonly<Record<NorthDakotaWaterTypeId, string>> = {

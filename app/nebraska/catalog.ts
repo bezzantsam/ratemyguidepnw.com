@@ -190,6 +190,7 @@ export const nebraskaPublicListings: readonly NebraskaPublicListing[] = [
     region: "eastern-nebraska",
     locations: [{"kind":"service-area","value":"Nebraska"}],
     sources: [{"kind":"official","url":"https://kayakjak.com/"},{"kind":"state-directory","url":"https://visitnebraska.com/auburn/kayakjaks-outfitters-and-fishing-guide-service"}],
+    species: ["crappie","catfish","panfish","x-largemouth-bass"],
   },
   {
     id: "ne-dab-fishing-guide-service",

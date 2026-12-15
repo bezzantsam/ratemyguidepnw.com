@@ -41,7 +41,8 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     name: "Miss Megan II",
     region: "york-and-the-southern-maine-coast",
     locations: [{"kind":"locality","value":"Saco, ME"}],
-    sources: [{"kind":"tourism-directory","url":"https://visitmaine.com/organization/f-v-miss-megan-ii/6011/"}],
+    sources: [{"kind":"official","url":"https://mainetunafishing.com/"},{"kind":"tourism-directory","url":"https://visitmaine.com/organization/f-v-miss-megan-ii/6011/"}],
+    species: ["striped-bass","bluefish","pollock","cod","haddock","bluefin-tuna","halibut"],
   },
   {
     id: "me-ellie-lynn-charter",
@@ -199,6 +200,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "york-and-the-southern-maine-coast",
     locations: [{"kind":"service-area","value":"York, ME"}],
     sources: [{"kind":"official","url":"https://www.ybcharters.com/"}],
+    species: ["striped-bass"],
   },
   {
     id: "me-bunny-clark-deep-sea-fishing",
@@ -795,6 +797,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "inland-maine-lakes",
     locations: [{"kind":"service-area","value":"Moosehead Lake"}],
     sources: [{"kind":"official","url":"https://www.mtkineoguideservice.com/"}],
+    species: ["brook-trout","lake-trout","salmon-other"],
   },
   {
     id: "me-holbrooks-guide-service",
@@ -996,6 +999,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "western-maine",
     locations: [{"kind":"service-area","value":"Western Maine"}],
     sources: [{"kind":"official","url":"https://www.bucktailguide.com/"}],
+    species: ["brook-trout","brown-trout","salmon-other","rainbow-trout","x-bass"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {

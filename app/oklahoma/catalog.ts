@@ -1787,6 +1787,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "grand-lake-and-northeast-oklahoma",
     locations: [{"kind":"base","value":"Afton, OK"}],
     sources: [{"kind":"official","url":"https://fishgrand.com/"}],
+    species: ["crappie","paddlefish"],
   },
   {
     id: "ok-no-wake-guide-service",

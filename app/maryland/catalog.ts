@@ -151,6 +151,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"base","value":"Rock Hall, MD"}],
     sources: [{"kind":"official","url":"https://www.roweboatsportfishing.com/"}],
+    species: ["striped-bass","catfish","perch"],
   },
   {
     id: "md-miss-carolyn-ii-charters",
@@ -217,6 +218,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"base","value":"Crisfield, MD"}],
     sources: [{"kind":"official","url":"https://www.crisfieldcharters.com/"}],
+    species: ["striped-bass","speckled-trout","x-croaker","x-spot","x-weakfish"],
   },
   {
     id: "md-rollin-stone-fishing-charters",
@@ -251,6 +253,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"base","value":"Solomons, MD"}],
     sources: [{"kind":"official","url":"https://www.fishteammarcylynn.com/"}],
+    species: ["striped-bass","bluefish","spanish-mackerel","cobia","catfish","redfish","x-spot","x-white-perch"],
   },
   {
     id: "md-strike-zone-charter-fishing",
@@ -567,7 +570,8 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     name: "Prime Time Charters",
     region: "chesapeake-bay",
     locations: [{"kind":"locality","value":"Stevensville, MD"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.visitmaryland.org/listing/fishing/prime-time-charters"}],
+    sources: [{"kind":"official","url":"https://www.primetimemd.com/"},{"kind":"tourism-directory","url":"https://www.visitmaryland.org/listing/fishing/prime-time-charters"}],
+    species: ["striped-bass","bluefish","cobia","flounder","catfish","perch","x-atlantic-spadefish","x-croaker","x-drum","x-mackerel","x-spot","x-white-perch"],
   },
   {
     id: "md-mallard-charters",
@@ -1168,6 +1172,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "ocean-city-and-the-atlantic-coast",
     locations: [{"kind":"base","value":"Ocean City, MD"}],
     sources: [{"kind":"official","url":"https://ocbaybee.com/"}],
+    species: ["bluefish","flounder","black-sea-bass","trout-general","tautog"],
   },
   {
     id: "md-30-deep-sportfishing",
@@ -1242,7 +1247,8 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     name: "Foolish Pleasures Big Game Fishing",
     region: "ocean-city-and-the-atlantic-coast",
     locations: [{"kind":"locality","value":"Ocean City, MD"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.visitmaryland.org/listing/fishing-charters/foolish-pleasures-big-game-fishing"}],
+    sources: [{"kind":"official","url":"https://www.foolishpleasures.org/"},{"kind":"tourism-directory","url":"https://www.visitmaryland.org/listing/fishing-charters/foolish-pleasures-big-game-fishing"}],
+    species: ["tuna-other","black-sea-bass","marlin","shark","tilefish","wahoo","x-mahi-mahi"],
   },
   {
     id: "md-running-tide-charters",
@@ -1266,6 +1272,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "ocean-city-and-the-atlantic-coast",
     locations: [{"kind":"service-area","value":"Ocean City"}],
     sources: [{"kind":"official","url":"https://www.fishhappyhooker.com/"},{"kind":"tourism-directory","url":"https://www.visitmaryland.org/listing/fishing/happy-hooker-bay-fishing"}],
+    species: ["striped-bass","flounder","x-croaker"],
   },
   {
     id: "md-blunt-sportfishing-group",

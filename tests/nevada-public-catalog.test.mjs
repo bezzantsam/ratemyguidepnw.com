@@ -22,7 +22,7 @@ function load(path, imports = {}) {
 const expectedIds = ["nv-tahoe-sport-fishing","nv-tessies-guide-service","nv-reel-lentless-fishing-charters","nv-sierra-fin-addicts","nv-nor-cal-charters","nv-tahoe-trophy-trout","nv-tahoe-topliners-sportfishing","nv-great-basin-guide-service","nv-arlos-fly-fishing","nv-gilligans-guide-service","nv-sweetwater-outpost","nv-matt-heron-fly-fishing","nv-walker-river-outfitters","nv-the-anglers-edge","nv-current-fly-fishing","nv-reno-fly-shop","nv-bucking-trout-outfitters","nv-jd-richey-sportfishing","nv-pyramid-fly-guy","nv-trout-creek-outfitters","nv-sierra-drifters-guide-service","nv-pyramid-lake-fishing-trips","nv-pyramid-lake-fly-fishing","nv-pyramid-fly-co","nv-pilot-peak-guide-service","nv-pyramid-lake-anglers","nv-lacey-s-guide-service","nv-off-the-hook-fly-fishing","nv-chrome-charters","nv-paba-pa-a-pakwega","nv-kooyooe-pa-a-guides","nv-sierra-troutdoorsman","nv-lake-tahoe-fishing-trips","nv-nevada-high-desert-outfitters","nv-jarbidge-wilderness-guide-and-packing","nv-hidden-lake-outfitters","nv-g-j-outdoors","nv-elko-guide-service","nv-western-wildlife-adventures","nv-flies-by-vickie","nv-steckel-fishing","nv-hooked-on-stripers","nv-las-vegas-sportfishing","nv-fishfinders-guide-service","nv-las-vegas-fishing-tours"];
 const expectedCount = 45;
 const expectedLinkCount = 47;
-const expectedDigest = "a48d5a5254e57cd988cf5e10e19e1c4c7c85c0df9e3ea9a2f9843865401be08b";
+const expectedDigest = "cd52e62c915673a2ca5999b8bbb36f6a6a1f1049539ec01a8dd441d28ba8c65b";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["lake-tahoe","Lake Tahoe"],["reno-carson-valley-and-the-east-walker-river","Reno, Carson Valley and the East Walker River"],["pyramid-lake","Pyramid Lake"],["elko-the-ruby-mountains-and-northeast-nevada","Elko, the Ruby Mountains and northeast Nevada"],["lake-mead-and-laughlin","Lake Mead and Laughlin"]];
@@ -41,7 +41,7 @@ const unusedLabels = null;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
 const speciesLabels = {"cutthroat-trout":"Cutthroat trout","brown-trout":"Brown trout","rainbow-trout":"Rainbow trout","trout-general":"Trout (general)","lake-trout":"Lake trout","kokanee":"Kokanee","smallmouth-bass":"Smallmouth bass","striped-bass":"Striped bass","x-bass":"Bass","x-bonefish":"Bonefish","x-brook-trout":"Brook trout","x-carp":"Carp","x-catfish":"Catfish","x-largemouth-bass":"Largemouth bass","x-peacock-bass":"Peacock bass","x-permit":"Permit","x-shad":"Shad","x-tarpon":"Tarpon","x-whitefish":"Whitefish"};
 const waterLabels = {"inshore-and-flats":"Inshore and flats","lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 37;
+const expectedSpeciesCards = 39;
 const expectedWaterCards = 36;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";
