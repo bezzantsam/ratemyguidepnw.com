@@ -35,6 +35,14 @@ export const pennsylvaniaRegions = [
 // reviewed species files. Rate Your Guide has not verified them; the page says so.
 export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = [
   {
+    id: "pa-the-addicted-angler",
+    name: "The Addicted Angler",
+    region: "lake-erie-and-presque-isle-bay",
+    locations: [{"kind":"service-area","value":"Elk Creek, PA"}],
+    sources: [{"kind":"official","url":"https://theaddictedangler.com/fishing-trips/erie-steelhead-trips/"}],
+    species: ["steelhead"],
+  },
+  {
     id: "pa-rough-house-charters",
     name: "Rough House Charters",
     region: "lake-erie-and-presque-isle-bay",
@@ -898,12 +906,28 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     species: ["smallmouth-bass","catfish"],
   },
   {
+    id: "pa-hatch-run-fly-fishing",
+    name: "Hatch Run Fly Fishing",
+    region: "other-pennsylvania-waters",
+    locations: [{"kind":"base","value":"Russell, PA"}],
+    sources: [{"kind":"official","url":"https://hatchrunflyfishing.com/trip-rates"}],
+    species: ["smallmouth-bass","steelhead","brown-trout"],
+  },
+  {
     id: "pa-one-eye-at-a-time-fishing-charters",
     name: "One Eye At A Time Fishing Charters",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"service-area","value":"Lake Erie, PA"}],
     sources: [{"kind":"official","url":"https://oneeyeatatimefishing.com/"}],
     species: ["smallmouth-bass","walleye","lake-trout","steelhead"],
+  },
+  {
+    id: "pa-relentless-fly-fishing",
+    name: "Relentless Fly Fishing",
+    region: "other-pennsylvania-waters",
+    locations: [{"kind":"service-area","value":"Schuylkill River, PA"}],
+    sources: [{"kind":"official","url":"https://www.relentlessflyfishing.com/float-trip"}],
+    species: ["smallmouth-bass","trout-general"],
   },
   {
     id: "pa-tackle-shack",

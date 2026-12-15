@@ -730,6 +730,14 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     species: ["smallmouth-bass","northern-pike","trout-general"],
   },
   {
+    id: "ct-the-local-fly-co",
+    name: "The Local Fly Co",
+    region: "other-connecticut-waters",
+    locations: [{"kind":"base","value":"New Hartford, CT"}],
+    sources: [{"kind":"official","url":"https://localflyco.com/blogs/guided-trips"}],
+    species: ["trout-general"],
+  },
+  {
     id: "ct-ct-fishing-company",
     name: "CT Fishing Company",
     region: "other-connecticut-waters",

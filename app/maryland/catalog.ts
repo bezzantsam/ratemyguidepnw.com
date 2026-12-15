@@ -59,6 +59,13 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     sources: [{"kind":"official","url":"https://www.kingfishcharters.com/"}],
   },
   {
+    id: "md-baltimore-fishing-adventures",
+    name: "Baltimore Fishing Adventures",
+    region: "chesapeake-bay",
+    locations: [{"kind":"service-area","value":"Fells Point, Baltimore, MD"}],
+    sources: [{"kind":"official","url":"https://www.fishbaltimore.com/"}],
+  },
+  {
     id: "md-somd-fishing-guide",
     name: "SoMD Fishing Guide",
     region: "chesapeake-bay",

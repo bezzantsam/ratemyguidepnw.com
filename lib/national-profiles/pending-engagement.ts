@@ -1,4 +1,25 @@
 // Published listings awaiting database registration. Keep this set in sync with the
 // reviewed profile delta. Remove paths only after checking the corresponding mappings.
-// Empty: all 6,301 published profiles have a database identity (migrations 22, 47, 51, 52, 53).
-export const pendingEngagementPaths: ReadonlySet<string> = new Set<string>([]);
+export const pendingEngagementPaths: ReadonlySet<string> = new Set([
+  "/alaska/ak-dave-duncan-and-sons",
+  "/arizona/az-josh-bertrand",
+  "/arkansas/ar-papa-bills-white-river-trout-guide-service",
+  "/california/ca-j-a-g-fly-fishing",
+  "/california/ca-lost-sierra-fly-guide",
+  "/connecticut/ct-the-local-fly-co",
+  "/florida/fl-chaos-fishing-charters",
+  "/florida/fl-fly-fish-everglades",
+  "/florida/fl-skins-and-fins-fishing-charters",
+  "/florida/fl-tailing-tales-fishing-charters",
+  "/florida/fl-tearin-em-up-fishing-charters",
+  "/maryland/md-baltimore-fishing-adventures",
+  "/massachusetts/ma-salt-of-the-earth-sportfishing",
+  "/minnesota/mn-root-river-rod-co",
+  "/north-carolina/nc-family-time-fishing-charters",
+  "/pennsylvania/pa-hatch-run-fly-fishing",
+  "/pennsylvania/pa-relentless-fly-fishing",
+  "/pennsylvania/pa-the-addicted-angler",
+  "/south-carolina/sc-lowcountry-outdoor-adventures",
+  "/tennessee/tn-flying-soho",
+  "/virginia/va-rudee-tours",
+]);

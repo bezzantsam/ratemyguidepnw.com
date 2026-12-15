@@ -2069,6 +2069,14 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     species: ["brown-trout"],
   },
   {
+    id: "ca-j-a-g-fly-fishing",
+    name: "J.A.G. Fly Fishing",
+    region: "other-california-waters",
+    locations: [{"kind":"base","value":"Chico, CA"}],
+    sources: [{"kind":"official","url":"https://jagflyfishing.com/"}],
+    species: ["rainbow-trout"],
+  },
+  {
     id: "ca-kern-river-fly-shop",
     name: "Kern River Fly Shop",
     region: "other-california-waters",
@@ -2083,6 +2091,14 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     locations: [{"kind":"departure","value":"Shaver Lake Marina, CA"}],
     sources: [{"kind":"official","url":"https://kokanee.net/"}],
     species: ["rainbow-trout","x-kokanee-salmon"],
+  },
+  {
+    id: "ca-lost-sierra-fly-guide",
+    name: "Lost Sierra Fly Guide",
+    region: "other-california-waters",
+    locations: [{"kind":"service-area","value":"Middle Fork Feather River, CA"}],
+    sources: [{"kind":"official","url":"https://www.lostsierraflyguide.com/"}],
+    species: ["rainbow-trout","brown-trout"],
   },
   {
     id: "ca-ranger-sportfishing",

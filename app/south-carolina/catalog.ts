@@ -1221,6 +1221,14 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     species: ["striped-bass","x-crappie","x-largemouth-bass"],
   },
   {
+    id: "sc-lowcountry-outdoor-adventures",
+    name: "Lowcountry Outdoor Adventures",
+    region: "other-south-carolina-waters",
+    locations: [{"kind":"service-area","value":"Charleston, SC"}],
+    sources: [{"kind":"official","url":"https://www.lowcountryoutdooradventures.com/"}],
+    species: ["redfish","tarpon"],
+  },
+  {
     id: "sc-myrtle-beach-sport-fishing",
     name: "Myrtle Beach Sport Fishing",
     region: "other-south-carolina-waters",

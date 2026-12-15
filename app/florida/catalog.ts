@@ -274,6 +274,14 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     species: ["tarpon","grouper","snapper-other","sailfish","tuna-other","x-barracuda","x-mahi-mahi"],
   },
   {
+    id: "fl-fly-fish-everglades",
+    name: "Fly Fish Everglades",
+    region: "key-largo-and-upper-keys",
+    locations: [{"kind":"departure","value":"Chokoloskee, FL"}],
+    sources: [{"kind":"official","url":"https://flyfisheverglades.com/"}],
+    species: ["tarpon","redfish","snook"],
+  },
+  {
     id: "fl-fly-fish-expeditions",
     name: "Fly & Fish Expeditions",
     region: "key-largo-and-upper-keys",
@@ -368,6 +376,14 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     locations: [{"kind":"departure","value":"Three Waters Resort and Marina, Islamorada, FL"}],
     sources: [{"kind":"official","url":"https://www.sizematterschartersllc.com/"}],
     species: ["grouper","snapper-other","wahoo","tuna-other","amberjack","x-great-barracuda","x-mahi-mahi","x-mangrove-snapper-gray-snapper","x-porgy","x-tilefish"],
+  },
+  {
+    id: "fl-skins-and-fins-fishing-charters",
+    name: "Skins and Fins Fishing Charters",
+    region: "key-largo-and-upper-keys",
+    locations: [{"kind":"base","value":"Lorelei Marina, Islamorada, FL"}],
+    sources: [{"kind":"official","url":"https://www.skinsandfinscharters.com/"}],
+    species: ["tarpon"],
   },
   {
     id: "fl-spirit-of-the-fly-fishing-charters",
@@ -7131,6 +7147,14 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     species: ["tarpon","redfish","grouper","snook","snapper-other","shark","sheepshead","trout-general"],
   },
   {
+    id: "fl-chaos-fishing-charters",
+    name: "Chaos Fishing Charters",
+    region: "other-florida-waters",
+    locations: [{"kind":"service-area","value":"Stuart, FL"}],
+    sources: [{"kind":"official","url":"https://chaosfishingcharters.com/"}],
+    species: ["redfish","snook","wahoo","sailfish","x-king-mackerel-kingfish","x-swordfish"],
+  },
+  {
     id: "fl-ebb-and-flow-charters",
     name: "Ebb & Flow Charters",
     region: "other-florida-waters",
@@ -7265,6 +7289,22 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     locations: [{"kind":"departure","value":"Clearwater Beach Municipal Marina, FL"}],
     sources: [{"kind":"official","url":"https://stellafishingco.com/"}],
     species: ["x-king-mackerel-kingfish"],
+  },
+  {
+    id: "fl-tailing-tales-fishing-charters",
+    name: "Tailing Tales Fishing Charters",
+    region: "other-florida-waters",
+    locations: [{"kind":"service-area","value":"Bradenton, FL"}],
+    sources: [{"kind":"official","url":"https://tailingtales.com/"}],
+    species: ["redfish","grouper","snook","trout-general"],
+  },
+  {
+    id: "fl-tearin-em-up-fishing-charters",
+    name: "Tearin’ Em Up! Fishing Charters",
+    region: "other-florida-waters",
+    locations: [{"kind":"base","value":"Sarasota, FL"}],
+    sources: [{"kind":"official","url":"https://www.fishingsarasotaflorida.com/"}],
+    species: ["redfish","snook","snapper-other","cobia","permit","x-pompano-florida-pompano"],
   },
   {
     id: "fl-trophy-bass-expeditions-of-central-florida",

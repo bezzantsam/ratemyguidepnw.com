@@ -1455,6 +1455,14 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     species: ["walleye","northern-pike","crappie","smallmouth-bass"],
   },
   {
+    id: "mn-root-river-rod-co",
+    name: "Root River Rod Co.",
+    region: "other-minnesota-waters",
+    locations: [{"kind":"base","value":"Lanesboro, MN"}],
+    sources: [{"kind":"official","url":"https://rootriverrodco.com/pages/guiding-and-services"}],
+    species: ["smallmouth-bass","trout-general"],
+  },
+  {
     id: "mn-royal-guide-service",
     name: "Royal Guide Service",
     region: "other-minnesota-waters",

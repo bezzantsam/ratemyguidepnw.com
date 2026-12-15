@@ -834,6 +834,14 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     waterTypes: ["river-or-stream"],
   },
   {
+    id: "tn-flying-soho",
+    name: "Flying Soho",
+    region: "other-tennessee-waters",
+    locations: [{"kind":"service-area","value":"South Holston River, TN"}],
+    sources: [{"kind":"official","url":"https://flyingsoho.com/east-tn-fly-fishing/"}],
+    species: ["striped-bass","smallmouth-bass","brown-trout","rainbow-trout","hybrid-striped-bass"],
+  },
+  {
     id: "tn-holston-river-fishing-guides",
     name: "Holston River Fishing Guides",
     region: "other-tennessee-waters",

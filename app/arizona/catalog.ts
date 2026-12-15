@@ -464,6 +464,13 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
+    id: "az-josh-bertrand",
+    name: "Josh Bertrand",
+    region: "other-arizona-waters",
+    locations: [{"kind":"service-area","value":"Roosevelt Lake, AZ"}],
+    sources: [{"kind":"official","url":"https://joshbertrandfishing.com/arizona-guided-bass-fishing/"}],
+  },
+  {
     id: "az-yuma-outfitter",
     name: "Yuma Outfitter",
     region: "other-arizona-waters",

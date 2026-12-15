@@ -1718,6 +1718,14 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     species: ["x-trout"],
   },
   {
+    id: "nc-family-time-fishing-charters",
+    name: "Family Time Fishing Charters",
+    region: "other-north-carolina-waters",
+    locations: [{"kind":"base","value":"Atlantic Beach, NC"}],
+    sources: [{"kind":"official","url":"https://www.familytimefishingcharters.com/"}],
+    species: ["x-bluefin-tuna"],
+  },
+  {
     id: "nc-farwell-fishing-guide-service",
     name: "Farwell Fishing Guide Service",
     region: "other-north-carolina-waters",

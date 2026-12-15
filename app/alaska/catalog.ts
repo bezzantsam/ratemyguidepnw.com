@@ -2327,6 +2327,14 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     species: ["salmon-other","rainbow-trout","char","grayling","northern-pike","x-sheefish-inconnu"],
   },
   {
+    id: "ak-dave-duncan-and-sons",
+    name: "Dave Duncan & Sons",
+    region: "other-alaska-waters",
+    locations: [{"kind":"service-area","value":"Kanektok River, AK"}],
+    sources: [{"kind":"official","url":"https://www.alaskaflyfishingcamps.com/"}],
+    species: ["coho-salmon","chinook-salmon","rainbow-trout","char","grayling"],
+  },
+  {
     id: "ak-fishtale-river-guides",
     name: "Fishtale River Guides",
     region: "other-alaska-waters",
