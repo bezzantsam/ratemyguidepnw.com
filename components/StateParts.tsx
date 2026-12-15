@@ -5,11 +5,12 @@ import { breadcrumbJson } from '@/lib/breadcrumbs';
 import type { Chip, Tile } from '@/lib/state-page';
 import { guideCount } from '@/lib/state-page';
 
-export function Crumbs({ state, path }: { state: string; path: string }) {
+/** Home > States > State, and the region after it on a region page. */
+export function Crumbs({ state, path, area }: { state: string; path: string; area?: Readonly<{ name: string; path: string }> }) {
   return (
     <>
-      <nav className="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/states">States</a></li><li aria-current="page">{state}</li></ol></nav>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJson([{ name: 'Home', path: '/' }, { name: 'States', path: '/states' }, { name: state, path }]) }} />
+      <nav className="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/states">States</a></li>{area ? <><li><a href={path}>{state}</a></li><li aria-current="page">{area.name}</li></> : <li aria-current="page">{state}</li>}</ol></nav>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJson([{ name: 'Home', path: '/' }, { name: 'States', path: '/states' }, { name: state, path }, ...(area ? [area] : [])]) }} />
     </>
   );
 }
@@ -40,9 +41,9 @@ export function PopularSpecies({ chips, state }: { chips: readonly Chip[]; state
   ) : null;
 }
 
-export function Places({ tiles, state, id }: { tiles: readonly Tile[]; state: string; id?: string }) {
+export function Places({ tiles, state, id, title = 'Places' }: { tiles: readonly Tile[]; state: string; id?: string; title?: string }) {
   return tiles.length ? (
-    <nav className="state-regions places" id={id} aria-label={`Places in ${state}`}><h2>Places</h2><ul>
+    <nav className="state-regions places" id={id} aria-label={`Places in ${state}`}><h2>{title}</h2><ul>
       {tiles.map((tile) => <li key={tile.key}><a href={tile.href}><strong>{tile.label}</strong><span>{guideCount(tile.count)}</span></a></li>)}
     </ul></nav>
   ) : null;

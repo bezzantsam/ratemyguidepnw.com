@@ -133,6 +133,17 @@ export const LIVE_MARKET_PATHS = LIVE_MARKETS.map((market) => `/${market.slug}` 
 const NATIONAL_PROFILE_PATH = new RegExp('^/(?:' + LIVE_MARKETS.map((market) => market.slug).join('|') + ')/[a-z0-9]+(?:-[a-z0-9]+)*$');
 export const isNationalProfilePath = (path: string) => NATIONAL_PROFILE_PATH.test(path);
 
+// Markets with more than 150 cards: their regions have their own pages, /<state-slug>/areas/<region>[/<page>] (lib/state-areas.ts).
+// A written list, so an address does not vanish when a count dips; tests/state-areas.test.mjs fails when a market outgrows it.
+export const SPLIT_MARKET_SLUGS = [
+  'alabama', 'alaska', 'california', 'florida', 'louisiana', 'maryland',
+  'massachusetts', 'michigan', 'minnesota', 'montana', 'new-york', 'north-carolina',
+  'ohio', 'oklahoma', 'pennsylvania', 'texas', 'virginia', 'wisconsin',
+] as const satisfies readonly (typeof LIVE_MARKETS)[number]['slug'][];
+// As above, a path is only a candidate here: the page 404s unless the region and page number exist.
+const STATE_AREA_PATH = new RegExp('^/(?:' + SPLIT_MARKET_SLUGS.join('|') + ')/areas/[a-z0-9]+(?:-[a-z0-9]+)*(?:/(?:[2-9]|[1-9][0-9]))?$');
+export const isStateAreaPath = (path: string) => STATE_AREA_PATH.test(path);
+
 // Only these public directory, information, and market pages opt out of the private layout default.
 export const PUBLIC_PAGES = [
   '/', '/guides', '/washington', '/explore', '/reviews', '/for-guides',
@@ -154,7 +165,7 @@ export function isProductionApex(host: string | null) {
 }
 
 export function isSearchPagePath(path: string) {
-  return PUBLIC_PAGES.some(page => page === path) || PROFILE_PATH.test(path) || isNationalProfilePath(path) ||
+  return PUBLIC_PAGES.some(page => page === path) || PROFILE_PATH.test(path) || isNationalProfilePath(path) || isStateAreaPath(path) ||
     FISHING_TRIP_SLUGS.some(slug => fishingTripPath(slug) === path);
 }
 

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import test from 'node:test';
+import {areaHref, isSplit, splitCards} from './helpers/split-state.mjs';
 import {chipTexts, collect, expandingRuntime, flatten, loadGraph} from './helpers/ts-load.mjs';
 
 const read = path => readFileSync(path, 'utf8');
@@ -83,6 +84,11 @@ test('results header: the count, the existing no-JavaScript species and water fi
     const {listings} = catalogOf(market.slug);
     assert.equal(flatten(nodes.find(node => node.type === 'h2').props.children), `${guides(listings.length)} in ${market.state}`, market.slug);
     const radios = nodes.filter(node => node.type === 'input' && node.props.type === 'radio');
+    if (isSplit(market.slug)) { // the filter works on the cards in the page, so a page with a sample links to the scoped search instead
+      assert.equal(radios.length, 0, market.slug);
+      assert.ok(nodes.some(node => node.type === 'a' && node.props.href === '/search?scope=' + market.slug && flatten(node.props.children) === `Filter ${market.state} guides by species or water type`), market.slug);
+      continue;
+    }
     assert.ok(radios.length > 2 && radios.every(node => /^filter-(species|water)$/.test(node.props.name)), market.slug);
     assert.equal(nodes.filter(node => node.type === 'div' && node.props.className === 'market-filter directory-panel').length, 1, market.slug);
   }
@@ -137,18 +143,19 @@ test('Places: one tile per region that has cards, the counts add up to the page\
     assert.deepEqual(tiles.map(tile => flatten(tile.props.children)), shown.map(region => `${region.title}${guides(listings.filter(listing => listing.region === region.id).length)}`), market.slug);
     const sum = tiles.reduce((total, tile) => total + Number(/([\d,]+) guides?$/.exec(flatten(tile.props.children))[1].replace(/,/g, '')), 0);
     assert.equal(sum, listings.length, `${market.slug}: tile counts add up to the cards`);
-    assert.equal(nodes.filter(node => node.type === 'article').length, listings.length, `${market.slug}: and to the cards on the page`);
+    if (isSplit(market.slug)) splitCards(market.slug, listings.map(listing => listing.id)); // each card once on the region pages
+    else assert.equal(nodes.filter(node => node.type === 'article').length, listings.length, `${market.slug}: and to the cards on the page`);
     const sections = nodes.filter(node => node.type === 'section').map(node => node.props['aria-labelledby']);
-    assert.deepEqual(tiles.map(tile => collect(tile.props.children)[0].props.href), shown.map(region => '#' + region.id), market.slug);
+    assert.deepEqual(tiles.map(tile => collect(tile.props.children)[0].props.href), shown.map(region => isSplit(market.slug) ? areaHref(market.slug, region.id) : '#' + region.id), market.slug);
     assert.deepEqual(sections, shown.map(region => region.id), `${market.slug}: every tile has its section`);
     assert.ok(nodes.filter(node => node.type === 'h2' && sections.includes(node.props.id)).length === sections.length, market.slug);
   }
 });
 
 test('cards: name, location line, specs line with bullets, species chips and a link to the operator\'s own site; no prices, ratings or counts of people', () => {
-  const nodes = tree('florida');
   const {listings} = catalogOf('florida');
-  const cards = nodes.filter(node => node.type === 'article');
+  const cards = splitCards('florida', listings.map(listing => listing.id));
+  const nodes = collect(cards);
   assert.equal(cards.length, listings.length);
   const withSpecs = cards.find(card => collect(card.props.children).some(node => node.type === 'p' && node.props.className === 'spec'));
   assert.ok(withSpecs, 'a card has a specs line');
@@ -163,19 +170,15 @@ test('cards: name, location line, specs line with bullets, species chips and a l
   }
 });
 
-test('weight: a generated page grows by no more than 10% per card over patch 17 (raw rendered markup, five pages measured before and after)', () => {
+test('weight: no state or region page is heavier than 260 kB of markup (Florida was 1 MB before its regions had their own pages)', () => {
   const React = require('react'); const server = require('react-dom/server'); const jsx = require('react/jsx-runtime');
-  // Bytes of renderToStaticMarkup(<Page/>) of the patch 17 page, measured on the unmodified stack (scripts: PREVIEW-RESULT-18.md),
-  // and the number of cards that page had (national-overlay-v9 MANIFEST). Patch 47: new cards are data, not layout, so the budget is
-  // per card: bytes / cards may grow by at most 10% (with the patch 17 card counts this is the original whole-page budget).
-  const before = {florida: [494664, 727], texas: [251932, 373], alaska: [159436, 216], california: [153287, 220], ohio: [71204, 107]};
-  for (const [slug, [base, baseCards]] of Object.entries(before)) {
-    const mod = loadGraph(`app/${slug}/page.tsx`, {externals: {'react/jsx-runtime': jsx, '@/components/StateCardRatings': ratingsStub}});
-    const bytes = Buffer.byteLength(server.renderToStaticMarkup(React.createElement(mod.default)));
-    const cards = catalogOf(slug).listings.length;
-    const budget = base * 1.10 * Math.max(1, cards / baseCards);
-    assert.ok(bytes <= budget, `${slug}: ${bytes} bytes for ${cards} cards, budget ${Math.round(budget)} (patch 17: ${base} for ${baseCards}); growth per card ${((bytes / cards / (base / baseCards) - 1) * 100).toFixed(1)}%`);
-  }
+  const real = {externals: {'react/jsx-runtime': jsx, '@/components/StateCardRatings': ratingsStub}};
+  const weigh = (Component, props) => Buffer.byteLength(server.renderToStaticMarkup(React.createElement(Component, props)));
+  const sizes = markets.map(({slug}) => ['/' + slug, weigh(loadGraph(`app/${slug}/page.tsx`, real).default)]);
+  const data = loadGraph('lib/state-areas-data.ts'), Area = loadGraph('components/StateAreaPage.tsx', real).default;
+  for (const {slug, region, page} of data.allAreaPages()) sizes.push([areaHref(slug, region, page), weigh(Area, data.findAreaPage(slug, region, page > 1 ? [String(page)] : undefined))]);
+  sizes.sort((a, b) => b[1] - a[1]);
+  assert.ok(sizes[0][1] <= 260_000, JSON.stringify(sizes.slice(0, 5)));
 });
 
 test('Oregon and Washington directory entries: breadcrumb, hero with counts and scoped search, chips and areas that /search can answer', () => {

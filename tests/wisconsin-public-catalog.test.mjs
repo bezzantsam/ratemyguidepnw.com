@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
+import {splitCards} from './helpers/split-state.mjs'; // a large state: the full list is on its region pages
 import {chipTexts, expandingRuntime, loadGraph} from './helpers/ts-load.mjs'; // patch 18: pages are one shared component, so the page is loaded with everything it imports
 
 function load(path, imports = {}) {
@@ -170,17 +171,19 @@ test('Wisconsin route groups cards by region and labels location and source fiel
   const guides = expectedCount === 1 ? '1 guide' : expectedCount.toLocaleString('en-US') + ' guides';
   assert.deepEqual(nodes.filter(n=>n.type==='p' && n.props.className==='lead').map(n=>flatten(n.props.children)), [guides + ' in ' + shownRegions.length + (shownRegions.length === 1 ? ' region' : ' regions') + '.']);
   // The attribution note is visible text above the filter, ahead of the footnotes.
-  assert.deepEqual(nodes.filter(n=>n.type==='p' && n.props.className==='muted').map(n=>flatten(n.props.children)), [speciesNote, 'Browse operator listings by region. A service area or listed locality is not necessarily a trip departure point.', ...footnotes]);
+  assert.deepEqual(nodes.filter(n=>n.type==='p' && n.props.className==='muted').map(n=>flatten(n.props.children)), [speciesNote, 'Browse operator listings by region. This page shows a few listings from each region; open a region for its full list. A service area or listed locality is not necessarily a trip departure point.', ...footnotes]);
   const shown = expectedRegions.filter(x => expectedRegionCounts[x[0]] > 0);
   // h2 order: the results header, the Places grid, then one heading per region.
   assert.deepEqual(nodes.filter(n=>n.type==='h2').map(n=>flatten(n.props.children)), [guides + ' in Wisconsin', 'Places', ...shown.map(x => x[1])]);
   assert.deepEqual(nodes.filter(n=>n.type==='h1').length, 1);
   assert.deepEqual(nodes.filter(n=>n.type==='section').map(n=>n.props['aria-labelledby']), shown.map(x => x[0]));
-  const cards = nodes.filter(n=>n.type==='article');
+  const sample = nodes.filter(n=>n.type==='article');
+  assert.equal(sample.length, shown.reduce((sum, x) => sum + Math.min(3, expectedRegionCounts[x[0]]), 0), 'a sample of each region');
+  const cards = splitCards('wisconsin', expectedIds);
   assert.equal(cards.length, expectedCount);
   assert.deepEqual(cards.map(n=>n.props['aria-labelledby']), expectedIds.map(id => id + '-heading'));
   assert.ok(cards.every(n => n.props.className === 'directory-panel surface-glow-subtle'));
-  const anchors = nodes.filter(n=>n.type==='a' && n.props.rel==='noreferrer'); // card links; navigation links are checked in tests/navigation.test.mjs
+  const anchors = collect(cards).filter(n=>n.type==='a' && n.props.rel==='noreferrer'); // card links; navigation links are checked in tests/navigation.test.mjs
   assert.equal(anchors.length, expectedLinkCount);
   for (const anchor of anchors) {
     assert.ok(String(anchor.props.href).startsWith('https://'));
@@ -202,59 +205,14 @@ test('Wisconsin route groups cards by region and labels location and source fiel
     assert.equal(card.props['data-species'], expectedSpeciesCards ? tokensOf(catalog['wisconsinSpeciesOptions'], listing.species) : undefined, listing.id);
     assert.equal(card.props['data-water'], expectedWaterCards ? tokensOf(catalog['wisconsinWaterTypeOptions'], listing.waterTypes) : undefined, listing.id);
   }
-  // Filter bar: radios only, one group per dimension, option counts equal the catalog.
-  const rows = JSON.parse(JSON.stringify(catalog.wisconsinPublicListings));
-  const panels = nodes.filter(n => n.type === 'div' && n.props.className === 'market-filter directory-panel');
-  assert.equal(panels.length, 1);
-  assert.equal(panels[0].props.hidden, true);
-  const panelNodes = collect(panels[0].props.children);
-  const inputs = nodes.filter(n => n.type === 'input' && n.props.type === 'radio'); // the search box has its own inputs (checked below)
-  assert.deepEqual(inputs, panelNodes.filter(n => n.type === 'input'));
-  assert.ok(inputs.every(n => n.props.type === 'radio' && /^filter-(species|water)$/.test(n.props.name) && n.props.id.startsWith(n.props.name + '-')));
-  assert.equal(new Set(inputs.map(n => n.props.id)).size, inputs.length);
-  const labels = panelNodes.filter(n => n.type === 'label');
-  assert.equal(labels.length, inputs.length);
-  const optionText = (name) => labels.filter(n => collect(n.props.children).some(i => i.type === 'input' && i.props.name === name)).map(n => flatten(n.props.children).trim());
-  const checked = (name) => inputs.filter(n => n.props.name === name && n.props.defaultChecked).map(n => n.props.id);
-  for (const [name, field, optionsName, expected] of [['filter-species', 'species', 'wisconsinSpeciesOptions', expectedSpeciesCards], ['filter-water', 'waterTypes', 'wisconsinWaterTypeOptions', expectedWaterCards]]) {
-    if (!expected) { assert.deepEqual(optionText(name), []); continue; }
-    const options = JSON.parse(JSON.stringify(catalog[optionsName]));
-    assert.deepEqual(optionText(name), ['All listings (' + expectedCount + ')', ...options.map(option => option.label + ' (' + rows.filter(row => matches(option, row[field])).length + ')')]);
-    assert.deepEqual(inputs.filter(n => n.props.name === name).map(n => n.props.id), [name + '-all', ...options.map(option => name + '-' + option.id)]);
-    assert.deepEqual(checked(name), [name + '-all']);
-  }
-  assert.ok(panelNodes.some(n => (n.type === 'legend' || n.type === 'summary') && flatten(n.props.children).startsWith(expectedSpeciesCards ? speciesLine : waterLine)));
-  // One inline style sheet: a hide rule per option, nothing that could close the element or load anything.
-  const styles = nodes.filter(n => n.type === 'style');
-  assert.equal(styles.length, 1);
-  const css = styles[0].props.dangerouslySetInnerHTML.__html;
-  assert.match(css, /^[\x20-\x7e\n]+$/);
-  assert.doesNotMatch(css, /[<>\x40\\]|url\(|expression\(/i);
-  assert.ok(css.includes('main:has(.market-filter) article{content-visibility:auto;contain-intrinsic-size:auto 13rem}'), 'off-screen cards are rendered lazily, never hidden');
-  assert.doesNotMatch(css, /content-visibility:hidden|visibility:hidden|<details/);
-  for (const input of inputs.filter(n => !n.props.id.endsWith('-all'))) {
-    const [, attribute, id] = /^filter-(species|water)-(.+)$/.exec(input.props.id);
-    assert.ok(css.includes('main:has(#' + input.props.id + ':checked) :is(article:not([data-' + attribute + '~=' + id + ']),section:not(:has([data-' + attribute + '~=' + id + ']))){display:none}'), input.props.id);
-  }
-  // With both filters on: one extra rule for exactly the pairs that would leave a region heading with no card.
-  const expectedPairs = [];
-  if (expectedSpeciesCards && expectedWaterCards) {
-    for (const species of catalog['wisconsinSpeciesOptions']) for (const water of catalog['wisconsinWaterTypeOptions']) {
-      const stranded = expectedRegions.some(([regionId]) => {
-        const inRegion = rows.filter(row => row.region === regionId);
-        return inRegion.some(row => matches(species, row.species)) && inRegion.some(row => matches(water, row.waterTypes)) && !inRegion.some(row => matches(species, row.species) && matches(water, row.waterTypes));
-      });
-      if (stranded) expectedPairs.push('main:has(#filter-species-' + species.id + ':checked):has(#filter-water-' + water.id + ':checked) section:not(:has([data-species~=' + species.id + '][data-water~=' + water.id + '])){display:none}');
-    }
-  }
-  assert.deepEqual(css.split('\n').filter(line => line.includes(':checked):has(')), expectedPairs);
-  assert.equal(css.split('{display:none}').length - 1, inputs.length - checked('filter-species').length - checked('filter-water').length + expectedPairs.length);
+  // The in-page filter could only filter the sample, so a large state links to the scoped search instead.
+  assert.equal(nodes.some(n => n.type === 'style' || (n.type === 'input' && n.props.type === 'radio')), false);
+  assert.ok(nodes.some(n => n.type === 'a' && n.props.href === '/search?scope=wisconsin' && /^Filter /.test(flatten(n.props.children))));
   // Attribution wording: listed on the linked page, never verified by the site.
-  const speciesText = [...panelNodes.filter(n => ['legend','summary','label'].includes(n.type)).map(n => flatten(n.props.children)),
-    ...cards.flatMap(card => chipTexts(collect(card.props.children)))].join(' ');
+  const speciesText = [...cards.flatMap(card => chipTexts(collect(card.props.children)))].join(' ');
   assert.doesNotMatch(speciesText, /verif|confirm|guarantee|certif|endorse|recommend|best|top-rated/i);
   assert.match(speciesNote, /not verified by Rate Your Guide/);
-  const rendered = nodes.filter(n=>n.type==='p').map(n=>flatten(n.props.children)).join(' ');
+  const rendered = [...nodes, ...collect(cards)].filter(n=>n.type==='p').map(n=>flatten(n.props.children)).join(' ');
   for (const label of Object.values(locationLabels)) assert.ok(rendered.includes(label + ': '), label);
   for (const label of Object.values(sourceLabels)) assert.ok(rendered.includes(label), label);
   if (unusedLabels) assert.doesNotMatch(rendered, unusedLabels);

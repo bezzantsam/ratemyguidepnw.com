@@ -23,6 +23,7 @@ import CaptainTripCards from '@/components/CaptainTripCards';
 import GuideAmenitiesLine from '@/components/GuideAmenitiesLine';
 import ProfileConfirmationBadge from '@/components/launch/ProfileConfirmationBadge';
 import SaveGuideButton from '@/components/SaveGuideButton';
+import { regionHref } from '../state-areas';
 import { profileWebsiteFacts } from '../guide-finder/operator-facts';
 import { operatorFacts } from '../guide-finder/pilot-operator-facts';
 import type { LocationKind, NationalProfile, SourceKind, StateProfiles } from './types';
@@ -216,7 +217,7 @@ export function ProfilePage({ data, profile, env = process.env }: { data: StateP
       {showsPlaceNote && <p className="muted">{placeNote}</p>}
       <p className="muted">{inclusionNote}</p>
       <nav className="state-foot" aria-label="Page links">
-        <a href={`/${data.slug}#${profile.regionId}`}>More in {profile.region}</a>
+        <a href={regionHref(data.slug, profile.regionId)}>More in {profile.region}</a>
         <a href={`/${data.slug}`}>All {data.state} listings</a>
         <a href={`/search?scope=${data.slug}`}>Search {data.state} guides</a>
         <a href="/states">All states</a>

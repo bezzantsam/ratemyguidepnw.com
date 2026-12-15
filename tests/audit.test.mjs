@@ -20,6 +20,8 @@ for(const guide of reg.oregonGuides){
  profiles.set('/guides/'+slug,['app/guides/[slug]/page',{slug},false]);
 }
 for(const {id} of after('lib/washington').washingtonGuides)profiles.set('/washington/'+id,['app/washington/[id]/page',{id},false]);
+const areaData=after('lib/state-areas-data'),{areaPath}=after('lib/state-areas');
+const areas=new Map(areaData.allAreaPages().map(a=>[areaPath(a.slug,a.region,a.page),a]));
 async function route(load,file,params){
  const page=load(file),props={params:Promise.resolve(params)};
  const meta=await page.generateMetadata(props);
@@ -49,7 +51,7 @@ test('published profile URLs, exact titles and H1s survive the release',async t=
   if(p.startsWith('/claim/')){
    const page=await after('app/claim/[id]/page').default({params:Promise.resolve({id:p.split('/')[2]})});
    assert.ok(nodes(page).some(n=>profiles.has(n.props.href)),p);
-  }else assert.ok(existsSync('app'+p+'/page.tsx'),p);
+  }else assert.ok(existsSync('app'+p+'/page.tsx')||areas.has(p),p);
  }
  const hashes=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,digest(v)]));
  assert.deepEqual(hashes,{
@@ -62,14 +64,16 @@ test('sitemap contains exactly the indexable paths and middleware leaves them al
  const next=modules({mocks:{'next/server':{NextResponse:{redirect:(url,status)=>({url,status}),next:()=>({headers:new Headers()})}}}});
  const mid=path=>{const nextUrl=new URL(path,PUBLIC_ORIGIN);return next('middleware').middleware({nextUrl,url:nextUrl.href,headers:new Headers({host:nextUrl.host})})};
  const site=await after('app/sitemap').default(),urls=new Set(site.map(s=>s.url));
- assert.equal(digest([...urls]),'10e21f44126a11803a9d1b5564e0abc0dd0b4e582ba7cb377ab2b31ad8cd5f3c');
+ // The region pages are added; every other address is the one the sitemap had before them.
+ assert.deepEqual([...urls].map(u=>u.slice(PUBLIC_ORIGIN.length)).filter(p=>p.includes('/areas/')).sort(),[...areas.keys()].sort());
+ assert.equal(digest([...urls].filter(u=>!u.includes('/areas/'))),'10e21f44126a11803a9d1b5564e0abc0dd0b4e582ba7cb377ab2b31ad8cd5f3c');
  assert.equal(urls.size,site.length);
  for(const url of urls){
   const u=new URL(url);
   assert.equal(u.origin,PUBLIC_ORIGIN);assert.equal(u.href,PUBLIC_ORIGIN+u.pathname);
   assert.ok(isSearchPagePath(u.pathname),url);
   assert.equal(mid(url).headers.get('x-robots-tag'),null);
-  if(!profiles.has(u.pathname))assert.ok(existsSync('app'+u.pathname+'/page.tsx')||after('lib/fishing-trip-topics').fishingTripTopics.some(x=>x.href===u.pathname),url);
+  if(!profiles.has(u.pathname))assert.ok(existsSync('app'+u.pathname+'/page.tsx')||areas.has(u.pathname)||after('lib/fishing-trip-topics').fishingTripTopics.some(x=>x.href===u.pathname),url);
  }
  for(const [path,[,,thin]] of profiles)assert.equal(urls.has(PUBLIC_ORIGIN+path),!thin,path);
  const dir=after('components/DirectoryIndex.tsx');
@@ -129,14 +133,17 @@ test('admin availability across switch combinations',async t=>{
 });
 test('all state listing links, local anchors, species filters and topic destinations resolve',async t=>{
  const mocks={};const load=modules({mocks});
- for(const c of ['StateParts','DirectoryIndex','StatePage'])mocks['@/components/'+c]=load('components/'+c+'.tsx');
+ for(const c of ['StateParts','DirectoryIndex','StatePage','StateAreaPage'])mocks['@/components/'+c]=load('components/'+c+'.tsx');
  const {scopeGeo,searchScoped}=load('lib/scoped-search/live');
  const {parseScopedQuery}=load('lib/scoped-search/core');
  const topics=load('lib/fishing-trip-topics').fishingTripTopics;
  const expanded=x=>Array.isArray(x)?x.flatMap(expanded):typeof x?.type==='function'?expanded(x.type(x.props)):x?.props?[x,...expanded(x.props.children)]:[];
  let local=0,out=0,filters=0;const linked=new Set(),empty=[],invalid=[];
- for(const {slug} of [...LIVE_MARKETS,{slug:'oregon'},{slug:'washington'}]){
-  const all=expanded(await load('app/'+slug+'/page').default());
+ const pages=[...[...LIVE_MARKETS,{slug:'oregon'},{slug:'washington'}].map(m=>['/'+m.slug,()=>load('app/'+m.slug+'/page').default()]),
+  ...[...areas].map(([path,a])=>[path,()=>load('app/[state]/areas/[region]/[[...page]]/page').default({params:Promise.resolve({state:a.slug,region:a.region,page:a.page>1?[String(a.page)]:undefined})})])];
+ for(const [path,render] of pages){
+  const slug=path.slice(1);
+  const all=expanded(await render());
   const ids=new Set(all.map(n=>n.props.id).filter(Boolean));
   for(const el of all){
    const h=el.props.href;if(typeof h!=='string')continue;
@@ -152,7 +159,7 @@ test('all state listing links, local anchors, species filters and topic destinat
     if(!searchScoped(query).total)empty.push(h);
     filters++;
    }
-   assert.ok(existsSync('app'+u.pathname+'/page.tsx')||topics.some(x=>x.href===u.pathname),slug+h);
+   assert.ok(existsSync('app'+u.pathname+'/page.tsx')||areas.has(u.pathname)||topics.some(x=>x.href===u.pathname),slug+h);
   }
  }
  for(const trip of topics){

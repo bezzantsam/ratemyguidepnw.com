@@ -131,10 +131,10 @@ test('no JavaScript: /guide-finder?q= renders the ranked cards on the server', a
     const cards = html.match(/<li id="[^"]+" class="card">.*?<\/ul><\/li>/g) ?? [];
     assert.equal(cards.length, 8);
     for (const card of cards) {
-      assert.match(card, /<h3 class="cardName"><a href="\/florida#[a-z0-9-]+-heading">[^<]+<\/a><\/h3>/, 'name links to the card on the state page');
+      assert.match(card, /<h3 class="cardName"><a href="\/florida\/areas\/[a-z0-9-]+(?:\/\d+)?#[a-z0-9-]+-heading">[^<]+<\/a><\/h3>/, 'name links to the card on the state page');
       assert.match(card, /<dt>(Trip departure|Operator base|Service area|Listed locality \(not a confirmed departure\))<\/dt><dd>[^<]+<\/dd>/, 'location label');
       assert.match(card, /<dt>Species listed on the linked page<\/dt><dd>[^<]*Tarpon[^<]*<\/dd>/, 'species line, tarpon listings first');
-      assert.match(card, /<a href="\/florida#[a-z0-9-]+-heading">See it on the Florida page<\/a>/, 'state page anchor link');
+      assert.match(card, /<a href="\/florida\/areas\/[a-z0-9-]+(?:\/\d+)?#[a-z0-9-]+-heading">See it on the Florida page<\/a>/, 'state page anchor link');
       assert.match(card, /<a href="https:\/\/[^"]+" rel="noreferrer">(Official website|Marketplace listing|Tourism directory listing|State directory listing|Listed in [^<]+)<span class="srOnly">: [^<]+<\/span><\/a>/, 'labelled listing link');
     }
     assert.match(html, /Species and water types come from each listing’s linked page and are not verified by Rate Your Guide\./);

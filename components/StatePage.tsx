@@ -8,6 +8,7 @@ import ConditionsNow from '@/components/ConditionsNow';
 import StateCardRatings from '@/components/StateCardRatings';
 import { Crumbs, Hero, Places, PopularSpecies } from '@/components/StateParts';
 import type { Listing, Option, Region } from '@/lib/state-page';
+import { AREA_SAMPLE, areaPath, areaSample, isSplitState } from '@/lib/state-areas';
 import { chipItems, filterCss, guideCount, optionCount, placeTiles, popularSpecies, tokens } from '@/lib/state-page';
 
 const locationLabel: Readonly<Record<string, string>> = {
@@ -44,11 +45,30 @@ export type StatePageProps = Readonly<{
   footnote: string;
 }>;
 
-const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
+export const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
+
+type CardProps = Pick<StatePageProps, 'slug' | 'speciesLabels' | 'speciesOptions' | 'waterLabels' | 'waterOptions'> & Readonly<{ listing: Listing; held: ReadonlySet<string> }>;
+
+/** One listing. A state page and a region page (components/StateAreaPage.tsx) write the same card. */
+export function StateCard({ slug, listing, held, speciesLabels, speciesOptions, waterLabels, waterOptions }: CardProps) {
+  return (
+    <article className="directory-panel surface-glow-subtle" aria-labelledby={`${listing.id}-heading`} data-species={tokens(speciesOptions, listing.species)} data-water={tokens(waterOptions, listing.waterTypes)}>
+      <h3 id={`${listing.id}-heading`}>{held.has(listing.id) ? listing.name : <a href={`/${slug}/${listing.id}`}>{listing.name}</a>}</h3>
+      <p className="loc">{listing.locations.map((location) => `${locationLabel[location.kind]}: ${location.value}`).join(' • ')}</p>
+      {(listing.vessel || listing.waterTypes) && <p className="spec">{[...(listing.vessel ? [`Vessel: ${listing.vessel}`] : []), ...(listing.waterTypes ?? []).map((id) => waterLabels[id])].join(' • ')}</p>}
+      {listing.species && <ul className="chips" aria-label="Species" dangerouslySetInnerHTML={{ __html: chipItems(listing.species.map((id) => speciesLabels[id])) }} />}
+      <p className="catalog-links">{listing.sources.map((source) => (
+        <a key={source.url} href={source.url} rel="noreferrer">{sourceText(source)}</a>
+      ))}</p>
+    </article>
+  );
+}
 
 export default function StatePage({ slug, state, macro, regions, listings, speciesLabels, speciesOptions, waterLabels, waterOptions, noProfile, footnote }: StatePageProps) {
   const held = new Set(noProfile);
-  const tiles = placeTiles(regions, listings);
+  // A large state lists a sample of each region here and the full list on the region's own page.
+  const split = isSplitState(slug);
+  const tiles = placeTiles(regions, listings).map((tile) => (split ? { ...tile, href: areaPath(slug, tile.key) } : tile));
   const chips = popularSpecies(slug, listings, speciesLabels, held);
   const total = listings.length;
   const bySection = new Map<string, Listing[]>();
@@ -62,8 +82,9 @@ export default function StatePage({ slug, state, macro, regions, listings, speci
         <h2 id="results">{guideCount(total)} in {state}</h2>
         <p className="muted">{speciesNote}</p>
         <PopularSpecies chips={chips} state={state} />
+        {split && <p className="state-top"><a href={`/search?scope=${slug}`}>Filter {state} guides by species or water type</a></p>}
       </div>
-      <style dangerouslySetInnerHTML={{ __html: filterCss(listings, regions, speciesOptions, waterOptions) }} />
+      {!split && <><style dangerouslySetInnerHTML={{ __html: filterCss(listings, regions, speciesOptions, waterOptions) }} />
       <div className="market-filter directory-panel" hidden>
         <details>
           <summary>Species listed on the linked page ({speciesOptions.length} to choose from)</summary>
@@ -81,27 +102,19 @@ export default function StatePage({ slug, state, macro, regions, listings, speci
             <label key={option.id}><input type="radio" name="filter-water" id={`filter-water-${option.id}`} /> {option.label} ({optionCount(option, listings, (listing) => listing.waterTypes)})</label>
           ))}
         </fieldset>
-      </div>
+      </div></>}
       <Places tiles={tiles} state={state} id="regions" />
-      <p className="muted">Browse operator listings by region. A service area or listed locality is not necessarily a trip departure point.</p>
+      <p className="muted">Browse operator listings by region. {split && 'This page shows a few listings from each region; open a region for its full list. '}A service area or listed locality is not necessarily a trip departure point.</p>
       <ConditionsNow place={slug} />
       {regions.map((region) => {
         const cards = bySection.get(region.id);
         return cards ? (
           <section key={region.id} aria-labelledby={region.id}>
             <h2 id={region.id}>{region.title}</h2>
-            {cards.map((listing) => (
-              <article key={listing.id} className="directory-panel surface-glow-subtle" aria-labelledby={`${listing.id}-heading`} data-species={tokens(speciesOptions, listing.species)} data-water={tokens(waterOptions, listing.waterTypes)}>
-                <h3 id={`${listing.id}-heading`}>{held.has(listing.id) ? listing.name : <a href={`/${slug}/${listing.id}`}>{listing.name}</a>}</h3>
-                <p className="loc">{listing.locations.map((location) => `${locationLabel[location.kind]}: ${location.value}`).join(' • ')}</p>
-                {(listing.vessel || listing.waterTypes) && <p className="spec">{[...(listing.vessel ? [`Vessel: ${listing.vessel}`] : []), ...(listing.waterTypes ?? []).map((id) => waterLabels[id])].join(' • ')}</p>}
-                {listing.species && <ul className="chips" aria-label="Species" dangerouslySetInnerHTML={{ __html: chipItems(listing.species.map((id) => speciesLabels[id])) }} />}
-                <p className="catalog-links">{listing.sources.map((source) => (
-                  <a key={source.url} href={source.url} rel="noreferrer">{sourceText(source)}</a>
-                ))}</p>
-              </article>
+            {(split ? areaSample(cards) : cards).map((listing) => (
+              <StateCard key={listing.id} {...{ slug, listing, held, speciesLabels, speciesOptions, waterLabels, waterOptions }} />
             ))}
-            <p className="state-top"><a href="#top">Back to top</a></p>
+            <p className="state-top">{split && cards.length > AREA_SAMPLE ? <a href={areaPath(slug, region.id)}>See all {guideCount(cards.length)} in {region.title}</a> : <a href="#top">Back to top</a>}</p>
           </section>
         ) : null;
       })}

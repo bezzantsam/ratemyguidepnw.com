@@ -88,6 +88,7 @@ test('all published route titles, profile links, state return links and sitemap 
   const {oregonGuides,guideSlug}=load('lib/registry');
   const {washingtonGuides}=load('lib/washington');
   const {ProfilePage}=load('lib/national-profiles/render');
+  const {regionHref}=load('lib/state-areas');
   const sitemap=await load('app/sitemap').default();
   const urls=new Set(sitemap.map(x=>x.url));
   assert.equal(urls.size,sitemap.length);
@@ -143,7 +144,7 @@ test('all published route titles, profile links, state return links and sitemap 
       const path='/'+slug+'/'+p.id;
       const links=await check(path,route,{id:p.id},p.name,Boolean(p.thin));
       assert.ok(ids.has(p.id)&&regionIds.has(p.regionId),path);
-      for(const href of ['/'+slug+'#'+p.regionId,'/'+slug,'/search?scope='+slug,...p.sources.map(s=>s.url)])assert.ok(links.includes(href),path);
+      for(const href of [regionHref(slug,p.regionId),'/'+slug,'/search?scope='+slug,...p.sources.map(s=>s.url)])assert.ok(links.includes(href),path);
     }
   }
   assert.deepEqual([paths.size,national,thin],[9153,7968,92]);

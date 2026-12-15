@@ -21,7 +21,7 @@ const ownerExtras = {'@/components/launch/CaptainTripsEditor': {}, '@/components
   '@/components/launch/PremiumBooking': {}, '@/components/launch/FoundingCaptainOffer': {}, '@/components/launch/GuidePhotos': {},
   '@/lib/guide-premium/flags': {premiumPilotEnabled: () => false}, '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({})}};
 function SaveGuideButton() { return null; }
-const engagementComponents = {'@/lib/national-profiles/pending-engagement': load('lib/national-profiles/pending-engagement.ts'), '../guide-finder/operator-facts': {profileWebsiteFacts: () => []}, '../guide-finder/pilot-operator-facts': {operatorFacts: () => undefined}, ...ownerExtras, '@/components/SaveGuideButton': {__esModule: true, default: SaveGuideButton}, '@/components/launch/ClaimProfile': {ClaimProfile}, '@/components/launch/ClaimCallout': {ClaimCallout: () => null}, '@/components/launch/claim-callout-model': {nationalClaimName: p => ({name: p.name, person: false})}, '@/components/launch/GuideEngagement': {GuideEngagement}, '@/components/launch/ProfileSharing': {ProfileSharing}};
+const engagementComponents = {'../state-areas': load('lib/state-areas.ts', {'./canonical-share': load('lib/canonical-share.ts')}), '@/lib/national-profiles/pending-engagement': load('lib/national-profiles/pending-engagement.ts'), '../guide-finder/operator-facts': {profileWebsiteFacts: () => []}, '../guide-finder/pilot-operator-facts': {operatorFacts: () => undefined}, ...ownerExtras, '@/components/SaveGuideButton': {__esModule: true, default: SaveGuideButton}, '@/components/launch/ClaimProfile': {ClaimProfile}, '@/components/launch/ClaimCallout': {ClaimCallout: () => null}, '@/components/launch/claim-callout-model': {nationalClaimName: p => ({name: p.name, person: false})}, '@/components/launch/GuideEngagement': {GuideEngagement}, '@/components/launch/ProfileSharing': {ProfileSharing}};
 const camel = slug => slug.replace(/-([a-z0-9])/g, (_, c) => c.toUpperCase());
 const share = load('lib/canonical-share.ts');
 const slugs = Array.from(share.LIVE_MARKETS, m => m.slug); // Array.from: an array made inside the vm would not deepEqual one made here
@@ -241,7 +241,7 @@ test('every profile renders lean: facts only, labelled links, breadcrumb, no for
     assert.deepEqual(links.map(n => n.props.href), profile.sources.map(s => s.url), profile.id);
     assert.deepEqual(links.map(n => flat(n.props.children)), profile.sources.map(s => s.kind === 'state-directory' && s.label ? 'Listed in ' + s.label : SOURCES[s.kind] + (s.label ? ': ' + s.label : '')), profile.id);
     const internal = nodes.filter(n => n.type === 'a' && n.props.rel !== 'noreferrer').map(n => n.props.href);
-    assert.deepEqual(internal, ['/', '/states', '/' + slug, `/${slug}#${profile.regionId}`, '/' + slug, `/search?scope=${slug}`, '/states'], profile.id);
+    assert.deepEqual(internal, ['/', '/states', '/' + slug, engagementComponents['../state-areas'].regionHref(slug, profile.regionId), '/' + slug, `/search?scope=${slug}`, '/states'], profile.id);
     const all = nodes.map(n => flat(n.props.children)).join(' | ');
     // The scan covers the template's own words; the operator's own name, vessel and place are theirs, not our claim.
     const ours = [profile.name, profile.captain, profile.vessel, ...profile.locations.map(l => l.value), profile.region, state, ...(profile.species ?? []), ...(profile.waterTypes ?? []), ...profile.sources.map(s => s.label)].filter(Boolean).reduce((t, v) => t.split(v).join(' '), all);

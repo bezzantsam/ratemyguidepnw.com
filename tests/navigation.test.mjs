@@ -6,6 +6,7 @@ import test from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
 import {loadGraph} from './helpers/ts-load.mjs'; // patch 18: state pages are one shared component; the page is loaded with everything it imports
+import {areaHref, isSplit} from './helpers/split-state.mjs';
 
 const read = path => readFileSync(path, 'utf8');
 function load(path, imports = {}) {
@@ -77,17 +78,17 @@ test('every state page has a breadcrumb, a BreadcrumbList and page links, and a 
     const expectNav = nonEmpty.length >= 1;
     assert.equal(regionNav.length, expectNav ? 1 : 0, `${where}: one Places grid (${nonEmpty.length} regions, ${listings.length} cards)`);
     const sectionIds = nodes.filter(node => node.type === 'section').map(node => node.props['aria-labelledby']);
-    const topLinks = nodes.filter(node => node.type === 'p' && node.props.className === 'state-top');
+    const topLinks = nodes.filter(node => node.type === 'p' && node.props.className === 'state-top' && !flatten(node.props.children).startsWith('Filter '));
     if (expectNav) {
       withNav++;
       const items = collect(regionNav[0].props.children).filter(node => node.type === 'li');
       const guides = n => `${n.toLocaleString('en-US')} ${n === 1 ? 'guide' : 'guides'}`;
       assert.deepEqual(items.map(item => flatten(item.props.children)), nonEmpty.map(region => `${region.title}${guides(listings.filter(l => l.region === region.id).length)}`), where);
       assert.equal(flatten(collect(regionNav[0].props.children).find(node => node.type === 'h2').props.children), 'Places', where);
-      assert.deepEqual(items.map(item => collect(item.props.children)[0].props.href), nonEmpty.map(region => '#' + region.id), where);
+      assert.deepEqual(items.map(item => collect(item.props.children)[0].props.href), nonEmpty.map(region => isSplit(market.slug) ? areaHref(market.slug, region.id) : '#' + region.id), where);
       assert.deepEqual(sectionIds, nonEmpty.map(region => region.id), where + ': every nav link has a section');
       assert.equal(items.reduce((sum, item) => sum + Number(/([\d,]+) guides?$/.exec(flatten(item.props.children))[1].replace(/,/g, '')), 0), listings.length, where + ': nav counts add up to the cards');
-      assert.equal(topLinks.length, nonEmpty.length, where + ': a back-to-top link after each region');
+      assert.equal(topLinks.length, nonEmpty.length, where + ': a link after each region');
     } else { without.push(where); assert.equal(topLinks.length, 0, where); }
 
     const foot = nodes.filter(node => node.type === 'nav' && node.props['aria-label'] === 'Page links');
@@ -99,6 +100,7 @@ test('every state page has a breadcrumb, a BreadcrumbList and page links, and a 
     const profileLink = new RegExp('^/' + where + '/[a-z0-9]+(?:-[a-z0-9]+)*$');
     const navLinks = nodes.filter(node => node.type === 'a' && node.props.rel !== 'noreferrer').map(node => node.props.href).filter(href => !profileLink.test(href));
     for (const href of navLinks) {
+      if (isSplit(market.slug) && nonEmpty.some(region => href === areaHref(market.slug, region.id))) continue;
       assert.match(href, /^(?:\/|\/states|\/search\?scope=[a-z-]+(?:&species=[a-z0-9-]+)?|#[a-z0-9-]+)$/, `${where}: ${href} is an internal navigation link`); // patch 18: popular-species chips add &species=<group>
       assert.doesNotMatch(href, forbiddenDestination, where);
     }

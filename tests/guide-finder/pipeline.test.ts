@@ -64,7 +64,7 @@ test('search mode: flag on, assistant off, answers with ranked cards and never a
   for (const card of reply.cards) {
     // Location label, state page anchor link, labelled listing link.
     assert.ok(card.locations.length >= 1 && card.locations.every((location) => ['Trip departure', 'Operator base', 'Service area', 'Listed locality'].includes(location.label)));
-    assert.match(card.href, /^\/florida#[a-z0-9-]+-heading$/);
+    assert.match(card.href, /^\/florida\/areas\/[a-z0-9-]+(?:\/\d+)?#[a-z0-9-]+-heading$/);
     assert.ok(card.sources.length >= 1 && card.sources.every((source) => /^https:\/\//.test(source.url) && /(website|listing)$/.test(source.label)));
   }
   assert.ok(reply.links.some((link) => link.href === '/florida' && /Florida listings/.test(link.label)));

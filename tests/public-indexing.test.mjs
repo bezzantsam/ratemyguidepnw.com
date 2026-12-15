@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
+import {loadGraph} from './helpers/ts-load.mjs';
 
 const read = path => readFileSync(path, 'utf8');
 function load(path, imports, env = {VERCEL_ENV: 'production'}) {
@@ -86,7 +87,8 @@ test('the sitemap contains exactly the eligible registry profiles and public lan
     './guide-attributes-server':{attributesFor:id=>attributes.filter(row=>row.guide_id===id)},
   });
   const markets = load('lib/markets.ts', {'./canonical-share': load('lib/canonical-share.ts', {})});
-  const imports = {'@/lib/national-profiles/sitemap-paths.json': JSON.parse(read('lib/national-profiles/sitemap-paths.json')), '@/lib/registry': registry, '@/lib/washington': washington, '@/lib/fishing-trip-topics':catalog, '@/lib/markets': markets};
+  const areaData = loadGraph('lib/state-areas-data.ts');
+  const imports = {'@/lib/national-profiles/sitemap-paths.json': JSON.parse(read('lib/national-profiles/sitemap-paths.json')), '@/lib/registry': registry, '@/lib/washington': washington, '@/lib/fishing-trip-topics':catalog, '@/lib/markets': markets, '@/lib/state-areas': loadGraph('lib/state-areas.ts'), '@/lib/state-areas-data': areaData};
   const sitemap = host => load('app/sitemap.ts', {...imports, ...requestPolicy(host).dependencies}).default();
   const rows = await sitemap(apex);
   const paths = new Set(rows.map(row => {
@@ -101,6 +103,7 @@ test('the sitemap contains exactly the eligible registry profiles and public lan
     ...['alabama','alaska','arizona','arkansas','california','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug),
     ...['buoy-10-salmon-guides','umpqua-river-fishing-guides','oregon-steelhead-guides','washington-salmon-guides',
       'washington-walleye-guides','banks-lake-potholes-reservoir-guides'].map(slug => '/explore/' + slug),
+    ...areaData.allAreaPages().map(({slug, region, page}) => `/${slug}/areas/${region}${page > 1 ? '/' + page : ''}`),
     ...registry.oregonGuides.map(guide => '/guides/' + registry.guideSlug(guide)),
     ...washington.washingtonGuides.map(guide => '/washington/' + guide.id),
     ...JSON.parse(read('lib/national-profiles/sitemap-paths.json'))];

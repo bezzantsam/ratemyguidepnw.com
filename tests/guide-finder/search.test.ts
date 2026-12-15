@@ -26,9 +26,9 @@ test('place search: Islamorada resolves to Florida without a state', () => {
   assert.equal(result.rows.length, 5);
   for (const card of result.rows) {
     assert.equal(card.state, 'Florida');
-    assert.match(card.href, /^\/florida#[a-z0-9-]+-heading$/);
+    assert.match(card.href, /^\/florida\/areas\/[a-z0-9-]+(?:\/\d+)?#[a-z0-9-]+-heading$/);
     assert.equal(card.stateHref, '/florida');
-    assert.match(card.region.href, /^\/florida#[a-z0-9-]+$/);
+    assert.match(card.region.href, /^\/florida\/areas\/[a-z0-9-]+$/);
     assert.ok(card.sources.length >= 1);
     for (const source of card.sources) assert.match(source.url, /^https:\/\//);
   }

@@ -7,6 +7,7 @@
 //
 // Server only: the index is 1.3 MB. The browser panel imports ./types instead.
 import rawIndex from '../guide-finder-index.json';
+import { cardHrefs, regionHref } from '../state-areas';
 import { OUTSIDE_MAX_WORDS, OUTSIDE_PLACES } from './places';
 import type { Asked, Extracted, SpeciesLookup, VocabularyEntry } from './species';
 import { NOTHING_ASKED, askedSpeciesNames, buildSpeciesLookup, extractSpeciesTerms, mergeAsked, speciesBonus, speciesMessage, waterMessage } from './species';
@@ -231,6 +232,8 @@ export class CatalogSearch {
   /** The index's own sentence about where species and water types come from. */
   readonly speciesNotice: string;
   private readonly prepared: Prepared[];
+  /** "<market>/<card id>" -> where the card is listed (a region page in a split state). */
+  private readonly hrefByKey = new Map<string, string>();
   private readonly regionsByMarket = new Map<string, IndexedRegion[]>();
   private readonly byKey = new Map<string, Prepared>();
   private readonly stateLookup = new Map<string, string>();
@@ -305,6 +308,12 @@ export class CatalogSearch {
       this.byKey.set(`${listing.market}/${listing.id}`, prepared);
       return prepared;
     });
+    const byMarket = new Map<string, (typeof index.listings)[number][]>();
+    for (const listing of index.listings) {
+      const list = byMarket.get(listing.market);
+      if (list) list.push(listing); else byMarket.set(listing.market, [listing]);
+    }
+    for (const [slug, list] of byMarket) for (const [id, href] of cardHrefs(slug, list)) this.hrefByKey.set(`${slug}/${id}`, href);
     for (const [name, abbreviation] of US_STATES) {
       this.stateLookup.set(normalize(name), name);
       this.stateLookup.set(abbreviation.toLowerCase(), name);
@@ -339,9 +348,9 @@ export class CatalogSearch {
       name: listing.name,
       ...(listing.vessel ? { vessel: listing.vessel } : {}),
       state: market.state,
-      href: `/${market.slug}#${listing.id}-heading`,
+      href: this.hrefByKey.get(`${listing.market}/${listing.id}`)!,
       stateHref: `/${market.slug}`,
-      region: { title: prepared.regionTitle, href: `/${market.slug}#${listing.region}` },
+      region: { title: prepared.regionTitle, href: regionHref(market.slug, listing.region) },
       locations: listing.locations.map((location) => ({
         kind: location.kind,
         label: LOCATION_LABEL[location.kind],
@@ -674,7 +683,7 @@ export class CatalogSearch {
     }
     return (this.regionsByMarket.get(market.slug) ?? [])
       .filter((region) => (counts.get(region.id) ?? 0) > 0)
-      .map((region) => ({ title: region.title, href: `/${market.slug}#${region.id}`, listings: counts.get(region.id) ?? 0 }));
+      .map((region) => ({ title: region.title, href: regionHref(market.slug, region.id), listings: counts.get(region.id) ?? 0 }));
   }
 
   /**
