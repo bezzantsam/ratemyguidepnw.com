@@ -5,7 +5,7 @@ export type AlaskaLocationKind = 'departure' | 'base' | 'service-area' | 'locali
 export type AlaskaLocation = Readonly<{ kind: AlaskaLocationKind; value: string }>;
 export type AlaskaSourceKind = 'official' | 'tourism-directory';
 export type AlaskaSource = Readonly<{ kind: AlaskaSourceKind; url: `https://${string}`; label?: string }>;
-export type AlaskaSpeciesId = 'coho-salmon' | 'chinook-salmon' | 'halibut' | 'salmon-other' | 'rockfish-cabezon' | 'sockeye-salmon' | 'rainbow-trout' | 'lingcod' | 'char' | 'grayling' | 'cod' | 'northern-pike' | 'steelhead' | 'lake-trout' | 'trout-general' | 'cutthroat-trout' | 'shark' | 'x-bass' | 'x-black-sea-bass' | 'x-burbot' | 'x-dogfish' | 'x-flounder' | 'x-herring' | 'x-irish-lord' | 'x-kokanee-salmon' | 'x-pollock' | 'x-red-snapper' | 'x-sablefish-black-cod' | 'x-sculpin' | 'x-sheefish-inconnu' | 'x-skate' | 'x-snapper' | 'x-sockeye-salmon' | 'x-sole' | 'x-starry-flounder' | 'x-whitefish';
+export type AlaskaSpeciesId = 'coho-salmon' | 'chinook-salmon' | 'halibut' | 'salmon-other' | 'rockfish-cabezon' | 'sockeye-salmon' | 'rainbow-trout' | 'lingcod' | 'char' | 'grayling' | 'cod' | 'steelhead' | 'northern-pike' | 'lake-trout' | 'trout-general' | 'cutthroat-trout' | 'shark' | 'x-bass' | 'x-black-sea-bass' | 'x-burbot' | 'x-dogfish' | 'x-flounder' | 'x-herring' | 'x-irish-lord' | 'x-kokanee-salmon' | 'x-pollock' | 'x-red-snapper' | 'x-sablefish-black-cod' | 'x-sculpin' | 'x-sheefish-inconnu' | 'x-skate' | 'x-snapper' | 'x-sockeye-salmon' | 'x-sole' | 'x-starry-flounder' | 'x-whitefish';
 export type AlaskaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'river-or-stream' | 'fly-and-wade-water';
 export type AlaskaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type AlaskaPublicListing = Readonly<{
@@ -80,6 +80,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "The Four Fins",
     locations: [{"kind":"service-area","value":"Ketchikan"}],
     sources: [{"kind":"official","url":"https://www.fishabilityalaska.com/"}],
+    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","rockfish-cabezon","sockeye-salmon","lingcod","cod","x-dogfish","x-pollock","x-sablefish-black-cod","x-skate"],
   },
   {
     id: "ak-ketchikan-fishing-company",
@@ -866,6 +867,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"locality","value":"Valdez Boat Harbor, AK"}],
     sources: [{"kind":"official","url":"https://www.legacyadventures907.com/service-page/rockfish-squid-cod-combo"}],
+    species: ["coho-salmon","salmon-other","rockfish-cabezon","cod"],
   },
   {
     id: "ak-valdez-fishing-charters",
@@ -1007,6 +1009,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"service-area","value":"Whittier, AK"}],
     sources: [{"kind":"official","url":"https://www.highadventurecharters.com/"}],
+    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
   },
   {
     id: "ak-alaska-fishing-with-mark-glassmaker",
@@ -1111,6 +1114,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kenai-and-kasilof-rivers",
     locations: [{"kind":"service-area","value":"Kasilof River"}],
     sources: [{"kind":"official","url":"https://fishws.com/trips/kasilof-river/"}],
+    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","sockeye-salmon","rainbow-trout","char","steelhead"],
   },
   {
     id: "ak-kenai-outfitters",
@@ -1554,6 +1558,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "Irish Mist; Longshot; Tuff Stuff; Beau Soleil",
     locations: [{"kind":"locality","value":"Homer, AK"}],
     sources: [{"kind":"official","url":"https://www.northcountrycharters.com/captains-boats"}],
+    species: ["coho-salmon","chinook-salmon","halibut","rockfish-cabezon","lingcod"],
   },
   {
     id: "ak-o-fish-ial-charters-of-alaska",
@@ -1579,6 +1584,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "homer",
     locations: [{"kind":"service-area","value":"Homer"}],
     sources: [{"kind":"official","url":"https://www.rainbowtours.net/fishing-charters/"}],
+    species: ["halibut"],
   },
   {
     id: "ak-wild-coast-alaska",
@@ -1995,7 +2001,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"service-area","value":"Iliamna Lake and Bristol Bay, AK"}],
     sources: [{"kind":"official","url":"https://guthslodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","cod","northern-pike","steelhead"],
+    species: ["coho-salmon","chinook-salmon","halibut","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","cod","steelhead","northern-pike"],
     waterTypes: ["nearshore","lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2004,7 +2010,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "kodiak-and-bristol-bay",
     locations: [{"kind":"base","value":"Iliamna, AK"}],
     sources: [{"kind":"official","url":"https://legendlodge.com/"}],
-    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","northern-pike","steelhead"],
+    species: ["coho-salmon","chinook-salmon","salmon-other","sockeye-salmon","rainbow-trout","char","grayling","steelhead","northern-pike"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2149,6 +2155,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "copper-river-valley",
     locations: [{"kind":"base","value":"Chitina, AK"}],
     sources: [{"kind":"official","url":"https://ak-x.com/"}],
+    species: ["salmon-other"],
   },
   {
     id: "ak-klutina-salmon-charters-campground",
@@ -2270,7 +2277,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "yakutat",
     locations: [{"kind":"base","value":"Yakutat, AK"}],
     sources: [{"kind":"official","url":"https://www.wildernessenterprises.com/"}],
-    species: ["coho-salmon","rainbow-trout","grayling","northern-pike","steelhead","cutthroat-trout"],
+    species: ["coho-salmon","rainbow-trout","grayling","steelhead","northern-pike","cutthroat-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -2681,8 +2688,8 @@ export const alaskaSpeciesLabels: Readonly<Record<AlaskaSpeciesId, string>> = {
   'char': 'Char',
   'grayling': 'Grayling',
   'cod': 'Cod',
-  'northern-pike': 'Northern pike',
   'steelhead': 'Steelhead',
+  'northern-pike': 'Northern pike',
   'lake-trout': 'Lake trout',
   'trout-general': 'Trout (general)',
   'cutthroat-trout': 'Cutthroat trout',
@@ -2720,8 +2727,8 @@ export const alaskaSpeciesOptions: readonly AlaskaFilterOption<AlaskaSpeciesId>[
   { id: 'char', label: 'Char', members: ['char'] },
   { id: 'grayling', label: 'Grayling', members: ['grayling'] },
   { id: 'cod', label: 'Cod', members: ['cod'] },
-  { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
+  { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'cutthroat-trout', label: 'Cutthroat trout', members: ['cutthroat-trout'] },

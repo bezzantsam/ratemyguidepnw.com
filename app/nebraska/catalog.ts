@@ -5,7 +5,7 @@ export type NebraskaLocationKind = 'base' | 'service-area' | 'locality';
 export type NebraskaLocation = Readonly<{ kind: NebraskaLocationKind; value: string }>;
 export type NebraskaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type NebraskaSource = Readonly<{ kind: NebraskaSourceKind; url: `https://${string}`; label?: string }>;
-export type NebraskaSpeciesId = 'walleye' | 'crappie' | 'catfish' | 'hybrid-striped-bass' | 'musky' | 'northern-pike' | 'panfish' | 'perch' | 'x-bass' | 'x-buffalo-buffalofish' | 'x-carp' | 'x-gar' | 'x-largemouth-bass' | 'x-paddlefish-spoonbill' | 'x-sauger' | 'x-smallmouth-bass' | 'x-spotted-bass' | 'x-white-bass';
+export type NebraskaSpeciesId = 'walleye' | 'crappie' | 'catfish' | 'hybrid-striped-bass' | 'panfish' | 'largemouth-bass' | 'musky' | 'northern-pike' | 'perch' | 'x-bass' | 'x-buffalo-buffalofish' | 'x-carp' | 'x-gar' | 'x-paddlefish-spoonbill' | 'x-sauger' | 'x-smallmouth-bass' | 'x-spotted-bass' | 'x-white-bass';
 export type NebraskaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream';
 export type NebraskaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NebraskaPublicListing = Readonly<{
@@ -86,7 +86,7 @@ export const nebraskaPublicListings: readonly NebraskaPublicListing[] = [
     region: "merritt-reservoir-and-the-sandhills",
     locations: [{"kind":"service-area","value":"Merritt Reservoir and Valentine National Wildlife Refuge"}],
     sources: [{"kind":"official","url":"https://www.toothandwhiskerguideservice.com/"}],
-    species: ["walleye","crappie","catfish","musky","northern-pike","panfish","perch"],
+    species: ["walleye","crappie","catfish","panfish","musky","northern-pike","perch"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -181,7 +181,7 @@ export const nebraskaPublicListings: readonly NebraskaPublicListing[] = [
     region: "central-and-southwest-nebraska",
     locations: [{"kind":"service-area","value":"Elwood Reservoir and Johnson Lake"}],
     sources: [{"kind":"official","url":"https://canyonlakesguiding.com/"}],
-    species: ["hybrid-striped-bass","musky","northern-pike","panfish","perch","x-largemouth-bass","x-sauger","x-smallmouth-bass","x-spotted-bass","x-white-bass"],
+    species: ["hybrid-striped-bass","panfish","largemouth-bass","musky","northern-pike","perch","x-sauger","x-smallmouth-bass","x-spotted-bass","x-white-bass"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -190,6 +190,7 @@ export const nebraskaPublicListings: readonly NebraskaPublicListing[] = [
     region: "eastern-nebraska",
     locations: [{"kind":"service-area","value":"Nebraska"}],
     sources: [{"kind":"official","url":"https://kayakjak.com/"},{"kind":"state-directory","url":"https://visitnebraska.com/auburn/kayakjaks-outfitters-and-fishing-guide-service"}],
+    species: ["crappie","catfish","panfish","largemouth-bass"],
   },
   {
     id: "ne-dab-fishing-guide-service",
@@ -197,7 +198,7 @@ export const nebraskaPublicListings: readonly NebraskaPublicListing[] = [
     region: "eastern-nebraska",
     locations: [{"kind":"service-area","value":"Eastern Nebraska lakes including Czechland, Flanagan, Lake Cunningham, Wanahoo"}],
     sources: [{"kind":"official","url":"https://www.dabfishing.com/index.html"}],
-    species: ["crappie","panfish","x-largemouth-bass"],
+    species: ["crappie","panfish","largemouth-bass"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -250,15 +251,15 @@ export const nebraskaSpeciesLabels: Readonly<Record<NebraskaSpeciesId, string>> 
   'crappie': 'Crappie',
   'catfish': 'Catfish',
   'hybrid-striped-bass': 'Hybrid striped bass',
+  'panfish': 'Panfish',
+  'largemouth-bass': 'Largemouth bass',
   'musky': 'Musky',
   'northern-pike': 'Northern pike',
-  'panfish': 'Panfish',
   'perch': 'Perch',
   'x-bass': 'Bass',
   'x-buffalo-buffalofish': 'Buffalo (buffalofish)',
   'x-carp': 'Carp',
   'x-gar': 'Gar',
-  'x-largemouth-bass': 'Largemouth bass',
   'x-paddlefish-spoonbill': 'Paddlefish (spoonbill)',
   'x-sauger': 'Sauger',
   'x-smallmouth-bass': 'Smallmouth bass',
@@ -271,11 +272,12 @@ export const nebraskaSpeciesOptions: readonly NebraskaFilterOption<NebraskaSpeci
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'hybrid-striped-bass', label: 'Hybrid striped bass', members: ['hybrid-striped-bass'] },
+  { id: 'panfish', label: 'Panfish', members: ['panfish'] },
+  { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'musky', label: 'Musky', members: ['musky'] },
   { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
-  { id: 'panfish', label: 'Panfish', members: ['panfish'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-buffalo-buffalofish', 'x-carp', 'x-gar', 'x-largemouth-bass', 'x-paddlefish-spoonbill', 'x-sauger', 'x-smallmouth-bass', 'x-spotted-bass', 'x-white-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-buffalo-buffalofish', 'x-carp', 'x-gar', 'x-paddlefish-spoonbill', 'x-sauger', 'x-smallmouth-bass', 'x-spotted-bass', 'x-white-bass'] },
 ];
 
 export const nebraskaWaterTypeLabels: Readonly<Record<NebraskaWaterTypeId, string>> = {

@@ -5,7 +5,7 @@ export type IdahoLocationKind = 'departure' | 'base' | 'service-area' | 'localit
 export type IdahoLocation = Readonly<{ kind: IdahoLocationKind; value: string }>;
 export type IdahoSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type IdahoSource = Readonly<{ kind: IdahoSourceKind; url: `https://${string}`; label?: string }>;
-export type IdahoSpeciesId = 'cutthroat-trout' | 'steelhead' | 'rainbow-trout' | 'smallmouth-bass' | 'trout-general' | 'chinook-salmon' | 'brown-trout' | 'kokanee' | 'salmon-other' | 'sturgeon' | 'northern-pike' | 'bass-other' | 'x-brook-trout' | 'x-bull-trout' | 'x-carp' | 'x-catfish' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-mountain-whitefish' | 'x-perch' | 'x-sockeye-salmon' | 'x-tiger-muskie' | 'x-walleye' | 'x-whitefish' | 'x-yellow-perch';
+export type IdahoSpeciesId = 'cutthroat-trout' | 'steelhead' | 'rainbow-trout' | 'smallmouth-bass' | 'trout-general' | 'chinook-salmon' | 'brown-trout' | 'kokanee' | 'salmon-other' | 'sturgeon' | 'bass-other' | 'northern-pike' | 'x-brook-trout' | 'x-bull-trout' | 'x-carp' | 'x-catfish' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-mountain-whitefish' | 'x-perch' | 'x-sockeye-salmon' | 'x-tiger-muskie' | 'x-walleye' | 'x-whitefish' | 'x-yellow-perch';
 export type IdahoWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type IdahoFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type IdahoPublicListing = Readonly<{
@@ -50,7 +50,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "coeur-dalene-and-north-idaho",
     locations: [{"kind":"locality","value":"Coeur d’Alene, ID"}],
     sources: [{"kind":"official","url":"https://www.fins1.com/guide-service"}],
-    species: ["chinook-salmon","kokanee","northern-pike","bass-other","x-lake-trout","x-sockeye-salmon"],
+    species: ["chinook-salmon","kokanee","bass-other","northern-pike","x-lake-trout","x-sockeye-salmon"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -77,7 +77,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "coeur-dalene-and-north-idaho",
     locations: [{"kind":"locality","value":"Coeur d’Alene, ID"}],
     sources: [{"kind":"official","url":"https://nwoutfitters.com/"}],
-    species: ["trout-general","northern-pike","bass-other"],
+    species: ["trout-general","bass-other","northern-pike"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -95,6 +95,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "coeur-dalene-and-north-idaho",
     locations: [{"kind":"base","value":"Coeur d’Alene, ID"}],
     sources: [{"kind":"official","url":"https://www.rowadventurecenter.com/river-fishing"}],
+    species: ["cutthroat-trout","bass-other","x-mountain-whitefish"],
   },
   {
     id: "id-go-fish-charters",
@@ -136,6 +137,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "coeur-dalene-and-north-idaho",
     locations: [{"kind":"service-area","value":"Lake Pend Oreille"}],
     sources: [{"kind":"official","url":"https://www.thenorthstarcharters.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "id-white-pine-outfitters",
@@ -152,6 +154,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "coeur-dalene-and-north-idaho",
     locations: [{"kind":"service-area","value":"Kootenai River, ID"}],
     sources: [{"kind":"official","url":"https://longdriftoutfitters.com/"}],
+    species: ["cutthroat-trout","rainbow-trout"],
   },
   {
     id: "id-clearwater-river-outfitters",
@@ -257,6 +260,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"departure","value":"Stanley, ID"}],
     sources: [{"kind":"official","url":"https://sawtoothadventure.com/fly-fishing/"}],
+    species: ["cutthroat-trout","rainbow-trout"],
   },
   {
     id: "id-idaho-river-adventures",
@@ -282,6 +286,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"departure","value":"Salmon, ID"}],
     sources: [{"kind":"official","url":"https://idahoriverjourneys.com/middle-fork-salmon-river-fly-fishing/"}],
+    species: ["rainbow-trout"],
   },
   {
     id: "id-kingfisher-river-company",
@@ -677,8 +682,8 @@ export const idahoSpeciesLabels: Readonly<Record<IdahoSpeciesId, string>> = {
   'kokanee': 'Kokanee',
   'salmon-other': 'Salmon (other)',
   'sturgeon': 'Sturgeon',
-  'northern-pike': 'Northern pike',
   'bass-other': 'Bass (other)',
+  'northern-pike': 'Northern pike',
   'x-brook-trout': 'Brook trout',
   'x-bull-trout': 'Bull trout',
   'x-carp': 'Carp',
@@ -707,8 +712,8 @@ export const idahoSpeciesOptions: readonly IdahoFilterOption<IdahoSpeciesId>[] =
   { id: 'kokanee', label: 'Kokanee', members: ['kokanee'] },
   { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
   { id: 'sturgeon', label: 'Sturgeon', members: ['sturgeon'] },
-  { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
+  { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'other-species', label: 'Other species', members: ['x-brook-trout', 'x-bull-trout', 'x-carp', 'x-catfish', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-lake-trout', 'x-largemouth-bass', 'x-mountain-whitefish', 'x-perch', 'x-sockeye-salmon', 'x-tiger-muskie', 'x-walleye', 'x-whitefish', 'x-yellow-perch'] },
 ];
 

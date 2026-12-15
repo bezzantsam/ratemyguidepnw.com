@@ -5,7 +5,7 @@ export type ConnecticutLocationKind = 'departure' | 'base' | 'service-area' | 'l
 export type ConnecticutLocation = Readonly<{ kind: ConnecticutLocationKind; value: string }>;
 export type ConnecticutSourceKind = 'official' | 'marketplace' | 'state-directory';
 export type ConnecticutSource = Readonly<{ kind: ConnecticutSourceKind; url: `https://${string}`; label?: string }>;
-export type ConnecticutSpeciesId = 'striped-bass' | 'bluefish' | 'flounder' | 'tautog' | 'black-sea-bass' | 'scup' | 'smallmouth-bass' | 'shark' | 'tuna-other' | 'false-albacore' | 'northern-pike' | 'trout-general' | 'bonito' | 'bluefin-tuna' | 'largemouth-bass' | 'brown-trout' | 'weakfish' | 'brook-trout' | 'crappie' | 'marlin' | 'x-albacore-tuna' | 'x-american-eel' | 'x-atlantic-salmon' | 'x-bass' | 'x-bluegill' | 'x-bowfin' | 'x-bullhead' | 'x-carp' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-cod' | 'x-dogfish' | 'x-kokanee-salmon' | 'x-lake-trout' | 'x-mahi-mahi' | 'x-muskellunge-muskie' | 'x-rainbow-smelt' | 'x-rainbow-trout' | 'x-rock-bass' | 'x-sea-robin' | 'x-shad' | 'x-smooth-dogfish' | 'x-spanish-mackerel' | 'x-sunfish-bream' | 'x-swordfish' | 'x-wahoo' | 'x-walleye' | 'x-white-perch' | 'x-yellow-perch' | 'x-yellowfin-tuna';
+export type ConnecticutSpeciesId = 'striped-bass' | 'bluefish' | 'flounder' | 'tautog' | 'black-sea-bass' | 'scup' | 'smallmouth-bass' | 'shark' | 'tuna-other' | 'false-albacore' | 'northern-pike' | 'trout-general' | 'bonito' | 'bluefin-tuna' | 'largemouth-bass' | 'brown-trout' | 'weakfish' | 'rainbow-trout' | 'brook-trout' | 'crappie' | 'x-albacore-tuna' | 'x-american-eel' | 'x-atlantic-salmon' | 'x-bass' | 'x-bluegill' | 'x-bowfin' | 'x-bullhead' | 'x-carp' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-cod' | 'x-dogfish' | 'x-kokanee-salmon' | 'x-lake-trout' | 'x-mahi-mahi' | 'x-marlin' | 'x-muskellunge-muskie' | 'x-rainbow-smelt' | 'x-rock-bass' | 'x-sea-robin' | 'x-shad' | 'x-smooth-dogfish' | 'x-spanish-mackerel' | 'x-sunfish-bream' | 'x-swordfish' | 'x-wahoo' | 'x-walleye' | 'x-white-perch' | 'x-yellow-perch' | 'x-yellowfin-tuna';
 export type ConnecticutWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type ConnecticutFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type ConnecticutPublicListing = Readonly<{
@@ -76,7 +76,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     vessel: "Bimini Twist",
     locations: [{"kind":"locality","value":"Stamford, CT"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/25327"}],
-    species: ["striped-bass","bluefish","flounder","tautog","tuna-other","marlin","x-mahi-mahi"],
+    species: ["striped-bass","bluefish","flounder","tautog","tuna-other","x-mahi-mahi","x-marlin"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -139,6 +139,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "western-connecticut-shoreline",
     locations: [{"kind":"departure","value":"Byram River dock behind Rudy’s Tacklebarn, Greenwich, CT"}],
     sources: [{"kind":"official","url":"https://www.reelmayhemoutfitters.com/"}],
+    species: ["striped-bass","flounder","tautog","black-sea-bass","scup"],
   },
   {
     id: "ct-pelagic-beast-fishing-charters",
@@ -146,6 +147,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "western-connecticut-shoreline",
     locations: [{"kind":"base","value":"Greenwich and Norwalk, CT"}],
     sources: [{"kind":"official","url":"https://pelagicbeast.com/"}],
+    species: ["tautog"],
   },
   {
     id: "ct-elser-guide-services",
@@ -255,7 +257,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "central-connecticut-shoreline",
     locations: [{"kind":"base","value":"Old Saybrook, CT"}],
     sources: [{"kind":"official","url":"https://www.islandersportfishingcharters.com/"}],
-    species: ["striped-bass","bluefish","flounder","tautog","scup","shark","tuna-other","marlin","x-wahoo"],
+    species: ["striped-bass","bluefish","flounder","tautog","scup","shark","tuna-other","x-marlin","x-wahoo"],
     waterTypes: ["offshore","nearshore","river-or-stream"],
   },
   {
@@ -334,6 +336,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "southeastern-connecticut-shoreline",
     locations: [{"kind":"base","value":"Groton, CT"}],
     sources: [{"kind":"official","url":"https://www.heleniii.com/"}],
+    species: ["striped-bass","bluefish","flounder","tautog","black-sea-bass","scup"],
   },
   {
     id: "ct-good-company-ii",
@@ -530,7 +533,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "southeastern-connecticut-shoreline",
     locations: [{"kind":"locality","value":"Niantic, CT"}],
     sources: [{"kind":"official","url":"https://luckystrikesportfishing.com/"}],
-    species: ["striped-bass","bluefish","flounder","tautog","black-sea-bass","scup","shark","tuna-other","marlin","x-mahi-mahi","x-swordfish"],
+    species: ["striped-bass","bluefish","flounder","tautog","black-sea-bass","scup","shark","tuna-other","x-mahi-mahi","x-marlin","x-swordfish"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -567,7 +570,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     vessel: "Reel One In",
     locations: [{"kind":"locality","value":"Noank, CT"}],
     sources: [{"kind":"official","url":"https://www.reelonesportfishing.com/"}],
-    species: ["tautog","black-sea-bass","shark","tuna-other","marlin"],
+    species: ["tautog","black-sea-bass","shark","tuna-other","x-marlin"],
     waterTypes: ["offshore"],
   },
   {
@@ -585,7 +588,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "southeastern-connecticut-shoreline",
     locations: [{"kind":"locality","value":"Groton, CT"}],
     sources: [{"kind":"official","url":"https://www.ospreyfishingcharters.com/"}],
-    species: ["striped-bass","bluefish","flounder","tautog","scup","shark","tuna-other","marlin","x-swordfish"],
+    species: ["striped-bass","bluefish","flounder","tautog","scup","shark","tuna-other","x-marlin","x-swordfish"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -619,7 +622,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "farmington-river-and-western-connecticut",
     locations: [{"kind":"service-area","value":"Housatonic River, CT"}],
     sources: [{"kind":"official","url":"https://www.housatonicfishingguide.com/"}],
-    species: ["smallmouth-bass","northern-pike","trout-general","brown-trout","brook-trout","x-carp","x-rainbow-trout"],
+    species: ["smallmouth-bass","northern-pike","trout-general","brown-trout","rainbow-trout","brook-trout","x-carp"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -628,7 +631,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "farmington-river-and-western-connecticut",
     locations: [{"kind":"base","value":"Cornwall, CT"}],
     sources: [{"kind":"official","url":"https://www.housatonicriverguides.com/"}],
-    species: ["smallmouth-bass","northern-pike","brown-trout","brook-trout","x-rainbow-trout"],
+    species: ["smallmouth-bass","northern-pike","brown-trout","rainbow-trout","brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -682,7 +685,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "farmington-river-and-western-connecticut",
     locations: [{"kind":"service-area","value":"Litchfield Hills, CT"}],
     sources: [{"kind":"official","url":"https://fishingquietwaters.com/"}],
-    species: ["smallmouth-bass","northern-pike","trout-general","largemouth-bass","crappie","x-bluegill","x-bullhead","x-chain-pickerel","x-channel-catfish","x-kokanee-salmon","x-rainbow-smelt","x-rainbow-trout","x-rock-bass","x-sunfish-bream","x-white-perch","x-yellow-perch"],
+    species: ["smallmouth-bass","northern-pike","trout-general","largemouth-bass","rainbow-trout","crappie","x-bluegill","x-bullhead","x-chain-pickerel","x-channel-catfish","x-kokanee-salmon","x-rainbow-smelt","x-rock-bass","x-sunfish-bream","x-white-perch","x-yellow-perch"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -691,6 +694,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "farmington-river-and-western-connecticut",
     locations: [{"kind":"base","value":"New Hartford, CT"}],
     sources: [{"kind":"official","url":"https://farmingtonriverfishing.com/"}],
+    species: ["brown-trout","rainbow-trout"],
   },
   {
     id: "ct-farmington-river-trading-company",
@@ -723,7 +727,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "farmington-river-and-western-connecticut",
     locations: [{"kind":"departure","value":"Satan’s Kingdom State Park, New Hartford, CT"}],
     sources: [{"kind":"official","url":"https://www.farmingtonriverfishingguide.com/"}],
-    species: ["brown-trout","brook-trout","x-rainbow-trout"],
+    species: ["brown-trout","rainbow-trout","brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -841,7 +845,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "other-connecticut-waters",
     locations: [{"kind":"service-area","value":"Eastern Connecticut"}],
     sources: [{"kind":"official","url":"https://easternctflyfishing.com/"}],
-    species: ["brown-trout","brook-trout","x-rainbow-trout"],
+    species: ["brown-trout","rainbow-trout","brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -916,9 +920,9 @@ export const connecticutSpeciesLabels: Readonly<Record<ConnecticutSpeciesId, str
   'largemouth-bass': 'Largemouth bass',
   'brown-trout': 'Brown trout',
   'weakfish': 'Weakfish',
+  'rainbow-trout': 'Rainbow trout',
   'brook-trout': 'Brook trout',
   'crappie': 'Crappie',
-  'marlin': 'Marlin',
   'x-albacore-tuna': 'Albacore tuna',
   'x-american-eel': 'American eel',
   'x-atlantic-salmon': 'Atlantic salmon',
@@ -934,9 +938,9 @@ export const connecticutSpeciesLabels: Readonly<Record<ConnecticutSpeciesId, str
   'x-kokanee-salmon': 'Kokanee salmon',
   'x-lake-trout': 'Lake trout',
   'x-mahi-mahi': 'Mahi-mahi',
+  'x-marlin': 'Marlin',
   'x-muskellunge-muskie': 'Muskellunge (muskie)',
   'x-rainbow-smelt': 'Rainbow smelt',
-  'x-rainbow-trout': 'Rainbow trout',
   'x-rock-bass': 'Rock bass',
   'x-sea-robin': 'Sea robin',
   'x-shad': 'Shad',
@@ -969,10 +973,10 @@ export const connecticutSpeciesOptions: readonly ConnecticutFilterOption<Connect
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'weakfish', label: 'Weakfish', members: ['weakfish'] },
+  { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
-  { id: 'marlin', label: 'Marlin', members: ['marlin'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-american-eel', 'x-atlantic-salmon', 'x-bass', 'x-bluegill', 'x-bowfin', 'x-bullhead', 'x-carp', 'x-chain-pickerel', 'x-channel-catfish', 'x-cod', 'x-dogfish', 'x-kokanee-salmon', 'x-lake-trout', 'x-mahi-mahi', 'x-muskellunge-muskie', 'x-rainbow-smelt', 'x-rainbow-trout', 'x-rock-bass', 'x-sea-robin', 'x-shad', 'x-smooth-dogfish', 'x-spanish-mackerel', 'x-sunfish-bream', 'x-swordfish', 'x-wahoo', 'x-walleye', 'x-white-perch', 'x-yellow-perch', 'x-yellowfin-tuna'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-american-eel', 'x-atlantic-salmon', 'x-bass', 'x-bluegill', 'x-bowfin', 'x-bullhead', 'x-carp', 'x-chain-pickerel', 'x-channel-catfish', 'x-cod', 'x-dogfish', 'x-kokanee-salmon', 'x-lake-trout', 'x-mahi-mahi', 'x-marlin', 'x-muskellunge-muskie', 'x-rainbow-smelt', 'x-rock-bass', 'x-sea-robin', 'x-shad', 'x-smooth-dogfish', 'x-spanish-mackerel', 'x-sunfish-bream', 'x-swordfish', 'x-wahoo', 'x-walleye', 'x-white-perch', 'x-yellow-perch', 'x-yellowfin-tuna'] },
 ];
 
 export const connecticutWaterTypeLabels: Readonly<Record<ConnecticutWaterTypeId, string>> = {

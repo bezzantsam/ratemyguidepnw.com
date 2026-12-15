@@ -5,7 +5,7 @@ export type NewJerseyLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type NewJerseyLocation = Readonly<{ kind: NewJerseyLocationKind; value: string }>;
 export type NewJerseySourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type NewJerseySource = Readonly<{ kind: NewJerseySourceKind; url: `https://${string}`; label?: string }>;
-export type NewJerseySpeciesId = 'striped-bass' | 'flounder' | 'black-sea-bass' | 'tautog' | 'bluefish' | 'tuna-other' | 'mahi-mahi' | 'shark' | 'bluefin-tuna' | 'bonito' | 'weakfish' | 'tilefish' | 'yellowfin-tuna' | 'marlin' | 'scup' | 'cobia' | 'triggerfish' | 'false-albacore' | 'black-drum' | 'cod' | 'x-albacore-tuna' | 'x-barrelfish' | 'x-bass' | 'x-brook-trout' | 'x-brown-trout' | 'x-catfish' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-crappie' | 'x-croaker' | 'x-drum' | 'x-hake' | 'x-hybrid-striped-bass' | 'x-king-mackerel-kingfish' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-mackerel' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-panfish' | 'x-perch' | 'x-pollock' | 'x-pufferfish-blowfish' | 'x-rainbow-trout' | 'x-ray' | 'x-red-snapper' | 'x-sailfish' | 'x-sea-robin' | 'x-seatrout' | 'x-shad' | 'x-sheepshead' | 'x-smallmouth-bass' | 'x-spanish-mackerel' | 'x-swordfish' | 'x-tautog-blackfish' | 'x-wahoo' | 'x-walleye' | 'x-white-perch';
+export type NewJerseySpeciesId = 'striped-bass' | 'flounder' | 'black-sea-bass' | 'tautog' | 'bluefish' | 'tuna-other' | 'shark' | 'mahi-mahi' | 'weakfish' | 'bluefin-tuna' | 'bonito' | 'yellowfin-tuna' | 'marlin' | 'tilefish' | 'scup' | 'cobia' | 'triggerfish' | 'black-drum' | 'cod' | 'false-albacore' | 'x-albacore-tuna' | 'x-barrelfish' | 'x-bass' | 'x-brook-trout' | 'x-brown-trout' | 'x-catfish' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-crappie' | 'x-croaker' | 'x-drum' | 'x-hake' | 'x-hybrid-striped-bass' | 'x-king-mackerel-kingfish' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-mackerel' | 'x-mahi-mahi' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-panfish' | 'x-perch' | 'x-pollock' | 'x-pufferfish-blowfish' | 'x-rainbow-trout' | 'x-ray' | 'x-red-snapper' | 'x-sailfish' | 'x-sea-robin' | 'x-seatrout' | 'x-shad' | 'x-sheepshead' | 'x-smallmouth-bass' | 'x-spanish-mackerel' | 'x-swordfish' | 'x-tautog-blackfish' | 'x-wahoo' | 'x-walleye' | 'x-white-perch';
 export type NewJerseyWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NewJerseyFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NewJerseyPublicListing = Readonly<{
@@ -86,7 +86,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "raritan-bay-and-sandy-hook",
     locations: [{"kind":"service-area","value":"Raritan Bay and Sandy Hook, NJ"}],
     sources: [{"kind":"official","url":"https://www.saltlinecharters.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","tuna-other","mahi-mahi","shark","cobia"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","tuna-other","shark","mahi-mahi","cobia"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -157,7 +157,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "raritan-bay-and-sandy-hook",
     locations: [{"kind":"service-area","value":"Sandy Hook and Raritan Bay, NJ"}],
     sources: [{"kind":"official","url":"https://billchasercharters.com/"}],
-    species: ["striped-bass","flounder","tautog","bluefish","tuna-other","mahi-mahi","shark","weakfish","marlin"],
+    species: ["striped-bass","flounder","tautog","bluefish","tuna-other","shark","mahi-mahi","weakfish","marlin"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -184,6 +184,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "raritan-bay-and-sandy-hook",
     locations: [{"kind":"base","value":"Keyport, NJ"}],
     sources: [{"kind":"official","url":"https://blowinchunksnj.com/"}],
+    species: ["striped-bass","flounder","shark","x-mahi-mahi"],
   },
   {
     id: "nj-thin-blue-tide-charters",
@@ -191,7 +192,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "raritan-bay-and-sandy-hook",
     locations: [{"kind":"base","value":"Keyport, NJ"}],
     sources: [{"kind":"official","url":"https://thinbluetidecharters.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","bluefish","mahi-mahi","shark","cobia"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","shark","mahi-mahi","cobia"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -216,6 +217,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "raritan-bay-and-sandy-hook",
     locations: [{"kind":"base","value":"Califon, NJ"}],
     sources: [{"kind":"official","url":"https://www.sboutfitters.com/"}],
+    species: ["x-brown-trout"],
   },
   {
     id: "nj-suburban-fly-fishers",
@@ -302,6 +304,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"base","value":"Point Pleasant, NJ"}],
     sources: [{"kind":"official","url":"https://www.fishintheory.com/"}],
+    species: ["flounder","black-sea-bass","tautog","tuna-other","x-mahi-mahi"],
   },
   {
     id: "nj-fish-stix-point-pleasant-sportfishing",
@@ -327,6 +330,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"base","value":"Point Pleasant, NJ"}],
     sources: [{"kind":"official","url":"https://www.sligosportfishing.com/"}],
+    species: ["striped-bass","flounder","bluefin-tuna","yellowfin-tuna"],
   },
   {
     id: "nj-point-princess",
@@ -368,7 +372,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"departure","value":"Belmar, NJ; Perth Amboy, NJ"}],
     sources: [{"kind":"official","url":"https://www.fishingcharternewjersey.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","mahi-mahi","shark","yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","shark","mahi-mahi","yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -395,7 +399,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"departure","value":"Brielle Yacht Club, Brielle, NJ"}],
     sources: [{"kind":"official","url":"https://bluewatersportfishingnj.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","mahi-mahi","bluefin-tuna","tilefish","yellowfin-tuna","marlin","x-swordfish","x-wahoo"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","mahi-mahi","bluefin-tuna","yellowfin-tuna","marlin","tilefish","x-swordfish","x-wahoo"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -404,7 +408,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"service-area","value":"Manasquan and Point Pleasant, NJ"}],
     sources: [{"kind":"official","url":"https://impulsesportfishingcharters.com/"}],
-    species: ["striped-bass","flounder","tautog","tuna-other","mahi-mahi","bluefin-tuna","tilefish","yellowfin-tuna","marlin","x-swordfish"],
+    species: ["striped-bass","flounder","tautog","tuna-other","mahi-mahi","bluefin-tuna","yellowfin-tuna","marlin","tilefish","x-swordfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -413,7 +417,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"base","value":"Manasquan, NJ"}],
     sources: [{"kind":"official","url":"https://jerseynutzsportfishing.com/"}],
-    species: ["striped-bass","black-sea-bass","tuna-other","mahi-mahi","shark","tilefish","marlin","x-swordfish","x-wahoo"],
+    species: ["striped-bass","black-sea-bass","tuna-other","shark","mahi-mahi","marlin","tilefish","x-swordfish","x-wahoo"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -431,7 +435,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"base","value":"Point Pleasant Beach, NJ"}],
     sources: [{"kind":"official","url":"https://www.gamblerfishing.net/"}],
-    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","mahi-mahi","bonito","tilefish","cobia","false-albacore","cod","x-mackerel","x-swordfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","mahi-mahi","bonito","tilefish","cobia","cod","false-albacore","x-mackerel","x-swordfish"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -476,6 +480,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"base","value":"Belmar, NJ"}],
     sources: [{"kind":"official","url":"https://oceanexplorerbelmar.com/"}],
+    species: ["flounder","black-sea-bass","tautog","cod"],
   },
   {
     id: "nj-big-mohawk",
@@ -483,6 +488,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"departure","value":"Belmar, NJ"}],
     sources: [{"kind":"official","url":"https://bigmohawk.com/"}],
+    species: ["striped-bass","flounder","black-sea-bass","tautog"],
   },
   {
     id: "nj-bogans-deep-sea-fishing-center",
@@ -499,7 +505,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"departure","value":"Point Pleasant Beach, NJ"}],
     sources: [{"kind":"official","url":"https://www.voyagerfishing.com"}],
-    species: ["flounder","black-sea-bass","tuna-other","mahi-mahi","shark","bluefin-tuna","bonito","weakfish","tilefish","yellowfin-tuna","marlin","scup","triggerfish","cod","x-albacore-tuna","x-barrelfish","x-hake","x-pollock","x-swordfish"],
+    species: ["flounder","black-sea-bass","tuna-other","shark","mahi-mahi","weakfish","bluefin-tuna","bonito","yellowfin-tuna","marlin","tilefish","scup","triggerfish","cod","x-albacore-tuna","x-barrelfish","x-hake","x-pollock","x-swordfish"],
   },
   {
     id: "nj-big-jamaica",
@@ -507,7 +513,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"departure","value":"Brielle, NJ"}],
     sources: [{"kind":"official","url":"https://www.bigjamaica.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","mahi-mahi","shark","bluefin-tuna","bonito","tilefish","yellowfin-tuna","marlin","scup","triggerfish","false-albacore","cod","x-albacore-tuna","x-mackerel","x-pollock","x-swordfish","x-tautog-blackfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","shark","mahi-mahi","bluefin-tuna","bonito","yellowfin-tuna","marlin","tilefish","scup","triggerfish","cod","false-albacore","x-albacore-tuna","x-mackerel","x-pollock","x-swordfish","x-tautog-blackfish"],
   },
   {
     id: "nj-paramount",
@@ -515,7 +521,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"departure","value":"Brielle, NJ"}],
     sources: [{"kind":"official","url":"https://www.wreckmasters.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","mahi-mahi","bluefin-tuna","bonito","scup","false-albacore","cod","x-mackerel","x-pollock"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","mahi-mahi","bluefin-tuna","bonito","scup","cod","false-albacore","x-mackerel","x-pollock"],
   },
   {
     id: "nj-mushin-sportfishing-llc",
@@ -555,6 +561,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "long-beach-island",
     locations: [{"kind":"service-area","value":"Barnegat Bay, NJ"}],
     sources: [{"kind":"official","url":"https://www.sedgenseasportfishingcharters.com/"}],
+    species: ["striped-bass","flounder","bluefish","x-pufferfish-blowfish"],
   },
   {
     id: "nj-sophia-grace-fishing-charters",
@@ -589,7 +596,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "long-beach-island",
     locations: [{"kind":"base","value":"Barnegat Light, NJ"}],
     sources: [{"kind":"official","url":"https://reelfantaseafishing.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","mahi-mahi","bonito","weakfish","scup","cobia","false-albacore","x-king-mackerel-kingfish","x-spanish-mackerel"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","mahi-mahi","weakfish","bonito","scup","cobia","false-albacore","x-king-mackerel-kingfish","x-spanish-mackerel"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -598,7 +605,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "long-beach-island",
     locations: [{"kind":"service-area","value":"Waters off Long Beach Island, NJ"}],
     sources: [{"kind":"official","url":"https://missbarnegatlight.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","mahi-mahi","bluefin-tuna","tilefish","yellowfin-tuna","x-albacore-tuna","x-swordfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","mahi-mahi","bluefin-tuna","yellowfin-tuna","tilefish","x-albacore-tuna","x-swordfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -607,7 +614,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "long-beach-island",
     locations: [{"kind":"base","value":"Beach Haven, NJ"}],
     sources: [{"kind":"official","url":"https://www.bandzfishing.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tuna-other","mahi-mahi","bluefin-tuna","tilefish","yellowfin-tuna","x-croaker"],
+    species: ["striped-bass","flounder","black-sea-bass","tuna-other","mahi-mahi","bluefin-tuna","yellowfin-tuna","tilefish","x-croaker"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -634,6 +641,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "long-beach-island",
     locations: [{"kind":"service-area","value":"Long Beach Island, NJ"}],
     sources: [{"kind":"official","url":"https://www.misslianesportfishingcharters.com/"}],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","weakfish","bluefin-tuna","yellowfin-tuna","marlin","tilefish","x-albacore-tuna","x-mahi-mahi","x-wahoo"],
   },
   {
     id: "nj-reel-reaction-sportfishing",
@@ -650,7 +658,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "long-beach-island",
     locations: [{"kind":"departure","value":"Barnegat Light, NJ"}],
     sources: [{"kind":"official","url":"https://www.nightwatchsportfishing.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","mahi-mahi","bonito","weakfish","scup","triggerfish","false-albacore"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","mahi-mahi","weakfish","bonito","scup","triggerfish","false-albacore"],
   },
   {
     id: "nj-miss-beach-haven",
@@ -675,7 +683,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "atlantic-city-and-ocean-city",
     locations: [{"kind":"locality","value":"Ocean City, NJ"}],
     sources: [{"kind":"official","url":"https://www.modsquadcharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/32427"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","tuna-other","mahi-mahi","shark","x-swordfish"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","tuna-other","shark","mahi-mahi","x-swordfish"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -702,7 +710,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "atlantic-city-and-ocean-city",
     locations: [{"kind":"departure","value":"Brigantine, NJ"}],
     sources: [{"kind":"official","url":"https://www.jessiejamesfishing.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tuna-other","mahi-mahi","shark","bluefin-tuna","bonito","tilefish","yellowfin-tuna","marlin","black-drum","cod","x-swordfish","x-wahoo"],
+    species: ["striped-bass","flounder","black-sea-bass","tuna-other","shark","mahi-mahi","bluefin-tuna","bonito","yellowfin-tuna","marlin","tilefish","black-drum","cod","x-swordfish","x-wahoo"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -711,7 +719,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "atlantic-city-and-ocean-city",
     locations: [{"kind":"departure","value":"Brigantine, NJ"}],
     sources: [{"kind":"official","url":"https://www.gregmarfishingcharters.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","mahi-mahi","shark","weakfish","black-drum","x-albacore-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","shark","mahi-mahi","weakfish","black-drum","x-albacore-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay","river-or-stream"],
   },
   {
@@ -738,6 +746,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "atlantic-city-and-ocean-city",
     locations: [{"kind":"base","value":"Brigantine, NJ"}],
     sources: [{"kind":"official","url":"https://treemendoussportfishing.com/"}],
+    species: ["striped-bass","flounder","weakfish","x-croaker"],
   },
   {
     id: "nj-jersey-shore-fishing-charters",
@@ -745,7 +754,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "atlantic-city-and-ocean-city",
     locations: [{"kind":"base","value":"Margate City, NJ"}],
     sources: [{"kind":"official","url":"https://jerseyshorefishingcharters.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","mahi-mahi","shark","bluefin-tuna","tilefish","yellowfin-tuna","marlin","cobia","x-wahoo"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","shark","mahi-mahi","bluefin-tuna","yellowfin-tuna","marlin","tilefish","cobia","x-wahoo"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -754,6 +763,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "atlantic-city-and-ocean-city",
     locations: [{"kind":"base","value":"Brigantine, NJ"}],
     sources: [{"kind":"official","url":"https://gethookedfishingnj.com/"}],
+    species: ["striped-bass","flounder","tautog","bluefish","shark","weakfish","triggerfish"],
   },
   {
     id: "nj-babu-sport-fishing-charters",
@@ -761,7 +771,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "atlantic-city-and-ocean-city",
     locations: [{"kind":"service-area","value":"Brigantine, NJ"}],
     sources: [{"kind":"official","url":"https://babucharters.com/"},{"kind":"tourism-directory","url":"https://visitnj.org/nj-charter-boats/babu-sport-fishing-charters"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","mahi-mahi","shark","bonito","weakfish","marlin","false-albacore","x-albacore-tuna","x-spanish-mackerel","x-wahoo"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","shark","mahi-mahi","weakfish","bonito","marlin","false-albacore","x-albacore-tuna","x-spanish-mackerel","x-wahoo"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -778,14 +788,16 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     name: "Shore Thing Charters",
     region: "atlantic-city-and-ocean-city",
     locations: [{"kind":"locality","value":"Ocean City, NJ"}],
-    sources: [{"kind":"tourism-directory","url":"https://oceancityvacation.com/details/shore-thing-charters/"}],
+    sources: [{"kind":"official","url":"https://www.shorethingoceancity.com/"},{"kind":"tourism-directory","url":"https://oceancityvacation.com/details/shore-thing-charters/"}],
+    species: ["striped-bass","flounder","black-sea-bass","tautog"],
   },
   {
     id: "nj-shark-bait-family-fishing-charters",
     name: "Shark Bait Family Fishing Charters",
     region: "atlantic-city-and-ocean-city",
     locations: [{"kind":"locality","value":"Ocean City, NJ"}],
-    sources: [{"kind":"tourism-directory","url":"https://oceancityvacation.com/details/shark-bait-family-fishing-charters/"}],
+    sources: [{"kind":"official","url":"https://www.sharkbaitfishingocnj.com/"},{"kind":"tourism-directory","url":"https://oceancityvacation.com/details/shark-bait-family-fishing-charters/"}],
+    species: ["striped-bass","flounder","bluefish","weakfish"],
   },
   {
     id: "nj-osprey-fishing-fleet",
@@ -801,6 +813,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "atlantic-city-and-ocean-city",
     locations: [{"kind":"departure","value":"Atlantic City, NJ"}],
     sources: [{"kind":"official","url":"https://highrollerfishing.com/"}],
+    species: ["flounder"],
   },
   {
     id: "nj-moover-fishing-adventures",
@@ -808,7 +821,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "atlantic-city-and-ocean-city",
     locations: [{"kind":"base","value":"Longport, NJ"}],
     sources: [{"kind":"official","url":"https://www.mooverfishing.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","mahi-mahi","shark","bluefin-tuna","weakfish","tilefish","yellowfin-tuna","marlin","cobia","triggerfish","false-albacore","cod","x-sea-robin","x-swordfish","x-wahoo"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","shark","mahi-mahi","weakfish","bluefin-tuna","yellowfin-tuna","marlin","tilefish","cobia","triggerfish","cod","false-albacore","x-sea-robin","x-swordfish","x-wahoo"],
   },
   {
     id: "nj-jd-marine-llc",
@@ -909,7 +922,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "cape-may-county",
     locations: [{"kind":"base","value":"Cape May, NJ"}],
     sources: [{"kind":"official","url":"https://www.fishinfevernj.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","mahi-mahi","shark","bluefin-tuna","yellowfin-tuna","black-drum"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","shark","mahi-mahi","bluefin-tuna","yellowfin-tuna","black-drum"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -918,7 +931,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "cape-may-county",
     locations: [{"kind":"departure","value":"Utsch’s Marina, Cape May, NJ"}],
     sources: [{"kind":"official","url":"https://www.legallimitcharters.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tuna-other","mahi-mahi","shark","marlin","black-drum"],
+    species: ["striped-bass","flounder","black-sea-bass","tuna-other","shark","mahi-mahi","marlin","black-drum"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -927,7 +940,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "cape-may-county",
     locations: [{"kind":"base","value":"Sea Isle City, NJ"}],
     sources: [{"kind":"official","url":"https://www.captainjoehughes.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","mahi-mahi","shark","weakfish","marlin"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","shark","mahi-mahi","weakfish","marlin"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -936,7 +949,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "cape-may-county",
     locations: [{"kind":"departure","value":"Sea Isle City, NJ"}],
     sources: [{"kind":"official","url":"https://www.phillyhookerfishingcharter.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","mahi-mahi","shark","bluefin-tuna","bonito","yellowfin-tuna","marlin","scup","cobia","x-king-mackerel-kingfish","x-spanish-mackerel","x-wahoo"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","shark","mahi-mahi","bluefin-tuna","bonito","yellowfin-tuna","marlin","scup","cobia","x-king-mackerel-kingfish","x-spanish-mackerel","x-wahoo"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -960,7 +973,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "cape-may-county",
     locations: [{"kind":"service-area","value":"Sea Isle City, NJ"}],
     sources: [{"kind":"official","url":"https://seaislecityfishing.com/"}],
-    species: ["striped-bass","flounder","tautog","bluefish","tuna-other","mahi-mahi","shark","bluefin-tuna","weakfish","marlin","x-swordfish","x-wahoo"],
+    species: ["striped-bass","flounder","tautog","bluefish","tuna-other","shark","mahi-mahi","weakfish","bluefin-tuna","marlin","x-swordfish","x-wahoo"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -978,6 +991,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "cape-may-county",
     locations: [{"kind":"departure","value":"Avalon Sport Fishing Center, Avalon, NJ"}],
     sources: [{"kind":"official","url":"https://www.nev-r-enufsportfishing.com/"}],
+    species: ["striped-bass","flounder","tautog","shark","weakfish","x-mahi-mahi"],
   },
   {
     id: "nj-brach-charters",
@@ -985,6 +999,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "cape-may-county",
     locations: [{"kind":"service-area","value":"Avalon, NJ and surrounding area"}],
     sources: [{"kind":"official","url":"https://www.brachcharters.com/"}],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","weakfish","marlin","cobia","black-drum","x-mahi-mahi"],
   },
   {
     id: "nj-diamond-jig-charters",
@@ -1018,7 +1033,8 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     name: "Starlight Fleet",
     region: "cape-may-county",
     locations: [{"kind":"locality","value":"Wildwood Crest, NJ"}],
-    sources: [{"kind":"tourism-directory","url":"https://wildwoodsnj.com/attraction/starlight-fleet/"}],
+    sources: [{"kind":"official","url":"https://www.starlightfleetnj.com/"},{"kind":"tourism-directory","url":"https://wildwoodsnj.com/attraction/starlight-fleet/"}],
+    species: ["black-sea-bass","scup"],
   },
   {
     id: "nj-bodacious-sport-fishing",
@@ -1060,7 +1076,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "cape-may-county",
     locations: [{"kind":"locality","value":"Avalon, NJ"}],
     sources: [{"kind":"official","url":"https://threelittlebirdsfishing.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","shark","bluefin-tuna","bonito","weakfish","cobia","triggerfish","false-albacore","x-king-mackerel-kingfish","x-sheepshead","x-spanish-mackerel"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","shark","weakfish","bluefin-tuna","bonito","cobia","triggerfish","false-albacore","x-king-mackerel-kingfish","x-sheepshead","x-spanish-mackerel"],
     waterTypes: ["inshore-and-flats","bay"],
   },
   {
@@ -1078,7 +1094,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "cape-may-county",
     locations: [{"kind":"locality","value":"Wildwood, NJ"}],
     sources: [{"kind":"official","url":"https://www.taraannesportfishingllc.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","mahi-mahi","shark","bonito","triggerfish","black-drum","x-spanish-mackerel"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","shark","mahi-mahi","bonito","triggerfish","black-drum","x-spanish-mackerel"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -1087,6 +1103,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "cape-may-county",
     locations: [{"kind":"departure","value":"Avalon, NJ"}],
     sources: [{"kind":"official","url":"https://www.htscharters.com/"}],
+    species: ["striped-bass","flounder","bluefish","weakfish"],
   },
   {
     id: "nj-adam-bomb-charters",
@@ -1094,7 +1111,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "cape-may-county",
     locations: [{"kind":"service-area","value":"Cape May, NJ"}],
     sources: [{"kind":"official","url":"https://www.adambombcharters.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","mahi-mahi","bluefin-tuna","tilefish","yellowfin-tuna","black-drum"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","mahi-mahi","bluefin-tuna","yellowfin-tuna","tilefish","black-drum"],
   },
   {
     id: "nj-barnegat-bay-adventures",
@@ -1109,7 +1126,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "barnegat-bay",
     locations: [{"kind":"base","value":"Forked River, NJ"}],
     sources: [{"kind":"official","url":"https://barnegatcharterfishing.com/"}],
-    species: ["striped-bass","tuna-other","mahi-mahi","shark","bluefin-tuna","yellowfin-tuna"],
+    species: ["striped-bass","tuna-other","shark","mahi-mahi","bluefin-tuna","yellowfin-tuna"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -1118,7 +1135,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "barnegat-bay",
     locations: [{"kind":"base","value":"Waretown, NJ"}],
     sources: [{"kind":"official","url":"https://www.nolimitssportfishingllc.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","mahi-mahi","shark","bonito","weakfish","x-pufferfish-blowfish"],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","shark","mahi-mahi","weakfish","bonito","x-pufferfish-blowfish"],
     waterTypes: ["nearshore","inshore-and-flats","bay"],
   },
   {
@@ -1127,6 +1144,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "barnegat-bay",
     locations: [{"kind":"service-area","value":"Waretown, NJ"}],
     sources: [{"kind":"official","url":"https://www.inspirationsportfishing.com/"}],
+    species: ["striped-bass","flounder","tuna-other","shark","x-mahi-mahi"],
   },
   {
     id: "nj-narc-ed-charters",
@@ -1296,20 +1314,20 @@ export const newJerseySpeciesLabels: Readonly<Record<NewJerseySpeciesId, string>
   'tautog': 'Tautog',
   'bluefish': 'Bluefish',
   'tuna-other': 'Tuna (other)',
-  'mahi-mahi': 'Mahi-mahi',
   'shark': 'Shark',
+  'mahi-mahi': 'Mahi-mahi',
+  'weakfish': 'Weakfish',
   'bluefin-tuna': 'Bluefin tuna',
   'bonito': 'Bonito',
-  'weakfish': 'Weakfish',
-  'tilefish': 'Tilefish',
   'yellowfin-tuna': 'Yellowfin tuna',
   'marlin': 'Marlin',
+  'tilefish': 'Tilefish',
   'scup': 'Scup',
   'cobia': 'Cobia',
   'triggerfish': 'Triggerfish',
-  'false-albacore': 'False albacore',
   'black-drum': 'Black drum',
   'cod': 'Cod',
+  'false-albacore': 'False albacore',
   'x-albacore-tuna': 'Albacore tuna',
   'x-barrelfish': 'Barrelfish',
   'x-bass': 'Bass',
@@ -1327,6 +1345,7 @@ export const newJerseySpeciesLabels: Readonly<Record<NewJerseySpeciesId, string>
   'x-lake-trout': 'Lake trout',
   'x-largemouth-bass': 'Largemouth bass',
   'x-mackerel': 'Mackerel',
+  'x-mahi-mahi': 'Mahi-mahi',
   'x-muskellunge-muskie': 'Muskellunge (muskie)',
   'x-northern-pike': 'Northern pike',
   'x-panfish': 'Panfish',
@@ -1357,21 +1376,21 @@ export const newJerseySpeciesOptions: readonly NewJerseyFilterOption<NewJerseySp
   { id: 'tautog', label: 'Tautog', members: ['tautog'] },
   { id: 'bluefish', label: 'Bluefish', members: ['bluefish'] },
   { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
-  { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
   { id: 'shark', label: 'Shark', members: ['shark'] },
+  { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
+  { id: 'weakfish', label: 'Weakfish', members: ['weakfish'] },
   { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
   { id: 'bonito', label: 'Bonito', members: ['bonito'] },
-  { id: 'weakfish', label: 'Weakfish', members: ['weakfish'] },
-  { id: 'tilefish', label: 'Tilefish', members: ['tilefish'] },
   { id: 'yellowfin-tuna', label: 'Yellowfin tuna', members: ['yellowfin-tuna'] },
   { id: 'marlin', label: 'Marlin', members: ['marlin'] },
+  { id: 'tilefish', label: 'Tilefish', members: ['tilefish'] },
   { id: 'scup', label: 'Scup', members: ['scup'] },
   { id: 'cobia', label: 'Cobia', members: ['cobia'] },
   { id: 'triggerfish', label: 'Triggerfish', members: ['triggerfish'] },
-  { id: 'false-albacore', label: 'False albacore', members: ['false-albacore'] },
   { id: 'black-drum', label: 'Black drum', members: ['black-drum'] },
   { id: 'cod', label: 'Cod', members: ['cod'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-barrelfish', 'x-bass', 'x-brook-trout', 'x-brown-trout', 'x-catfish', 'x-chain-pickerel', 'x-channel-catfish', 'x-crappie', 'x-croaker', 'x-drum', 'x-hake', 'x-hybrid-striped-bass', 'x-king-mackerel-kingfish', 'x-lake-trout', 'x-largemouth-bass', 'x-mackerel', 'x-muskellunge-muskie', 'x-northern-pike', 'x-panfish', 'x-perch', 'x-pollock', 'x-pufferfish-blowfish', 'x-rainbow-trout', 'x-ray', 'x-red-snapper', 'x-sailfish', 'x-sea-robin', 'x-seatrout', 'x-shad', 'x-sheepshead', 'x-smallmouth-bass', 'x-spanish-mackerel', 'x-swordfish', 'x-tautog-blackfish', 'x-wahoo', 'x-walleye', 'x-white-perch'] },
+  { id: 'false-albacore', label: 'False albacore', members: ['false-albacore'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-barrelfish', 'x-bass', 'x-brook-trout', 'x-brown-trout', 'x-catfish', 'x-chain-pickerel', 'x-channel-catfish', 'x-crappie', 'x-croaker', 'x-drum', 'x-hake', 'x-hybrid-striped-bass', 'x-king-mackerel-kingfish', 'x-lake-trout', 'x-largemouth-bass', 'x-mackerel', 'x-mahi-mahi', 'x-muskellunge-muskie', 'x-northern-pike', 'x-panfish', 'x-perch', 'x-pollock', 'x-pufferfish-blowfish', 'x-rainbow-trout', 'x-ray', 'x-red-snapper', 'x-sailfish', 'x-sea-robin', 'x-seatrout', 'x-shad', 'x-sheepshead', 'x-smallmouth-bass', 'x-spanish-mackerel', 'x-swordfish', 'x-tautog-blackfish', 'x-wahoo', 'x-walleye', 'x-white-perch'] },
 ];
 
 export const newJerseyWaterTypeLabels: Readonly<Record<NewJerseyWaterTypeId, string>> = {

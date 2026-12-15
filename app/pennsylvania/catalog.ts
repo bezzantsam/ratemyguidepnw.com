@@ -5,7 +5,7 @@ export type PennsylvaniaLocationKind = 'departure' | 'base' | 'service-area' | '
 export type PennsylvaniaLocation = Readonly<{ kind: PennsylvaniaLocationKind; value: string }>;
 export type PennsylvaniaSourceKind = 'official' | 'marketplace' | 'state-directory';
 export type PennsylvaniaSource = Readonly<{ kind: PennsylvaniaSourceKind; url: `https://${string}`; label?: string }>;
-export type PennsylvaniaSpeciesId = 'smallmouth-bass' | 'walleye' | 'steelhead' | 'lake-trout' | 'brown-trout' | 'perch' | 'rainbow-trout' | 'trout-general' | 'musky' | 'striped-bass' | 'brook-trout' | 'catfish' | 'bass-other' | 'largemouth-bass' | 'x-american-shad' | 'x-bluefish' | 'x-bluegill' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-hybrid-striped-bass' | 'x-northern-pike' | 'x-panfish' | 'x-redhorse-sucker' | 'x-shad' | 'x-weakfish' | 'x-white-bass' | 'x-white-perch';
+export type PennsylvaniaSpeciesId = 'smallmouth-bass' | 'walleye' | 'steelhead' | 'lake-trout' | 'brown-trout' | 'perch' | 'rainbow-trout' | 'trout-general' | 'brook-trout' | 'musky' | 'striped-bass' | 'catfish' | 'bass-other' | 'largemouth-bass' | 'x-american-shad' | 'x-bluefish' | 'x-bluegill' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-hybrid-striped-bass' | 'x-northern-pike' | 'x-panfish' | 'x-redhorse-sucker' | 'x-shad' | 'x-weakfish' | 'x-white-bass' | 'x-white-perch';
 export type PennsylvaniaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type PennsylvaniaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type PennsylvaniaPublicListing = Readonly<{
@@ -573,7 +573,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "central-pennsylvania-trout-streams-and-raystown-lake",
     locations: [{"kind":"base","value":"Coburn, PA"}],
     sources: [{"kind":"official","url":"https://thefeatheredhook.com/"}],
-    species: ["smallmouth-bass","brown-trout","musky","brook-trout"],
+    species: ["smallmouth-bass","brown-trout","brook-trout","musky"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -582,6 +582,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "central-pennsylvania-trout-streams-and-raystown-lake",
     locations: [{"kind":"service-area","value":"Central Pennsylvania"}],
     sources: [{"kind":"official","url":"https://www.pafishingguides.com/"}],
+    species: ["smallmouth-bass","steelhead","brown-trout","rainbow-trout","brook-trout"],
   },
   {
     id: "pa-oak-hall-outfitters",
@@ -657,6 +658,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "central-pennsylvania-trout-streams-and-raystown-lake",
     locations: [{"kind":"service-area","value":"Pine Creek Valley, PA"}],
     sources: [{"kind":"official","url":"https://slateruntackleshop.com/pages/guide-service"}],
+    species: ["trout-general"],
   },
   {
     id: "pa-clappers-guide-service",
@@ -825,6 +827,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "susquehanna-river-and-the-endless-mountains",
     locations: [{"kind":"base","value":"Hershey, PA"}],
     sources: [{"kind":"official","url":"https://www.chocolatetownriverguide.com/"}],
+    species: ["smallmouth-bass"],
   },
   {
     id: "pa-reel-river-adventures",
@@ -832,6 +835,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "susquehanna-river-and-the-endless-mountains",
     locations: [{"kind":"service-area","value":"Susquehanna River, PA"}],
     sources: [{"kind":"official","url":"https://reelriveradventure.com/"}],
+    species: ["smallmouth-bass"],
   },
   {
     id: "pa-koinonia-guide-service",
@@ -959,6 +963,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "poconos-lehigh-valley-and-the-delaware-river",
     locations: [{"kind":"service-area","value":"Lehigh River, Susquehanna River, Juniata River, Lehigh Valley"}],
     sources: [{"kind":"official","url":"https://www.patroutfitters.fish/"}],
+    species: ["smallmouth-bass","brown-trout","trout-general"],
   },
   {
     id: "pa-anglers-refuge",
@@ -2524,9 +2529,9 @@ export const pennsylvaniaSpeciesLabels: Readonly<Record<PennsylvaniaSpeciesId, s
   'perch': 'Perch',
   'rainbow-trout': 'Rainbow trout',
   'trout-general': 'Trout (general)',
+  'brook-trout': 'Brook trout',
   'musky': 'Musky',
   'striped-bass': 'Striped bass',
-  'brook-trout': 'Brook trout',
   'catfish': 'Catfish',
   'bass-other': 'Bass (other)',
   'largemouth-bass': 'Largemouth bass',
@@ -2556,9 +2561,9 @@ export const pennsylvaniaSpeciesOptions: readonly PennsylvaniaFilterOption<Penns
   { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
+  { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'musky', label: 'Musky', members: ['musky'] },
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
-  { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },

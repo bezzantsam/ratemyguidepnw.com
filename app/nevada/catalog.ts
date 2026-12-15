@@ -5,7 +5,7 @@ export type NevadaLocationKind = 'departure' | 'base' | 'service-area' | 'locali
 export type NevadaLocation = Readonly<{ kind: NevadaLocationKind; value: string }>;
 export type NevadaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type NevadaSource = Readonly<{ kind: NevadaSourceKind; url: `https://${string}`; label?: string }>;
-export type NevadaSpeciesId = 'cutthroat-trout' | 'brown-trout' | 'rainbow-trout' | 'trout-general' | 'lake-trout' | 'kokanee' | 'smallmouth-bass' | 'striped-bass' | 'x-bass' | 'x-bonefish' | 'x-brook-trout' | 'x-carp' | 'x-catfish' | 'x-largemouth-bass' | 'x-peacock-bass' | 'x-permit' | 'x-shad' | 'x-tarpon' | 'x-whitefish';
+export type NevadaSpeciesId = 'cutthroat-trout' | 'brown-trout' | 'rainbow-trout' | 'trout-general' | 'lake-trout' | 'striped-bass' | 'kokanee' | 'smallmouth-bass' | 'x-bass' | 'x-bonefish' | 'x-brook-trout' | 'x-carp' | 'x-catfish' | 'x-largemouth-bass' | 'x-peacock-bass' | 'x-permit' | 'x-shad' | 'x-tarpon' | 'x-whitefish';
 export type NevadaWaterTypeId = 'inshore-and-flats' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NevadaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NevadaPublicListing = Readonly<{
@@ -277,7 +277,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "pyramid-lake",
     locations: [{"kind":"service-area","value":"Pyramid Lake"}],
     sources: [{"kind":"official","url":"https://www.offthehookflyfishing.com/pyramid-lake-nevada-fly-fishing-guide"}],
-    species: ["cutthroat-trout","smallmouth-bass","striped-bass","x-shad"],
+    species: ["cutthroat-trout","striped-bass","smallmouth-bass","x-shad"],
     waterTypes: ["lake","fly-and-wade-water"],
   },
   {
@@ -329,6 +329,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "elko-the-ruby-mountains-and-northeast-nevada",
     locations: [{"kind":"service-area","value":"Alpine lakes in the Ruby Mountains, Nevada"}],
     sources: [{"kind":"official","url":"https://nhdo.com/summer_pack_trips.html"}],
+    species: ["rainbow-trout","x-brook-trout"],
   },
   {
     id: "nv-jarbidge-wilderness-guide-and-packing",
@@ -384,7 +385,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "lake-mead-and-laughlin",
     locations: [{"kind":"locality","value":"Callville Bay, NV"}],
     sources: [{"kind":"official","url":"https://www.steckelfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/39617"}],
-    species: ["smallmouth-bass","striped-bass","x-largemouth-bass"],
+    species: ["striped-bass","smallmouth-bass","x-largemouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -393,7 +394,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "lake-mead-and-laughlin",
     locations: [{"kind":"locality","value":"Hemenway Harbor, Boulder City, NV"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/32078"}],
-    species: ["smallmouth-bass","striped-bass","x-carp","x-catfish"],
+    species: ["striped-bass","smallmouth-bass","x-carp","x-catfish"],
     waterTypes: ["lake"],
   },
   {
@@ -402,7 +403,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "lake-mead-and-laughlin",
     locations: [{"kind":"locality","value":"Boulder City, NV"}],
     sources: [{"kind":"official","url":"https://lasvegassportfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/41456"}],
-    species: ["smallmouth-bass","striped-bass","x-largemouth-bass"],
+    species: ["striped-bass","smallmouth-bass","x-largemouth-bass"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -411,6 +412,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "lake-mead-and-laughlin",
     locations: [{"kind":"locality","value":"Las Vegas, NV"}],
     sources: [{"kind":"official","url":"https://www.lakemeadfishingguide.com/"}],
+    species: ["striped-bass"],
   },
   {
     id: "nv-las-vegas-fishing-tours",
@@ -418,7 +420,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "lake-mead-and-laughlin",
     locations: [{"kind":"service-area","value":"Lake Mead and Colorado River"}],
     sources: [{"kind":"official","url":"https://lasvegasfishingtours.com/"}],
-    species: ["smallmouth-bass","striped-bass"],
+    species: ["striped-bass","smallmouth-bass"],
     waterTypes: ["lake"],
   },
 ];
@@ -431,9 +433,9 @@ export const nevadaSpeciesLabels: Readonly<Record<NevadaSpeciesId, string>> = {
   'rainbow-trout': 'Rainbow trout',
   'trout-general': 'Trout (general)',
   'lake-trout': 'Lake trout',
+  'striped-bass': 'Striped bass',
   'kokanee': 'Kokanee',
   'smallmouth-bass': 'Smallmouth bass',
-  'striped-bass': 'Striped bass',
   'x-bass': 'Bass',
   'x-bonefish': 'Bonefish',
   'x-brook-trout': 'Brook trout',
@@ -453,9 +455,9 @@ export const nevadaSpeciesOptions: readonly NevadaFilterOption<NevadaSpeciesId>[
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
+  { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
   { id: 'kokanee', label: 'Kokanee', members: ['kokanee'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
-  { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
   { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bonefish', 'x-brook-trout', 'x-carp', 'x-catfish', 'x-largemouth-bass', 'x-peacock-bass', 'x-permit', 'x-shad', 'x-tarpon', 'x-whitefish'] },
 ];
 

@@ -438,7 +438,8 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     name: "Chartered Waters Trout Shop and Guide Service",
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"base","value":"Hollister, MO"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.visitmo.com/things-to-do/chartered-waters-trout-shop-and-guide-service"}],
+    sources: [{"kind":"official","url":"https://www.charteredwaters.com/"},{"kind":"tourism-directory","url":"https://www.visitmo.com/things-to-do/chartered-waters-trout-shop-and-guide-service"}],
+    species: ["trout-general"],
   },
   {
     id: "mo-excelled-fishing-charters",

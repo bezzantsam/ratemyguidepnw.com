@@ -5,7 +5,7 @@ export type DelawareLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type DelawareLocation = Readonly<{ kind: DelawareLocationKind; value: string }>;
 export type DelawareSourceKind = 'official' | 'marketplace';
 export type DelawareSource = Readonly<{ kind: DelawareSourceKind; url: `https://${string}`; label?: string }>;
-export type DelawareSpeciesId = 'flounder' | 'black-sea-bass' | 'shark' | 'striped-bass' | 'tautog' | 'bluefish' | 'tuna-other' | 'mahi-mahi' | 'black-drum' | 'bluefin-tuna' | 'marlin' | 'tilefish' | 'triggerfish' | 'yellowfin-tuna' | 'drum' | 'sheepshead' | 'spanish-mackerel' | 'speckled-trout' | 'wahoo' | 'weakfish' | 'x-albacore-tuna' | 'x-atlantic-croaker' | 'x-atlantic-spadefish' | 'x-bass' | 'x-billfish' | 'x-blue-crab' | 'x-bonito' | 'x-catfish' | 'x-clam' | 'x-cobia' | 'x-croaker' | 'x-dogfish' | 'x-houndfish' | 'x-king-mackerel-kingfish' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-needlefish' | 'x-ray' | 'x-red-drum-redfish' | 'x-scup' | 'x-skate' | 'x-snakehead' | 'x-spot' | 'x-stingray' | 'x-swordfish' | 'x-trout' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-perch';
+export type DelawareSpeciesId = 'flounder' | 'black-sea-bass' | 'shark' | 'striped-bass' | 'tautog' | 'bluefish' | 'tuna-other' | 'mahi-mahi' | 'bluefin-tuna' | 'black-drum' | 'marlin' | 'tilefish' | 'triggerfish' | 'yellowfin-tuna' | 'wahoo' | 'drum' | 'x-albacore-tuna' | 'x-atlantic-croaker' | 'x-atlantic-spadefish' | 'x-bass' | 'x-billfish' | 'x-blue-crab' | 'x-bonito' | 'x-catfish' | 'x-clam' | 'x-cobia' | 'x-croaker' | 'x-dogfish' | 'x-houndfish' | 'x-king-mackerel-kingfish' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-mahi-mahi' | 'x-needlefish' | 'x-ray' | 'x-red-drum-redfish' | 'x-ribbonfish-cutlassfish' | 'x-scup' | 'x-sea-robin' | 'x-seatrout' | 'x-sheepshead' | 'x-skate' | 'x-snakehead' | 'x-spanish-mackerel' | 'x-spot' | 'x-spotted-seatrout' | 'x-stingray' | 'x-swordfish' | 'x-trout' | 'x-weakfish' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-perch';
 export type DelawareWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'river-or-stream' | 'fly-and-wade-water';
 export type DelawareFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type DelawarePublicListing = Readonly<{
@@ -36,7 +36,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "lewes-and-delaware-bay",
     locations: [{"kind":"locality","value":"Lewes, DE"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/33088"}],
-    species: ["flounder","striped-bass","tautog","bluefish","speckled-trout","x-skate"],
+    species: ["flounder","striped-bass","tautog","bluefish","x-skate","x-spotted-seatrout"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -45,7 +45,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "lewes-and-delaware-bay",
     locations: [{"kind":"locality","value":"Lewes, DE"}],
     sources: [{"kind":"official","url":"https://formationinshore.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/47868"}],
-    species: ["flounder","striped-bass","tautog","bluefish","black-drum","triggerfish","sheepshead"],
+    species: ["flounder","striped-bass","tautog","bluefish","black-drum","triggerfish","x-sheepshead"],
     waterTypes: ["nearshore","inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -81,7 +81,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "lewes-and-delaware-bay",
     locations: [{"kind":"locality","value":"Lewes, DE"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/31793"}],
-    species: ["flounder","striped-bass","spanish-mackerel","speckled-trout","weakfish","x-bass","x-catfish","x-dogfish","x-needlefish","x-red-drum-redfish","x-snakehead","x-yellow-perch"],
+    species: ["flounder","striped-bass","x-bass","x-catfish","x-dogfish","x-needlefish","x-red-drum-redfish","x-snakehead","x-spanish-mackerel","x-spotted-seatrout","x-weakfish","x-yellow-perch"],
     waterTypes: ["nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -90,7 +90,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "lewes-and-delaware-bay",
     locations: [{"kind":"locality","value":"Lewes, DE"}],
     sources: [{"kind":"official","url":"https://www.bottomline-sportfishing.com/"}],
-    species: ["flounder","black-sea-bass","tuna-other","mahi-mahi","black-drum","bluefin-tuna","marlin","tilefish","yellowfin-tuna","wahoo","x-albacore-tuna"],
+    species: ["flounder","black-sea-bass","tuna-other","mahi-mahi","bluefin-tuna","black-drum","marlin","tilefish","yellowfin-tuna","wahoo","x-albacore-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -108,7 +108,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "lewes-and-delaware-bay",
     locations: [{"kind":"locality","value":"Lewes, DE"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/12887"}],
-    species: ["flounder","black-sea-bass","shark","striped-bass","mahi-mahi","black-drum","bluefin-tuna","marlin","yellowfin-tuna"],
+    species: ["flounder","black-sea-bass","shark","striped-bass","mahi-mahi","bluefin-tuna","black-drum","marlin","yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -163,7 +163,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "lewes-and-delaware-bay",
     locations: [{"kind":"locality","value":"Lewes, DE"}],
     sources: [{"kind":"official","url":"https://www.grizzlysportfishing.com/"}],
-    species: ["flounder","black-sea-bass","shark","striped-bass","tautog","bluefish","tuna-other","black-drum","bluefin-tuna","triggerfish","sheepshead","speckled-trout","x-croaker"],
+    species: ["flounder","black-sea-bass","shark","striped-bass","tautog","bluefish","tuna-other","bluefin-tuna","black-drum","triggerfish","x-croaker","x-seatrout","x-sheepshead"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -172,6 +172,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "lewes-and-delaware-bay",
     locations: [{"kind":"locality","value":"Bowers Beach, DE"}],
     sources: [{"kind":"official","url":"https://www.captainsladycharters.com/"}],
+    species: ["flounder","bluefish","triggerfish","drum","x-croaker","x-ribbonfish-cutlassfish","x-sea-robin","x-trout"],
   },
   {
     id: "de-fisherman-s-wharf",
@@ -188,7 +189,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "lewes-and-delaware-bay",
     locations: [{"kind":"service-area","value":"Lewes and Rehoboth Canal"}],
     sources: [{"kind":"official","url":"https://truetolifeoutdoors.com/chartered-fishing-trips-1"}],
-    species: ["flounder","shark","striped-bass","bluefish","triggerfish","weakfish","x-atlantic-spadefish"],
+    species: ["flounder","shark","striped-bass","bluefish","triggerfish","x-atlantic-spadefish","x-weakfish"],
     waterTypes: ["inshore-and-flats","bay","river-or-stream"],
   },
   {
@@ -197,7 +198,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "lewes-and-delaware-bay",
     locations: [{"kind":"departure","value":"Lewes Public Boat Ramp, Roosevelt Inlet, DE"}],
     sources: [{"kind":"official","url":"https://www.tiderunneradventures.com/fishing"}],
-    species: ["flounder","striped-bass","tautog","black-drum","sheepshead"],
+    species: ["flounder","striped-bass","tautog","black-drum","x-sheepshead"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -206,7 +207,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "indian-river-inlet-and-the-delaware-coast",
     locations: [{"kind":"base","value":"Indian River Marina, DE"}],
     sources: [{"kind":"official","url":"https://www.captikeiicharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38011"}],
-    species: ["flounder","black-sea-bass","shark","tautog","bluefish","mahi-mahi","spanish-mackerel","weakfish","x-bonito","x-dogfish","x-little-tunny-false-albacore","x-whiting-kingfish-sea-mullet"],
+    species: ["flounder","black-sea-bass","shark","tautog","bluefish","mahi-mahi","x-bonito","x-dogfish","x-little-tunny-false-albacore","x-spanish-mackerel","x-weakfish","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -215,7 +216,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "indian-river-inlet-and-the-delaware-coast",
     locations: [{"kind":"base","value":"Long Neck, Millsboro, DE"}],
     sources: [{"kind":"official","url":"https://goodcompanycharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/47097"}],
-    species: ["flounder","black-sea-bass","shark","striped-bass","tautog","tuna-other","black-drum","tilefish","triggerfish","spanish-mackerel","x-atlantic-croaker"],
+    species: ["flounder","black-sea-bass","shark","striped-bass","tautog","tuna-other","black-drum","tilefish","triggerfish","x-atlantic-croaker","x-spanish-mackerel"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -233,7 +234,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "indian-river-inlet-and-the-delaware-coast",
     locations: [{"kind":"locality","value":"Bethany Beach, DE"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38618"}],
-    species: ["flounder","black-sea-bass","bluefish","tuna-other","mahi-mahi","bluefin-tuna","marlin","tilefish","yellowfin-tuna","speckled-trout","x-albacore-tuna"],
+    species: ["flounder","black-sea-bass","bluefish","tuna-other","mahi-mahi","bluefin-tuna","marlin","tilefish","yellowfin-tuna","x-albacore-tuna","x-spotted-seatrout"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -242,7 +243,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "indian-river-inlet-and-the-delaware-coast",
     locations: [{"kind":"locality","value":"Bethany Beach, DE"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/36359"}],
-    species: ["flounder","black-sea-bass","striped-bass","tautog","bluefish","triggerfish","sheepshead","weakfish"],
+    species: ["flounder","black-sea-bass","striped-bass","tautog","bluefish","triggerfish","x-sheepshead","x-weakfish"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -260,6 +261,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "indian-river-inlet-and-the-delaware-coast",
     locations: [{"kind":"locality","value":"Indian River Inlet, DE"}],
     sources: [{"kind":"official","url":"https://www.jadeii.com/"}],
+    species: ["shark","bluefin-tuna","marlin","yellowfin-tuna","wahoo","x-mahi-mahi"],
   },
   {
     id: "de-nomad-charters",
@@ -368,6 +370,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "indian-river-inlet-and-the-delaware-coast",
     locations: [{"kind":"service-area","value":"Indian River Inlet"}],
     sources: [{"kind":"official","url":"https://www.rockhardsportfishing.com/"}],
+    species: ["flounder","black-sea-bass","striped-bass","tautog","tuna-other","tilefish","wahoo","x-billfish","x-mahi-mahi"],
   },
   {
     id: "de-action-jackson-sportfishing",
@@ -375,7 +378,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     region: "indian-river-inlet-and-the-delaware-coast",
     locations: [{"kind":"departure","value":"Indian River Marina, DE"}],
     sources: [{"kind":"official","url":"https://www.actionjacksonsportfish.com/"}],
-    species: ["flounder","black-sea-bass","shark","tautog","bluefish","mahi-mahi","black-drum","bluefin-tuna","marlin","tilefish","triggerfish","yellowfin-tuna","spanish-mackerel","wahoo","x-little-tunny-false-albacore"],
+    species: ["flounder","black-sea-bass","shark","tautog","bluefish","mahi-mahi","bluefin-tuna","black-drum","marlin","tilefish","triggerfish","yellowfin-tuna","wahoo","x-little-tunny-false-albacore","x-spanish-mackerel"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -425,18 +428,14 @@ export const delawareSpeciesLabels: Readonly<Record<DelawareSpeciesId, string>> 
   'bluefish': 'Bluefish',
   'tuna-other': 'Tuna (other)',
   'mahi-mahi': 'Mahi-mahi',
-  'black-drum': 'Black drum',
   'bluefin-tuna': 'Bluefin tuna',
+  'black-drum': 'Black drum',
   'marlin': 'Marlin',
   'tilefish': 'Tilefish',
   'triggerfish': 'Triggerfish',
   'yellowfin-tuna': 'Yellowfin tuna',
-  'drum': 'Drum',
-  'sheepshead': 'Sheepshead',
-  'spanish-mackerel': 'Spanish mackerel',
-  'speckled-trout': 'Speckled trout',
   'wahoo': 'Wahoo',
-  'weakfish': 'Weakfish',
+  'drum': 'Drum',
   'x-albacore-tuna': 'Albacore tuna',
   'x-atlantic-croaker': 'Atlantic croaker',
   'x-atlantic-spadefish': 'Atlantic spadefish',
@@ -453,16 +452,24 @@ export const delawareSpeciesLabels: Readonly<Record<DelawareSpeciesId, string>> 
   'x-king-mackerel-kingfish': 'King mackerel (kingfish)',
   'x-little-tunny-false-albacore': 'Little tunny (false albacore)',
   'x-mackerel': 'Mackerel',
+  'x-mahi-mahi': 'Mahi-mahi',
   'x-needlefish': 'Needlefish',
   'x-ray': 'Ray',
   'x-red-drum-redfish': 'Red drum (redfish)',
+  'x-ribbonfish-cutlassfish': 'Ribbonfish (cutlassfish)',
   'x-scup': 'Scup',
+  'x-sea-robin': 'Sea robin',
+  'x-seatrout': 'Seatrout',
+  'x-sheepshead': 'Sheepshead',
   'x-skate': 'Skate',
   'x-snakehead': 'Snakehead',
+  'x-spanish-mackerel': 'Spanish mackerel',
   'x-spot': 'Spot',
+  'x-spotted-seatrout': 'Spotted seatrout',
   'x-stingray': 'Stingray',
   'x-swordfish': 'Swordfish',
   'x-trout': 'Trout',
+  'x-weakfish': 'Weakfish',
   'x-whiting-kingfish-sea-mullet': 'Whiting (kingfish, sea mullet)',
   'x-yellow-perch': 'Yellow perch',
 };
@@ -476,19 +483,15 @@ export const delawareSpeciesOptions: readonly DelawareFilterOption<DelawareSpeci
   { id: 'bluefish', label: 'Bluefish', members: ['bluefish'] },
   { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
   { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
-  { id: 'black-drum', label: 'Black drum', members: ['black-drum'] },
   { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
+  { id: 'black-drum', label: 'Black drum', members: ['black-drum'] },
   { id: 'marlin', label: 'Marlin', members: ['marlin'] },
   { id: 'tilefish', label: 'Tilefish', members: ['tilefish'] },
   { id: 'triggerfish', label: 'Triggerfish', members: ['triggerfish'] },
   { id: 'yellowfin-tuna', label: 'Yellowfin tuna', members: ['yellowfin-tuna'] },
-  { id: 'drum', label: 'Drum', members: ['drum'] },
-  { id: 'sheepshead', label: 'Sheepshead', members: ['sheepshead'] },
-  { id: 'spanish-mackerel', label: 'Spanish mackerel', members: ['spanish-mackerel'] },
-  { id: 'speckled-trout', label: 'Speckled trout', members: ['speckled-trout'] },
   { id: 'wahoo', label: 'Wahoo', members: ['wahoo'] },
-  { id: 'weakfish', label: 'Weakfish', members: ['weakfish'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-atlantic-croaker', 'x-atlantic-spadefish', 'x-bass', 'x-billfish', 'x-blue-crab', 'x-bonito', 'x-catfish', 'x-clam', 'x-cobia', 'x-croaker', 'x-dogfish', 'x-houndfish', 'x-king-mackerel-kingfish', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-needlefish', 'x-ray', 'x-red-drum-redfish', 'x-scup', 'x-skate', 'x-snakehead', 'x-spot', 'x-stingray', 'x-swordfish', 'x-trout', 'x-whiting-kingfish-sea-mullet', 'x-yellow-perch'] },
+  { id: 'drum', label: 'Drum', members: ['drum'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-atlantic-croaker', 'x-atlantic-spadefish', 'x-bass', 'x-billfish', 'x-blue-crab', 'x-bonito', 'x-catfish', 'x-clam', 'x-cobia', 'x-croaker', 'x-dogfish', 'x-houndfish', 'x-king-mackerel-kingfish', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-mahi-mahi', 'x-needlefish', 'x-ray', 'x-red-drum-redfish', 'x-ribbonfish-cutlassfish', 'x-scup', 'x-sea-robin', 'x-seatrout', 'x-sheepshead', 'x-skate', 'x-snakehead', 'x-spanish-mackerel', 'x-spot', 'x-spotted-seatrout', 'x-stingray', 'x-swordfish', 'x-trout', 'x-weakfish', 'x-whiting-kingfish-sea-mullet', 'x-yellow-perch'] },
 ];
 
 export const delawareWaterTypeLabels: Readonly<Record<DelawareWaterTypeId, string>> = {

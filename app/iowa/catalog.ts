@@ -5,7 +5,7 @@ export type IowaLocationKind = 'base' | 'service-area' | 'locality';
 export type IowaLocation = Readonly<{ kind: IowaLocationKind; value: string }>;
 export type IowaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type IowaSource = Readonly<{ kind: IowaSourceKind; url: `https://${string}`; label?: string }>;
-export type IowaSpeciesId = 'walleye' | 'crappie' | 'panfish' | 'bass-other' | 'musky' | 'trout-general' | 'largemouth-bass' | 'smallmouth-bass' | 'brown-trout' | 'catfish' | 'northern-pike' | 'brook-trout' | 'perch' | 'rainbow-trout' | 'white-bass' | 'x-hybrid-striped-bass' | 'x-yellow-bass';
+export type IowaSpeciesId = 'walleye' | 'crappie' | 'panfish' | 'musky' | 'bass-other' | 'largemouth-bass' | 'trout-general' | 'smallmouth-bass' | 'northern-pike' | 'brown-trout' | 'catfish' | 'perch' | 'brook-trout' | 'rainbow-trout' | 'white-bass' | 'x-hybrid-striped-bass' | 'x-yellow-bass';
 export type IowaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type IowaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type IowaPublicListing = Readonly<{
@@ -40,7 +40,7 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "iowa-great-lakes-and-okoboji",
     locations: [{"kind":"service-area","value":"Iowa Great Lakes / Okoboji region"}],
     sources: [{"kind":"official","url":"https://bojiguide.com/"}],
-    species: ["walleye","crappie","panfish","bass-other","musky","northern-pike","perch"],
+    species: ["walleye","crappie","panfish","musky","bass-other","northern-pike","perch"],
     waterTypes: ["lake"],
   },
   {
@@ -65,6 +65,7 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "iowa-great-lakes-and-okoboji",
     locations: [{"kind":"service-area","value":"Iowa Great Lakes / Okoboji region"}],
     sources: [{"kind":"official","url":"https://www.fishokoboji.com/"}],
+    species: ["walleye","panfish","musky","largemouth-bass","smallmouth-bass","northern-pike","perch"],
   },
   {
     id: "ia-iowa-angler-guide-service-llc",
@@ -89,7 +90,7 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "iowa-great-lakes-and-okoboji",
     locations: [{"kind":"service-area","value":"Spirit Lake and Okoboji, IA"}],
     sources: [{"kind":"official","url":"https://www.hookworxgs.com/"}],
-    species: ["walleye","panfish","bass-other","musky","northern-pike"],
+    species: ["walleye","panfish","musky","bass-other","northern-pike"],
     waterTypes: ["lake"],
   },
   {
@@ -315,7 +316,7 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "central-and-southeast-iowa",
     locations: [{"kind":"service-area","value":"Iowa public lakes, ponds and rivers"}],
     sources: [{"kind":"official","url":"https://www.515fishing.com/guided-trips"}],
-    species: ["walleye","crappie","smallmouth-bass","catfish","northern-pike","perch","white-bass","x-hybrid-striped-bass"],
+    species: ["walleye","crappie","smallmouth-bass","northern-pike","catfish","perch","white-bass","x-hybrid-striped-bass"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -358,16 +359,16 @@ export const iowaSpeciesLabels: Readonly<Record<IowaSpeciesId, string>> = {
   'walleye': 'Walleye',
   'crappie': 'Crappie',
   'panfish': 'Panfish',
-  'bass-other': 'Bass (other)',
   'musky': 'Musky',
-  'trout-general': 'Trout (general)',
+  'bass-other': 'Bass (other)',
   'largemouth-bass': 'Largemouth bass',
+  'trout-general': 'Trout (general)',
   'smallmouth-bass': 'Smallmouth bass',
+  'northern-pike': 'Northern pike',
   'brown-trout': 'Brown trout',
   'catfish': 'Catfish',
-  'northern-pike': 'Northern pike',
-  'brook-trout': 'Brook trout',
   'perch': 'Perch',
+  'brook-trout': 'Brook trout',
   'rainbow-trout': 'Rainbow trout',
   'white-bass': 'White bass',
   'x-hybrid-striped-bass': 'Hybrid striped bass',
@@ -378,16 +379,16 @@ export const iowaSpeciesOptions: readonly IowaFilterOption<IowaSpeciesId>[] = [
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
-  { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'musky', label: 'Musky', members: ['musky'] },
-  { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
+  { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
+  { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
+  { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
-  { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
-  { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
+  { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
   { id: 'other-species', label: 'Other species', members: ['x-hybrid-striped-bass', 'x-yellow-bass'] },

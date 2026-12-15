@@ -5,7 +5,7 @@ export type ArizonaLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type ArizonaLocation = Readonly<{ kind: ArizonaLocationKind; value: string }>;
 export type ArizonaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type ArizonaSource = Readonly<{ kind: ArizonaSourceKind; url: `https://${string}`; label?: string }>;
-export type ArizonaSpeciesId = 'largemouth-bass' | 'striped-bass' | 'bass-other' | 'trout-general' | 'smallmouth-bass' | 'crappie' | 'catfish' | 'rainbow-trout' | 'white-bass' | 'brown-trout' | 'x-bluegill' | 'x-brook-trout' | 'x-carp' | 'x-gizzard-shad' | 'x-grass-carp' | 'x-redear-sunfish-shellcracker' | 'x-sonoran-sucker' | 'x-sunfish-bream' | 'x-walleye' | 'x-yellow-bass';
+export type ArizonaSpeciesId = 'largemouth-bass' | 'striped-bass' | 'smallmouth-bass' | 'trout-general' | 'bass-other' | 'crappie' | 'catfish' | 'rainbow-trout' | 'white-bass' | 'brown-trout' | 'carp' | 'panfish' | 'x-brook-trout' | 'x-gizzard-shad' | 'x-sonoran-sucker' | 'x-walleye' | 'x-yellow-bass';
 export type ArizonaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type ArizonaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type ArizonaPublicListing = Readonly<{
@@ -57,7 +57,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "lees-ferry-lake-powell-and-page",
     locations: [{"kind":"base","value":"Page, AZ"}],
     sources: [{"kind":"official","url":"https://www.ambassadorguides.com/"}],
-    species: ["largemouth-bass","striped-bass","smallmouth-bass","crappie","catfish","x-bluegill","x-walleye"],
+    species: ["largemouth-bass","striped-bass","smallmouth-bass","crappie","catfish","panfish","x-walleye"],
     waterTypes: ["lake","fly-and-wade-water"],
   },
   {
@@ -66,6 +66,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "lees-ferry-lake-powell-and-page",
     locations: [{"kind":"service-area","value":"Page, AZ"}],
     sources: [{"kind":"official","url":"https://lakepowellguideservices.com/fishing-trips/"}],
+    species: ["largemouth-bass","striped-bass","smallmouth-bass","catfish","carp","panfish","x-walleye"],
   },
   {
     id: "az-lake-powell-fishing-guide-service",
@@ -136,7 +137,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "colorado-river-and-lake-mohave",
     locations: [{"kind":"service-area","value":"Willow Beach, AZ"}],
     sources: [{"kind":"official","url":"https://hookedonstripers.com/"}],
-    species: ["striped-bass","x-carp","x-gizzard-shad"],
+    species: ["striped-bass","carp","x-gizzard-shad"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -145,7 +146,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "colorado-river-and-lake-mohave",
     locations: [{"kind":"departure","value":"Windsor Beach, Lake Havasu City, AZ"}],
     sources: [{"kind":"official","url":"https://lakehavasuexperience.com/"}],
-    species: ["largemouth-bass","striped-bass","smallmouth-bass","catfish","x-redear-sunfish-shellcracker"],
+    species: ["largemouth-bass","striped-bass","smallmouth-bass","catfish","panfish"],
     waterTypes: ["reservoir"],
   },
   {
@@ -178,7 +179,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "phoenix-and-lake-pleasant",
     locations: [{"kind":"locality","value":"Peoria, AZ"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/43584"}],
-    species: ["largemouth-bass","striped-bass","smallmouth-bass","crappie","white-bass","x-redear-sunfish-shellcracker","x-sunfish-bream"],
+    species: ["largemouth-bass","striped-bass","smallmouth-bass","crappie","white-bass","panfish"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -286,7 +287,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "phoenix-and-lake-pleasant",
     locations: [{"kind":"service-area","value":"Salt River and Phoenix-area canals, AZ"}],
     sources: [{"kind":"official","url":"https://www.arizonaflyfishingadventures.com/arizonaflyfishingguides"}],
-    species: ["bass-other","trout-general","x-carp"],
+    species: ["trout-general","bass-other","carp"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -331,7 +332,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "phoenix-and-lake-pleasant",
     locations: [{"kind":"base","value":"Sun City, AZ"}],
     sources: [{"kind":"official","url":"https://arizonagreatadventurefishing.com/"}],
-    species: ["largemouth-bass","striped-bass","trout-general","smallmouth-bass","crappie","white-bass"],
+    species: ["largemouth-bass","striped-bass","smallmouth-bass","trout-general","crappie","white-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -340,7 +341,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "phoenix-and-lake-pleasant",
     locations: [{"kind":"base","value":"Phoenix, AZ"}],
     sources: [{"kind":"official","url":"https://lowaterguide.com/"}],
-    species: ["largemouth-bass","striped-bass","trout-general","smallmouth-bass","crappie","rainbow-trout","brown-trout","x-brook-trout","x-carp","x-grass-carp","x-sonoran-sucker"],
+    species: ["largemouth-bass","striped-bass","smallmouth-bass","trout-general","crappie","rainbow-trout","brown-trout","carp","x-brook-trout","x-sonoran-sucker"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -376,7 +377,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "mogollon-rim-and-white-mountains",
     locations: [{"kind":"base","value":"Sedona, AZ"}],
     sources: [{"kind":"official","url":"https://tailwaterflyco.com/"}],
-    species: ["bass-other","trout-general","x-carp"],
+    species: ["trout-general","bass-other","carp"],
     waterTypes: ["fly-and-wade-water"],
   },
   {
@@ -385,7 +386,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "mogollon-rim-and-white-mountains",
     locations: [{"kind":"service-area","value":"Verde River, AZ"}],
     sources: [{"kind":"official","url":"https://www.dirtyverdeoutfitters.com/"}],
-    species: ["bass-other","trout-general","catfish"],
+    species: ["trout-general","bass-other","catfish"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -394,7 +395,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "mogollon-rim-and-white-mountains",
     locations: [{"kind":"service-area","value":"Prescott and the Mogollon Rim, AZ"}],
     sources: [{"kind":"official","url":"https://frenchieflyfishing.com/"}],
-    species: ["bass-other","trout-general","rainbow-trout","brown-trout","x-brook-trout"],
+    species: ["trout-general","bass-other","rainbow-trout","brown-trout","x-brook-trout"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -403,6 +404,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "mogollon-rim-and-white-mountains",
     locations: [{"kind":"base","value":"Alpine, AZ"}],
     sources: [{"kind":"official","url":"https://www.hannaganmeadow.com/fishing"}],
+    species: ["trout-general","rainbow-trout","brown-trout"],
   },
   {
     id: "az-fly-fish-arizona-and-beyond",
@@ -419,7 +421,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "mogollon-rim-and-white-mountains",
     locations: [{"kind":"service-area","value":"Roosevelt Lake and Rim Country, AZ"}],
     sources: [{"kind":"official","url":"https://pirchoutdoors.com/fishing-guide/"}],
-    species: ["largemouth-bass","smallmouth-bass","crappie","rainbow-trout","x-bluegill","x-yellow-bass"],
+    species: ["largemouth-bass","smallmouth-bass","crappie","rainbow-trout","panfish","x-yellow-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -460,7 +462,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "mogollon-rim-and-white-mountains",
     locations: [{"kind":"base","value":"Whiteriver, AZ"}],
     sources: [{"kind":"official","url":"https://southaspectoutfitters.com/"}],
-    species: ["trout-general","smallmouth-bass"],
+    species: ["smallmouth-bass","trout-general"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -469,6 +471,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "other-arizona-waters",
     locations: [{"kind":"service-area","value":"Roosevelt Lake, AZ"}],
     sources: [{"kind":"official","url":"https://joshbertrandfishing.com/arizona-guided-bass-fishing/"}],
+    species: ["largemouth-bass","smallmouth-bass"],
   },
   {
     id: "az-yuma-outfitter",
@@ -486,22 +489,19 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
 export const arizonaSpeciesLabels: Readonly<Record<ArizonaSpeciesId, string>> = {
   'largemouth-bass': 'Largemouth bass',
   'striped-bass': 'Striped bass',
-  'bass-other': 'Bass (other)',
-  'trout-general': 'Trout (general)',
   'smallmouth-bass': 'Smallmouth bass',
+  'trout-general': 'Trout (general)',
+  'bass-other': 'Bass (other)',
   'crappie': 'Crappie',
   'catfish': 'Catfish',
   'rainbow-trout': 'Rainbow trout',
   'white-bass': 'White bass',
   'brown-trout': 'Brown trout',
-  'x-bluegill': 'Bluegill',
+  'carp': 'Carp',
+  'panfish': 'Panfish',
   'x-brook-trout': 'Brook trout',
-  'x-carp': 'Carp',
   'x-gizzard-shad': 'Gizzard shad',
-  'x-grass-carp': 'Grass carp',
-  'x-redear-sunfish-shellcracker': 'Redear sunfish (shellcracker)',
   'x-sonoran-sucker': 'Sonoran sucker',
-  'x-sunfish-bream': 'Sunfish (bream)',
   'x-walleye': 'Walleye',
   'x-yellow-bass': 'Yellow bass',
 };
@@ -509,15 +509,17 @@ export const arizonaSpeciesLabels: Readonly<Record<ArizonaSpeciesId, string>> = 
 export const arizonaSpeciesOptions: readonly ArizonaFilterOption<ArizonaSpeciesId>[] = [
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
-  { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
-  { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
+  { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
+  { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bluegill', 'x-brook-trout', 'x-carp', 'x-gizzard-shad', 'x-grass-carp', 'x-redear-sunfish-shellcracker', 'x-sonoran-sucker', 'x-sunfish-bream', 'x-walleye', 'x-yellow-bass'] },
+  { id: 'carp', label: 'Carp', members: ['carp'] },
+  { id: 'panfish', label: 'Panfish', members: ['panfish'] },
+  { id: 'other-species', label: 'Other species', members: ['x-brook-trout', 'x-gizzard-shad', 'x-sonoran-sucker', 'x-walleye', 'x-yellow-bass'] },
 ];
 
 export const arizonaWaterTypeLabels: Readonly<Record<ArizonaWaterTypeId, string>> = {

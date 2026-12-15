@@ -5,7 +5,7 @@ export type SouthDakotaLocationKind = 'departure' | 'base' | 'service-area' | 'l
 export type SouthDakotaLocation = Readonly<{ kind: SouthDakotaLocationKind; value: string }>;
 export type SouthDakotaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type SouthDakotaSource = Readonly<{ kind: SouthDakotaSourceKind; url: `https://${string}`; label?: string }>;
-export type SouthDakotaSpeciesId = 'walleye' | 'northern-pike' | 'perch' | 'smallmouth-bass' | 'crappie' | 'panfish' | 'catfish' | 'x-bass' | 'x-brown-trout' | 'x-carp' | 'x-gar' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-rainbow-trout' | 'x-salmon' | 'x-sauger' | 'x-trout' | 'x-white-bass';
+export type SouthDakotaSpeciesId = 'walleye' | 'perch' | 'northern-pike' | 'smallmouth-bass' | 'crappie' | 'panfish' | 'catfish' | 'x-bass' | 'x-brown-trout' | 'x-carp' | 'x-gar' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-rainbow-trout' | 'x-salmon' | 'x-sauger' | 'x-trout' | 'x-white-bass';
 export type SouthDakotaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type SouthDakotaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type SouthDakotaPublicListing = Readonly<{
@@ -40,7 +40,8 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     name: "Chasin' Tails South Dakota",
     region: "glacial-lakes",
     locations: [{"kind":"service-area","value":"Waubay area"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.sdglaciallakes.com/directory/chasin-tails-south-dakota/"}],
+    sources: [{"kind":"official","url":"https://www.chasintailssd.com/"},{"kind":"tourism-directory","url":"https://www.sdglaciallakes.com/directory/chasin-tails-south-dakota/"}],
+    species: ["walleye","perch","crappie"],
   },
   {
     id: "sd-fish-hunter-guide-service",
@@ -73,7 +74,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "glacial-lakes",
     locations: [{"kind":"base","value":"Webster, SD"}],
     sources: [{"kind":"tourism-directory","url":"https://www.sdglaciallakes.com/directory/waubay-lake-guide-service/"}],
-    species: ["walleye","northern-pike","perch","smallmouth-bass","crappie"],
+    species: ["walleye","perch","northern-pike","smallmouth-bass","crappie"],
     waterTypes: ["lake"],
   },
   {
@@ -82,7 +83,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "glacial-lakes",
     locations: [{"kind":"service-area","value":"Webster, SD area and Glacial Lakes region"}],
     sources: [{"kind":"official","url":"https://www.spotonguideservice.com/about-us"}],
-    species: ["walleye","northern-pike","perch","panfish"],
+    species: ["walleye","perch","northern-pike","panfish"],
     waterTypes: ["lake"],
   },
   {
@@ -115,6 +116,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "glacial-lakes",
     locations: [{"kind":"service-area","value":"Northeast South Dakota / Glacial Lakes region"}],
     sources: [{"kind":"official","url":"https://www.northeastretreats.com/home"}],
+    species: ["walleye","perch","northern-pike","crappie","panfish"],
   },
   {
     id: "sd-south-dakotas-elite-guide-service",
@@ -144,7 +146,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "glacial-lakes",
     locations: [{"kind":"service-area","value":"Glacial Lakes, SD"}],
     sources: [{"kind":"official","url":"https://www.hiddenhilllodge.com/guided-fishing-south-dakota"}],
-    species: ["walleye","northern-pike","perch","smallmouth-bass"],
+    species: ["walleye","perch","northern-pike","smallmouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -153,7 +155,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "glacial-lakes",
     locations: [{"kind":"base","value":"Clark, SD"}],
     sources: [{"kind":"official","url":"https://www.doublepranch.com/fishing/"}],
-    species: ["walleye","northern-pike","perch","smallmouth-bass"],
+    species: ["walleye","perch","northern-pike","smallmouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -162,7 +164,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "glacial-lakes",
     locations: [{"kind":"base","value":"Webster, SD"}],
     sources: [{"kind":"official","url":"https://www.icyfishingllc.com/"}],
-    species: ["walleye","northern-pike","perch","crappie"],
+    species: ["walleye","perch","northern-pike","crappie"],
     waterTypes: ["lake"],
   },
   {
@@ -180,7 +182,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "glacial-lakes",
     locations: [{"kind":"base","value":"Estelline, SD"}],
     sources: [{"kind":"official","url":"https://www.southdakotaguidedfishing.com/"}],
-    species: ["walleye","northern-pike","perch","smallmouth-bass","crappie","panfish","x-bass"],
+    species: ["walleye","perch","northern-pike","smallmouth-bass","crappie","panfish","x-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -189,6 +191,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "glacial-lakes",
     locations: [{"kind":"base","value":"Arlington, SD"}],
     sources: [{"kind":"official","url":"https://www.northernprairieguide.com/"}],
+    species: ["walleye","perch"],
   },
   {
     id: "sd-dakota-backroads-guide-service",
@@ -265,6 +268,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "pierre-and-lake-oahe",
     locations: [{"kind":"base","value":"Pierre, SD"}],
     sources: [{"kind":"official","url":"https://hankasherfishing.com/"}],
+    species: ["walleye"],
   },
   {
     id: "sd-wades-lake-oahe-adventures",
@@ -384,6 +388,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "chamberlain-and-lake-francis-case",
     locations: [{"kind":"base","value":"Chamberlain, SD"}],
     sources: [{"kind":"official","url":"https://www.clelandguideservice.com/"}],
+    species: ["walleye"],
   },
   {
     id: "sd-platte-creek-lodge-walleye-guide-service",
@@ -391,6 +396,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "chamberlain-and-lake-francis-case",
     locations: [{"kind":"service-area","value":"Lake Francis Case, SD"}],
     sources: [{"kind":"official","url":"https://www.plattecreek.com/rates/"}],
+    species: ["walleye","smallmouth-bass"],
   },
   {
     id: "sd-central-dakota-guide-service",
@@ -398,6 +404,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "chamberlain-and-lake-francis-case",
     locations: [{"kind":"base","value":"Chamberlain, SD"}],
     sources: [{"kind":"official","url":"https://www.centraldakotaguideservice.com/"}],
+    species: ["walleye"],
   },
   {
     id: "sd-the-walleye-guys",
@@ -459,7 +466,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "other-south-dakota-waters",
     locations: [{"kind":"service-area","value":"Missouri River system in South Dakota"}],
     sources: [{"kind":"official","url":"https://www.oahewalleye.com/"}],
-    species: ["walleye","northern-pike","perch","smallmouth-bass","crappie","panfish","catfish","x-largemouth-bass","x-white-bass"],
+    species: ["walleye","perch","northern-pike","smallmouth-bass","crappie","panfish","catfish","x-largemouth-bass","x-white-bass"],
     waterTypes: ["lake","reservoir","river-or-stream"],
   },
   {
@@ -511,7 +518,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "other-south-dakota-waters",
     locations: [{"kind":"base","value":"Gregory, SD"}],
     sources: [{"kind":"official","url":"https://circlehranch.com/activities/"}],
-    species: ["northern-pike","perch","catfish","x-largemouth-bass"],
+    species: ["perch","northern-pike","catfish","x-largemouth-bass"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -527,8 +534,8 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
 // option covers a whole family. Counts are computed from the listings above when the page renders.
 export const southDakotaSpeciesLabels: Readonly<Record<SouthDakotaSpeciesId, string>> = {
   'walleye': 'Walleye',
-  'northern-pike': 'Northern pike',
   'perch': 'Perch',
+  'northern-pike': 'Northern pike',
   'smallmouth-bass': 'Smallmouth bass',
   'crappie': 'Crappie',
   'panfish': 'Panfish',
@@ -548,8 +555,8 @@ export const southDakotaSpeciesLabels: Readonly<Record<SouthDakotaSpeciesId, str
 
 export const southDakotaSpeciesOptions: readonly SouthDakotaFilterOption<SouthDakotaSpeciesId>[] = [
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
-  { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
+  { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },

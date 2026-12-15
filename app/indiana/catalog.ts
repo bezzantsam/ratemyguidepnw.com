@@ -5,7 +5,7 @@ export type IndianaLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type IndianaLocation = Readonly<{ kind: IndianaLocationKind; value: string }>;
 export type IndianaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type IndianaSource = Readonly<{ kind: IndianaSourceKind; url: `https://${string}`; label?: string }>;
-export type IndianaSpeciesId = 'coho-salmon' | 'lake-trout' | 'brown-trout' | 'chinook-salmon' | 'steelhead' | 'salmon-other' | 'smallmouth-bass' | 'crappie' | 'trout-general' | 'walleye' | 'musky' | 'panfish' | 'catfish' | 'largemouth-bass' | 'rainbow-trout' | 'hybrid-striped-bass' | 'striped-bass' | 'x-bass' | 'x-bowfin' | 'x-carp' | 'x-gar' | 'x-northern-pike' | 'x-perch' | 'x-sauger' | 'x-shad' | 'x-sucker';
+export type IndianaSpeciesId = 'coho-salmon' | 'lake-trout' | 'brown-trout' | 'steelhead' | 'chinook-salmon' | 'crappie' | 'salmon-other' | 'smallmouth-bass' | 'trout-general' | 'walleye' | 'catfish' | 'musky' | 'panfish' | 'largemouth-bass' | 'rainbow-trout' | 'hybrid-striped-bass' | 'striped-bass' | 'x-bass' | 'x-bowfin' | 'x-carp' | 'x-gar' | 'x-northern-pike' | 'x-perch' | 'x-sauger' | 'x-shad' | 'x-sucker';
 export type IndianaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type IndianaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type IndianaPublicListing = Readonly<{
@@ -40,7 +40,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "lake-michigan",
     locations: [{"kind":"service-area","value":"East Chicago, Gary, Burns Harbor and Michigan City, IN"}],
     sources: [{"kind":"official","url":"https://therodfathercharterfishing.com/"}],
-    species: ["coho-salmon","lake-trout","brown-trout","chinook-salmon","steelhead"],
+    species: ["coho-salmon","lake-trout","brown-trout","steelhead","chinook-salmon"],
     waterTypes: ["lake"],
   },
   {
@@ -49,7 +49,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "lake-michigan",
     locations: [{"kind":"departure","value":"Michigan City, IN"}],
     sources: [{"kind":"official","url":"https://www.originatorsportfishingcharters.com/michigan_city__indiana_charter.html"}],
-    species: ["coho-salmon","lake-trout","brown-trout","chinook-salmon","steelhead"],
+    species: ["coho-salmon","lake-trout","brown-trout","steelhead","chinook-salmon"],
     waterTypes: ["lake"],
   },
   {
@@ -86,7 +86,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     vessel: "Crorkindill",
     locations: [{"kind":"base","value":"Michigan City, IN"}],
     sources: [{"kind":"official","url":"https://www.tightlinefish.com/"}],
-    species: ["coho-salmon","lake-trout","chinook-salmon","steelhead"],
+    species: ["coho-salmon","lake-trout","steelhead","chinook-salmon"],
     waterTypes: ["lake"],
   },
   {
@@ -138,7 +138,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "lake-michigan",
     locations: [{"kind":"base","value":"Michigan City, IN"}],
     sources: [{"kind":"official","url":"https://firedrillcharters.com/charters/"}],
-    species: ["coho-salmon","lake-trout","brown-trout","chinook-salmon","steelhead"],
+    species: ["coho-salmon","lake-trout","brown-trout","steelhead","chinook-salmon"],
     waterTypes: ["offshore","lake"],
   },
   {
@@ -147,7 +147,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "lake-michigan",
     locations: [{"kind":"service-area","value":"East Chicago, Indiana"}],
     sources: [{"kind":"official","url":"https://www.schellfishcharters.com/about-us.html"}],
-    species: ["coho-salmon","lake-trout","brown-trout","chinook-salmon","steelhead","x-perch"],
+    species: ["coho-salmon","lake-trout","brown-trout","steelhead","chinook-salmon","x-perch"],
     waterTypes: ["lake"],
   },
   {
@@ -156,6 +156,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "lake-michigan",
     locations: [{"kind":"service-area","value":"Portage, IN"}],
     sources: [{"kind":"official","url":"https://www.spoonfedcharters.com/"}],
+    species: ["coho-salmon","lake-trout","brown-trout","steelhead"],
   },
   {
     id: "in-fish-master-guide",
@@ -163,7 +164,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "lake-michigan",
     locations: [{"kind":"base","value":"Portage, IN"}],
     sources: [{"kind":"official","url":"https://fishmasterguide.net/"}],
-    species: ["coho-salmon","lake-trout","brown-trout","chinook-salmon","steelhead"],
+    species: ["coho-salmon","lake-trout","brown-trout","steelhead","chinook-salmon"],
     waterTypes: ["lake"],
   },
   {
@@ -172,7 +173,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "lake-michigan",
     locations: [{"kind":"departure","value":"Washington Park Marina, Michigan City, IN"}],
     sources: [{"kind":"official","url":"https://www.faroutfishingcharters.com/"}],
-    species: ["coho-salmon","lake-trout","brown-trout","chinook-salmon","steelhead","x-perch"],
+    species: ["coho-salmon","lake-trout","brown-trout","steelhead","chinook-salmon","x-perch"],
     waterTypes: ["lake"],
   },
   {
@@ -181,7 +182,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "northern-indiana-lakes-and-rivers",
     locations: [{"kind":"locality","value":"South Bend, IN"}],
     sources: [{"kind":"marketplace","url":"https://guidesly.com/book-a-guide/guide-details/Voirol-Charters"}],
-    species: ["smallmouth-bass","crappie","walleye","panfish","largemouth-bass","x-northern-pike"],
+    species: ["crappie","smallmouth-bass","walleye","panfish","largemouth-bass","x-northern-pike"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -216,7 +217,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "northern-indiana-lakes-and-rivers",
     locations: [{"kind":"service-area","value":"Northern Indiana tributaries"}],
     sources: [{"kind":"official","url":"https://mitchtaebel.wixsite.com/indianasteelhead/about"}],
-    species: ["coho-salmon","brown-trout","chinook-salmon","steelhead"],
+    species: ["coho-salmon","brown-trout","steelhead","chinook-salmon"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -298,7 +299,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "brookville-lake-and-whitewater-river",
     locations: [{"kind":"service-area","value":"Brookville Lake, Indiana"}],
     sources: [{"kind":"official","url":"https://www.wildcatguideservice.com/"}],
-    species: ["crappie","trout-general","panfish","catfish"],
+    species: ["crappie","trout-general","catfish","panfish"],
     waterTypes: ["bay","lake","river-or-stream"],
   },
   {
@@ -316,7 +317,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "brookville-lake-and-whitewater-river",
     locations: [{"kind":"locality","value":"Quakertown, IN"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/39686"}],
-    species: ["smallmouth-bass","crappie","walleye","musky","catfish","largemouth-bass","hybrid-striped-bass","striped-bass","x-sauger"],
+    species: ["crappie","smallmouth-bass","walleye","catfish","musky","largemouth-bass","hybrid-striped-bass","striped-bass","x-sauger"],
     waterTypes: ["inshore-and-flats","lake","river-or-stream"],
   },
   {
@@ -325,7 +326,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "brookville-lake-and-whitewater-river",
     locations: [{"kind":"locality","value":"Liberty, IN"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38667"}],
-    species: ["salmon-other","crappie","walleye"],
+    species: ["crappie","salmon-other","walleye"],
     waterTypes: ["inshore-and-flats","lake"],
   },
   {
@@ -359,6 +360,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "southern-indiana-lakes",
     locations: [{"kind":"base","value":"Bloomington, IN"}],
     sources: [{"kind":"official","url":"https://crappiecatcharter.com/"}],
+    species: ["crappie","catfish"],
   },
   {
     id: "in-good-times-charter",
@@ -386,16 +388,16 @@ export const indianaSpeciesLabels: Readonly<Record<IndianaSpeciesId, string>> = 
   'coho-salmon': 'Coho salmon',
   'lake-trout': 'Lake trout',
   'brown-trout': 'Brown trout',
-  'chinook-salmon': 'Chinook salmon',
   'steelhead': 'Steelhead',
+  'chinook-salmon': 'Chinook salmon',
+  'crappie': 'Crappie',
   'salmon-other': 'Salmon (other)',
   'smallmouth-bass': 'Smallmouth bass',
-  'crappie': 'Crappie',
   'trout-general': 'Trout (general)',
   'walleye': 'Walleye',
+  'catfish': 'Catfish',
   'musky': 'Musky',
   'panfish': 'Panfish',
-  'catfish': 'Catfish',
   'largemouth-bass': 'Largemouth bass',
   'rainbow-trout': 'Rainbow trout',
   'hybrid-striped-bass': 'Hybrid striped bass',
@@ -415,16 +417,16 @@ export const indianaSpeciesOptions: readonly IndianaFilterOption<IndianaSpeciesI
   { id: 'coho-salmon', label: 'Coho salmon', members: ['coho-salmon'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
-  { id: 'chinook-salmon', label: 'Chinook salmon', members: ['chinook-salmon'] },
   { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
+  { id: 'chinook-salmon', label: 'Chinook salmon', members: ['chinook-salmon'] },
+  { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
-  { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
+  { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'musky', label: 'Musky', members: ['musky'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
-  { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'hybrid-striped-bass', label: 'Hybrid striped bass', members: ['hybrid-striped-bass'] },

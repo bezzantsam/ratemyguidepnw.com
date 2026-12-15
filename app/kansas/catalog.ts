@@ -156,6 +156,7 @@ export const kansasPublicListings: readonly KansasPublicListing[] = [
     region: "milford-lake",
     locations: [{"kind":"service-area","value":"Milford Lake"}],
     sources: [{"kind":"official","url":"https://scatteredacresoutfitting.com/milford-lake-fishing-guide/"}],
+    species: ["catfish","crappie","walleye","hybrid-striped-bass","bass-other"],
   },
   {
     id: "ks-blue-catters-guide-service",
@@ -348,7 +349,8 @@ export const kansasPublicListings: readonly KansasPublicListing[] = [
     name: "Grandpa Boone's Fishing Guides",
     region: "other-kansas-waters",
     locations: [{"kind":"locality","value":"Milford, KS"}],
-    sources: [{"kind":"marketplace","url":"https://www.unreelcharters.com/charters/grandpa-boones-fishing-guides-milford-ks"}],
+    sources: [{"kind":"official","url":"https://lakemilford.com/"},{"kind":"marketplace","url":"https://www.unreelcharters.com/charters/grandpa-boones-fishing-guides-milford-ks"}],
+    species: ["catfish","crappie","walleye","hybrid-striped-bass","white-bass"],
   },
   {
     id: "ks-on-the-x-guide-service",

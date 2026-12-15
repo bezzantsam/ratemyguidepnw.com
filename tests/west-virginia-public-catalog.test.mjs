@@ -22,7 +22,7 @@ function load(path, imports = {}) {
 const expectedIds = ["wv-west-virginia-trophy-outfitters","wv-elk-springs-resort","wv-blackwater-outdoor-adventures","wv-appalachian-fly-fishing-guide-services","wv-shallow-water-fishing-adventures","wv-cool-water-outfitters","wv-king-fisher-guide-services","wv-wv-fishbusters","wv-breezewood-adventures","wv-elkfisher-s","wv-three-rivers-guiding","wv-almost-heaven-guide-service-llc","wv-blackbeards-fishing-adventures","wv-ashby-gap-adventures","wv-harmans-luxury-log-cabins","wv-white-fly-outfitters","wv-smoke-hole-outfitters","wv-otters-guide-service","wv-pocahontas-fish-game-adventures-llc","wv-outdoor-adventures-ltd","wv-elk-river-inn-cabins","wv-the-greenbrier","wv-knapps-creek-trout-lodge","wv-mountain-water-adventures","wv-serenity-now-outfitters","wv-new-gauley-river-adventures","wv-eddyline-anglers","wv-vandalia-outfitters","wv-premier-west-virginia-outdoors","wv-fish-and-hunt-wv","wv-nbd-fishing-inc","wv-cantrell-ultimate-rafting","wv-alpine-ministries","wv-river-expeditions","wv-recon-nymphing-guide-outfitters","wv-new-river-outfitters-guide-service","wv-pipestem-resort-state-park","wv-the-west-virginia-experience","wv-outcast-fishing-outdoor-adventures","wv-pro-fish-wv","wv-adventures-on-the-gorge","wv-new-river-trophy-outfitters","wv-ace-adventure-resort","wv-new-river-gorge-outfitters"];
 const expectedCount = 44;
 const expectedLinkCount = 44;
-const expectedDigest = "92be16fb38c50cd0848a9fdad74390101827ee911a8fcb10d2b08a0793b8be01";
+const expectedDigest = "8e350e35fe81fca7e1fc7d671f1eb0ffb9449e68c72be2aa372709109b59c727";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["northern-west-virginia-rivers","Northern West Virginia rivers"],["potomac-highlands-and-eastern-panhandle","Potomac Highlands and Eastern Panhandle"],["greenbrier-valley-and-pocahontas-county","Greenbrier Valley and Pocahontas County"],["new-river-gorge-and-southern-west-virginia","New River Gorge and southern West Virginia"]];
@@ -41,7 +41,7 @@ const unusedLabels = /State directory listing/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
 const speciesLabels = {"smallmouth-bass":"Smallmouth bass","trout-general":"Trout (general)","musky":"Musky","rainbow-trout":"Rainbow trout","brown-trout":"Brown trout","walleye":"Walleye","brook-trout":"Brook trout","catfish":"Catfish","x-bass":"Bass","x-bluegill":"Bluegill","x-carp":"Carp","x-crappie":"Crappie","x-largemouth-bass":"Largemouth bass","x-river-carpsucker":"River carpsucker"};
 const waterLabels = {"lake":"Lake","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 33;
+const expectedSpeciesCards = 38;
 const expectedWaterCards = 30;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";

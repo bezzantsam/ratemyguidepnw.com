@@ -147,6 +147,7 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     region: "lake-erie-islands-and-western-basin",
     locations: [{"kind":"service-area","value":"Lake Erie near Put-in-Bay, OH"}],
     sources: [{"kind":"official","url":"https://www.putinbaycharterfishingservice.com/"}],
+    species: ["walleye","perch","x-bass"],
   },
   {
     id: "oh-east-point-ice-charters",
@@ -578,6 +579,7 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     region: "sandusky-and-the-central-lake-erie-shore",
     locations: [{"kind":"base","value":"Lorain, OH"}],
     sources: [{"kind":"official","url":"https://thencfco.com/fishing"}],
+    species: ["walleye"],
   },
   {
     id: "oh-angry-floater-fishing",
@@ -639,6 +641,7 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     region: "cleveland-and-the-eastern-lake-erie-shore",
     locations: [{"kind":"base","value":"Geneva-on-the-Lake, OH"}],
     sources: [{"kind":"official","url":"https://reelemncharters.com/"}],
+    species: ["walleye"],
   },
   {
     id: "oh-hookin-hogs-fishing-charters",
@@ -798,7 +801,8 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "DB Sportfishing Charters",
     region: "cleveland-and-the-eastern-lake-erie-shore",
     locations: [{"kind":"locality","value":"Geneva-on-the-Lake, OH"}],
-    sources: [{"kind":"tourism-directory","url":"https://visitashtabulacounty.com/listing/db-sportfishing-charters-llc/"}],
+    sources: [{"kind":"official","url":"https://www.dbsportfishing.com/"},{"kind":"tourism-directory","url":"https://visitashtabulacounty.com/listing/db-sportfishing-charters-llc/"}],
+    species: ["walleye"],
   },
   {
     id: "oh-btff-sportfishing",
@@ -3451,6 +3455,7 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     region: "other-ohio-waters",
     locations: [{"kind":"locality","value":"Cincinnati, OH"}],
     sources: [{"kind":"official","url":"https://littlemiamiriveroutfitters.com/"}],
+    species: ["smallmouth-bass"],
   },
 ];
 

@@ -5,7 +5,7 @@ export type MassachusettsLocationKind = 'departure' | 'base' | 'service-area' | 
 export type MassachusettsLocation = Readonly<{ kind: MassachusettsLocationKind; value: string }>;
 export type MassachusettsSourceKind = 'official' | 'tourism-directory';
 export type MassachusettsSource = Readonly<{ kind: MassachusettsSourceKind; url: `https://${string}`; label?: string }>;
-export type MassachusettsSpeciesId = 'striped-bass' | 'bluefish' | 'bluefin-tuna' | 'haddock' | 'cod' | 'shark' | 'flounder' | 'black-sea-bass' | 'tuna-other' | 'scup' | 'tautog' | 'bonito' | 'pollock' | 'false-albacore' | 'mackerel-other' | 'halibut' | 'x-albacore-tuna' | 'x-bass' | 'x-brook-trout' | 'x-brown-trout' | 'x-cobia' | 'x-conger-eel' | 'x-cusk' | 'x-dogfish' | 'x-hake' | 'x-herring' | 'x-king-mackerel-kingfish' | 'x-largemouth-bass' | 'x-lobster' | 'x-mahi-mahi' | 'x-marlin' | 'x-northern-pike' | 'x-rainbow-smelt' | 'x-rainbow-trout' | 'x-red-drum-redfish' | 'x-shad' | 'x-skate' | 'x-smallmouth-bass' | 'x-smooth-dogfish' | 'x-spanish-mackerel' | 'x-squid' | 'x-swordfish' | 'x-trout' | 'x-wahoo' | 'x-white-marlin' | 'x-wolffish' | 'x-yellowfin-tuna';
+export type MassachusettsSpeciesId = 'striped-bass' | 'bluefish' | 'bluefin-tuna' | 'haddock' | 'cod' | 'shark' | 'flounder' | 'black-sea-bass' | 'tuna-other' | 'scup' | 'bonito' | 'pollock' | 'tautog' | 'false-albacore' | 'mackerel-other' | 'halibut' | 'x-albacore-tuna' | 'x-bass' | 'x-brook-trout' | 'x-brown-trout' | 'x-cobia' | 'x-conger-eel' | 'x-cusk' | 'x-dogfish' | 'x-hake' | 'x-herring' | 'x-king-mackerel-kingfish' | 'x-largemouth-bass' | 'x-lobster' | 'x-mahi-mahi' | 'x-marlin' | 'x-northern-pike' | 'x-rainbow-smelt' | 'x-rainbow-trout' | 'x-red-drum-redfish' | 'x-shad' | 'x-skate' | 'x-smallmouth-bass' | 'x-smooth-dogfish' | 'x-spanish-mackerel' | 'x-squid' | 'x-swordfish' | 'x-trout' | 'x-wahoo' | 'x-white-marlin' | 'x-wolffish' | 'x-yellowfin-tuna';
 export type MassachusettsWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'river-or-stream' | 'fly-and-wade-water';
 export type MassachusettsFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MassachusettsPublicListing = Readonly<{
@@ -386,6 +386,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "greater-boston",
     locations: [{"kind":"base","value":"Salem, MA"}],
     sources: [{"kind":"official","url":"https://www.cityhawkcharters.com/"}],
+    species: ["striped-bass","bluefish","bluefin-tuna","haddock","cod","shark","flounder","black-sea-bass","pollock","mackerel-other","halibut","x-cusk","x-hake","x-red-drum-redfish"],
   },
   {
     id: "ma-fishing-charter-marblehead",
@@ -575,7 +576,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"departure","value":"Outermost Harbor Marina, Chatham, MA"}],
     sources: [{"kind":"official","url":"https://www.chathamstriperfishing.com/"}],
-    species: ["striped-bass","bluefish","bluefin-tuna","black-sea-bass","tautog","bonito","false-albacore","x-spanish-mackerel"],
+    species: ["striped-bass","bluefish","bluefin-tuna","black-sea-bass","bonito","tautog","false-albacore","x-spanish-mackerel"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -584,7 +585,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"base","value":"Chatham, MA"}],
     sources: [{"kind":"official","url":"https://gotstryper.com/"}],
-    species: ["striped-bass","bluefish","bluefin-tuna","haddock","cod","shark","flounder","black-sea-bass","scup","tautog","bonito","pollock","false-albacore","halibut","x-king-mackerel-kingfish","x-mahi-mahi","x-squid","x-white-marlin"],
+    species: ["striped-bass","bluefish","bluefin-tuna","haddock","cod","shark","flounder","black-sea-bass","scup","bonito","pollock","tautog","false-albacore","halibut","x-king-mackerel-kingfish","x-mahi-mahi","x-squid","x-white-marlin"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -611,6 +612,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"departure","value":"Chatham Bars Inn private dock, Chatham, MA"}],
     sources: [{"kind":"official","url":"https://www.chathambarsinn.com/"}],
+    species: ["striped-bass","bluefish"],
   },
   {
     id: "ma-bloodline-charters",
@@ -680,6 +682,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"departure","value":"Cordage Park, Plymouth, MA"}],
     sources: [{"kind":"official","url":"https://www.blackfin-charters.com/"}],
+    species: ["striped-bass","bluefish","bluefin-tuna"],
   },
   {
     id: "ma-wavelength-fishing-charters",
@@ -714,7 +717,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"base","value":"Plymouth, MA"}],
     sources: [{"kind":"official","url":"https://www.cuzcharters.com/"}],
-    species: ["striped-bass","bluefish","bluefin-tuna","haddock","cod","flounder","black-sea-bass","scup","tautog","bonito","pollock","mackerel-other","x-albacore-tuna","x-cusk","x-rainbow-smelt"],
+    species: ["striped-bass","bluefish","bluefin-tuna","haddock","cod","flounder","black-sea-bass","scup","bonito","pollock","tautog","mackerel-other","x-albacore-tuna","x-cusk","x-rainbow-smelt"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -741,7 +744,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"departure","value":"Falmouth Harbor, Falmouth, MA"}],
     sources: [{"kind":"official","url":"https://www.machacacharters.com/"}],
-    species: ["striped-bass","bluefish","haddock","cod","shark","flounder","black-sea-bass","tuna-other","tautog","bonito","pollock","false-albacore","x-marlin"],
+    species: ["striped-bass","bluefish","haddock","cod","shark","flounder","black-sea-bass","tuna-other","bonito","pollock","tautog","false-albacore","x-marlin"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -759,6 +762,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"service-area","value":"Cape Cod and Boston Harbor, MA"}],
     sources: [{"kind":"official","url":"https://www.thefishbandit.com/"}],
+    species: ["striped-bass","bluefish","flounder","black-sea-bass","scup","bonito","false-albacore","x-king-mackerel-kingfish"],
   },
   {
     id: "ma-chasn-tails-fishing-charters",
@@ -775,7 +779,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"base","value":"Fairhaven, MA"}],
     sources: [{"kind":"official","url":"https://reelbigebitecharters.com/"}],
-    species: ["striped-bass","bluefish","black-sea-bass","scup","tautog","bonito"],
+    species: ["striped-bass","bluefish","black-sea-bass","scup","bonito","tautog"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -802,7 +806,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"departure","value":"Plymouth Harbor, Plymouth, MA"}],
     sources: [{"kind":"official","url":"https://sevenstripesfishing.com/"}],
-    species: ["striped-bass","bluefish","haddock","flounder","black-sea-bass","scup","tautog","bonito","pollock","false-albacore"],
+    species: ["striped-bass","bluefish","haddock","flounder","black-sea-bass","scup","bonito","pollock","tautog","false-albacore"],
     waterTypes: ["inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -811,7 +815,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"service-area","value":"Massachusetts South Coast and Cape Cod"}],
     sources: [{"kind":"official","url":"https://www.westportriveroutfitters.com/"}],
-    species: ["striped-bass","bluefish","black-sea-bass","scup","tautog","bonito","false-albacore"],
+    species: ["striped-bass","bluefish","black-sea-bass","scup","bonito","tautog","false-albacore"],
     waterTypes: ["bay"],
   },
   {
@@ -873,7 +877,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"base","value":"Orleans, MA"}],
     sources: [{"kind":"official","url":"https://rockharborcharters.com/"}],
-    species: ["striped-bass","bluefish","bluefin-tuna","shark","flounder","black-sea-bass","tautog","bonito"],
+    species: ["striped-bass","bluefish","bluefin-tuna","shark","flounder","black-sea-bass","bonito","tautog"],
     waterTypes: ["bay"],
   },
   {
@@ -891,7 +895,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"base","value":"Fairhaven, MA"}],
     sources: [{"kind":"official","url":"https://fishbountyhunter.com/"}],
-    species: ["striped-bass","bluefish","bluefin-tuna","haddock","cod","flounder","black-sea-bass","scup","tautog","pollock","mackerel-other","x-cobia","x-squid"],
+    species: ["striped-bass","bluefish","bluefin-tuna","haddock","cod","flounder","black-sea-bass","scup","pollock","tautog","mackerel-other","x-cobia","x-squid"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -909,6 +913,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "cape-cod-and-south-coast",
     locations: [{"kind":"departure","value":"Rock Harbor, Orleans, MA"}],
     sources: [{"kind":"official","url":"https://www.unchainedfishing.com/"}],
+    species: ["striped-bass","bluefish","bluefin-tuna","shark"],
   },
   {
     id: "ma-wellfleet-charters",
@@ -1265,6 +1270,7 @@ export const massachusettsPublicListings: readonly MassachusettsPublicListing[] 
     region: "newburyport-and-the-merrimack-river",
     locations: [{"kind":"base","value":"Newburyport, MA"}],
     sources: [{"kind":"official","url":"https://www.easternambitions.com/"}],
+    species: ["striped-bass","haddock","cod","shark"],
   },
   {
     id: "ma-mass-charter-fishing",
@@ -1378,9 +1384,9 @@ export const massachusettsSpeciesLabels: Readonly<Record<MassachusettsSpeciesId,
   'black-sea-bass': 'Black sea bass',
   'tuna-other': 'Tuna (other)',
   'scup': 'Scup',
-  'tautog': 'Tautog',
   'bonito': 'Bonito',
   'pollock': 'Pollock',
+  'tautog': 'Tautog',
   'false-albacore': 'False albacore',
   'mackerel-other': 'Mackerel (other)',
   'halibut': 'Halibut',
@@ -1428,9 +1434,9 @@ export const massachusettsSpeciesOptions: readonly MassachusettsFilterOption<Mas
   { id: 'black-sea-bass', label: 'Black sea bass', members: ['black-sea-bass'] },
   { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
   { id: 'scup', label: 'Scup', members: ['scup'] },
-  { id: 'tautog', label: 'Tautog', members: ['tautog'] },
   { id: 'bonito', label: 'Bonito', members: ['bonito'] },
   { id: 'pollock', label: 'Pollock', members: ['pollock'] },
+  { id: 'tautog', label: 'Tautog', members: ['tautog'] },
   { id: 'false-albacore', label: 'False albacore', members: ['false-albacore'] },
   { id: 'mackerel-other', label: 'Mackerel (other)', members: ['mackerel-other'] },
   { id: 'halibut', label: 'Halibut', members: ['halibut'] },

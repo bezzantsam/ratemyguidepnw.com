@@ -5,7 +5,7 @@ export type MontanaLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type MontanaLocation = Readonly<{ kind: MontanaLocationKind; value: string }>;
 export type MontanaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type MontanaSource = Readonly<{ kind: MontanaSourceKind; url: `https://${string}`; label?: string }>;
-export type MontanaSpeciesId = 'rainbow-trout' | 'brown-trout' | 'trout-general' | 'cutthroat-trout' | 'lake-trout' | 'northern-pike' | 'brook-trout' | 'walleye' | 'smallmouth-bass' | 'grayling' | 'perch' | 'x-bass' | 'x-bull-trout' | 'x-burbot' | 'x-carp' | 'x-catfish' | 'x-chinook-salmon-king-salmon' | 'x-crappie' | 'x-cutbow-trout' | 'x-kokanee-salmon' | 'x-lake-whitefish' | 'x-largemouth-bass' | 'x-mountain-whitefish' | 'x-salmon' | 'x-utah-chub' | 'x-whitefish';
+export type MontanaSpeciesId = 'rainbow-trout' | 'brown-trout' | 'trout-general' | 'cutthroat-trout' | 'lake-trout' | 'northern-pike' | 'brook-trout' | 'walleye' | 'smallmouth-bass' | 'carp' | 'chinook-salmon' | 'grayling' | 'perch' | 'x-bass' | 'x-bull-trout' | 'x-burbot' | 'x-catfish' | 'x-crappie' | 'x-cutbow-trout' | 'x-kokanee-salmon' | 'x-lake-whitefish' | 'x-largemouth-bass' | 'x-mountain-whitefish' | 'x-salmon' | 'x-utah-chub' | 'x-whitefish';
 export type MontanaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MontanaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MontanaPublicListing = Readonly<{
@@ -209,7 +209,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "missoula-flathead-and-western-montana",
     locations: [{"kind":"base","value":"Bigfork, MT"}],
     sources: [{"kind":"official","url":"https://bigskyfishingcharters.com/"}],
-    species: ["lake-trout","northern-pike","walleye","x-chinook-salmon-king-salmon"],
+    species: ["lake-trout","northern-pike","walleye","chinook-salmon"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -254,6 +254,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "missoula-flathead-and-western-montana",
     locations: [{"kind":"locality","value":"Missoula, MT"}],
     sources: [{"kind":"official","url":"https://blackfootriver.com/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","brook-trout","walleye","carp","x-bull-trout","x-cutbow-trout","x-kokanee-salmon","x-mountain-whitefish"],
   },
   {
     id: "mt-joe-cantrell-outfitting",
@@ -340,6 +341,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "missoula-flathead-and-western-montana",
     locations: [{"kind":"service-area","value":"Western Montana"}],
     sources: [{"kind":"official","url":"https://www.mtriversandridges.com/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout"],
   },
   {
     id: "mt-freestone-fly-shop",
@@ -437,6 +439,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "missoula-flathead-and-western-montana",
     locations: [{"kind":"service-area","value":"Western Montana"}],
     sources: [{"kind":"official","url":"https://www.missoulaflyguy.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "mt-missoula-fly-water",
@@ -651,7 +654,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "helena-the-missouri-river-and-northern-montana",
     locations: [{"kind":"base","value":"Helena, MT"}],
     sources: [{"kind":"official","url":"https://www.kitstackle.com/"}],
-    species: ["rainbow-trout","brown-trout","lake-trout","northern-pike","walleye","smallmouth-bass","perch","x-burbot","x-chinook-salmon-king-salmon","x-crappie","x-kokanee-salmon"],
+    species: ["rainbow-trout","brown-trout","lake-trout","northern-pike","walleye","smallmouth-bass","chinook-salmon","perch","x-burbot","x-crappie","x-kokanee-salmon"],
     waterTypes: ["reservoir","river-or-stream"],
   },
   {
@@ -786,6 +789,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"base","value":"Gardiner, MT"}],
     sources: [{"kind":"official","url":"https://parksflyshop.com/all-guided-trips/"}],
+    species: ["trout-general"],
   },
   {
     id: "mt-madison-river-outfitters",
@@ -829,6 +833,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"base","value":"Livingston, MT"}],
     sources: [{"kind":"official","url":"https://brokenoaroutfitters.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "mt-greater-yellowstone-outfitters",
@@ -863,6 +868,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"service-area","value":"Madison River near Ennis, MT"}],
     sources: [{"kind":"official","url":"https://www.campcreekoutfitters.com/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","x-mountain-whitefish"],
   },
   {
     id: "mt-edge-outfitting",
@@ -870,6 +876,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"base","value":"Ennis, MT"}],
     sources: [{"kind":"official","url":"https://www.edgeoutfitting.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "mt-river-borne-outfitters",
@@ -1138,7 +1145,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"service-area","value":"Bozeman area, MT"}],
     sources: [{"kind":"official","url":"https://bozemanflyfishing.com/"}],
-    species: ["trout-general","x-carp"],
+    species: ["trout-general","carp"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1165,7 +1172,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"base","value":"Bozeman, MT"}],
     sources: [{"kind":"official","url":"https://troutfitters.com/"}],
-    species: ["x-carp"],
+    species: ["carp"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1174,7 +1181,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"base","value":"Bozeman, MT"}],
     sources: [{"kind":"official","url":"https://www.davemckeeflyfishing.com/"}],
-    species: ["trout-general","northern-pike","walleye","perch","x-burbot","x-carp"],
+    species: ["trout-general","northern-pike","walleye","carp","perch","x-burbot"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1210,6 +1217,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bozeman-and-southwest-montana",
     locations: [{"kind":"base","value":"Butte, MT"}],
     sources: [{"kind":"official","url":"https://www.thestonefly.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "mt-gallatin-river-guides",
@@ -1331,7 +1339,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "bighorn-river",
     locations: [{"kind":"service-area","value":"Bighorn River near Fort Smith, MT"}],
     sources: [{"kind":"official","url":"https://www.bighornproguide.com/fly-fishing/"}],
-    species: ["trout-general","smallmouth-bass","x-carp"],
+    species: ["trout-general","smallmouth-bass","carp"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1394,6 +1402,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "fort-peck-and-northeast-montana",
     locations: [{"kind":"service-area","value":"Fort Peck Lake, MT"}],
     sources: [{"kind":"official","url":"https://fortpeckguide.com/"}],
+    species: ["lake-trout","northern-pike","walleye","smallmouth-bass"],
   },
   {
     id: "mt-get-the-net-outfitters",
@@ -1401,7 +1410,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "fort-peck-and-northeast-montana",
     locations: [{"kind":"service-area","value":"Fort Peck, Lake Koocanusa and Nelson Reservoir"}],
     sources: [{"kind":"official","url":"https://getthenetmontana.com/"}],
-    species: ["rainbow-trout","lake-trout","northern-pike","walleye","smallmouth-bass","x-bull-trout","x-chinook-salmon-king-salmon"],
+    species: ["rainbow-trout","lake-trout","northern-pike","walleye","smallmouth-bass","chinook-salmon","x-bull-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -1437,6 +1446,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "fort-peck-and-northeast-montana",
     locations: [{"kind":"service-area","value":"Fort Peck, MT"}],
     sources: [{"kind":"official","url":"https://www.fortpeckfishing.net/"}],
+    species: ["lake-trout","northern-pike","walleye","smallmouth-bass","chinook-salmon"],
   },
   {
     id: "mt-fort-peck-marina",
@@ -1444,7 +1454,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "fort-peck-and-northeast-montana",
     locations: [{"kind":"service-area","value":"Fort Peck Lake, MT"}],
     sources: [{"kind":"official","url":"https://www.fortpeckmarina.net/"}],
-    species: ["lake-trout","northern-pike","walleye","smallmouth-bass","x-chinook-salmon-king-salmon"],
+    species: ["lake-trout","northern-pike","walleye","smallmouth-bass","chinook-salmon"],
   },
   {
     id: "mt-anglers-west-fly-fishing-outfitters",
@@ -1508,6 +1518,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     region: "other-montana-waters",
     locations: [{"kind":"departure","value":"The Flagship Lodge near Absarokee, MT"}],
     sources: [{"kind":"official","url":"https://montanaflyfishinglodge.com/day-fishing-trips/"}],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","brook-trout"],
   },
   {
     id: "mt-montana-flyfishing-connection",
@@ -1584,14 +1595,14 @@ export const montanaSpeciesLabels: Readonly<Record<MontanaSpeciesId, string>> = 
   'brook-trout': 'Brook trout',
   'walleye': 'Walleye',
   'smallmouth-bass': 'Smallmouth bass',
+  'carp': 'Carp',
+  'chinook-salmon': 'Chinook salmon',
   'grayling': 'Grayling',
   'perch': 'Perch',
   'x-bass': 'Bass',
   'x-bull-trout': 'Bull trout',
   'x-burbot': 'Burbot',
-  'x-carp': 'Carp',
   'x-catfish': 'Catfish',
-  'x-chinook-salmon-king-salmon': 'Chinook salmon (king salmon)',
   'x-crappie': 'Crappie',
   'x-cutbow-trout': 'Cutbow trout',
   'x-kokanee-salmon': 'Kokanee salmon',
@@ -1613,9 +1624,11 @@ export const montanaSpeciesOptions: readonly MontanaFilterOption<MontanaSpeciesI
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
+  { id: 'carp', label: 'Carp', members: ['carp'] },
+  { id: 'chinook-salmon', label: 'Chinook salmon', members: ['chinook-salmon'] },
   { id: 'grayling', label: 'Grayling', members: ['grayling'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bull-trout', 'x-burbot', 'x-carp', 'x-catfish', 'x-chinook-salmon-king-salmon', 'x-crappie', 'x-cutbow-trout', 'x-kokanee-salmon', 'x-lake-whitefish', 'x-largemouth-bass', 'x-mountain-whitefish', 'x-salmon', 'x-utah-chub', 'x-whitefish'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bull-trout', 'x-burbot', 'x-catfish', 'x-crappie', 'x-cutbow-trout', 'x-kokanee-salmon', 'x-lake-whitefish', 'x-largemouth-bass', 'x-mountain-whitefish', 'x-salmon', 'x-utah-chub', 'x-whitefish'] },
 ];
 
 export const montanaWaterTypeLabels: Readonly<Record<MontanaWaterTypeId, string>> = {

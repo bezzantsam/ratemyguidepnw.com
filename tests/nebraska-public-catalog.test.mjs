@@ -22,7 +22,7 @@ function load(path, imports = {}) {
 const expectedIds = ["ne-lake-mcconaughy-guide-services","ne-john-boy-guide-service","ne-mac-attack-guides","ne-lake-mac-top-dog-fishing-guide-rob-rowland","ne-lured-out-guide-service","ne-lake-big-mac-spoiled-guide-service","ne-tooth-and-whisker-guide-service","ne-heartland-walleyes","ne-dismal-river-club","ne-north-creek-ranch","ne-cedar-lake-farm","ne-merritt-trading-post","ne-central-nebraska-guide-service-of-arcadia","ne-ferguson-guide-service","ne-steve-lytle-fishing-guide","ne-whiskey-sloughs-outfitters","ne-nebraska-walleye-guide","ne-on-the-hunt-outdoors","ne-canyon-lakes-guide-service","ne-kayakjak-s-outfitters-and-fishing-guide-service","ne-dab-fishing-guide-service","ne-bob-winkelmanns-fishing-guide-service","ne-stromquist-outdoors","ne-missouri-river-catfish-guides","ne-tom-toms-guide-service","ne-nebraska-hunting-and-adventure-company"];
 const expectedCount = 26;
 const expectedLinkCount = 27;
-const expectedDigest = "fd3110578dc34f52648f6c1be740908854a3ac3f1749d3900796a59c8a1af860";
+const expectedDigest = "2f4df7926b770162c8fbd11fbf4ab7f02a5fd273367a76f31bbae27321a723ce";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["lake-mcconaughy","Lake McConaughy"],["merritt-reservoir-and-the-sandhills","Merritt Reservoir and the Sandhills"],["central-and-southwest-nebraska","Central and Southwest Nebraska"],["eastern-nebraska","Eastern Nebraska"]];
@@ -39,9 +39,9 @@ const forbiddenUrl = [/@/, /[?&](?:utm_[a-z]+|fbclid|gclid|msclkid)=/i, /[\s\u00
 const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites, public marketplace listings, tourism directory listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
 const unusedLabels = /Trip departure:/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
-const speciesLabels = {"walleye":"Walleye","crappie":"Crappie","catfish":"Catfish","hybrid-striped-bass":"Hybrid striped bass","musky":"Musky","northern-pike":"Northern pike","panfish":"Panfish","perch":"Perch","x-bass":"Bass","x-buffalo-buffalofish":"Buffalo (buffalofish)","x-carp":"Carp","x-gar":"Gar","x-largemouth-bass":"Largemouth bass","x-paddlefish-spoonbill":"Paddlefish (spoonbill)","x-sauger":"Sauger","x-smallmouth-bass":"Smallmouth bass","x-spotted-bass":"Spotted bass","x-white-bass":"White bass"};
+const speciesLabels = {"walleye":"Walleye","crappie":"Crappie","catfish":"Catfish","hybrid-striped-bass":"Hybrid striped bass","panfish":"Panfish","largemouth-bass":"Largemouth bass","musky":"Musky","northern-pike":"Northern pike","perch":"Perch","x-bass":"Bass","x-buffalo-buffalofish":"Buffalo (buffalofish)","x-carp":"Carp","x-gar":"Gar","x-paddlefish-spoonbill":"Paddlefish (spoonbill)","x-sauger":"Sauger","x-smallmouth-bass":"Smallmouth bass","x-spotted-bass":"Spotted bass","x-white-bass":"White bass"};
 const waterLabels = {"lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream"};
-const expectedSpeciesCards = 14;
+const expectedSpeciesCards = 15;
 const expectedWaterCards = 13;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";

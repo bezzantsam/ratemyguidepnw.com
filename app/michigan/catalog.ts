@@ -5,7 +5,7 @@ export type MichiganLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type MichiganLocation = Readonly<{ kind: MichiganLocationKind; value: string }>;
 export type MichiganSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type MichiganSource = Readonly<{ kind: MichiganSourceKind; url: `https://${string}`; label?: string }>;
-export type MichiganSpeciesId = 'steelhead' | 'chinook-salmon' | 'walleye' | 'lake-trout' | 'coho-salmon' | 'salmon-other' | 'brown-trout' | 'smallmouth-bass' | 'perch' | 'trout-general' | 'northern-pike' | 'musky' | 'rainbow-trout' | 'atlantic-salmon' | 'bass-other' | 'brook-trout' | 'largemouth-bass' | 'panfish' | 'catfish' | 'sturgeon' | 'x-bluefin-tuna' | 'x-burbot' | 'x-carp' | 'x-cisco' | 'x-crappie' | 'x-freshwater-drum' | 'x-gar' | 'x-herring' | 'x-lake-whitefish' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-smelt' | 'x-sucker' | 'x-white-bass' | 'x-white-perch' | 'x-whitefish';
+export type MichiganSpeciesId = 'steelhead' | 'chinook-salmon' | 'walleye' | 'lake-trout' | 'coho-salmon' | 'salmon-other' | 'brown-trout' | 'smallmouth-bass' | 'perch' | 'trout-general' | 'northern-pike' | 'musky' | 'rainbow-trout' | 'atlantic-salmon' | 'bass-other' | 'panfish' | 'largemouth-bass' | 'brook-trout' | 'catfish' | 'sturgeon' | 'x-bluefin-tuna' | 'x-burbot' | 'x-carp' | 'x-cisco' | 'x-crappie' | 'x-freshwater-drum' | 'x-gar' | 'x-herring' | 'x-lake-whitefish' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-smelt' | 'x-sucker' | 'x-white-bass' | 'x-white-perch' | 'x-whitefish';
 export type MichiganWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MichiganFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MichiganPublicListing = Readonly<{
@@ -203,6 +203,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "monroe-detroit-river-and-lake-st-clair",
     locations: [{"kind":"service-area","value":"Detroit River, MI"}],
     sources: [{"kind":"official","url":"https://www.pappyscharterservice.com/"}],
+    species: ["walleye","perch","x-white-bass"],
   },
   {
     id: "mi-r-d-sportfishing-charters",
@@ -228,6 +229,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "monroe-detroit-river-and-lake-st-clair",
     locations: [{"kind":"service-area","value":"Detroit River, MI"}],
     sources: [{"kind":"official","url":"https://hortonscharters.com/"}],
+    species: ["walleye","perch"],
   },
   {
     id: "mi-danny-boy-fishing-charters",
@@ -601,6 +603,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "saginaw-bay-and-lake-huron",
     locations: [{"kind":"locality","value":"Au Gres, MI"}],
     sources: [{"kind":"official","url":"https://www.xpressfishingcharters.com/"}],
+    species: ["chinook-salmon","walleye"],
   },
   {
     id: "mi-eye-got-it-charters-llc",
@@ -751,6 +754,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "southwest-michigan",
     locations: [{"kind":"service-area","value":"Kalamazoo River near Saugatuck, MI"}],
     sources: [{"kind":"official","url":"https://www.inshore-adventures.com/"}],
+    species: ["walleye","smallmouth-bass","northern-pike","largemouth-bass"],
   },
   {
     id: "mi-originator-fishing-charters",
@@ -991,7 +995,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "grand-haven-and-muskegon",
     locations: [{"kind":"service-area","value":"Grand River, MI"}],
     sources: [{"kind":"official","url":"https://www.tankcityguideservice.com/"}],
-    species: ["steelhead","chinook-salmon","lake-trout","coho-salmon","smallmouth-bass","perch","northern-pike","atlantic-salmon","largemouth-bass","panfish"],
+    species: ["steelhead","chinook-salmon","lake-trout","coho-salmon","smallmouth-bass","perch","northern-pike","atlantic-salmon","panfish","largemouth-bass"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1411,7 +1415,8 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     name: "Hattrick Charters",
     region: "ludington-and-pentwater",
     locations: [{"kind":"locality","value":"Ludington, MI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.michigan.org/property/hattrick-charters"}],
+    sources: [{"kind":"official","url":"https://fishwmi.com/"},{"kind":"tourism-directory","url":"https://www.michigan.org/property/hattrick-charters"}],
+    species: ["steelhead","chinook-salmon","lake-trout","coho-salmon","brown-trout"],
   },
   {
     id: "mi-therapy-too-sport-fishing-charters",
@@ -1488,7 +1493,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "manistee-and-frankfort",
     locations: [{"kind":"base","value":"Brethren, MI"}],
     sources: [{"kind":"official","url":"https://www.majesticmichigancharters.com/"}],
-    species: ["steelhead","chinook-salmon","coho-salmon","brown-trout","northern-pike","musky","rainbow-trout","brook-trout","largemouth-bass","panfish"],
+    species: ["steelhead","chinook-salmon","coho-salmon","brown-trout","northern-pike","musky","rainbow-trout","panfish","largemouth-bass","brook-trout"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1623,6 +1628,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "manistee-and-frankfort",
     locations: [{"kind":"locality","value":"Manistee, MI"}],
     sources: [{"kind":"official","url":"https://classactcharter.com/"}],
+    species: ["steelhead","walleye","lake-trout","salmon-other","x-white-bass"],
   },
   {
     id: "mi-copperhead-sportfishing-charters",
@@ -1666,6 +1672,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "manistee-and-frankfort",
     locations: [{"kind":"departure","value":"Cheboygan, MI"}],
     sources: [{"kind":"official","url":"https://mfmsportfishing.com/"}],
+    species: ["steelhead","chinook-salmon","walleye","lake-trout","perch","northern-pike","atlantic-salmon"],
   },
   {
     id: "mi-michigan-sport-fishing-company",
@@ -1706,7 +1713,8 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     name: "Riverside Charters",
     region: "manistee-and-frankfort",
     locations: [{"kind":"locality","value":"Manistee, MI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.michigan.org/property/riverside-charters"}],
+    sources: [{"kind":"official","url":"https://riversidecharters.com/"},{"kind":"tourism-directory","url":"https://www.michigan.org/property/riverside-charters"}],
+    species: ["steelhead","chinook-salmon","lake-trout","coho-salmon","brown-trout","rainbow-trout"],
   },
   {
     id: "mi-net-dreams-fishing-charters",
@@ -1798,7 +1806,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "manistee-and-frankfort",
     locations: [{"kind":"service-area","value":"Manistee River, MI"}],
     sources: [{"kind":"official","url":"https://www.steelheadfanaticsguideservice.com/"}],
-    species: ["steelhead","chinook-salmon","walleye","coho-salmon","salmon-other","brown-trout","rainbow-trout","bass-other","brook-trout","panfish"],
+    species: ["steelhead","chinook-salmon","walleye","coho-salmon","salmon-other","brown-trout","rainbow-trout","bass-other","panfish","brook-trout"],
   },
   {
     id: "mi-fish-hunter-charters",
@@ -1876,6 +1884,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "traverse-city-and-the-leelanau-peninsula",
     locations: [{"kind":"service-area","value":"West Grand Traverse Bay"}],
     sources: [{"kind":"official","url":"https://fishtc.net/"}],
+    species: ["steelhead","chinook-salmon","lake-trout","coho-salmon","brown-trout"],
   },
   {
     id: "mi-fish-with-jim-outfitters",
@@ -1919,6 +1928,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "traverse-city-and-the-leelanau-peninsula",
     locations: [{"kind":"service-area","value":"Lake Charlevoix and Lake Michigan"}],
     sources: [{"kind":"official","url":"https://whitecapchartersportfishing.com/"}],
+    species: ["walleye","salmon-other","trout-general"],
   },
   {
     id: "mi-j-young-outdoors-llc",
@@ -1926,6 +1936,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "traverse-city-and-the-leelanau-peninsula",
     locations: [{"kind":"locality","value":"Traverse City, MI"}],
     sources: [{"kind":"official","url":"https://www.jyoungoutdoors.com/"}],
+    species: ["steelhead","walleye","lake-trout","salmon-other","brown-trout","smallmouth-bass","perch","northern-pike","panfish","x-cisco"],
   },
   {
     id: "mi-coachs-angle-smallmouth-charters",
@@ -1951,6 +1962,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "traverse-city-and-the-leelanau-peninsula",
     locations: [{"kind":"locality","value":"Leland, MI"}],
     sources: [{"kind":"official","url":"https://www.fishigancharters.com/"}],
+    species: ["lake-trout","salmon-other"],
   },
   {
     id: "mi-golden-hour-outdoors",
@@ -1976,6 +1988,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "traverse-city-and-the-leelanau-peninsula",
     locations: [{"kind":"service-area","value":"Traverse City, MI"}],
     sources: [{"kind":"official","url":"https://www.northernmichiganfishing.com/"}],
+    species: ["steelhead","chinook-salmon","lake-trout","coho-salmon","x-cisco"],
   },
   {
     id: "mi-northern-adventures-fishing",
@@ -2113,6 +2126,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "upper-peninsula-and-the-straits-of-mackinac",
     locations: [{"kind":"locality","value":"Houghton, MI"}],
     sources: [{"kind":"official","url":"https://www.lakesuperioranglingco.com/"}],
+    species: ["steelhead","chinook-salmon","walleye","lake-trout","coho-salmon","brown-trout","northern-pike","panfish"],
   },
   {
     id: "mi-lucky-line-fishing-charters",
@@ -2187,6 +2201,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "northern-michigan",
     locations: [{"kind":"service-area","value":"Northern Michigan"}],
     sources: [{"kind":"official","url":"https://freshwatertherapy.com/"}],
+    species: ["walleye","smallmouth-bass","perch","northern-pike","bass-other","panfish"],
   },
   {
     id: "mi-wing-hook-guide-service",
@@ -2219,6 +2234,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "grayling-and-the-au-sable-river",
     locations: [{"kind":"base","value":"Mio, MI"}],
     sources: [{"kind":"official","url":"https://ausableriveroutfitters.myshopify.com/"}],
+    species: ["smallmouth-bass","trout-general"],
   },
   {
     id: "mi-evening-rise-fly-fishing-guide-service",
@@ -2250,6 +2266,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "other-michigan-waters",
     locations: [{"kind":"departure","value":"Frankfort, MI"}],
     sources: [{"kind":"official","url":"https://catpacksportfishing.com/"}],
+    species: ["salmon-other","trout-general"],
   },
   {
     id: "mi-connor-baccus-guide-service",
@@ -2390,6 +2407,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "other-michigan-waters",
     locations: [{"kind":"service-area","value":"West Michigan"}],
     sources: [{"kind":"official","url":"https://www.campbelloutfitters.co/"}],
+    species: ["smallmouth-bass","northern-pike","musky","largemouth-bass"],
   },
 ];
 
@@ -2411,9 +2429,9 @@ export const michiganSpeciesLabels: Readonly<Record<MichiganSpeciesId, string>> 
   'rainbow-trout': 'Rainbow trout',
   'atlantic-salmon': 'Atlantic salmon',
   'bass-other': 'Bass (other)',
-  'brook-trout': 'Brook trout',
-  'largemouth-bass': 'Largemouth bass',
   'panfish': 'Panfish',
+  'largemouth-bass': 'Largemouth bass',
+  'brook-trout': 'Brook trout',
   'catfish': 'Catfish',
   'sturgeon': 'Sturgeon',
   'x-bluefin-tuna': 'Bluefin tuna',
@@ -2450,9 +2468,9 @@ export const michiganSpeciesOptions: readonly MichiganFilterOption<MichiganSpeci
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'atlantic-salmon', label: 'Atlantic salmon', members: ['atlantic-salmon'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
-  { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
-  { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
+  { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
+  { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'sturgeon', label: 'Sturgeon', members: ['sturgeon'] },
   { id: 'other-species', label: 'Other species', members: ['x-bluefin-tuna', 'x-burbot', 'x-carp', 'x-cisco', 'x-crappie', 'x-freshwater-drum', 'x-gar', 'x-herring', 'x-lake-whitefish', 'x-muskellunge-muskie', 'x-rock-bass', 'x-smelt', 'x-sucker', 'x-white-bass', 'x-white-perch', 'x-whitefish'] },

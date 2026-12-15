@@ -5,7 +5,7 @@ export type RhodeIslandLocationKind = 'departure' | 'base' | 'service-area' | 'l
 export type RhodeIslandLocation = Readonly<{ kind: RhodeIslandLocationKind; value: string }>;
 export type RhodeIslandSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type RhodeIslandSource = Readonly<{ kind: RhodeIslandSourceKind; url: `https://${string}`; label?: string }>;
-export type RhodeIslandSpeciesId = 'striped-bass' | 'flounder' | 'bluefish' | 'black-sea-bass' | 'tautog' | 'scup' | 'shark' | 'bluefin-tuna' | 'tuna-other' | 'bonito' | 'false-albacore' | 'mahi-mahi' | 'yellowfin-tuna' | 'cod' | 'marlin' | 'swordfish' | 'bass-other' | 'x-albacore-tuna' | 'x-atlantic-mackerel' | 'x-billfish' | 'x-brown-trout' | 'x-cunner' | 'x-dogfish' | 'x-jack' | 'x-mackerel' | 'x-rainbow-trout' | 'x-sea-robin' | 'x-skate' | 'x-snapper' | 'x-spanish-mackerel' | 'x-squid' | 'x-tautog-blackfish' | 'x-triggerfish' | 'x-wahoo' | 'x-weakfish';
+export type RhodeIslandSpeciesId = 'striped-bass' | 'flounder' | 'bluefish' | 'black-sea-bass' | 'tautog' | 'scup' | 'shark' | 'bluefin-tuna' | 'tuna-other' | 'bonito' | 'false-albacore' | 'yellowfin-tuna' | 'mahi-mahi' | 'cod' | 'marlin' | 'swordfish' | 'bass-other' | 'x-albacore-tuna' | 'x-atlantic-mackerel' | 'x-billfish' | 'x-brown-trout' | 'x-cunner' | 'x-dogfish' | 'x-jack' | 'x-mackerel' | 'x-mahi-mahi' | 'x-rainbow-trout' | 'x-sea-robin' | 'x-skate' | 'x-snapper' | 'x-spanish-mackerel' | 'x-squid' | 'x-tautog-blackfish' | 'x-triggerfish' | 'x-wahoo' | 'x-weakfish';
 export type RhodeIslandWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'river-or-stream' | 'fly-and-wade-water';
 export type RhodeIslandFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type RhodeIslandPublicListing = Readonly<{
@@ -47,6 +47,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "south-county",
     locations: [{"kind":"base","value":"Narragansett, RI"}],
     sources: [{"kind":"official","url":"https://www.hookedonafeelingri.com/"}],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","scup","bonito","false-albacore"],
   },
   {
     id: "ri-pushing-limits-sportfishing",
@@ -338,7 +339,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "south-county",
     locations: [{"kind":"departure","value":"Snug Harbor Marina, Wakefield, RI"}],
     sources: [{"kind":"official","url":"https://www.aeriecharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","shark","bluefin-tuna","tuna-other","mahi-mahi","yellowfin-tuna","marlin","swordfish","x-wahoo"],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","shark","bluefin-tuna","tuna-other","yellowfin-tuna","mahi-mahi","marlin","swordfish","x-wahoo"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -347,6 +348,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "south-county",
     locations: [{"kind":"service-area","value":"Southern Rhode Island"}],
     sources: [{"kind":"official","url":"https://daysworkcharters.com/"}],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","scup","shark","bluefin-tuna","yellowfin-tuna","x-mahi-mahi"],
   },
   {
     id: "ri-aces-wild-charters",
@@ -363,6 +365,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     vessel: "Misty",
     locations: [{"kind":"departure","value":"Galilee, Narragansett, RI"}],
     sources: [{"kind":"official","url":"https://www.mistycharters.com/"}],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","scup","shark","tuna-other","cod"],
   },
   {
     id: "ri-c-devil-ii-sportfishing",
@@ -379,7 +382,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "south-county",
     locations: [{"kind":"departure","value":"Port of Galilee, Narragansett, RI"}],
     sources: [{"kind":"official","url":"https://www.francesfleet.com/"}],
-    species: ["flounder","black-sea-bass","tautog","scup","tuna-other","bonito","mahi-mahi","yellowfin-tuna","cod","swordfish","x-albacore-tuna"],
+    species: ["flounder","black-sea-bass","tautog","scup","tuna-other","bonito","yellowfin-tuna","mahi-mahi","cod","swordfish","x-albacore-tuna"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -437,7 +440,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "newport-and-narragansett-bay",
     locations: [{"kind":"base","value":"Sakonnet Harbor, Little Compton, RI"}],
     sources: [{"kind":"official","url":"https://rgdfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/48486"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","bluefin-tuna","tuna-other","mahi-mahi","yellowfin-tuna","marlin","swordfish"],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","bluefin-tuna","tuna-other","yellowfin-tuna","mahi-mahi","marlin","swordfish"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -500,6 +503,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "newport-and-narragansett-bay",
     locations: [{"kind":"service-area","value":"Newport, RI"}],
     sources: [{"kind":"official","url":"https://www.flippinoutchartersnewportri.com/"}],
+    species: ["shark"],
   },
   {
     id: "ri-bare-bones-charters",
@@ -569,7 +573,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "newport-and-narragansett-bay",
     locations: [{"kind":"service-area","value":"Newport"}],
     sources: [{"kind":"official","url":"https://archangelcharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","scup","shark","bluefin-tuna","mahi-mahi","yellowfin-tuna","x-albacore-tuna"],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","scup","shark","bluefin-tuna","yellowfin-tuna","mahi-mahi","x-albacore-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -605,7 +609,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "newport-and-narragansett-bay",
     locations: [{"kind":"service-area","value":"Newport and Jamestown"}],
     sources: [{"kind":"official","url":"https://talltailzcharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","scup","shark","bluefin-tuna","tuna-other","bonito","false-albacore","mahi-mahi","yellowfin-tuna","marlin","swordfish","x-cunner","x-jack","x-mackerel","x-spanish-mackerel","x-triggerfish","x-wahoo"],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","scup","shark","bluefin-tuna","tuna-other","bonito","false-albacore","yellowfin-tuna","mahi-mahi","marlin","swordfish","x-cunner","x-jack","x-mackerel","x-spanish-mackerel","x-triggerfish","x-wahoo"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay","river-or-stream"],
   },
   {
@@ -698,8 +702,8 @@ export const rhodeIslandSpeciesLabels: Readonly<Record<RhodeIslandSpeciesId, str
   'tuna-other': 'Tuna (other)',
   'bonito': 'Bonito',
   'false-albacore': 'False albacore',
-  'mahi-mahi': 'Mahi-mahi',
   'yellowfin-tuna': 'Yellowfin tuna',
+  'mahi-mahi': 'Mahi-mahi',
   'cod': 'Cod',
   'marlin': 'Marlin',
   'swordfish': 'Swordfish',
@@ -712,6 +716,7 @@ export const rhodeIslandSpeciesLabels: Readonly<Record<RhodeIslandSpeciesId, str
   'x-dogfish': 'Dogfish',
   'x-jack': 'Jack',
   'x-mackerel': 'Mackerel',
+  'x-mahi-mahi': 'Mahi-mahi',
   'x-rainbow-trout': 'Rainbow trout',
   'x-sea-robin': 'Sea robin',
   'x-skate': 'Skate',
@@ -736,13 +741,13 @@ export const rhodeIslandSpeciesOptions: readonly RhodeIslandFilterOption<RhodeIs
   { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
   { id: 'bonito', label: 'Bonito', members: ['bonito'] },
   { id: 'false-albacore', label: 'False albacore', members: ['false-albacore'] },
-  { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
   { id: 'yellowfin-tuna', label: 'Yellowfin tuna', members: ['yellowfin-tuna'] },
+  { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
   { id: 'cod', label: 'Cod', members: ['cod'] },
   { id: 'marlin', label: 'Marlin', members: ['marlin'] },
   { id: 'swordfish', label: 'Swordfish', members: ['swordfish'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-atlantic-mackerel', 'x-billfish', 'x-brown-trout', 'x-cunner', 'x-dogfish', 'x-jack', 'x-mackerel', 'x-rainbow-trout', 'x-sea-robin', 'x-skate', 'x-snapper', 'x-spanish-mackerel', 'x-squid', 'x-tautog-blackfish', 'x-triggerfish', 'x-wahoo', 'x-weakfish'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-atlantic-mackerel', 'x-billfish', 'x-brown-trout', 'x-cunner', 'x-dogfish', 'x-jack', 'x-mackerel', 'x-mahi-mahi', 'x-rainbow-trout', 'x-sea-robin', 'x-skate', 'x-snapper', 'x-spanish-mackerel', 'x-squid', 'x-tautog-blackfish', 'x-triggerfish', 'x-wahoo', 'x-weakfish'] },
 ];
 
 export const rhodeIslandWaterTypeLabels: Readonly<Record<RhodeIslandWaterTypeId, string>> = {

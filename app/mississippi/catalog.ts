@@ -5,7 +5,7 @@ export type MississippiLocationKind = 'departure' | 'base' | 'service-area' | 'l
 export type MississippiLocation = Readonly<{ kind: MississippiLocationKind; value: string }>;
 export type MississippiSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type MississippiSource = Readonly<{ kind: MississippiSourceKind; url: `https://${string}`; label?: string }>;
-export type MississippiSpeciesId = 'redfish' | 'speckled-trout' | 'shark' | 'flounder' | 'black-drum' | 'cobia' | 'jack-crevalle' | 'sheepshead' | 'red-snapper' | 'tripletail' | 'crappie' | 'king-mackerel' | 'spanish-mackerel' | 'mangrove-snapper' | 'snapper-other' | 'grouper' | 'mahi-mahi' | 'amberjack' | 'largemouth-bass' | 'kingfish-whiting' | 'x-alligator-gar' | 'x-atlantic-mackerel' | 'x-barracuda' | 'x-bass' | 'x-blackfin-tuna' | 'x-blue-catfish' | 'x-blue-marlin' | 'x-bluefish' | 'x-bonito' | 'x-catfish' | 'x-ladyfish' | 'x-mackerel' | 'x-marlin' | 'x-pompano-florida-pompano' | 'x-ray' | 'x-sailfish' | 'x-sand-seatrout' | 'x-sauger' | 'x-smallmouth-bass' | 'x-spotted-bass' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tarpon' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-tuna' | 'x-wahoo' | 'x-white-bass' | 'x-yellowfin-tuna';
+export type MississippiSpeciesId = 'redfish' | 'speckled-trout' | 'shark' | 'flounder' | 'cobia' | 'black-drum' | 'jack-crevalle' | 'sheepshead' | 'red-snapper' | 'tripletail' | 'crappie' | 'king-mackerel' | 'spanish-mackerel' | 'snapper-other' | 'mangrove-snapper' | 'grouper' | 'largemouth-bass' | 'mahi-mahi' | 'amberjack' | 'pompano' | 'x-alligator-gar' | 'x-atlantic-mackerel' | 'x-barracuda' | 'x-bass' | 'x-blackfin-tuna' | 'x-blue-catfish' | 'x-blue-marlin' | 'x-bluefish' | 'x-bonito' | 'x-catfish' | 'x-ladyfish' | 'x-mackerel' | 'x-marlin' | 'x-ray' | 'x-sailfish' | 'x-sand-seatrout' | 'x-sauger' | 'x-smallmouth-bass' | 'x-spotted-bass' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tarpon' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-tuna' | 'x-wahoo' | 'x-white-bass' | 'x-whiting-kingfish-sea-mullet' | 'x-yellowfin-tuna';
 export type MississippiWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MississippiFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MississippiPublicListing = Readonly<{
@@ -110,7 +110,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "pass-christian-and-bay-st-louis",
     locations: [{"kind":"locality","value":"Bay St. Louis, MS"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/45190"}],
-    species: ["redfish","speckled-trout","shark","black-drum","jack-crevalle","red-snapper","tripletail","spanish-mackerel","x-ladyfish","x-pompano-florida-pompano"],
+    species: ["redfish","speckled-trout","shark","black-drum","jack-crevalle","red-snapper","tripletail","spanish-mackerel","pompano","x-ladyfish"],
     waterTypes: ["bay","fly-and-wade-water"],
   },
   {
@@ -215,6 +215,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "pass-christian-and-bay-st-louis",
     locations: [{"kind":"departure","value":"Shaggy’s Charter Docks, Pass Christian Harbor, Pass Christian, MS"}],
     sources: [{"kind":"official","url":"https://www.fishthepass.com/"}],
+    species: ["redfish","speckled-trout","shark","flounder","sheepshead"],
   },
   {
     id: "ms-impulsive-charters",
@@ -237,7 +238,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "gulfport",
     locations: [{"kind":"base","value":"Gulfport, MS"}],
     sources: [{"kind":"official","url":"https://www.captainbensfishingcharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/27277"}],
-    species: ["redfish","speckled-trout","shark","flounder","black-drum","cobia","jack-crevalle","sheepshead","king-mackerel","spanish-mackerel","kingfish-whiting"],
+    species: ["redfish","speckled-trout","shark","flounder","cobia","black-drum","jack-crevalle","sheepshead","king-mackerel","spanish-mackerel","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -254,7 +255,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "gulfport",
     locations: [{"kind":"locality","value":"Gulfport, MS"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/32262"}],
-    species: ["redfish","speckled-trout","shark","flounder","black-drum","cobia","jack-crevalle","sheepshead","tripletail","x-mackerel"],
+    species: ["redfish","speckled-trout","shark","flounder","cobia","black-drum","jack-crevalle","sheepshead","tripletail","x-mackerel"],
   },
   {
     id: "ms-kingfisher-charters-42216",
@@ -262,7 +263,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "gulfport",
     locations: [{"kind":"base","value":"Gulfport, MS"}],
     sources: [{"kind":"official","url":"https://kingfisherchartersms.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/42216"}],
-    species: ["redfish","speckled-trout","shark","flounder","black-drum","cobia","sheepshead","red-snapper","tripletail","spanish-mackerel","kingfish-whiting"],
+    species: ["redfish","speckled-trout","shark","flounder","cobia","black-drum","sheepshead","red-snapper","tripletail","spanish-mackerel","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["fly-and-wade-water"],
   },
   {
@@ -271,7 +272,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "gulfport",
     locations: [{"kind":"locality","value":"Gulfport, MS"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/7090"}],
-    species: ["redfish","speckled-trout","shark","cobia","jack-crevalle","red-snapper","king-mackerel","spanish-mackerel","kingfish-whiting"],
+    species: ["redfish","speckled-trout","shark","cobia","jack-crevalle","red-snapper","king-mackerel","spanish-mackerel","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -288,7 +289,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "gulfport",
     locations: [{"kind":"service-area","value":"Mississippi Gulf Coast and Gulf of America"}],
     sources: [{"kind":"official","url":"https://stillwaterfishingms.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/9948"}],
-    species: ["redfish","shark","flounder","black-drum","cobia","jack-crevalle","tripletail","spanish-mackerel","x-tarpon"],
+    species: ["redfish","shark","flounder","cobia","black-drum","jack-crevalle","tripletail","spanish-mackerel","x-tarpon"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -332,7 +333,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"service-area","value":"Biloxi, MS"}],
     sources: [{"kind":"official","url":"https://www.happyfishingcharters.com/"}],
-    species: ["redfish","speckled-trout","shark","flounder","black-drum","cobia","jack-crevalle","sheepshead","red-snapper","tripletail","spanish-mackerel","mangrove-snapper","x-triggerfish"],
+    species: ["redfish","speckled-trout","shark","flounder","cobia","black-drum","jack-crevalle","sheepshead","red-snapper","tripletail","spanish-mackerel","mangrove-snapper","x-triggerfish"],
     waterTypes: ["nearshore","inshore-and-flats","bay"],
   },
   {
@@ -341,7 +342,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"base","value":"Point Cadet Marina, Biloxi, MS"}],
     sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/fish-on-charters/"}],
-    species: ["redfish","shark","cobia","jack-crevalle","red-snapper","tripletail","king-mackerel","mangrove-snapper","snapper-other","grouper","amberjack","x-mackerel","x-trout"],
+    species: ["redfish","shark","cobia","jack-crevalle","red-snapper","tripletail","king-mackerel","snapper-other","mangrove-snapper","grouper","amberjack","x-mackerel","x-trout"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -377,14 +378,16 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     name: "Skipper Charters",
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Biloxi Small Craft Harbor, MS"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/skipper-charters/"}],
+    sources: [{"kind":"official","url":"https://www.skipperchartersms.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/skipper-charters/"}],
+    species: ["cobia","king-mackerel","spanish-mackerel","x-bluefish"],
   },
   {
     id: "ms-due-south-charters",
     name: "Due South Charters",
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Point Cadet Marina, Biloxi, MS"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/due-south-charters/"}],
+    sources: [{"kind":"official","url":"https://duesouthcharters.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/due-south-charters/"}],
+    species: ["redfish","speckled-trout","jack-crevalle","snapper-other","x-bonito","x-mackerel"],
   },
   {
     id: "ms-subdude-charters",
@@ -410,7 +413,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Biloxi, MS"}],
     sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/tuna-chasa-charters/"}],
-    species: ["redfish","shark","flounder","black-drum","cobia","sheepshead","king-mackerel","snapper-other","grouper","mahi-mahi","amberjack","x-tuna","x-wahoo"],
+    species: ["redfish","shark","flounder","cobia","black-drum","sheepshead","king-mackerel","snapper-other","grouper","mahi-mahi","amberjack","x-tuna","x-wahoo"],
     waterTypes: ["offshore","inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -426,7 +429,8 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     name: "Double Ace Fishing Charters",
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"base","value":"Point Cadet Marina, Biloxi, MS"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/double-ace-fishing-charters/"}],
+    sources: [{"kind":"official","url":"https://doubleacecharters.godaddysites.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/double-ace-fishing-charters/"}],
+    species: ["redfish","shark","flounder","cobia","black-drum","jack-crevalle","red-snapper","king-mackerel","spanish-mackerel","pompano"],
   },
   {
     id: "ms-mega-bite-fishing-charters-llc",
@@ -458,7 +462,8 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     vessel: "Amberjack",
     locations: [{"kind":"base","value":"Biloxi Small Craft Harbor, Biloxi, MS"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/amberjack-charters/"}],
+    sources: [{"kind":"official","url":"https://amberjackcharters.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/amberjack-charters/"}],
+    species: ["redfish","red-snapper","king-mackerel"],
   },
   {
     id: "ms-three-sons-iv",
@@ -474,7 +479,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Biloxi, MS"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/44487"}],
-    species: ["redfish","shark","black-drum","cobia","jack-crevalle","red-snapper","tripletail","mangrove-snapper","x-bluefish","x-ladyfish"],
+    species: ["redfish","shark","cobia","black-drum","jack-crevalle","red-snapper","tripletail","mangrove-snapper","x-bluefish","x-ladyfish"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -483,7 +488,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Biloxi, MS"}],
     sources: [{"kind":"official","url":"https://www.threejayscharter.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/25716"}],
-    species: ["redfish","shark","flounder","black-drum","cobia","jack-crevalle","red-snapper","tripletail","spanish-mackerel","mangrove-snapper"],
+    species: ["redfish","shark","flounder","cobia","black-drum","jack-crevalle","red-snapper","tripletail","spanish-mackerel","mangrove-snapper"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -499,7 +504,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"D’Iberville, MS"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/22330"}],
-    species: ["redfish","speckled-trout","flounder","black-drum","cobia","sheepshead","snapper-other"],
+    species: ["redfish","speckled-trout","flounder","cobia","black-drum","sheepshead","snapper-other"],
     waterTypes: ["nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -508,7 +513,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"D’Iberville, MS"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/5651"}],
-    species: ["redfish","speckled-trout","shark","flounder","black-drum","cobia","jack-crevalle","sheepshead","king-mackerel","spanish-mackerel"],
+    species: ["redfish","speckled-trout","shark","flounder","cobia","black-drum","jack-crevalle","sheepshead","king-mackerel","spanish-mackerel"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -526,7 +531,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Biloxi, MS"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/25795"}],
-    species: ["redfish","shark","flounder","black-drum","cobia","jack-crevalle","sheepshead","red-snapper","tripletail","x-ladyfish"],
+    species: ["redfish","shark","flounder","cobia","black-drum","jack-crevalle","sheepshead","red-snapper","tripletail","x-ladyfish"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -535,7 +540,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Biloxi, MS"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/28556"}],
-    species: ["redfish","speckled-trout","black-drum","cobia","jack-crevalle","sheepshead","red-snapper","tripletail","king-mackerel","spanish-mackerel"],
+    species: ["redfish","speckled-trout","cobia","black-drum","jack-crevalle","sheepshead","red-snapper","tripletail","king-mackerel","spanish-mackerel"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -554,7 +559,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Biloxi, MS"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/23588"}],
-    species: ["redfish","speckled-trout","shark","flounder","black-drum","cobia","jack-crevalle","sheepshead","red-snapper","spanish-mackerel","mangrove-snapper","x-pompano-florida-pompano"],
+    species: ["redfish","speckled-trout","shark","flounder","cobia","black-drum","jack-crevalle","sheepshead","red-snapper","spanish-mackerel","mangrove-snapper","pompano"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -572,7 +577,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"departure","value":"Biloxi, MS"}],
     sources: [{"kind":"official","url":"https://www.familytraditionms.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/29990"}],
-    species: ["redfish","shark","flounder","black-drum","cobia","jack-crevalle","sheepshead","mangrove-snapper"],
+    species: ["redfish","shark","flounder","cobia","black-drum","jack-crevalle","sheepshead","mangrove-snapper"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -604,7 +609,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Ocean Springs, MS"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/41287"}],
-    species: ["redfish","speckled-trout","shark","black-drum","cobia","sheepshead","red-snapper","tripletail","spanish-mackerel","mangrove-snapper","snapper-other","x-alligator-gar"],
+    species: ["redfish","speckled-trout","shark","cobia","black-drum","sheepshead","red-snapper","tripletail","spanish-mackerel","snapper-other","mangrove-snapper","x-alligator-gar"],
   },
   {
     id: "ms-chasing-dots-llc-15626",
@@ -621,7 +626,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Biloxi, MS"}],
     sources: [{"kind":"official","url":"https://gotoplessfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/3535"}],
-    species: ["redfish","speckled-trout","shark","black-drum","sheepshead","red-snapper","kingfish-whiting","x-sand-seatrout"],
+    species: ["redfish","speckled-trout","shark","black-drum","sheepshead","red-snapper","x-sand-seatrout","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -630,7 +635,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"base","value":"Biloxi Small Craft Harbor, Biloxi, MS"}],
     sources: [{"kind":"official","url":"https://biloxideepsea.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/5912"}],
-    species: ["redfish","flounder","black-drum","cobia","jack-crevalle","sheepshead","tripletail","snapper-other","grouper"],
+    species: ["redfish","flounder","cobia","black-drum","jack-crevalle","sheepshead","tripletail","snapper-other","grouper"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -666,7 +671,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"locality","value":"Biloxi, MS"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38197"}],
-    species: ["redfish","speckled-trout","shark","flounder","black-drum","cobia","jack-crevalle","sheepshead","x-atlantic-mackerel","x-pompano-florida-pompano","x-ray"],
+    species: ["redfish","speckled-trout","shark","flounder","cobia","black-drum","jack-crevalle","sheepshead","pompano","x-atlantic-mackerel","x-ray"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -675,7 +680,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"base","value":"Biloxi Small Craft Harbor, Biloxi, MS"}],
     sources: [{"kind":"official","url":"https://www.hooknlinebiloxi.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/43914"}],
-    species: ["redfish","speckled-trout","shark","flounder","black-drum","cobia","jack-crevalle","sheepshead","tripletail","spanish-mackerel"],
+    species: ["redfish","speckled-trout","shark","flounder","cobia","black-drum","jack-crevalle","sheepshead","tripletail","spanish-mackerel"],
     waterTypes: ["nearshore","inshore-and-flats","bay"],
   },
   {
@@ -702,7 +707,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"base","value":"Biloxi, MS"}],
     sources: [{"kind":"official","url":"https://www.saltwatertherapycustomcharters.com/"}],
-    species: ["redfish","speckled-trout","flounder","tripletail","kingfish-whiting","x-sand-seatrout"],
+    species: ["redfish","speckled-trout","flounder","tripletail","x-sand-seatrout","x-whiting-kingfish-sea-mullet"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -711,7 +716,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"departure","value":"Ocean Springs Harbor, MS"}],
     sources: [{"kind":"official","url":"https://chandeleurpelican.com/chandeleur-fishing/"}],
-    species: ["redfish","speckled-trout","shark","x-pompano-florida-pompano"],
+    species: ["redfish","speckled-trout","shark","pompano"],
   },
   {
     id: "ms-mississippi-charter-and-guide-services",
@@ -735,7 +740,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "pascagoula-and-gautier",
     locations: [{"kind":"service-area","value":"Mississippi Gulf Coast"}],
     sources: [{"kind":"official","url":"https://www.pierpressuremsgulfcoast.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/49288"}],
-    species: ["redfish","speckled-trout","flounder","cobia","sheepshead","red-snapper","tripletail","king-mackerel","mangrove-snapper","snapper-other","mahi-mahi","amberjack","x-pompano-florida-pompano"],
+    species: ["redfish","speckled-trout","flounder","cobia","sheepshead","red-snapper","tripletail","king-mackerel","snapper-other","mangrove-snapper","mahi-mahi","amberjack","pompano"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -784,7 +789,8 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     name: "Fish Assassin Charters",
     region: "mississippi-gulf-coast",
     locations: [{"kind":"locality","value":"Mississippi Gulf Coast, MS"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/fish-assassin-charters/"}],
+    sources: [{"kind":"official","url":"https://fishassassincharters.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/fish-assassin-charters/"}],
+    species: ["redfish","speckled-trout","shark","flounder","cobia","jack-crevalle","sheepshead","tripletail","x-mackerel"],
   },
   {
     id: "ms-mr-champ-charters",
@@ -798,7 +804,8 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     name: "Goin’ Coastal Charters",
     region: "mississippi-gulf-coast",
     locations: [{"kind":"locality","value":"Mississippi Gulf Coast, MS"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/goin-coastal-charters/"}],
+    sources: [{"kind":"official","url":"https://www.goincoastalcharters.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/goin-coastal-charters/"}],
+    species: ["cobia","snapper-other"],
   },
   {
     id: "ms-coastal-waters-outfitters",
@@ -806,6 +813,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "mississippi-gulf-coast",
     locations: [{"kind":"service-area","value":"Biloxi and Gulfport, MS"}],
     sources: [{"kind":"official","url":"https://www.fishcoastalwaters.com/"}],
+    species: ["redfish","speckled-trout","shark","flounder","cobia","black-drum","jack-crevalle","sheepshead","red-snapper","tripletail","king-mackerel","spanish-mackerel","mangrove-snapper","largemouth-bass","x-alligator-gar","x-sand-seatrout","x-tarpon"],
   },
   {
     id: "ms-barton-outfitters-29067",
@@ -1047,8 +1055,8 @@ export const mississippiSpeciesLabels: Readonly<Record<MississippiSpeciesId, str
   'speckled-trout': 'Speckled trout',
   'shark': 'Shark',
   'flounder': 'Flounder',
-  'black-drum': 'Black drum',
   'cobia': 'Cobia',
+  'black-drum': 'Black drum',
   'jack-crevalle': 'Jack crevalle',
   'sheepshead': 'Sheepshead',
   'red-snapper': 'Red snapper',
@@ -1056,13 +1064,13 @@ export const mississippiSpeciesLabels: Readonly<Record<MississippiSpeciesId, str
   'crappie': 'Crappie',
   'king-mackerel': 'King mackerel',
   'spanish-mackerel': 'Spanish mackerel',
-  'mangrove-snapper': 'Mangrove snapper',
   'snapper-other': 'Snapper (other)',
+  'mangrove-snapper': 'Mangrove snapper',
   'grouper': 'Grouper',
+  'largemouth-bass': 'Largemouth bass',
   'mahi-mahi': 'Mahi-mahi',
   'amberjack': 'Amberjack',
-  'largemouth-bass': 'Largemouth bass',
-  'kingfish-whiting': 'Kingfish (whiting)',
+  'pompano': 'Pompano',
   'x-alligator-gar': 'Alligator gar',
   'x-atlantic-mackerel': 'Atlantic mackerel',
   'x-barracuda': 'Barracuda',
@@ -1076,7 +1084,6 @@ export const mississippiSpeciesLabels: Readonly<Record<MississippiSpeciesId, str
   'x-ladyfish': 'Ladyfish',
   'x-mackerel': 'Mackerel',
   'x-marlin': 'Marlin',
-  'x-pompano-florida-pompano': 'Pompano (Florida pompano)',
   'x-ray': 'Ray',
   'x-sailfish': 'Sailfish',
   'x-sand-seatrout': 'Sand seatrout',
@@ -1092,6 +1099,7 @@ export const mississippiSpeciesLabels: Readonly<Record<MississippiSpeciesId, str
   'x-tuna': 'Tuna',
   'x-wahoo': 'Wahoo',
   'x-white-bass': 'White bass',
+  'x-whiting-kingfish-sea-mullet': 'Whiting (kingfish, sea mullet)',
   'x-yellowfin-tuna': 'Yellowfin tuna',
 };
 
@@ -1100,8 +1108,8 @@ export const mississippiSpeciesOptions: readonly MississippiFilterOption<Mississ
   { id: 'speckled-trout', label: 'Speckled trout', members: ['speckled-trout'] },
   { id: 'shark', label: 'Shark', members: ['shark'] },
   { id: 'flounder', label: 'Flounder', members: ['flounder'] },
-  { id: 'black-drum', label: 'Black drum', members: ['black-drum'] },
   { id: 'cobia', label: 'Cobia', members: ['cobia'] },
+  { id: 'black-drum', label: 'Black drum', members: ['black-drum'] },
   { id: 'jack-crevalle', label: 'Jack crevalle', members: ['jack-crevalle'] },
   { id: 'sheepshead', label: 'Sheepshead', members: ['sheepshead'] },
   { id: 'red-snapper', label: 'Red snapper', members: ['red-snapper'] },
@@ -1109,14 +1117,14 @@ export const mississippiSpeciesOptions: readonly MississippiFilterOption<Mississ
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'king-mackerel', label: 'King mackerel', members: ['king-mackerel'] },
   { id: 'spanish-mackerel', label: 'Spanish mackerel', members: ['spanish-mackerel'] },
-  { id: 'mangrove-snapper', label: 'Mangrove snapper', members: ['mangrove-snapper'] },
   { id: 'snapper-other', label: 'Snapper (other)', members: ['snapper-other'] },
+  { id: 'mangrove-snapper', label: 'Mangrove snapper', members: ['mangrove-snapper'] },
   { id: 'grouper', label: 'Grouper', members: ['grouper'] },
+  { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
   { id: 'amberjack', label: 'Amberjack', members: ['amberjack'] },
-  { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
-  { id: 'kingfish-whiting', label: 'Kingfish (whiting)', members: ['kingfish-whiting'] },
-  { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-atlantic-mackerel', 'x-barracuda', 'x-bass', 'x-blackfin-tuna', 'x-blue-catfish', 'x-blue-marlin', 'x-bluefish', 'x-bonito', 'x-catfish', 'x-ladyfish', 'x-mackerel', 'x-marlin', 'x-pompano-florida-pompano', 'x-ray', 'x-sailfish', 'x-sand-seatrout', 'x-sauger', 'x-smallmouth-bass', 'x-spotted-bass', 'x-sunfish-bream', 'x-swordfish', 'x-tarpon', 'x-tilefish', 'x-triggerfish', 'x-trout', 'x-tuna', 'x-wahoo', 'x-white-bass', 'x-yellowfin-tuna'] },
+  { id: 'pompano', label: 'Pompano', members: ['pompano'] },
+  { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-atlantic-mackerel', 'x-barracuda', 'x-bass', 'x-blackfin-tuna', 'x-blue-catfish', 'x-blue-marlin', 'x-bluefish', 'x-bonito', 'x-catfish', 'x-ladyfish', 'x-mackerel', 'x-marlin', 'x-ray', 'x-sailfish', 'x-sand-seatrout', 'x-sauger', 'x-smallmouth-bass', 'x-spotted-bass', 'x-sunfish-bream', 'x-swordfish', 'x-tarpon', 'x-tilefish', 'x-triggerfish', 'x-trout', 'x-tuna', 'x-wahoo', 'x-white-bass', 'x-whiting-kingfish-sea-mullet', 'x-yellowfin-tuna'] },
 ];
 
 export const mississippiWaterTypeLabels: Readonly<Record<MississippiWaterTypeId, string>> = {

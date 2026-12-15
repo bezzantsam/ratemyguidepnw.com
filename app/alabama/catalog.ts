@@ -118,7 +118,8 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     name: "Blue Line Charters, LLC",
     region: "orange-beach-and-gulf-shores",
     locations: [{"kind":"service-area","value":"Alabama Gulf Coast, AL"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.gulfshores.com/things-to-do/blue-line-charters-llc/"}],
+    sources: [{"kind":"official","url":"https://bluelinecharters6.wixsite.com/home"},{"kind":"tourism-directory","url":"https://www.gulfshores.com/things-to-do/blue-line-charters-llc/"}],
+    species: ["redfish","sheepshead","flounder","speckled-trout","jack-crevalle","black-drum","x-sand-seatrout","x-tripletail"],
   },
   {
     id: "al-blue-water-charters",
@@ -1305,7 +1306,8 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     name: "Bent Outfitters Fishing",
     region: "eastern-shore-and-mobile-bay",
     locations: [{"kind":"locality","value":"Fairhope, AL"}],
-    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/21646"}],
+    sources: [{"kind":"official","url":"https://bentoutfittersfish.wixsite.com/website"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/21646"}],
+    species: ["red-snapper","king-mackerel","redfish","spanish-mackerel","amberjack","cobia","sheepshead","flounder","grouper","speckled-trout","triggerfish","jack-crevalle","pompano","x-bonito"],
   },
   {
     id: "al-a-pair-a-dice-charters",

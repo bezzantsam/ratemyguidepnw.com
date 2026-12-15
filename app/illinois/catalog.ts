@@ -5,7 +5,7 @@ export type IllinoisLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type IllinoisLocation = Readonly<{ kind: IllinoisLocationKind; value: string }>;
 export type IllinoisSourceKind = 'official' | 'marketplace';
 export type IllinoisSource = Readonly<{ kind: IllinoisSourceKind; url: `https://${string}`; label?: string }>;
-export type IllinoisSpeciesId = 'lake-trout' | 'brown-trout' | 'chinook-salmon' | 'crappie' | 'rainbow-trout' | 'coho-salmon' | 'catfish' | 'largemouth-bass' | 'walleye' | 'musky' | 'salmon-other' | 'white-bass' | 'northern-pike' | 'panfish' | 'smallmouth-bass' | 'perch' | 'trout-general' | 'bass-other' | 'carp' | 'steelhead' | 'x-freshwater-drum' | 'x-gar' | 'x-sauger' | 'x-striped-bass' | 'x-yellow-bass';
+export type IllinoisSpeciesId = 'lake-trout' | 'brown-trout' | 'crappie' | 'chinook-salmon' | 'coho-salmon' | 'rainbow-trout' | 'catfish' | 'largemouth-bass' | 'walleye' | 'musky' | 'salmon-other' | 'white-bass' | 'panfish' | 'northern-pike' | 'smallmouth-bass' | 'perch' | 'steelhead' | 'trout-general' | 'bass-other' | 'carp' | 'x-freshwater-drum' | 'x-gar' | 'x-sauger' | 'x-striped-bass' | 'x-yellow-bass';
 export type IllinoisWaterTypeId = 'offshore' | 'nearshore' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type IllinoisFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type IllinoisPublicListing = Readonly<{
@@ -58,7 +58,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "waukegan-and-winthrop-harbor",
     locations: [{"kind":"base","value":"North Point Marina, Winthrop Harbor, IL"}],
     sources: [{"kind":"official","url":"https://www.eyeronicksportfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/47454"}],
-    species: ["lake-trout","brown-trout","chinook-salmon","rainbow-trout","coho-salmon"],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","rainbow-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -124,7 +124,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "waukegan-and-winthrop-harbor",
     locations: [{"kind":"locality","value":"Winthrop Harbor, IL"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/46049"}],
-    species: ["lake-trout","brown-trout","chinook-salmon","rainbow-trout","coho-salmon"],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","rainbow-trout"],
   },
   {
     id: "il-prime-time-fishing-llc",
@@ -132,7 +132,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "waukegan-and-winthrop-harbor",
     locations: [{"kind":"base","value":"Waukegan, IL"}],
     sources: [{"kind":"official","url":"https://www.primetimefishingllc.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/37406"}],
-    species: ["lake-trout","brown-trout","chinook-salmon","rainbow-trout","coho-salmon"],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","rainbow-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -186,6 +186,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "waukegan-and-winthrop-harbor",
     locations: [{"kind":"base","value":"Waukegan, IL"}],
     sources: [{"kind":"official","url":"https://spendthriftcharters.com/"}],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","steelhead"],
   },
   {
     id: "il-windy-city-salmon",
@@ -211,7 +212,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "waukegan-and-winthrop-harbor",
     locations: [{"kind":"departure","value":"Waukegan Harbor, Waukegan, IL"}],
     sources: [{"kind":"official","url":"https://www.playinhookycharters.com/"}],
-    species: ["lake-trout","brown-trout","chinook-salmon","rainbow-trout","coho-salmon"],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","rainbow-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -229,7 +230,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "waukegan-and-winthrop-harbor",
     locations: [{"kind":"departure","value":"North Point Marina, Winthrop Harbor, IL"}],
     sources: [{"kind":"official","url":"https://www.diamondghostcharters.com/"}],
-    species: ["lake-trout","brown-trout","chinook-salmon","rainbow-trout","coho-salmon"],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","rainbow-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -272,7 +273,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "chain-olakes-and-northern-illinois",
     locations: [{"kind":"locality","value":"Crystal Lake, IL"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/46355"}],
-    species: ["crappie","catfish","walleye","white-bass","northern-pike","panfish","smallmouth-bass","perch","carp","x-freshwater-drum","x-yellow-bass"],
+    species: ["crappie","catfish","walleye","white-bass","panfish","northern-pike","smallmouth-bass","perch","carp","x-freshwater-drum","x-yellow-bass"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -334,7 +335,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "chain-olakes-and-northern-illinois",
     locations: [{"kind":"locality","value":"East Dundee, IL"}],
     sources: [{"kind":"marketplace","url":"https://guidesly.com/book-a-guide/guide-details/Moonpie-Outdoors-LLC"}],
-    species: ["catfish","largemouth-bass","musky","northern-pike","panfish","smallmouth-bass","carp"],
+    species: ["catfish","largemouth-bass","musky","panfish","northern-pike","smallmouth-bass","carp"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -376,7 +377,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "chicago",
     locations: [{"kind":"service-area","value":"Chicago, IL"}],
     sources: [{"kind":"official","url":"https://www.angler-charters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38391"}],
-    species: ["brown-trout","rainbow-trout","coho-salmon"],
+    species: ["brown-trout","coho-salmon","rainbow-trout"],
   },
   {
     id: "il-book-me-a-boat-39-flybridge",
@@ -384,7 +385,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "chicago",
     locations: [{"kind":"locality","value":"Chicago, IL"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/35134"}],
-    species: ["lake-trout","brown-trout","chinook-salmon","crappie","rainbow-trout","coho-salmon","catfish","largemouth-bass","smallmouth-bass","x-freshwater-drum"],
+    species: ["lake-trout","brown-trout","crappie","chinook-salmon","coho-salmon","rainbow-trout","catfish","largemouth-bass","smallmouth-bass","x-freshwater-drum"],
     waterTypes: ["nearshore","river-or-stream"],
   },
   {
@@ -402,7 +403,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "chicago",
     locations: [{"kind":"locality","value":"Chicago, IL"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/44049"}],
-    species: ["lake-trout","brown-trout","chinook-salmon","rainbow-trout","coho-salmon"],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","rainbow-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -437,7 +438,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "chicago",
     locations: [{"kind":"locality","value":"Chicago, IL"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38866"}],
-    species: ["lake-trout","brown-trout","chinook-salmon","rainbow-trout","coho-salmon"],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","rainbow-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -491,7 +492,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "chicago",
     locations: [{"kind":"service-area","value":"Chicagoland, IL"}],
     sources: [{"kind":"official","url":"https://grabyourflycharters.com/"}],
-    species: ["northern-pike","smallmouth-bass","carp","steelhead"],
+    species: ["northern-pike","smallmouth-bass","steelhead","carp"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -580,6 +581,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "central-illinois-lakes",
     locations: [{"kind":"service-area","value":"Lake Shelbyville, IL"}],
     sources: [{"kind":"official","url":"https://ramblingroseguideservice.com/"}],
+    species: ["crappie"],
   },
   {
     id: "il-mitchs-guide-service",
@@ -596,7 +598,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "central-illinois-lakes",
     locations: [{"kind":"service-area","value":"Central Illinois, IL"}],
     sources: [{"kind":"official","url":"https://ilesoxnut.com/"}],
-    species: ["musky","northern-pike","panfish","bass-other"],
+    species: ["musky","panfish","northern-pike","bass-other"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -623,7 +625,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "rend-lake",
     locations: [{"kind":"base","value":"North Point Marina, Winthrop Harbor, IL"}],
     sources: [{"kind":"official","url":"https://www.confusioncharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/42198"}],
-    species: ["lake-trout","brown-trout","chinook-salmon","rainbow-trout","coho-salmon","salmon-other"],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","rainbow-trout","salmon-other"],
   },
   {
     id: "il-full-moon-fishing-service-rend-lake",
@@ -640,6 +642,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "rend-lake",
     locations: [{"kind":"locality","value":"Benton / Rend Lake, IL"}],
     sources: [{"kind":"official","url":"https://rendlakecrappieguides.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/55005"}],
+    species: ["crappie","panfish"],
   },
   {
     id: "il-rend-lake-fishing-trips",
@@ -770,24 +773,24 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
 export const illinoisSpeciesLabels: Readonly<Record<IllinoisSpeciesId, string>> = {
   'lake-trout': 'Lake trout',
   'brown-trout': 'Brown trout',
-  'chinook-salmon': 'Chinook salmon',
   'crappie': 'Crappie',
-  'rainbow-trout': 'Rainbow trout',
+  'chinook-salmon': 'Chinook salmon',
   'coho-salmon': 'Coho salmon',
+  'rainbow-trout': 'Rainbow trout',
   'catfish': 'Catfish',
   'largemouth-bass': 'Largemouth bass',
   'walleye': 'Walleye',
   'musky': 'Musky',
   'salmon-other': 'Salmon (other)',
   'white-bass': 'White bass',
-  'northern-pike': 'Northern pike',
   'panfish': 'Panfish',
+  'northern-pike': 'Northern pike',
   'smallmouth-bass': 'Smallmouth bass',
   'perch': 'Perch',
+  'steelhead': 'Steelhead',
   'trout-general': 'Trout (general)',
   'bass-other': 'Bass (other)',
   'carp': 'Carp',
-  'steelhead': 'Steelhead',
   'x-freshwater-drum': 'Freshwater drum',
   'x-gar': 'Gar',
   'x-sauger': 'Sauger',
@@ -798,24 +801,24 @@ export const illinoisSpeciesLabels: Readonly<Record<IllinoisSpeciesId, string>> 
 export const illinoisSpeciesOptions: readonly IllinoisFilterOption<IllinoisSpeciesId>[] = [
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
-  { id: 'chinook-salmon', label: 'Chinook salmon', members: ['chinook-salmon'] },
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
-  { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
+  { id: 'chinook-salmon', label: 'Chinook salmon', members: ['chinook-salmon'] },
   { id: 'coho-salmon', label: 'Coho salmon', members: ['coho-salmon'] },
+  { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'musky', label: 'Musky', members: ['musky'] },
   { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
-  { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
+  { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
+  { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'carp', label: 'Carp', members: ['carp'] },
-  { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
   { id: 'other-species', label: 'Other species', members: ['x-freshwater-drum', 'x-gar', 'x-sauger', 'x-striped-bass', 'x-yellow-bass'] },
 ];
 

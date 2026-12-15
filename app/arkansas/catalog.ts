@@ -5,7 +5,7 @@ export type ArkansasLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type ArkansasLocation = Readonly<{ kind: ArkansasLocationKind; value: string }>;
 export type ArkansasSourceKind = 'official' | 'marketplace';
 export type ArkansasSource = Readonly<{ kind: ArkansasSourceKind; url: `https://${string}`; label?: string }>;
-export type ArkansasSpeciesId = 'brown-trout' | 'crappie' | 'rainbow-trout' | 'striped-bass' | 'bass-other' | 'trout-general' | 'largemouth-bass' | 'smallmouth-bass' | 'walleye' | 'catfish' | 'hybrid-striped-bass' | 'panfish' | 'cutthroat-trout' | 'brook-trout' | 'white-bass' | 'x-chinook-salmon-king-salmon' | 'x-gar' | 'x-paddlefish-spoonbill' | 'x-peacock-bass' | 'x-redhorse-sucker' | 'x-salmon' | 'x-saugeye';
+export type ArkansasSpeciesId = 'brown-trout' | 'crappie' | 'rainbow-trout' | 'striped-bass' | 'trout-general' | 'bass-other' | 'largemouth-bass' | 'smallmouth-bass' | 'walleye' | 'catfish' | 'hybrid-striped-bass' | 'panfish' | 'cutthroat-trout' | 'brook-trout' | 'white-bass' | 'x-chinook-salmon-king-salmon' | 'x-gar' | 'x-paddlefish-spoonbill' | 'x-peacock-bass' | 'x-redhorse-sucker' | 'x-salmon' | 'x-saugeye';
 export type ArkansasWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type ArkansasFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type ArkansasPublicListing = Readonly<{
@@ -74,6 +74,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "beaver-lake-and-northwest-arkansas",
     locations: [{"kind":"locality","value":"Eureka Springs, AR"}],
     sources: [{"kind":"official","url":"https://www.daytrippineureka.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/52793"}],
+    species: ["trout-general"],
   },
   {
     id: "ar-hooked-on-fishing",
@@ -457,6 +458,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "white-river-and-bull-shoals",
     locations: [{"kind":"service-area","value":"Dry Run Creek and Spring River, AR"}],
     sources: [{"kind":"official","url":"https://www.pondprobaits.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "ar-rileys-outfitter",
@@ -496,7 +498,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "white-river-and-bull-shoals",
     locations: [{"kind":"service-area","value":"White River, AR"}],
     sources: [{"kind":"official","url":"https://www.davywottonflyfishing.com/guide-services/davy-wotton-guide-services/"}],
-    species: ["crappie","striped-bass","bass-other","trout-general","largemouth-bass","smallmouth-bass","hybrid-striped-bass","panfish"],
+    species: ["crappie","striped-bass","trout-general","bass-other","largemouth-bass","smallmouth-bass","hybrid-striped-bass","panfish"],
   },
   {
     id: "ar-ozark-waters-fly-fishing",
@@ -807,6 +809,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "other-arkansas-waters",
     locations: [{"kind":"base","value":"Little Rock, AR"}],
     sources: [{"kind":"official","url":"https://arfishingguide.com/"}],
+    species: ["crappie","striped-bass","trout-general","largemouth-bass","walleye","catfish","panfish"],
   },
   {
     id: "ar-fishing-with-tammy-guide-service",
@@ -887,8 +890,8 @@ export const arkansasSpeciesLabels: Readonly<Record<ArkansasSpeciesId, string>> 
   'crappie': 'Crappie',
   'rainbow-trout': 'Rainbow trout',
   'striped-bass': 'Striped bass',
-  'bass-other': 'Bass (other)',
   'trout-general': 'Trout (general)',
+  'bass-other': 'Bass (other)',
   'largemouth-bass': 'Largemouth bass',
   'smallmouth-bass': 'Smallmouth bass',
   'walleye': 'Walleye',
@@ -912,8 +915,8 @@ export const arkansasSpeciesOptions: readonly ArkansasFilterOption<ArkansasSpeci
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
-  { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
+  { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },

@@ -5,7 +5,7 @@ export type NewYorkLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type NewYorkLocation = Readonly<{ kind: NewYorkLocationKind; value: string }>;
 export type NewYorkSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type NewYorkSource = Readonly<{ kind: NewYorkSourceKind; url: `https://${string}`; label?: string }>;
-export type NewYorkSpeciesId = 'striped-bass' | 'flounder' | 'bluefish' | 'black-sea-bass' | 'scup' | 'brown-trout' | 'tautog' | 'lake-trout' | 'steelhead' | 'walleye' | 'chinook-salmon' | 'smallmouth-bass' | 'tuna-other' | 'shark' | 'weakfish' | 'cod' | 'salmon-other' | 'bass-other' | 'perch' | 'rainbow-trout' | 'x-albacore-tuna' | 'x-american-eel' | 'x-atlantic-mackerel' | 'x-atlantic-salmon' | 'x-black-drum' | 'x-blue-marlin' | 'x-bluefin-tuna' | 'x-bluegill' | 'x-bonito' | 'x-bowfin' | 'x-brook-trout' | 'x-bullhead' | 'x-carp' | 'x-catfish' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-cobia' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-croaker' | 'x-cusk' | 'x-dogfish' | 'x-freshwater-drum' | 'x-golden-tilefish' | 'x-gray-triggerfish' | 'x-haddock' | 'x-hake' | 'x-halibut' | 'x-herring' | 'x-king-mackerel-kingfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-lobster' | 'x-mackerel' | 'x-mahi-mahi' | 'x-marlin' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-panfish' | 'x-pollock' | 'x-pufferfish-blowfish' | 'x-pumpkinseed' | 'x-red-drum-redfish' | 'x-rock-bass' | 'x-sea-robin' | 'x-skate' | 'x-smelt' | 'x-smooth-dogfish' | 'x-spanish-mackerel' | 'x-spot' | 'x-spotted-seatrout' | 'x-steelhead' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tautog-blackfish' | 'x-tiger-muskie' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-wahoo' | 'x-white-marlin' | 'x-white-perch' | 'x-wreckfish' | 'x-yellowfin-tuna';
+export type NewYorkSpeciesId = 'striped-bass' | 'flounder' | 'black-sea-bass' | 'bluefish' | 'scup' | 'brown-trout' | 'tautog' | 'lake-trout' | 'steelhead' | 'walleye' | 'chinook-salmon' | 'smallmouth-bass' | 'tuna-other' | 'shark' | 'cod' | 'weakfish' | 'bass-other' | 'perch' | 'salmon-other' | 'rainbow-trout' | 'x-albacore-tuna' | 'x-american-eel' | 'x-atlantic-mackerel' | 'x-atlantic-salmon' | 'x-black-drum' | 'x-blue-marlin' | 'x-bluefin-tuna' | 'x-bluegill' | 'x-bonito' | 'x-bowfin' | 'x-brook-trout' | 'x-bullhead' | 'x-carp' | 'x-catfish' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-cobia' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-croaker' | 'x-cusk' | 'x-dogfish' | 'x-freshwater-drum' | 'x-golden-tilefish' | 'x-gray-triggerfish' | 'x-haddock' | 'x-hake' | 'x-halibut' | 'x-herring' | 'x-king-mackerel-kingfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-lobster' | 'x-mackerel' | 'x-mahi-mahi' | 'x-marlin' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-panfish' | 'x-pollock' | 'x-pufferfish-blowfish' | 'x-pumpkinseed' | 'x-red-drum-redfish' | 'x-rock-bass' | 'x-sea-robin' | 'x-skate' | 'x-smelt' | 'x-smooth-dogfish' | 'x-spanish-mackerel' | 'x-spot' | 'x-spotted-seatrout' | 'x-steelhead' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tautog-blackfish' | 'x-tiger-muskie' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-wahoo' | 'x-white-marlin' | 'x-white-perch' | 'x-wreckfish' | 'x-yellowfin-tuna';
 export type NewYorkWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NewYorkFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NewYorkPublicListing = Readonly<{
@@ -73,7 +73,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "lake-erie-and-chautauqua-lake",
     locations: [{"kind":"service-area","value":"Eastern Lake Erie and Lake Ontario, NY"}],
     sources: [{"kind":"official","url":"https://crazytailssportfishing.com/"}],
-    species: ["walleye","salmon-other","bass-other","x-trout"],
+    species: ["walleye","bass-other","salmon-other","x-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -152,7 +152,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "lake-erie-and-chautauqua-lake",
     locations: [{"kind":"departure","value":"Port of Dunkirk, NY"}],
     sources: [{"kind":"official","url":"https://kongocharters.com/"}],
-    species: ["brown-trout","lake-trout","steelhead","walleye","salmon-other","perch"],
+    species: ["brown-trout","lake-trout","steelhead","walleye","perch","salmon-other"],
     waterTypes: ["lake"],
   },
   {
@@ -357,6 +357,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Oswego, NY"}],
     sources: [{"kind":"official","url":"https://www.fishwithzack.com/"}],
+    species: ["brown-trout","steelhead","chinook-salmon"],
   },
   {
     id: "ny-cobble-creek-outfitters",
@@ -382,7 +383,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"departure","value":"Orca Charters private docks, Pulaski, NY"}],
     sources: [{"kind":"official","url":"https://orcacharters.com/"}],
-    species: ["brown-trout","lake-trout","steelhead","walleye","salmon-other","bass-other","x-panfish"],
+    species: ["brown-trout","lake-trout","steelhead","walleye","bass-other","salmon-other","x-panfish"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -477,7 +478,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"base","value":"Rochester, NY"}],
     sources: [{"kind":"official","url":"https://www.rochestersportfishing.com/"}],
-    species: ["walleye","salmon-other","bass-other","x-trout"],
+    species: ["walleye","bass-other","salmon-other","x-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -648,7 +649,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Pulaski, NY"}],
     sources: [{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/reel-silver-charters/33201/"}],
-    species: ["walleye","salmon-other","bass-other","x-trout"],
+    species: ["walleye","bass-other","salmon-other","x-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -701,14 +702,16 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "A-Bay Fishing Charters",
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Alexandria Bay, NY"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/a-bay-fishing-charters/8934/"}],
+    sources: [{"kind":"official","url":"https://www.a-bayfishing.com/"},{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/a-bay-fishing-charters/8934/"}],
+    species: ["walleye","bass-other","perch","x-muskellunge-muskie","x-northern-pike"],
   },
   {
     id: "ny-thrillseeker-sportfishing-charters",
     name: "Thrillseeker Sportfishing Charters",
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Newfane, NY"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/thrillseeker-sportfishing-charters/6855/"}],
+    sources: [{"kind":"official","url":"https://www.teamthrillseeker.com/"},{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/thrillseeker-sportfishing-charters/6855/"}],
+    species: ["salmon-other","x-trout"],
   },
   {
     id: "ny-1000-islands-seaway-charters",
@@ -733,7 +736,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "Searcher Charters",
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Kent, NY"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/searcher-charters/136841/"}],
+    sources: [{"kind":"official","url":"https://searchercharters.com/"},{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/searcher-charters/136841/"}],
+    species: ["brown-trout","lake-trout","steelhead","chinook-salmon","perch","x-bluegill","x-coho-salmon-silver-salmon","x-white-perch"],
   },
   {
     id: "ny-mccrea-s-fishing-charters",
@@ -748,7 +752,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "Moby Dick Charters",
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Henderson Harbor, NY"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/moby-dick-charters/8648/"}],
+    sources: [{"kind":"official","url":"https://www.mobydickcharters.com/"},{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/moby-dick-charters/8648/"}],
+    species: ["brown-trout","lake-trout","walleye","chinook-salmon","bass-other","x-muskellunge-muskie","x-northern-pike"],
   },
   {
     id: "ny-mit-she-fishing-charters",
@@ -764,7 +769,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "Gone Coastal Fishing Charters",
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Kent, NY"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/gone-coastal-fishing-charters/136715/"}],
+    sources: [{"kind":"official","url":"https://www.gonecoastalfishingcharters.com/"},{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/gone-coastal-fishing-charters/136715/"}],
+    species: ["chinook-salmon"],
   },
   {
     id: "ny-cold-steel-sportfishing",
@@ -1033,7 +1039,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "adirondacks",
     locations: [{"kind":"base","value":"Lake George, NY"}],
     sources: [{"kind":"official","url":"https://newyorkfishing.com/"}],
-    species: ["lake-trout","salmon-other","bass-other"],
+    species: ["lake-trout","bass-other","salmon-other"],
     waterTypes: ["lake"],
   },
   {
@@ -1051,7 +1057,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "adirondacks",
     locations: [{"kind":"base","value":"Katskill Bay, NY"}],
     sources: [{"kind":"official","url":"https://lakegeorgefishingcharters.com/"}],
-    species: ["lake-trout","salmon-other","bass-other"],
+    species: ["lake-trout","bass-other","salmon-other"],
     waterTypes: ["lake"],
   },
   {
@@ -1121,7 +1127,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "adirondacks",
     locations: [{"kind":"locality","value":"Hague, NY"}],
     sources: [{"kind":"tourism-directory","url":"https://visitadirondacks.com/recreation/justy-joe-charters-guide-service"}],
-    species: ["lake-trout","salmon-other","bass-other"],
+    species: ["lake-trout","bass-other","salmon-other"],
     waterTypes: ["lake"],
   },
   {
@@ -1159,7 +1165,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "adirondacks",
     locations: [{"kind":"service-area","value":"Great Sacandaga Lake, NY"}],
     sources: [{"kind":"official","url":"https://allwaterguide.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
-    species: ["brown-trout","steelhead","walleye","salmon-other","bass-other","perch","x-brook-trout","x-northern-pike","x-trout"],
+    species: ["brown-trout","steelhead","walleye","bass-other","perch","salmon-other","x-brook-trout","x-northern-pike","x-trout"],
   },
   {
     id: "ny-ruff-waters-fly-fishing",
@@ -1279,7 +1285,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "hudson-valley",
     locations: [{"kind":"service-area","value":"Hudson River near Albany, NY"}],
     sources: [{"kind":"official","url":"https://www.predatorstripedbasssportfishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","shark"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","shark"],
     waterTypes: ["nearshore","river-or-stream"],
   },
   {
@@ -1342,6 +1348,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "hudson-valley",
     locations: [{"kind":"service-area","value":"Hudson River and Lake Ontario, NY"}],
     sources: [{"kind":"official","url":"https://www.reel-addictedfishing.com/"}],
+    species: ["striped-bass","brown-trout","lake-trout","steelhead","x-atlantic-salmon"],
   },
   {
     id: "ny-west-mountain-guide-co",
@@ -1400,6 +1407,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "new-york-city-and-westchester",
     locations: [{"kind":"departure","value":"Pier 7, Sheepshead Bay, Brooklyn, NY"}],
     sources: [{"kind":"official","url":"https://nycfishingboat.com/"}],
+    species: ["striped-bass","cod"],
   },
   {
     id: "ny-midnight-fleet",
@@ -1425,7 +1433,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "new-york-city-and-westchester",
     locations: [{"kind":"base","value":"New Rochelle and Mamaroneck, NY"}],
     sources: [{"kind":"official","url":"https://www.soundboundcharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","weakfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","weakfish"],
     waterTypes: ["nearshore"],
   },
   {
@@ -1461,7 +1469,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     vessel: "Marilyn Jean IV",
     locations: [{"kind":"departure","value":"Sheepshead Bay, Brooklyn, NY"}],
     sources: [{"kind":"official","url":"https://mj2fishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","cod","x-cobia"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","cod","x-cobia"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -1489,7 +1497,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "new-york-city-and-westchester",
     locations: [{"kind":"locality","value":"Howard Beach, NY"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/37311"}],
-    species: ["flounder","bluefish","black-sea-bass","scup","weakfish"],
+    species: ["flounder","black-sea-bass","bluefish","scup","weakfish"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -1517,7 +1525,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "new-york-city-and-westchester",
     locations: [{"kind":"departure","value":"New Rochelle, NY"}],
     sources: [{"kind":"official","url":"https://shamrockcharterboat.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","weakfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","weakfish"],
     waterTypes: ["nearshore"],
   },
   {
@@ -1526,6 +1534,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "new-york-city-and-westchester",
     locations: [{"kind":"service-area","value":"New York City, NY"}],
     sources: [{"kind":"official","url":"https://www.jrodchartersny.com/"}],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","shark","cod","x-mahi-mahi"],
   },
   {
     id: "ny-rockaway-fishing-charters",
@@ -1533,7 +1542,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "new-york-city-and-westchester",
     locations: [{"kind":"service-area","value":"New York City, NY"}],
     sources: [{"kind":"official","url":"https://www.rockawayfishingcharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","x-dogfish","x-skate"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","x-dogfish","x-skate"],
     waterTypes: ["nearshore","inshore-and-flats","bay"],
   },
   {
@@ -1551,7 +1560,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "new-york-city-and-westchester",
     locations: [{"kind":"locality","value":"Brooklyn, NY"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/4288"}],
-    species: ["striped-bass","bluefish","black-sea-bass","scup","tautog","weakfish"],
+    species: ["striped-bass","black-sea-bass","bluefish","scup","tautog","weakfish"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -1560,7 +1569,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "new-york-city-and-westchester",
     locations: [{"kind":"service-area","value":"New York City, NY"}],
     sources: [{"kind":"official","url":"https://www.nycfishingschool.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","x-american-eel","x-smooth-dogfish","x-spot","x-white-perch"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","x-american-eel","x-smooth-dogfish","x-spot","x-white-perch"],
   },
   {
     id: "ny-brooklyn-adventure-company",
@@ -1599,7 +1608,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-north-shore",
     locations: [{"kind":"departure","value":"Captain Fish parking lot, Port Jefferson, NY"}],
     sources: [{"kind":"official","url":"https://captainfishportjefferson.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","weakfish","x-dogfish","x-little-tunny-false-albacore","x-sea-robin"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","weakfish","x-dogfish","x-little-tunny-false-albacore","x-sea-robin"],
     waterTypes: ["nearshore"],
   },
   {
@@ -1626,7 +1635,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-north-shore",
     locations: [{"kind":"departure","value":"Glen Cove, NY"}],
     sources: [{"kind":"official","url":"https://neverenufffishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog"],
     waterTypes: ["nearshore"],
   },
   {
@@ -1642,7 +1651,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-north-shore",
     locations: [{"kind":"departure","value":"Huntington, NY"}],
     sources: [{"kind":"official","url":"https://jamesjosephfishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog"],
     waterTypes: ["nearshore"],
   },
   {
@@ -1660,7 +1669,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-north-shore",
     locations: [{"kind":"base","value":"Stony Brook, NY"}],
     sources: [{"kind":"official","url":"https://www.hyperactivecharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tuna-other","shark","weakfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tuna-other","shark","weakfish"],
     waterTypes: ["nearshore"],
   },
   {
@@ -1677,7 +1686,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-north-shore",
     locations: [{"kind":"locality","value":"Huntington Harbor, NY"}],
     sources: [{"kind":"official","url":"https://sandcitycharter.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","weakfish","x-bonito","x-little-tunny-false-albacore","x-spanish-mackerel"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","weakfish","x-bonito","x-little-tunny-false-albacore","x-spanish-mackerel"],
     waterTypes: ["bay"],
   },
   {
@@ -1713,7 +1722,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-north-shore",
     locations: [{"kind":"service-area","value":"Cold Spring Harbor, NY"}],
     sources: [{"kind":"official","url":"https://www.fishingchartercoldspringharbor.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -1722,7 +1731,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-north-shore",
     locations: [{"kind":"locality","value":"Mount Sinai Harbor, NY"}],
     sources: [{"kind":"official","url":"https://captainskippyfishingcharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -1732,7 +1741,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     vessel: "Sashimi",
     locations: [{"kind":"locality","value":"Northport Harbor, NY"}],
     sources: [{"kind":"official","url":"https://northportcharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog"],
     waterTypes: ["nearshore"],
   },
   {
@@ -1741,7 +1750,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-north-shore",
     locations: [{"kind":"departure","value":"Oyster Bay, NY"}],
     sources: [{"kind":"official","url":"https://www.thewaterfrontcenter.org/fishing-charters"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","weakfish","x-dogfish","x-sea-robin","x-tautog-blackfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","weakfish","x-dogfish","x-sea-robin","x-tautog-blackfish"],
   },
   {
     id: "ny-one-more-cast-light-tackle-charters",
@@ -1767,7 +1776,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"base","value":"Freeport, NY"}],
     sources: [{"kind":"official","url":"https://www.fishcarolannp.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","tuna-other","shark","x-bluefin-tuna","x-mahi-mahi","x-wahoo","x-white-marlin","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","shark","x-bluefin-tuna","x-mahi-mahi","x-wahoo","x-white-marlin","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -1794,7 +1803,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"departure","value":"Captree Boat Basin, NY"}],
     sources: [{"kind":"official","url":"https://www.captree.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","weakfish","cod","x-cobia","x-tilefish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","cod","weakfish","x-cobia","x-tilefish"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -1830,7 +1839,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"departure","value":"Captree State Park, NY"}],
     sources: [{"kind":"official","url":"https://www.captreeprincess.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","tuna-other","cod","x-cobia","x-tilefish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","tuna-other","cod","x-cobia","x-tilefish"],
   },
   {
     id: "ny-captain-gillen-fishing",
@@ -1838,6 +1847,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"Captree, NY"}],
     sources: [{"kind":"official","url":"https://www.captreefishing.com/"}],
+    species: ["striped-bass","flounder"],
   },
   {
     id: "ny-captree-king-cod",
@@ -1880,7 +1890,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"base","value":"Captree, NY"}],
     sources: [{"kind":"official","url":"https://yankee3.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","weakfish","cod"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tautog","cod","weakfish"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -1889,6 +1899,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"Center Moriches, NY"}],
     sources: [{"kind":"official","url":"https://rosiefishing.net/"}],
+    species: ["flounder"],
   },
   {
     id: "ny-sea-rogue-fishing-charters",
@@ -1896,7 +1907,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"base","value":"Freeport, NY"}],
     sources: [{"kind":"official","url":"https://www.searoguecharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","cod"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","cod"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -1914,7 +1925,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"departure","value":"Massapequa Park, NY"}],
     sources: [{"kind":"official","url":"https://cannonballfishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","tuna-other","shark","x-cobia","x-mahi-mahi","x-tilefish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","shark","x-cobia","x-mahi-mahi","x-tilefish"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -1923,7 +1934,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"Freeport, NY"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/42074"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","shark","cod","x-bluefin-tuna","x-bonito","x-mahi-mahi","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","shark","cod","x-bluefin-tuna","x-bonito","x-mahi-mahi","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -1932,7 +1943,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"East Moriches, NY"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/25121"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","weakfish","bass-other","x-gray-triggerfish","x-triggerfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","weakfish","bass-other","x-gray-triggerfish","x-triggerfish"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -1941,7 +1952,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"Baldwin, NY"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/35183"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","tuna-other","x-bluefin-tuna","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","x-bluefin-tuna","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -1950,7 +1961,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"Seaford, NY"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/46903"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tuna-other","weakfish","x-bluefin-tuna","x-cobia","x-gray-triggerfish","x-tilefish","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tuna-other","weakfish","x-bluefin-tuna","x-cobia","x-gray-triggerfish","x-tilefish","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -1959,7 +1970,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"Freeport, NY"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/34959"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tuna-other","cod","x-atlantic-mackerel","x-bluefin-tuna","x-cobia","x-mahi-mahi","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tuna-other","cod","x-atlantic-mackerel","x-bluefin-tuna","x-cobia","x-mahi-mahi","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","lake"],
   },
   {
@@ -1968,7 +1979,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"base","value":"Freeport, NY"}],
     sources: [{"kind":"official","url":"https://codfatherfishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","shark","weakfish","cod","x-bluefin-tuna","x-herring","x-little-tunny-false-albacore","x-mackerel","x-mahi-mahi","x-tilefish","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","shark","cod","weakfish","x-bluefin-tuna","x-herring","x-little-tunny-false-albacore","x-mackerel","x-mahi-mahi","x-tilefish","x-yellowfin-tuna"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -1977,7 +1988,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"service-area","value":"Long Island, NY"}],
     sources: [{"kind":"official","url":"https://seajcharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","x-little-tunny-false-albacore"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","x-little-tunny-false-albacore"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -1986,7 +1997,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"service-area","value":"Long Island, NY"}],
     sources: [{"kind":"official","url":"https://againstthewind.fishing/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","cod"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","cod"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -1995,7 +2006,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"service-area","value":"Long Island, NY"}],
     sources: [{"kind":"official","url":"https://ginaanncharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","tuna-other","shark","cod","x-mahi-mahi","x-marlin","x-swordfish","x-tilefish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","tuna-other","shark","cod","x-mahi-mahi","x-marlin","x-swordfish","x-tilefish"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -2013,7 +2024,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"base","value":"East Islip, NY"}],
     sources: [{"kind":"official","url":"https://taylorreneecharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","weakfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","weakfish"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -2031,7 +2042,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"departure","value":"Captree State Park, NY"}],
     sources: [{"kind":"official","url":"https://pattyanncharters.wixsite.com/website"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","tuna-other","shark","cod","x-bluefin-tuna","x-mahi-mahi","x-swordfish","x-white-marlin","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","tuna-other","shark","cod","x-bluefin-tuna","x-mahi-mahi","x-swordfish","x-white-marlin","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -2040,7 +2051,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"base","value":"Freeport, NY"}],
     sources: [{"kind":"official","url":"https://www.charterlegasea.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","tuna-other","shark"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","shark"],
   },
   {
     id: "ny-kerri-ann-charters",
@@ -2057,7 +2068,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"Mastic Beach, NY"}],
     sources: [{"kind":"official","url":"https://www.justonebitechartersny.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","cod"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","cod"],
     waterTypes: ["nearshore","inshore-and-flats","bay"],
   },
   {
@@ -2102,7 +2113,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     vessel: "Bay Princess II",
     locations: [{"kind":"base","value":"Captree State Park, NY"}],
     sources: [{"kind":"official","url":"https://www.bayprincess.com/boatinfo"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","weakfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","weakfish"],
   },
   {
     id: "ny-geraldine-virginia-fishing-charters",
@@ -2128,7 +2139,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"Babylon, NY"}],
     sources: [{"kind":"official","url":"https://www.fifishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","tuna-other","shark","weakfish","cod","x-bonito","x-hake","x-mahi-mahi","x-marlin","x-pollock","x-pufferfish-blowfish","x-triggerfish","x-white-marlin"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","tuna-other","shark","cod","weakfish","x-bonito","x-hake","x-mahi-mahi","x-marlin","x-pollock","x-pufferfish-blowfish","x-triggerfish","x-white-marlin"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -2145,6 +2156,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"Freeport, NY"}],
     sources: [{"kind":"official","url":"https://www.freeportcharterboat.com/private-fishing-charters/freeport-gem-fishing/"}],
+    species: ["flounder","black-sea-bass","scup","tuna-other","cod"],
   },
   {
     id: "ny-keep-it-tight-fishing-charters",
@@ -2161,6 +2173,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "long-island-south-shore",
     locations: [{"kind":"locality","value":"East Moriches, NY"}],
     sources: [{"kind":"official","url":"https://www.morichesfishing.com/"}],
+    species: ["flounder","black-sea-bass","scup","tuna-other","shark"],
   },
   {
     id: "ny-mission-fisheries",
@@ -2169,7 +2182,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     vessel: "Montauk",
     locations: [{"kind":"service-area","value":"Montauk, NY"}],
     sources: [{"kind":"official","url":"https://fishthemontauk.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","shark","x-albacore-tuna","x-bluefin-tuna","x-mahi-mahi","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","shark","x-albacore-tuna","x-bluefin-tuna","x-mahi-mahi","x-yellowfin-tuna"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -2178,7 +2191,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"base","value":"Montauk, NY"}],
     sources: [{"kind":"official","url":"https://moondancecharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","shark","x-bluefin-tuna","x-dogfish","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","shark","x-bluefin-tuna","x-dogfish","x-yellowfin-tuna"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -2187,7 +2200,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"base","value":"Montauk, NY"}],
     sources: [{"kind":"official","url":"https://captronsfishing.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","shark","weakfish","cod","x-bluefin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","shark","cod","weakfish","x-bluefin-tuna"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -2205,7 +2218,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"locality","value":"Montauk, NY"}],
     sources: [{"kind":"official","url":"https://www.vikingfleet.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","tuna-other","cod","x-cusk","x-golden-tilefish","x-haddock","x-halibut","x-mahi-mahi","x-marlin","x-pollock","x-red-drum-redfish","x-swordfish","x-wahoo","x-wreckfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","tuna-other","cod","x-cusk","x-golden-tilefish","x-haddock","x-halibut","x-mahi-mahi","x-marlin","x-pollock","x-red-drum-redfish","x-swordfish","x-wahoo","x-wreckfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -2265,7 +2278,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"base","value":"Hampton Bays, NY"}],
     sources: [{"kind":"official","url":"https://shinnecockstar.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","weakfish","cod","x-hake","x-pollock"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","cod","weakfish","x-hake","x-pollock"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -2274,7 +2287,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"service-area","value":"North Fork, Long Island, NY"}],
     sources: [{"kind":"official","url":"https://peconicstarfishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","weakfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","weakfish"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -2309,7 +2322,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"base","value":"Orient Point, NY"}],
     sources: [{"kind":"official","url":"https://www.orientstarfishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog"],
     waterTypes: ["nearshore"],
   },
   {
@@ -2318,7 +2331,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"base","value":"Montauk, NY"}],
     sources: [{"kind":"official","url":"https://www.susiee.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tuna-other","shark","x-albacore-tuna","x-bluefin-tuna","x-mahi-mahi"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tuna-other","shark","x-albacore-tuna","x-bluefin-tuna","x-mahi-mahi"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -2334,7 +2347,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"locality","value":"Orient Point, NY"}],
     sources: [{"kind":"official","url":"https://fishybusinesscharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","cod"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","cod"],
   },
   {
     id: "ny-lady-grace-sports-fishing-charters",
@@ -2361,7 +2374,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"locality","value":"Hampton Bays, NY"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/26256"}],
-    species: ["flounder","black-sea-bass","scup","shark","weakfish","cod","bass-other"],
+    species: ["flounder","black-sea-bass","scup","shark","cod","weakfish","bass-other"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -2370,7 +2383,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"locality","value":"Montauk, NY"}],
     sources: [{"kind":"official","url":"https://crunchtimesportfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/10006"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","shark","x-bluefin-tuna","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tautog","shark","x-bluefin-tuna","x-yellowfin-tuna"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -2387,7 +2400,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"locality","value":"Montauk, NY"}],
     sources: [{"kind":"official","url":"https://giannahelenacharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -2396,7 +2409,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"base","value":"Hampton Bays, NY"}],
     sources: [{"kind":"official","url":"https://somedaycamefishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tuna-other","shark"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tuna-other","shark"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -2405,7 +2418,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"locality","value":"Montauk, NY"}],
     sources: [{"kind":"official","url":"https://tailwrapped.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","tuna-other","shark","cod","x-albacore-tuna","x-blue-marlin","x-bluefin-tuna","x-bonito","x-cobia","x-little-tunny-false-albacore","x-mahi-mahi","x-swordfish","x-tilefish","x-wahoo","x-white-marlin","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","tuna-other","shark","cod","x-albacore-tuna","x-blue-marlin","x-bluefin-tuna","x-bonito","x-cobia","x-little-tunny-false-albacore","x-mahi-mahi","x-swordfish","x-tilefish","x-wahoo","x-white-marlin","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -2432,7 +2445,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"service-area","value":"Orient Point and Greenport, NY"}],
     sources: [{"kind":"official","url":"https://orientpointfishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","weakfish","x-albacore-tuna","x-bonito"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","weakfish","x-albacore-tuna","x-bonito"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -2441,7 +2454,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"base","value":"Montauk, NY"}],
     sources: [{"kind":"official","url":"https://masterpiececharters.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tuna-other","shark","x-albacore-tuna","x-blue-marlin","x-mahi-mahi","x-wahoo","x-white-marlin","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tuna-other","shark","x-albacore-tuna","x-blue-marlin","x-mahi-mahi","x-wahoo","x-white-marlin","x-yellowfin-tuna"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -2450,7 +2463,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"departure","value":"Montauk Marine Basin, NY"}],
     sources: [{"kind":"official","url":"https://www.pushthelimitmtk.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tuna-other","shark","x-mahi-mahi","x-marlin"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tuna-other","shark","x-mahi-mahi","x-marlin"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -2459,6 +2472,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"locality","value":"Greenport, NY"}],
     sources: [{"kind":"official","url":"https://www.tidehustle.com/"}],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","weakfish"],
   },
   {
     id: "ny-trophy-hunter-montauk-charters",
@@ -2482,6 +2496,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"locality","value":"Montauk, NY"}],
     sources: [{"kind":"official","url":"https://www.captkeith.com/"}],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","shark"],
   },
   {
     id: "ny-sarah-grace-charters",
@@ -2496,7 +2511,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"base","value":"North Fork, Long Island, NY"}],
     sources: [{"kind":"official","url":"https://www.longevitysportfishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","tuna-other","shark","weakfish","x-mackerel","x-mahi-mahi","x-marlin","x-swordfish","x-wahoo"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","tuna-other","shark","weakfish","x-mackerel","x-mahi-mahi","x-marlin","x-swordfish","x-wahoo"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -2530,7 +2545,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"service-area","value":"Eastern Long Island, NY"}],
     sources: [{"kind":"official","url":"https://www.eastendsportfishing.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","tuna-other","x-albacore-tuna","x-bluefin-tuna","x-mahi-mahi","x-swordfish","x-wahoo","x-yellowfin-tuna"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tautog","tuna-other","x-albacore-tuna","x-bluefin-tuna","x-mahi-mahi","x-swordfish","x-wahoo","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -2539,7 +2554,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"service-area","value":"Eastern Long Island, NY"}],
     sources: [{"kind":"official","url":"https://justfishinglongisland.com/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","x-little-tunny-false-albacore"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","x-little-tunny-false-albacore"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -2548,6 +2563,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"locality","value":"Southold, NY"}],
     sources: [{"kind":"official","url":"https://www.fishwithgratitude.com/"}],
+    species: ["flounder","black-sea-bass","tuna-other","shark"],
   },
   {
     id: "ny-open-water-charters",
@@ -2555,7 +2571,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "montauk-and-the-east-end",
     locations: [{"kind":"departure","value":"Hampton Bays, NY"}],
     sources: [{"kind":"official","url":"https://openwatercharters.net/"}],
-    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","weakfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","scup","tautog","weakfish"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -2903,6 +2919,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "other-new-york-waters",
     locations: [{"kind":"base","value":"Phoenicia, NY"}],
     sources: [{"kind":"official","url":"https://www.esopuscreel.com/"}],
+    species: ["rainbow-trout"],
   },
   {
     id: "ny-finhooker-charters",
@@ -3022,7 +3039,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "other-new-york-waters",
     locations: [{"kind":"service-area","value":"Saratoga Lake"}],
     sources: [{"kind":"official","url":"https://saratogafishing.com/"}],
-    species: ["walleye","salmon-other","bass-other","x-panfish","x-trout"],
+    species: ["walleye","bass-other","salmon-other","x-panfish","x-trout"],
     waterTypes: ["bay","lake"],
   },
   {
@@ -4582,8 +4599,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
 export const newYorkSpeciesLabels: Readonly<Record<NewYorkSpeciesId, string>> = {
   'striped-bass': 'Striped bass',
   'flounder': 'Flounder',
-  'bluefish': 'Bluefish',
   'black-sea-bass': 'Black sea bass',
+  'bluefish': 'Bluefish',
   'scup': 'Scup',
   'brown-trout': 'Brown trout',
   'tautog': 'Tautog',
@@ -4594,11 +4611,11 @@ export const newYorkSpeciesLabels: Readonly<Record<NewYorkSpeciesId, string>> = 
   'smallmouth-bass': 'Smallmouth bass',
   'tuna-other': 'Tuna (other)',
   'shark': 'Shark',
-  'weakfish': 'Weakfish',
   'cod': 'Cod',
-  'salmon-other': 'Salmon (other)',
+  'weakfish': 'Weakfish',
   'bass-other': 'Bass (other)',
   'perch': 'Perch',
+  'salmon-other': 'Salmon (other)',
   'rainbow-trout': 'Rainbow trout',
   'x-albacore-tuna': 'Albacore tuna',
   'x-american-eel': 'American eel',
@@ -4669,8 +4686,8 @@ export const newYorkSpeciesLabels: Readonly<Record<NewYorkSpeciesId, string>> = 
 export const newYorkSpeciesOptions: readonly NewYorkFilterOption<NewYorkSpeciesId>[] = [
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
   { id: 'flounder', label: 'Flounder', members: ['flounder'] },
-  { id: 'bluefish', label: 'Bluefish', members: ['bluefish'] },
   { id: 'black-sea-bass', label: 'Black sea bass', members: ['black-sea-bass'] },
+  { id: 'bluefish', label: 'Bluefish', members: ['bluefish'] },
   { id: 'scup', label: 'Scup', members: ['scup'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'tautog', label: 'Tautog', members: ['tautog'] },
@@ -4681,11 +4698,11 @@ export const newYorkSpeciesOptions: readonly NewYorkFilterOption<NewYorkSpeciesI
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
   { id: 'shark', label: 'Shark', members: ['shark'] },
-  { id: 'weakfish', label: 'Weakfish', members: ['weakfish'] },
   { id: 'cod', label: 'Cod', members: ['cod'] },
-  { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
+  { id: 'weakfish', label: 'Weakfish', members: ['weakfish'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
+  { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-american-eel', 'x-atlantic-mackerel', 'x-atlantic-salmon', 'x-black-drum', 'x-blue-marlin', 'x-bluefin-tuna', 'x-bluegill', 'x-bonito', 'x-bowfin', 'x-brook-trout', 'x-bullhead', 'x-carp', 'x-catfish', 'x-chain-pickerel', 'x-channel-catfish', 'x-cobia', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-croaker', 'x-cusk', 'x-dogfish', 'x-freshwater-drum', 'x-golden-tilefish', 'x-gray-triggerfish', 'x-haddock', 'x-hake', 'x-halibut', 'x-herring', 'x-king-mackerel-kingfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-lobster', 'x-mackerel', 'x-mahi-mahi', 'x-marlin', 'x-muskellunge-muskie', 'x-northern-pike', 'x-panfish', 'x-pollock', 'x-pufferfish-blowfish', 'x-pumpkinseed', 'x-red-drum-redfish', 'x-rock-bass', 'x-sea-robin', 'x-skate', 'x-smelt', 'x-smooth-dogfish', 'x-spanish-mackerel', 'x-spot', 'x-spotted-seatrout', 'x-steelhead', 'x-sunfish-bream', 'x-swordfish', 'x-tautog-blackfish', 'x-tiger-muskie', 'x-tilefish', 'x-triggerfish', 'x-trout', 'x-wahoo', 'x-white-marlin', 'x-white-perch', 'x-wreckfish', 'x-yellowfin-tuna'] },
 ];

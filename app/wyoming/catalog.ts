@@ -5,7 +5,7 @@ export type WyomingLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type WyomingLocation = Readonly<{ kind: WyomingLocationKind; value: string }>;
 export type WyomingSourceKind = 'official';
 export type WyomingSource = Readonly<{ kind: WyomingSourceKind; url: `https://${string}`; label?: string }>;
-export type WyomingSpeciesId = 'brown-trout' | 'rainbow-trout' | 'cutthroat-trout' | 'trout-general' | 'brook-trout' | 'lake-trout' | 'x-arctic-grayling' | 'x-bass' | 'x-bluegill' | 'x-catfish' | 'x-crappie' | 'x-kokanee-salmon' | 'x-largemouth-bass' | 'x-mountain-whitefish' | 'x-perch' | 'x-sauger' | 'x-walleye' | 'x-whitefish';
+export type WyomingSpeciesId = 'brown-trout' | 'rainbow-trout' | 'cutthroat-trout' | 'trout-general' | 'brook-trout' | 'lake-trout' | 'walleye' | 'x-arctic-grayling' | 'x-bass' | 'x-bluegill' | 'x-catfish' | 'x-crappie' | 'x-kokanee-salmon' | 'x-largemouth-bass' | 'x-mountain-whitefish' | 'x-perch' | 'x-sauger' | 'x-whitefish';
 export type WyomingWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type WyomingFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type WyomingPublicListing = Readonly<{
@@ -186,6 +186,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "jackson-hole-and-pinedale",
     locations: [{"kind":"service-area","value":"Jackson Hole, WY"}],
     sources: [{"kind":"official","url":"https://www.westernriveranglers.com/"}],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","brook-trout","lake-trout"],
   },
   {
     id: "wy-bald-mountain-outfitters",
@@ -315,6 +316,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "cody-and-the-bighorn-basin",
     locations: [{"kind":"base","value":"Thermopolis, WY"}],
     sources: [{"kind":"official","url":"https://www.riversongflyfishing.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "wy-wysco-anglers-outfitters",
@@ -365,7 +367,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "cody-and-the-bighorn-basin",
     locations: [{"kind":"base","value":"Cody, WY"}],
     sources: [{"kind":"official","url":"https://www.letsgofishingcodywy.com/"}],
-    species: ["brown-trout","rainbow-trout","cutthroat-trout","lake-trout","x-bluegill","x-catfish","x-perch","x-sauger","x-walleye"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","lake-trout","walleye","x-bluegill","x-catfish","x-perch","x-sauger"],
     waterTypes: ["lake","reservoir","river-or-stream"],
   },
   {
@@ -495,6 +497,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "wind-river-country-and-southwest-wyoming",
     locations: [{"kind":"base","value":"Lander, WY"}],
     sources: [{"kind":"official","url":"https://www.sweetwaterfishing.com/"}],
+    species: ["brown-trout","trout-general"],
   },
   {
     id: "wy-cottonwood-fly-fishing",
@@ -502,6 +505,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "wind-river-country-and-southwest-wyoming",
     locations: [{"kind":"service-area","value":"Cokeville area"}],
     sources: [{"kind":"official","url":"https://www.cwrflyfishing.com/"}],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","trout-general","x-mountain-whitefish"],
   },
   {
     id: "wy-dunoir-fishing-adventures",
@@ -583,7 +587,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "north-platte-river-and-southeast-wyoming",
     locations: [{"kind":"service-area","value":"Glendo Reservoir, Wyoming"}],
     sources: [{"kind":"official","url":"https://www.hdwalleyefishing.com/"}],
-    species: ["x-catfish","x-crappie","x-largemouth-bass","x-walleye"],
+    species: ["walleye","x-catfish","x-crappie","x-largemouth-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -682,7 +686,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "north-platte-river-and-southeast-wyoming",
     locations: [{"kind":"service-area","value":"Casper area"}],
     sources: [{"kind":"official","url":"https://www.recycledeyez.com/"}],
-    species: ["x-walleye"],
+    species: ["walleye"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -707,6 +711,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "north-platte-river-and-southeast-wyoming",
     locations: [{"kind":"base","value":"Laramie, WY"}],
     sources: [{"kind":"official","url":"https://twodogsfishing.com/about-us/"}],
+    species: ["brown-trout","rainbow-trout","walleye"],
   },
   {
     id: "wy-live-water-anglers",
@@ -714,7 +719,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "north-platte-river-and-southeast-wyoming",
     locations: [{"kind":"service-area","value":"Alcova and Pathfinder reservoirs"}],
     sources: [{"kind":"official","url":"https://www.wylivewateranglers.com/"}],
-    species: ["trout-general","x-kokanee-salmon","x-walleye"],
+    species: ["trout-general","walleye","x-kokanee-salmon"],
     waterTypes: ["reservoir"],
   },
   {
@@ -761,6 +766,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "other-wyoming-waters",
     locations: [{"kind":"base","value":"Afton, WY"}],
     sources: [{"kind":"official","url":"https://altitudeoutdoors.com/"}],
+    species: ["brown-trout","cutthroat-trout"],
   },
   {
     id: "wy-bighorn-wilderness-tours",
@@ -787,6 +793,7 @@ export const wyomingSpeciesLabels: Readonly<Record<WyomingSpeciesId, string>> = 
   'trout-general': 'Trout (general)',
   'brook-trout': 'Brook trout',
   'lake-trout': 'Lake trout',
+  'walleye': 'Walleye',
   'x-arctic-grayling': 'Arctic grayling',
   'x-bass': 'Bass',
   'x-bluegill': 'Bluegill',
@@ -797,7 +804,6 @@ export const wyomingSpeciesLabels: Readonly<Record<WyomingSpeciesId, string>> = 
   'x-mountain-whitefish': 'Mountain whitefish',
   'x-perch': 'Perch',
   'x-sauger': 'Sauger',
-  'x-walleye': 'Walleye',
   'x-whitefish': 'Whitefish',
 };
 
@@ -808,7 +814,8 @@ export const wyomingSpeciesOptions: readonly WyomingFilterOption<WyomingSpeciesI
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
-  { id: 'other-species', label: 'Other species', members: ['x-arctic-grayling', 'x-bass', 'x-bluegill', 'x-catfish', 'x-crappie', 'x-kokanee-salmon', 'x-largemouth-bass', 'x-mountain-whitefish', 'x-perch', 'x-sauger', 'x-walleye', 'x-whitefish'] },
+  { id: 'walleye', label: 'Walleye', members: ['walleye'] },
+  { id: 'other-species', label: 'Other species', members: ['x-arctic-grayling', 'x-bass', 'x-bluegill', 'x-catfish', 'x-crappie', 'x-kokanee-salmon', 'x-largemouth-bass', 'x-mountain-whitefish', 'x-perch', 'x-sauger', 'x-whitefish'] },
 ];
 
 export const wyomingWaterTypeLabels: Readonly<Record<WyomingWaterTypeId, string>> = {

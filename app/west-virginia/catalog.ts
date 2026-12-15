@@ -149,6 +149,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "potomac-highlands-and-eastern-panhandle",
     locations: [{"kind":"service-area","value":"Potomac River near Harpers Ferry, WV"}],
     sources: [{"kind":"official","url":"https://ashbygapadventures.com/"}],
+    species: ["smallmouth-bass","catfish"],
   },
   {
     id: "wv-harmans-luxury-log-cabins",
@@ -268,6 +269,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "new-river-gorge-and-southern-west-virginia",
     locations: [{"kind":"base","value":"Hico, WV"}],
     sources: [{"kind":"official","url":"https://www.vandaliaoutfitters.com/"}],
+    species: ["smallmouth-bass"],
   },
   {
     id: "wv-premier-west-virginia-outdoors",
@@ -275,6 +277,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "new-river-gorge-and-southern-west-virginia",
     locations: [{"kind":"service-area","value":"New River Gorge, WV"}],
     sources: [{"kind":"official","url":"https://premierwestvirginiaoutdoors.com/your-guides"}],
+    species: ["smallmouth-bass"],
   },
   {
     id: "wv-fish-and-hunt-wv",
@@ -282,6 +285,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "new-river-gorge-and-southern-west-virginia",
     locations: [{"kind":"service-area","value":"New River Gorge, WV"}],
     sources: [{"kind":"official","url":"https://fishandhuntwv.com/"}],
+    species: ["smallmouth-bass","rainbow-trout"],
   },
   {
     id: "wv-nbd-fishing-inc",
@@ -305,6 +309,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "new-river-gorge-and-southern-west-virginia",
     locations: [{"kind":"service-area","value":"New River Gorge, WV"}],
     sources: [{"kind":"official","url":"https://www.alpineministries.com/adventures/"}],
+    species: ["smallmouth-bass"],
   },
   {
     id: "wv-river-expeditions",

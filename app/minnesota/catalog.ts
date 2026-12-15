@@ -5,7 +5,7 @@ export type MinnesotaLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type MinnesotaLocation = Readonly<{ kind: MinnesotaLocationKind; value: string }>;
 export type MinnesotaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type MinnesotaSource = Readonly<{ kind: MinnesotaSourceKind; url: `https://${string}`; label?: string }>;
-export type MinnesotaSpeciesId = 'walleye' | 'northern-pike' | 'smallmouth-bass' | 'crappie' | 'musky' | 'panfish' | 'perch' | 'largemouth-bass' | 'lake-trout' | 'bass-other' | 'brown-trout' | 'sturgeon' | 'rainbow-trout' | 'chinook-salmon' | 'coho-salmon' | 'steelhead' | 'salmon-other' | 'trout-general' | 'brook-trout' | 'catfish' | 'x-burbot' | 'x-carp' | 'x-chain-pickerel' | 'x-cisco' | 'x-drum' | 'x-lake-whitefish' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-sauger' | 'x-sucker' | 'x-yellow-bass';
+export type MinnesotaSpeciesId = 'walleye' | 'northern-pike' | 'crappie' | 'smallmouth-bass' | 'panfish' | 'musky' | 'perch' | 'bass-other' | 'largemouth-bass' | 'lake-trout' | 'brown-trout' | 'sturgeon' | 'rainbow-trout' | 'chinook-salmon' | 'coho-salmon' | 'steelhead' | 'salmon-other' | 'trout-general' | 'brook-trout' | 'catfish' | 'x-burbot' | 'x-carp' | 'x-chain-pickerel' | 'x-cisco' | 'x-drum' | 'x-lake-whitefish' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-sauger' | 'x-sucker' | 'x-yellow-bass';
 export type MinnesotaWaterTypeId = 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MinnesotaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MinnesotaPublicListing = Readonly<{
@@ -42,7 +42,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Fort Saint Charles, MN"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/42308"}],
-    species: ["walleye","smallmouth-bass","crappie","musky","perch"],
+    species: ["walleye","crappie","smallmouth-bass","musky","perch"],
   },
   {
     id: "mn-rainy-lake-guiding",
@@ -50,6 +50,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Rainy Lake, MN"}],
     sources: [{"kind":"official","url":"https://www.rainylakeguiding.com/"}],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","perch","sturgeon"],
   },
   {
     id: "mn-jpep-guiding",
@@ -57,7 +58,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Rainy Lake, MN"}],
     sources: [{"kind":"official","url":"https://www.jpepguiding.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","x-muskellunge-muskie"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","x-muskellunge-muskie"],
     waterTypes: ["lake"],
   },
   {
@@ -66,7 +67,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"International Falls, MN"}],
     sources: [{"kind":"official","url":"https://www.bcoaonline.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","x-muskellunge-muskie"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","x-muskellunge-muskie"],
     waterTypes: ["lake"],
   },
   {
@@ -75,7 +76,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Rainy Lake, MN"}],
     sources: [{"kind":"official","url":"https://rainydazeoutdoors.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","sturgeon","x-muskellunge-muskie"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","sturgeon","x-muskellunge-muskie"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -84,7 +85,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Rainy Lake, MN"}],
     sources: [{"kind":"official","url":"https://www.rainylakefishingadventures.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","sturgeon","x-muskellunge-muskie"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","sturgeon","x-muskellunge-muskie"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -93,7 +94,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Rainy Lake, MN"}],
     sources: [{"kind":"official","url":"https://www.upnorthangling.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","x-muskellunge-muskie"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","x-muskellunge-muskie"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -120,7 +121,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"locality","value":"Deer River, MN"}],
     sources: [{"kind":"official","url":"https://zupsguideservice.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","perch","sturgeon"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","perch","sturgeon"],
     waterTypes: ["lake"],
   },
   {
@@ -129,7 +130,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Winnibigoshish and Leech Lake area, MN"}],
     sources: [{"kind":"official","url":"https://www.jeffsundin.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","perch"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","perch"],
     waterTypes: ["lake"],
   },
   {
@@ -215,7 +216,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"locality","value":"Bemidji, MN"}],
     sources: [{"kind":"marketplace","url":"https://guidesly.com/book-a-guide/guide-details/Northern-Walleye-Adventures"}],
-    species: ["walleye","musky","panfish","perch","bass-other","trout-general"],
+    species: ["walleye","panfish","musky","perch","bass-other","trout-general"],
     waterTypes: ["lake"],
   },
   {
@@ -272,6 +273,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Lake Vermilion, MN"}],
     sources: [{"kind":"official","url":"https://www.vermilionexpeditions.com/"}],
+    species: ["walleye","crappie"],
   },
   {
     id: "mn-lake-vermilion-fishing-guides",
@@ -279,7 +281,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Lake Vermilion, Ely area lakes, and Boundary Waters Canoe Area Wilderness, MN"}],
     sources: [{"kind":"official","url":"https://lakevermilionfishingguides.com/"}],
-    species: ["walleye","northern-pike","musky","panfish","lake-trout","bass-other"],
+    species: ["walleye","northern-pike","panfish","musky","bass-other","lake-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -288,7 +290,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Cook, MN"}],
     sources: [{"kind":"official","url":"https://www.mikesguidefishing.com/"}],
-    species: ["walleye","northern-pike","crappie","musky","panfish","perch","bass-other"],
+    species: ["walleye","northern-pike","crappie","panfish","musky","perch","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -297,7 +299,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Cook, MN"}],
     sources: [{"kind":"official","url":"https://www.rbguideservice.com/"}],
-    species: ["walleye","smallmouth-bass","crappie"],
+    species: ["walleye","crappie","smallmouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -315,7 +317,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Cook, MN"}],
     sources: [{"kind":"official","url":"https://www.hyppaguideservice.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","panfish","perch"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","perch"],
     waterTypes: ["lake"],
   },
   {
@@ -333,6 +335,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Lake Vermilion"}],
     sources: [{"kind":"official","url":"https://www.haysbaldwinfishing.com/"}],
+    species: ["walleye","crappie","smallmouth-bass","panfish","musky","bass-other"],
   },
   {
     id: "mn-walleye-wylies-guide-service",
@@ -356,7 +359,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Bemidji, MN"}],
     sources: [{"kind":"official","url":"https://www.dickbeardsleyfishingguide.com/"}],
-    species: ["walleye","northern-pike","musky","panfish","bass-other"],
+    species: ["walleye","northern-pike","panfish","musky","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -365,7 +368,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Bemidji, MN"}],
     sources: [{"kind":"official","url":"https://www.northwoodsguideservicemn.com/"}],
-    species: ["walleye","musky","panfish","bass-other"],
+    species: ["walleye","panfish","musky","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -374,6 +377,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Bemidji, MN"}],
     sources: [{"kind":"official","url":"https://www.woodhavenresort-mn.com/"}],
+    species: ["walleye","crappie","panfish","bass-other"],
   },
   {
     id: "mn-driftwood-lodge-resort",
@@ -390,7 +394,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Kabetogama, MN"}],
     sources: [{"kind":"official","url":"https://www.voyageursnationalparktours.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","perch"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","perch"],
     waterTypes: ["lake"],
   },
   {
@@ -408,7 +412,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Lake Kabetogama and Namakan Lake"}],
     sources: [{"kind":"official","url":"https://www.kabetogamaangling.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -426,7 +430,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Kabetogama, MN"}],
     sources: [{"kind":"official","url":"https://hersethstomahawkresort.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","perch","x-sauger"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","perch","x-sauger"],
     waterTypes: ["lake"],
   },
   {
@@ -444,7 +448,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Cass Lake Chain of Lakes, Bemidji area, and Leech Lake, MN"}],
     sources: [{"kind":"official","url":"https://casslakeareaguideservice.com/"}],
-    species: ["walleye","northern-pike","musky","panfish","bass-other"],
+    species: ["walleye","northern-pike","panfish","musky","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -462,7 +466,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Bemidji, MN"}],
     sources: [{"kind":"official","url":"https://www.firstcityguide.com/"}],
-    species: ["walleye","northern-pike","crappie","musky","panfish","perch","bass-other","rainbow-trout"],
+    species: ["walleye","northern-pike","crappie","panfish","musky","perch","bass-other","rainbow-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -471,7 +475,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Itasca and Cass counties, MN"}],
     sources: [{"kind":"official","url":"https://mnfishingpros.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","musky","panfish","perch","largemouth-bass"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","musky","perch","largemouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -480,7 +484,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Ely, MN and the Boundary Waters Canoe Area Wilderness"}],
     sources: [{"kind":"official","url":"https://www.elyfishingguide.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","largemouth-bass","lake-trout","trout-general"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","largemouth-bass","lake-trout","trout-general"],
     waterTypes: ["lake"],
   },
   {
@@ -489,7 +493,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"departure","value":"Moose Track Adventures Resort, Ely, MN"}],
     sources: [{"kind":"official","url":"https://moosetrackadventures.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","lake-trout","x-sucker"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","lake-trout","x-sucker"],
     waterTypes: ["lake"],
   },
   {
@@ -498,7 +502,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Rainy Lake, MN"}],
     sources: [{"kind":"official","url":"https://www.rainylakehouseboats.com/fishing-guide/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","x-muskellunge-muskie"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","x-muskellunge-muskie"],
   },
   {
     id: "mn-cliffs-guide-service",
@@ -514,7 +518,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Vermilion River, MN"}],
     sources: [{"kind":"official","url":"https://www.goldminecamp.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass"],
   },
   {
     id: "mn-nelsons-resort",
@@ -522,7 +526,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Crane Lake, MN"}],
     sources: [{"kind":"official","url":"https://www.nelsonsresort.com/fishing/fishing-packages/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","musky","panfish"],
+    species: ["walleye","northern-pike","smallmouth-bass","panfish","musky"],
   },
   {
     id: "mn-wings-and-walleyes-guide-service",
@@ -644,7 +648,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "duluth-and-lake-superior",
     locations: [{"kind":"service-area","value":"St. Louis River, MN"}],
     sources: [{"kind":"official","url":"https://www.walleyewadeguides.com/"}],
-    species: ["walleye","smallmouth-bass","crappie"],
+    species: ["walleye","crappie","smallmouth-bass"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -653,6 +657,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "duluth-and-lake-superior",
     locations: [{"kind":"base","value":"Grand Marais, MN"}],
     sources: [{"kind":"official","url":"https://flyboxmn.com/"}],
+    species: ["steelhead","trout-general","brook-trout"],
   },
   {
     id: "mn-waters-edge-guide-service",
@@ -783,7 +788,8 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     name: "Leisure Outdoor Adventures",
     region: "leech-lake",
     locations: [{"kind":"base","value":"Walker, MN"}],
-    sources: [{"kind":"tourism-directory","url":"https://leech-lake.com/listing/leisure-outdoor-adventures/"}],
+    sources: [{"kind":"official","url":"https://leisureoutdooradventures.com/"},{"kind":"tourism-directory","url":"https://leech-lake.com/listing/leisure-outdoor-adventures/"}],
+    species: ["walleye","northern-pike","smallmouth-bass","panfish","musky","largemouth-bass"],
   },
   {
     id: "mn-hooked-up-llc",
@@ -818,7 +824,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "leech-lake",
     locations: [{"kind":"service-area","value":"Leech Lake area"}],
     sources: [{"kind":"official","url":"https://leechlakeguideteam.com/"}],
-    species: ["walleye","musky","panfish"],
+    species: ["walleye","panfish","musky"],
     waterTypes: ["lake"],
   },
   {
@@ -836,7 +842,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "leech-lake",
     locations: [{"kind":"base","value":"Walker, MN"}],
     sources: [{"kind":"official","url":"https://www.leechlakemnfishing.com/"}],
-    species: ["walleye","northern-pike","musky","panfish","bass-other"],
+    species: ["walleye","northern-pike","panfish","musky","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -853,7 +859,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "brainerd-lakes-and-central-minnesota",
     locations: [{"kind":"locality","value":"Walker, MN"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38312"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","perch","x-lake-whitefish"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","perch","x-lake-whitefish"],
     waterTypes: ["lake"],
   },
   {
@@ -887,7 +893,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "brainerd-lakes-and-central-minnesota",
     locations: [{"kind":"service-area","value":"Breezy Point, MN"}],
     sources: [{"kind":"official","url":"https://www.hawghunterzguideservice.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/37819"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","panfish","perch","largemouth-bass","rainbow-trout"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","perch","largemouth-bass","rainbow-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -896,7 +902,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "brainerd-lakes-and-central-minnesota",
     locations: [{"kind":"service-area","value":"Alexandria, MN area"}],
     sources: [{"kind":"official","url":"https://megamuskiesguideservice.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/37279"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","musky","panfish","largemouth-bass"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","musky","largemouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -923,7 +929,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "brainerd-lakes-and-central-minnesota",
     locations: [{"kind":"service-area","value":"Breezy Point / central Minnesota, MN"}],
     sources: [{"kind":"official","url":"https://www.thefishguyd.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/43123"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","musky","panfish","largemouth-bass"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","musky","largemouth-bass"],
   },
   {
     id: "mn-northfish-angling",
@@ -958,7 +964,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "brainerd-lakes-and-central-minnesota",
     locations: [{"kind":"locality","value":"Lowry, MN"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/44264"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","panfish","largemouth-bass"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","largemouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -967,6 +973,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "brainerd-lakes-and-central-minnesota",
     locations: [{"kind":"base","value":"Otter Tail County, MN"}],
     sources: [{"kind":"official","url":"https://www.thalmannsguideservice.com/"}],
+    species: ["walleye","panfish","bass-other"],
   },
   {
     id: "mn-steve-carney-outdoors",
@@ -1109,7 +1116,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "mille-lacs",
     locations: [{"kind":"service-area","value":"Mille Lacs Lake, MN"}],
     sources: [{"kind":"official","url":"https://www.mkfishingguideservice.com/"}],
-    species: ["walleye","smallmouth-bass","crappie","panfish","largemouth-bass","catfish"],
+    species: ["walleye","crappie","smallmouth-bass","panfish","largemouth-bass","catfish"],
   },
   {
     id: "mn-garrison-sports-bait-and-tackle-launch-service",
@@ -1161,7 +1168,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "mille-lacs",
     locations: [{"kind":"service-area","value":"Mille Lacs Lake"}],
     sources: [{"kind":"official","url":"https://www.millelacslakeguide.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","perch"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","perch"],
     waterTypes: ["lake"],
   },
   {
@@ -1195,7 +1202,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "twin-cities-and-lake-minnetonka",
     locations: [{"kind":"locality","value":"Spring Park / Lake Minnetonka, MN"}],
     sources: [{"kind":"official","url":"https://www.dhcustomrods.com/guided-fishing-trips"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/15432"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","musky","panfish","largemouth-bass"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","musky","largemouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -1213,7 +1220,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "twin-cities-and-lake-minnetonka",
     locations: [{"kind":"locality","value":"Prior Lake, MN"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/40828"}],
-    species: ["northern-pike","crappie","musky","panfish","largemouth-bass","brown-trout","rainbow-trout"],
+    species: ["northern-pike","crappie","panfish","musky","largemouth-bass","brown-trout","rainbow-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -1222,7 +1229,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "twin-cities-and-lake-minnetonka",
     locations: [{"kind":"service-area","value":"Minneapolis, MN"}],
     sources: [{"kind":"official","url":"https://muskiesandmore.com/rates/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/12063"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","musky","panfish","largemouth-bass","brown-trout","rainbow-trout"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","musky","largemouth-bass","brown-trout","rainbow-trout"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1256,7 +1263,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "twin-cities-and-lake-minnetonka",
     locations: [{"kind":"service-area","value":"Spring Park, MN"}],
     sources: [{"kind":"official","url":"https://www.setthehookguide.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/29496"}],
-    species: ["walleye","northern-pike","crappie","musky","panfish","largemouth-bass"],
+    species: ["walleye","northern-pike","crappie","panfish","musky","largemouth-bass"],
   },
   {
     id: "mn-rel-fishing",
@@ -1273,7 +1280,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "twin-cities-and-lake-minnetonka",
     locations: [{"kind":"locality","value":"Stacy, MN"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/44758"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","panfish","largemouth-bass"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","largemouth-bass"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1282,7 +1289,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "twin-cities-and-lake-minnetonka",
     locations: [{"kind":"locality","value":"Mound, MN"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/13290"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","panfish","largemouth-bass"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","largemouth-bass"],
     waterTypes: ["inshore-and-flats","lake"],
   },
   {
@@ -1291,7 +1298,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "twin-cities-and-lake-minnetonka",
     locations: [{"kind":"service-area","value":"Lake Minnetonka and the greater Minneapolis–St. Paul area, MN"}],
     sources: [{"kind":"official","url":"https://pjthefishingguide.com/"}],
-    species: ["walleye","musky","panfish","bass-other"],
+    species: ["walleye","panfish","musky","bass-other"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1300,7 +1307,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "twin-cities-and-lake-minnetonka",
     locations: [{"kind":"service-area","value":"Twin Cities lakes, MN"}],
     sources: [{"kind":"official","url":"https://www.mattreinertsonfishing.com/"}],
-    species: ["walleye","northern-pike","crappie","musky","panfish","bass-other"],
+    species: ["walleye","northern-pike","crappie","panfish","musky","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -1309,7 +1316,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "twin-cities-and-lake-minnetonka",
     locations: [{"kind":"service-area","value":"Lake Minnetonka and Lake Waconia"}],
     sources: [{"kind":"official","url":"https://schroedersguidingservice.com/"}],
-    species: ["walleye","northern-pike","musky","panfish","bass-other"],
+    species: ["walleye","northern-pike","panfish","musky","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -1370,7 +1377,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "boundary-waters-and-ely",
     locations: [{"kind":"base","value":"Ely, MN"}],
     sources: [{"kind":"official","url":"https://www.elyfishing.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","musky","panfish","perch","largemouth-bass","lake-trout","bass-other","rainbow-trout","trout-general","x-chain-pickerel","x-rock-bass","x-sauger"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","musky","perch","bass-other","largemouth-bass","lake-trout","rainbow-trout","trout-general","x-chain-pickerel","x-rock-bass","x-sauger"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -1477,6 +1484,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"base","value":"Detroit Lakes, MN"}],
     sources: [{"kind":"official","url":"https://www.baxstarfishing.com/"}],
+    species: ["walleye","northern-pike","crappie","panfish","bass-other"],
   },
   {
     id: "mn-fishing-with-z-guide-service",
@@ -1493,7 +1501,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"base","value":"Detroit Lakes, MN"}],
     sources: [{"kind":"official","url":"https://minnesotaexp.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","panfish","x-muskellunge-muskie"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","x-muskellunge-muskie"],
     waterTypes: ["lake"],
   },
   {
@@ -1517,7 +1525,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"departure","value":"Lord Fletcher’s Old Lake Lodge, Spring Park, MN"}],
     sources: [{"kind":"official","url":"https://ericksonguide.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","panfish","largemouth-bass","x-muskellunge-muskie"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","largemouth-bass","x-muskellunge-muskie"],
   },
   {
     id: "mn-leena-lures-guide-services",
@@ -1556,7 +1564,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"base","value":"Ely, MN"}],
     sources: [{"kind":"official","url":"https://riverpointresort.com/things-to-do/fishing-resorts-minnesota/guided-fishing-trips/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass"],
   },
   {
     id: "mn-root-river-rod-co",
@@ -1629,7 +1637,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"service-area","value":"Statewide Minnesota"}],
     sources: [{"kind":"official","url":"https://www.minnesotaguideservice.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","musky","panfish","perch","largemouth-bass","sturgeon","x-carp","x-cisco"],
+    species: ["walleye","northern-pike","crappie","smallmouth-bass","panfish","musky","perch","largemouth-bass","sturgeon","x-carp","x-cisco"],
     waterTypes: ["lake"],
   },
   {
@@ -1645,7 +1653,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"service-area","value":"Otter Tail River, MN"}],
     sources: [{"kind":"official","url":"https://www.front20outfitters.com/"}],
-    species: ["northern-pike","smallmouth-bass","crappie","panfish","largemouth-bass","rainbow-trout","x-muskellunge-muskie"],
+    species: ["northern-pike","crappie","smallmouth-bass","panfish","largemouth-bass","rainbow-trout","x-muskellunge-muskie"],
   },
   {
     id: "mn-lake-life-angling",
@@ -1677,7 +1685,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"service-area","value":"Park Rapids, MN"}],
     sources: [{"kind":"official","url":"https://youbetfishing.com/"}],
-    species: ["musky","panfish","x-burbot"],
+    species: ["panfish","musky","x-burbot"],
   },
 ];
 
@@ -1686,14 +1694,14 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
 export const minnesotaSpeciesLabels: Readonly<Record<MinnesotaSpeciesId, string>> = {
   'walleye': 'Walleye',
   'northern-pike': 'Northern pike',
-  'smallmouth-bass': 'Smallmouth bass',
   'crappie': 'Crappie',
-  'musky': 'Musky',
+  'smallmouth-bass': 'Smallmouth bass',
   'panfish': 'Panfish',
+  'musky': 'Musky',
   'perch': 'Perch',
+  'bass-other': 'Bass (other)',
   'largemouth-bass': 'Largemouth bass',
   'lake-trout': 'Lake trout',
-  'bass-other': 'Bass (other)',
   'brown-trout': 'Brown trout',
   'sturgeon': 'Sturgeon',
   'rainbow-trout': 'Rainbow trout',
@@ -1720,14 +1728,14 @@ export const minnesotaSpeciesLabels: Readonly<Record<MinnesotaSpeciesId, string>
 export const minnesotaSpeciesOptions: readonly MinnesotaFilterOption<MinnesotaSpeciesId>[] = [
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
-  { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
-  { id: 'musky', label: 'Musky', members: ['musky'] },
+  { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
+  { id: 'musky', label: 'Musky', members: ['musky'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
+  { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
-  { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
   { id: 'sturgeon', label: 'Sturgeon', members: ['sturgeon'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },

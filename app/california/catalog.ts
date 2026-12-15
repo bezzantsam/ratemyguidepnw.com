@@ -5,7 +5,7 @@ export type CaliforniaLocationKind = 'departure' | 'base' | 'service-area' | 'lo
 export type CaliforniaLocation = Readonly<{ kind: CaliforniaLocationKind; value: string }>;
 export type CaliforniaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type CaliforniaSource = Readonly<{ kind: CaliforniaSourceKind; url: `https://${string}`; label?: string }>;
-export type CaliforniaSpeciesId = 'rockfish-cabezon' | 'halibut' | 'lingcod' | 'yellowtail' | 'bluefin-tuna' | 'striped-bass' | 'salmon-other' | 'chinook-salmon' | 'white-seabass' | 'albacore' | 'tuna-other' | 'steelhead' | 'rainbow-trout' | 'bass-other' | 'yellowfin-tuna' | 'calico-sand-bass' | 'brown-trout' | 'mahi-mahi' | 'sturgeon' | 'barracuda' | 'x-american-shad' | 'x-bat-ray' | 'x-blue-shark' | 'x-bluefin-tuna' | 'x-bluegill' | 'x-bocaccio' | 'x-bonito' | 'x-brook-trout' | 'x-california-sheephead' | 'x-carp' | 'x-catfish' | 'x-coho-salmon-silver-salmon' | 'x-crab' | 'x-crappie' | 'x-cutthroat-trout' | 'x-dungeness-crab' | 'x-flounder' | 'x-golden-trout' | 'x-kokanee-salmon' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-leopard-shark' | 'x-lobster' | 'x-mackerel' | 'x-mahi-mahi' | 'x-mako-shark' | 'x-marlin' | 'x-ocean-whitefish' | 'x-panfish' | 'x-petrale-sole' | 'x-red-snapper' | 'x-rock-crab' | 'x-rockfish' | 'x-sablefish-black-cod' | 'x-sanddab' | 'x-sculpin' | 'x-sevengill-shark' | 'x-shad' | 'x-shark' | 'x-sixgill-shark' | 'x-skipjack-tuna' | 'x-smallmouth-bass' | 'x-smoothhound-shark' | 'x-snapper' | 'x-soupfin-shark' | 'x-southern-flounder' | 'x-striped-marlin' | 'x-swordfish' | 'x-thresher-shark' | 'x-triggerfish' | 'x-trout' | 'x-wahoo' | 'x-whitefish' | 'x-yellowfin-tuna' | 'x-yellowtail-amberjack-california-yellowtail';
+export type CaliforniaSpeciesId = 'rockfish-cabezon' | 'halibut' | 'lingcod' | 'yellowtail' | 'striped-bass' | 'bluefin-tuna' | 'chinook-salmon' | 'salmon-other' | 'rainbow-trout' | 'white-seabass' | 'tuna-other' | 'albacore' | 'steelhead' | 'brown-trout' | 'calico-sand-bass' | 'bass-other' | 'yellowfin-tuna' | 'bonito' | 'barracuda' | 'shark' | 'x-amberjack' | 'x-american-shad' | 'x-bat-ray' | 'x-bluefin-tuna' | 'x-bluegill' | 'x-bocaccio' | 'x-brook-trout' | 'x-california-sheephead' | 'x-carp' | 'x-catfish' | 'x-coho-salmon-silver-salmon' | 'x-crab' | 'x-crappie' | 'x-cutthroat-trout' | 'x-dungeness-crab' | 'x-flounder' | 'x-golden-trout' | 'x-grouper' | 'x-kokanee-salmon' | 'x-lahontan-cutthroat-trout' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-lobster' | 'x-mackerel' | 'x-mahi-mahi' | 'x-marlin' | 'x-ocean-whitefish' | 'x-panfish' | 'x-petrale-sole' | 'x-ray' | 'x-red-snapper' | 'x-rock-crab' | 'x-rockfish' | 'x-sablefish-black-cod' | 'x-sailfish' | 'x-sanddab' | 'x-sculpin' | 'x-shad' | 'x-sheepshead' | 'x-skipjack-tuna' | 'x-smallmouth-bass' | 'x-snapper' | 'x-sole' | 'x-southern-flounder' | 'x-striped-marlin' | 'x-sturgeon' | 'x-swordfish' | 'x-triggerfish' | 'x-trout' | 'x-wahoo' | 'x-white-seabass' | 'x-white-sturgeon' | 'x-whitefish' | 'x-yellowfin-tuna' | 'x-yellowtail-amberjack-california-yellowtail';
 export type CaliforniaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type CaliforniaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type CaliforniaPublicListing = Readonly<{
@@ -54,6 +54,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-diego",
     locations: [{"kind":"departure","value":"Fisherman’s Landing, San Diego, CA"}],
     sources: [{"kind":"official","url":"https://www.excelsportfishing.com/"}],
+    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","white-seabass","albacore","yellowfin-tuna","bonito","x-mahi-mahi","x-wahoo","x-whitefish"],
   },
   {
     id: "american-angler",
@@ -68,6 +69,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-diego",
     locations: [{"kind":"departure","value":"Point Loma Sportfishing, San Diego, CA"}],
     sources: [{"kind":"official","url":"https://www.vagabondsportfishing.com/"}],
+    species: ["yellowtail","bluefin-tuna","white-seabass","albacore","yellowfin-tuna","shark","x-amberjack","x-grouper","x-mahi-mahi","x-marlin","x-sailfish","x-wahoo"],
   },
   {
     id: "ca-apollo-charters",
@@ -83,7 +85,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-diego",
     locations: [{"kind":"departure","value":"San Diego, CA"}],
     sources: [{"kind":"official","url":"https://californiasharkfishing.com/"}],
-    species: ["x-blue-shark","x-mako-shark","x-thresher-shark"],
+    species: ["shark"],
   },
   {
     id: "ca-constitution-sportfishing",
@@ -107,7 +109,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-diego",
     locations: [{"kind":"departure","value":"San Diego, CA"}],
     sources: [{"kind":"official","url":"https://www.fishermanslanding.com/"}],
-    species: ["halibut","yellowtail","bluefin-tuna","white-seabass","albacore","tuna-other","yellowfin-tuna","calico-sand-bass","barracuda","x-bonito","x-mahi-mahi","x-skipjack-tuna"],
+    species: ["halibut","yellowtail","bluefin-tuna","white-seabass","tuna-other","albacore","calico-sand-bass","yellowfin-tuna","bonito","barracuda","x-mahi-mahi","x-skipjack-tuna"],
   },
   {
     id: "ca-grande-sportfishing",
@@ -123,7 +125,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-diego",
     locations: [{"kind":"departure","value":"San Diego, CA"}],
     sources: [{"kind":"official","url":"https://www.hmlanding.com/"}],
-    species: ["rockfish-cabezon","yellowtail","yellowfin-tuna","calico-sand-bass","barracuda","x-bonito","x-mackerel","x-mahi-mahi","x-skipjack-tuna"],
+    species: ["rockfish-cabezon","yellowtail","calico-sand-bass","yellowfin-tuna","bonito","barracuda","x-mackerel","x-mahi-mahi","x-skipjack-tuna"],
   },
   {
     id: "ca-horizon-charters",
@@ -219,6 +221,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-diego",
     locations: [{"kind":"base","value":"San Diego, CA"}],
     sources: [{"kind":"official","url":"https://www.awolsd.com/"}],
+    species: ["rockfish-cabezon","bluefin-tuna"],
   },
   {
     id: "ca-torero-charters",
@@ -226,7 +229,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-diego",
     locations: [{"kind":"base","value":"H&M Landing, San Diego, CA"}],
     sources: [{"kind":"official","url":"https://torerocharters.com/"}],
-    species: ["yellowtail","bluefin-tuna","yellowfin-tuna","mahi-mahi"],
+    species: ["yellowtail","bluefin-tuna","yellowfin-tuna","x-mahi-mahi"],
     waterTypes: ["offshore"],
   },
   {
@@ -235,7 +238,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-diego",
     locations: [{"kind":"departure","value":"Mission Bay, San Diego, CA"}],
     sources: [{"kind":"official","url":"https://www.bluebillcharters.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","bluefin-tuna","white-seabass","yellowfin-tuna","calico-sand-bass","mahi-mahi","x-bonito","x-marlin","x-swordfish"],
+    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","bluefin-tuna","white-seabass","calico-sand-bass","yellowfin-tuna","bonito","x-mahi-mahi","x-marlin","x-swordfish"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -244,7 +247,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-diego",
     locations: [{"kind":"service-area","value":"Southern California Coast"}],
     sources: [{"kind":"official","url":"https://fishbrassmonkey.com/"}],
-    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","white-seabass","tuna-other","mahi-mahi","x-swordfish"],
+    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","white-seabass","tuna-other","x-mahi-mahi","x-swordfish"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -253,7 +256,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-diego",
     locations: [{"kind":"base","value":"San Diego, CA"}],
     sources: [{"kind":"official","url":"https://tunanocrustfishing.com/"}],
-    species: ["rockfish-cabezon","lingcod","yellowtail","bluefin-tuna","yellowfin-tuna","mahi-mahi"],
+    species: ["rockfish-cabezon","lingcod","yellowtail","bluefin-tuna","yellowfin-tuna","x-mahi-mahi"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -262,7 +265,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-diego",
     locations: [{"kind":"departure","value":"Fisherman’s Landing, San Diego, CA"}],
     sources: [{"kind":"official","url":"https://searchersportfishing.com/"}],
-    species: ["yellowtail","bluefin-tuna","yellowfin-tuna","mahi-mahi","x-wahoo"],
+    species: ["yellowtail","bluefin-tuna","yellowfin-tuna","x-mahi-mahi","x-wahoo"],
     waterTypes: ["offshore"],
   },
   {
@@ -271,7 +274,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-diego",
     locations: [{"kind":"base","value":"San Diego, CA"}],
     sources: [{"kind":"official","url":"https://www.pointlomasportfishing.com/"}],
-    species: ["halibut","yellowtail","bluefin-tuna","white-seabass","albacore","tuna-other","yellowfin-tuna","calico-sand-bass","mahi-mahi","barracuda","x-bonito","x-lobster","x-swordfish"],
+    species: ["halibut","yellowtail","bluefin-tuna","white-seabass","tuna-other","albacore","calico-sand-bass","yellowfin-tuna","bonito","barracuda","x-lobster","x-mahi-mahi","x-swordfish"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -328,7 +331,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "orange-county",
     locations: [{"kind":"service-area","value":"Dana Point Harbor, CA"}],
     sources: [{"kind":"official","url":"https://danapointsportfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","white-seabass","tuna-other","bass-other","yellowfin-tuna","calico-sand-bass","mahi-mahi","x-bonito","x-california-sheephead","x-mako-shark","x-thresher-shark","x-triggerfish","x-wahoo"],
+    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","white-seabass","tuna-other","calico-sand-bass","bass-other","yellowfin-tuna","bonito","shark","x-california-sheephead","x-mahi-mahi","x-triggerfish","x-wahoo"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -337,7 +340,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "orange-county",
     locations: [{"kind":"departure","value":"Dana Point Harbor, CA"}],
     sources: [{"kind":"official","url":"https://danawharf.com/"}],
-    species: ["halibut","yellowtail","white-seabass","tuna-other","mahi-mahi","x-bonito"],
+    species: ["halibut","yellowtail","white-seabass","tuna-other","bonito","x-mahi-mahi"],
     waterTypes: ["offshore"],
   },
   {
@@ -346,7 +349,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "orange-county",
     locations: [{"kind":"departure","value":"Newport Beach, CA"}],
     sources: [{"kind":"official","url":"https://daveyslocker.com/"}],
-    species: ["halibut","yellowtail","bluefin-tuna","white-seabass","albacore","bass-other","yellowfin-tuna","calico-sand-bass","mahi-mahi","barracuda","x-bonito","x-california-sheephead","x-mackerel","x-red-snapper","x-sculpin"],
+    species: ["halibut","yellowtail","bluefin-tuna","white-seabass","albacore","calico-sand-bass","bass-other","yellowfin-tuna","bonito","barracuda","x-california-sheephead","x-mackerel","x-mahi-mahi","x-red-snapper","x-sculpin"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -355,6 +358,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "orange-county",
     locations: [{"kind":"base","value":"Huntington Harbour, CA"}],
     sources: [{"kind":"official","url":"https://deepsea-fishing.com/"}],
+    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","bluefin-tuna","white-seabass","calico-sand-bass","bonito","shark","x-sculpin","x-sheepshead"],
   },
   {
     id: "ca-left-coast-sportfishing",
@@ -362,7 +366,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "orange-county",
     locations: [{"kind":"departure","value":"Dana Point, CA"}],
     sources: [{"kind":"official","url":"https://www.leftcoastsportfishing.com/dana-point-private-fishing-charters.html"}],
-    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","bluefin-tuna","white-seabass","yellowfin-tuna","calico-sand-bass","mahi-mahi","barracuda","x-bonito","x-california-sheephead","x-marlin","x-sculpin","x-thresher-shark"],
+    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","bluefin-tuna","white-seabass","calico-sand-bass","yellowfin-tuna","bonito","barracuda","shark","x-california-sheephead","x-mahi-mahi","x-marlin","x-sculpin"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -379,6 +383,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Second Chance",
     locations: [{"kind":"base","value":"Dana Point, CA"}],
     sources: [{"kind":"official","url":"https://www.odysseysportfishingdanapoint.com/rates"}],
+    species: ["rockfish-cabezon","halibut","yellowtail","calico-sand-bass","bonito","barracuda"],
   },
   {
     id: "ca-ohana-sportfishing",
@@ -387,7 +392,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Ohana",
     locations: [{"kind":"service-area","value":"Dana Point, CA"}],
     sources: [{"kind":"official","url":"https://www.ohanasportfishingdanapoint.com/"}],
-    species: ["rockfish-cabezon","halibut","yellowtail","white-seabass","tuna-other","bass-other","barracuda","x-bonito","x-shark","x-striped-marlin","x-swordfish"],
+    species: ["rockfish-cabezon","halibut","yellowtail","white-seabass","tuna-other","bass-other","bonito","barracuda","shark","x-striped-marlin","x-swordfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -406,7 +411,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "orange-county",
     locations: [{"kind":"base","value":"Dana Point, CA"}],
     sources: [{"kind":"official","url":"https://www.pacificmistress.com/"}],
-    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","white-seabass","yellowfin-tuna","calico-sand-bass","mahi-mahi","x-bonito","x-shark"],
+    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","white-seabass","calico-sand-bass","yellowfin-tuna","bonito","shark","x-mahi-mahi"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -416,7 +421,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "S.S. Tartar Sauce",
     locations: [{"kind":"base","value":"Dana Point, CA"}],
     sources: [{"kind":"official","url":"https://rockenreelsportfishing.com/"}],
-    species: ["halibut","yellowtail","white-seabass","tuna-other","bass-other","mahi-mahi","barracuda","x-bonito","x-california-sheephead","x-mako-shark","x-marlin","x-thresher-shark"],
+    species: ["halibut","yellowtail","white-seabass","tuna-other","bass-other","bonito","barracuda","shark","x-california-sheephead","x-mahi-mahi","x-marlin"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -432,7 +437,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "orange-county",
     locations: [{"kind":"service-area","value":"Southern California"}],
     sources: [{"kind":"official","url":"https://stokedonfishingcharters.com/private-6-pack-charter/"}],
-    species: ["rockfish-cabezon","halibut","yellowtail","white-seabass","tuna-other","calico-sand-bass","mahi-mahi","barracuda","x-marlin"],
+    species: ["rockfish-cabezon","halibut","yellowtail","white-seabass","tuna-other","calico-sand-bass","barracuda","x-mahi-mahi","x-marlin"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -467,6 +472,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Amigo",
     locations: [{"kind":"base","value":"San Pedro, CA"}],
     sources: [{"kind":"official","url":"https://www.amigosportfishing.com/"}],
+    species: ["rockfish-cabezon","lingcod","yellowtail","tuna-other","calico-sand-bass","yellowfin-tuna","bonito","x-california-sheephead","x-mahi-mahi","x-whitefish"],
   },
   {
     id: "ca-aria-sportfishing",
@@ -474,7 +480,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "los-angeles-long-beach",
     locations: [{"kind":"departure","value":"Long Beach, CA"}],
     sources: [{"kind":"official","url":"https://www.ariafishing.com/long-beach-fishing-charter-rates"}],
-    species: ["halibut","yellowtail","bluefin-tuna","yellowfin-tuna","calico-sand-bass","mahi-mahi","barracuda","x-swordfish"],
+    species: ["halibut","yellowtail","bluefin-tuna","calico-sand-bass","yellowfin-tuna","barracuda","x-mahi-mahi","x-swordfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -483,6 +489,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "los-angeles-long-beach",
     locations: [{"kind":"locality","value":"Long Beach, CA"}],
     sources: [{"kind":"official","url":"https://breakwallfishing.com/"}],
+    species: ["calico-sand-bass","x-mahi-mahi"],
   },
   {
     id: "ca-catalina-coastal-tours-fishing",
@@ -501,7 +508,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Mi Sueño",
     locations: [{"kind":"base","value":"Long Beach, CA"}],
     sources: [{"kind":"official","url":"https://dhfishingadventures.com/pages/about-us"}],
-    species: ["rockfish-cabezon","yellowtail","white-seabass","tuna-other","calico-sand-bass","mahi-mahi","x-marlin"],
+    species: ["rockfish-cabezon","yellowtail","white-seabass","tuna-other","calico-sand-bass","x-mahi-mahi","x-marlin"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -511,6 +518,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "El Patrón",
     locations: [{"kind":"base","value":"Long Beach, CA"}],
     sources: [{"kind":"official","url":"https://www.elpatroncharters.com/"}],
+    species: ["rockfish-cabezon","yellowtail","tuna-other","calico-sand-bass"],
   },
   {
     id: "ca-eldorado-sportfishing",
@@ -538,7 +546,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Impulse",
     locations: [{"kind":"locality","value":"Marina del Rey, CA"}],
     sources: [{"kind":"official","url":"https://impulsesportfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","yellowfin-tuna","mahi-mahi","barracuda","x-marlin"],
+    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","yellowfin-tuna","barracuda","x-mahi-mahi","x-marlin"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -548,7 +556,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Marsea",
     locations: [{"kind":"departure","value":"Dock 55, Marina del Rey, CA"}],
     sources: [{"kind":"official","url":"https://lasportfishing.com/aboutlasf.html"}],
-    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","white-seabass","calico-sand-bass","mahi-mahi","barracuda","x-bonito","x-california-sheephead","x-sculpin","x-triggerfish"],
+    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","white-seabass","calico-sand-bass","bonito","barracuda","x-california-sheephead","x-mahi-mahi","x-sculpin","x-triggerfish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -557,7 +565,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "los-angeles-long-beach",
     locations: [{"kind":"departure","value":"Los Angeles Harbor, San Pedro, CA"}],
     sources: [{"kind":"official","url":"https://www.laharbor.net/"}],
-    species: ["rockfish-cabezon","lingcod","yellowtail","white-seabass","tuna-other","calico-sand-bass","barracuda","x-bocaccio","x-bonito","x-california-sheephead","x-sculpin","x-whitefish"],
+    species: ["rockfish-cabezon","lingcod","yellowtail","white-seabass","tuna-other","calico-sand-bass","bonito","barracuda","x-bocaccio","x-california-sheephead","x-sculpin","x-whitefish"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -566,6 +574,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "los-angeles-long-beach",
     locations: [{"kind":"base","value":"Long Beach, CA"}],
     sources: [{"kind":"official","url":"https://www.longbeachsportfishing.org/"}],
+    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","bluefin-tuna","calico-sand-bass","bonito","barracuda","x-california-sheephead","x-sculpin","x-whitefish"],
   },
   {
     id: "ca-mardiosa-sportfishing",
@@ -591,7 +600,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Mystic Queen",
     locations: [{"kind":"service-area","value":"San Pedro, CA"}],
     sources: [{"kind":"official","url":"https://mqsportfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","white-seabass","bass-other","yellowfin-tuna","calico-sand-bass","mahi-mahi","barracuda"],
+    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","white-seabass","calico-sand-bass","bass-other","yellowfin-tuna","barracuda","x-mahi-mahi"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -608,7 +617,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "los-angeles-long-beach",
     locations: [{"kind":"departure","value":"Long Beach, CA"}],
     sources: [{"kind":"official","url":"https://www.pierpoint.net/"}],
-    species: ["rockfish-cabezon","yellowtail","white-seabass","tuna-other","calico-sand-bass","mahi-mahi","x-bonito","x-california-sheephead","x-ocean-whitefish","x-sculpin"],
+    species: ["rockfish-cabezon","yellowtail","white-seabass","tuna-other","calico-sand-bass","bonito","x-california-sheephead","x-mahi-mahi","x-ocean-whitefish","x-sculpin"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -618,6 +627,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Pride",
     locations: [{"kind":"base","value":"22nd Street Landing, San Pedro, CA"}],
     sources: [{"kind":"official","url":"https://www.pridesportfishing.com/"}],
+    species: ["tuna-other","yellowfin-tuna","x-mahi-mahi","x-marlin"],
   },
   {
     id: "ca-redondo-beach-sportfishing",
@@ -625,6 +635,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "los-angeles-long-beach",
     locations: [{"kind":"departure","value":"Redondo Beach Pier, CA"}],
     sources: [{"kind":"official","url":"https://www.redondosportfishing.com/"}],
+    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","bluefin-tuna","white-seabass","tuna-other","calico-sand-bass","yellowfin-tuna","bonito","barracuda","x-california-sheephead","x-mahi-mahi","x-sculpin","x-triggerfish","x-whitefish"],
   },
   {
     id: "ca-spitfire-sportfishing",
@@ -650,7 +661,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Toronado",
     locations: [{"kind":"departure","value":"Pierpoint Landing, Long Beach, CA"}],
     sources: [{"kind":"official","url":"https://www.toronadosportfishing.com/about"}],
-    species: ["rockfish-cabezon","lingcod","yellowtail","bluefin-tuna","white-seabass","yellowfin-tuna","calico-sand-bass","mahi-mahi"],
+    species: ["rockfish-cabezon","lingcod","yellowtail","bluefin-tuna","white-seabass","calico-sand-bass","yellowfin-tuna","x-mahi-mahi"],
     waterTypes: ["offshore"],
   },
   {
@@ -681,6 +692,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "ventura-santa-barbara",
     locations: [{"kind":"base","value":"Sea Landing, Santa Barbara, CA"}],
     sources: [{"kind":"official","url":"https://stardustsportfishing.com/about-us/"}],
+    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","tuna-other","calico-sand-bass","bonito","barracuda","x-california-sheephead","x-sculpin","x-triggerfish","x-whitefish"],
   },
   {
     id: "ca-santa-barbara-boat-charters",
@@ -726,6 +738,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Aloha Spirit",
     locations: [{"kind":"base","value":"Oxnard, CA"}],
     sources: [{"kind":"official","url":"https://www.alohaspirit.com/"}],
+    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","white-seabass","tuna-other","calico-sand-bass","bonito","barracuda","x-california-sheephead","x-sculpin","x-whitefish"],
   },
   {
     id: "ca-channel-islands-sportfishing",
@@ -733,7 +746,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "ventura-santa-barbara",
     locations: [{"kind":"base","value":"Channel Islands Harbor, Oxnard, CA"}],
     sources: [{"kind":"official","url":"https://www.channelislandssportfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","salmon-other","white-seabass","yellowfin-tuna","calico-sand-bass","barracuda","x-california-sheephead","x-marlin","x-sanddab","x-wahoo"],
+    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","salmon-other","white-seabass","calico-sand-bass","yellowfin-tuna","barracuda","x-california-sheephead","x-marlin","x-sanddab","x-wahoo"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -743,6 +756,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Cobra",
     locations: [{"kind":"departure","value":"Channel Islands Sportfishing, Oxnard, CA"}],
     sources: [{"kind":"official","url":"https://www.cobrasportfishing.com/"}],
+    species: ["halibut","lingcod","yellowtail","white-seabass","bass-other"],
   },
   {
     id: "ca-graphic-slayer-sportfishing",
@@ -751,7 +765,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Graphic Slayer",
     locations: [{"kind":"service-area","value":"Channel Islands, CA"}],
     sources: [{"kind":"official","url":"https://graphicslayersportfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","white-seabass","calico-sand-bass","barracuda","x-bonito","x-california-sheephead","x-sculpin"],
+    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","white-seabass","calico-sand-bass","bonito","barracuda","x-california-sheephead","x-sculpin"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -760,6 +774,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "ventura-santa-barbara",
     locations: [{"kind":"base","value":"Oxnard, CA"}],
     sources: [{"kind":"official","url":"https://www.hookslanding.net/"}],
+    species: ["rockfish-cabezon","lingcod","yellowtail","white-seabass","x-whitefish"],
   },
   {
     id: "ca-mirage-sportfishing",
@@ -791,6 +806,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "central-coast",
     locations: [{"kind":"departure","value":"Old Fisherman’s Wharf, Monterey, CA"}],
     sources: [{"kind":"official","url":"https://jmsportfishing.com/about/"}],
+    species: ["rockfish-cabezon","halibut","lingcod","salmon-other"],
   },
   {
     id: "starfire-sportfishing",
@@ -798,6 +814,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "central-coast",
     locations: [{"kind":"departure","value":"Morro Bay Landing, Morro Bay, CA"}],
     sources: [{"kind":"official","url":"https://www.starfiresportfishing.net/"}],
+    species: ["rockfish-cabezon","lingcod"],
   },
   {
     id: "virgs-landing",
@@ -805,6 +822,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "central-coast",
     locations: [{"kind":"departure","value":"Morro Bay Harbor, CA"}],
     sources: [{"kind":"official","url":"https://www.virgslanding.com/"}],
+    species: ["rockfish-cabezon","halibut","lingcod","yellowtail","bonito","x-sole","x-whitefish"],
   },
   {
     id: "black-pearl-sportfishing",
@@ -812,6 +830,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "central-coast",
     locations: [{"kind":"base","value":"Morro Bay, CA"}],
     sources: [{"kind":"official","url":"https://www.blackpearlsportfishing.net/"}],
+    species: ["rockfish-cabezon","lingcod"],
   },
   {
     id: "bent-rod-sportfishing",
@@ -819,6 +838,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "central-coast",
     locations: [{"kind":"base","value":"Morro Bay, CA"},{"kind":"service-area","value":"California Central Coast"}],
     sources: [{"kind":"official","url":"https://bentrodsportfishing.com/about/"}],
+    species: ["rockfish-cabezon","halibut","lingcod","salmon-other","tuna-other","x-white-seabass"],
   },
   {
     id: "central-coast-fishing-charters",
@@ -826,6 +846,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "central-coast",
     locations: [{"kind":"departure","value":"Morro Bay, CA"},{"kind":"service-area","value":"Estero Bay to Big Sur, California"}],
     sources: [{"kind":"official","url":"https://www.centralcoastfishingcharter.com/about"}],
+    species: ["halibut","bluefin-tuna","chinook-salmon","x-white-seabass"],
   },
   {
     id: "pacific-charters-sport-fishing",
@@ -833,6 +854,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "central-coast",
     locations: [{"kind":"departure","value":"Morro Bay, CA"}],
     sources: [{"kind":"official","url":"https://morrobayfishingcharters.com/services/"}],
+    species: ["rockfish-cabezon","lingcod"],
   },
   {
     id: "ca-monterey-bay-kayaks",
@@ -857,7 +879,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "central-coast",
     locations: [{"kind":"departure","value":"Port San Luis, Avila Beach, CA"}],
     sources: [{"kind":"official","url":"https://www.sunnydaysportfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","salmon-other","white-seabass","albacore","tuna-other"],
+    species: ["rockfish-cabezon","halibut","lingcod","salmon-other","white-seabass","tuna-other","albacore"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -866,6 +888,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "central-coast",
     locations: [{"kind":"service-area","value":"Morro Bay and Avila Beach, CA"}],
     sources: [{"kind":"official","url":"https://www.slocoastfishing.com/"}],
+    species: ["rockfish-cabezon","halibut","lingcod","shark","x-ray","x-white-seabass"],
   },
   {
     id: "ca-morro-bay-landing",
@@ -900,6 +923,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "central-coast",
     locations: [{"kind":"departure","value":"Santa Cruz Harbor, S Dock, Slip 5, Santa Cruz, CA"}],
     sources: [{"kind":"official","url":"https://www.santacruzcoastalcharters.com/"}],
+    species: ["halibut","lingcod","chinook-salmon","albacore","x-rockfish","x-white-seabass"],
   },
   {
     id: "ca-last-meal-sportfishing",
@@ -943,7 +967,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "central-coast",
     locations: [{"kind":"departure","value":"Santa Cruz Harbor, Santa Cruz, CA"}],
     sources: [{"kind":"official","url":"https://barbarossafishing.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","bluefin-tuna","salmon-other","x-bonito"],
+    species: ["rockfish-cabezon","halibut","lingcod","bluefin-tuna","salmon-other","bonito"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -1054,7 +1078,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"departure","value":"Fisherman’s Wharf, San Francisco, CA"}],
     sources: [{"kind":"official","url":"https://www.argosportfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","striped-bass","salmon-other","sturgeon","x-leopard-shark"],
+    species: ["rockfish-cabezon","halibut","striped-bass","salmon-other","shark","x-sturgeon"],
     waterTypes: ["bay"],
   },
   {
@@ -1091,6 +1115,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"base","value":"Clipper Yacht Harbor, Sausalito, CA"}],
     sources: [{"kind":"official","url":"https://www.saltylady.com/trip-info.php"}],
+    species: ["chinook-salmon","bonito"],
   },
   {
     id: "reel-obsession-sportfishing-richmond",
@@ -1099,7 +1124,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Dragonfly",
     locations: [{"kind":"base","value":"Richmond, CA"}],
     sources: [{"kind":"official","url":"https://reelobsessionsportfishing.net/index.php/richmond/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","bluefin-tuna","striped-bass","chinook-salmon","albacore","x-dungeness-crab"],
+    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","bluefin-tuna","chinook-salmon","albacore","x-dungeness-crab"],
     waterTypes: ["bay"],
   },
   {
@@ -1109,6 +1134,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "GunShow",
     locations: [{"kind":"base","value":"Richmond Marina, CA"}],
     sources: [{"kind":"official","url":"https://www.jloveallfishing.com/"}],
+    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","bluefin-tuna","salmon-other","albacore","shark","x-sturgeon"],
   },
   {
     id: "ca-mooch-better-fishing",
@@ -1125,7 +1151,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"base","value":"Richmond, CA"}],
     sources: [{"kind":"official","url":"https://www.addictivesportfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","bluefin-tuna","striped-bass","chinook-salmon","sturgeon","x-leopard-shark","x-southern-flounder"],
+    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","bluefin-tuna","chinook-salmon","shark","x-southern-flounder","x-white-sturgeon"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -1135,7 +1161,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Bite Me",
     locations: [{"kind":"base","value":"Paradise Cay Yacht Harbor, Tiburon, CA"}],
     sources: [{"kind":"official","url":"https://bitemecharters.net/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","salmon-other","tuna-other","sturgeon"],
+    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","salmon-other","tuna-other","x-sturgeon"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -1144,7 +1170,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"service-area","value":"Tiburon, CA"}],
     sources: [{"kind":"official","url":"https://www.chrispfish.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","bluefin-tuna","striped-bass","salmon-other","albacore"],
+    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","bluefin-tuna","salmon-other","albacore"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -1153,7 +1179,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"departure","value":"Richmond Harbor, Richmond, CA"}],
     sources: [{"kind":"official","url":"https://www.ddfishco.com/charter-trips"}],
-    species: ["rockfish-cabezon","halibut","lingcod","bluefin-tuna","striped-bass","chinook-salmon","albacore","tuna-other","x-leopard-shark","x-petrale-sole","x-sablefish-black-cod","x-sanddab","x-sevengill-shark","x-soupfin-shark"],
+    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","bluefin-tuna","chinook-salmon","tuna-other","albacore","shark","x-petrale-sole","x-sablefish-black-cod","x-sanddab"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay"],
   },
   {
@@ -1162,7 +1188,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"locality","value":"Richmond Boat Launch, Richmond, CA"}],
     sources: [{"kind":"official","url":"https://www.kingeiderfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","sturgeon"],
+    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","x-white-sturgeon"],
     waterTypes: ["offshore","nearshore","inshore-and-flats","bay","river-or-stream"],
   },
   {
@@ -1171,7 +1197,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"service-area","value":"San Francisco Bay, CA"}],
     sources: [{"kind":"official","url":"https://www.deadliestkastfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","chinook-salmon","sturgeon","x-leopard-shark","x-sevengill-shark","x-soupfin-shark","x-thresher-shark"],
+    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","chinook-salmon","shark","x-white-sturgeon"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -1180,7 +1206,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"base","value":"San Francisco, CA"}],
     sources: [{"kind":"official","url":"https://www.flashfishing.net/"}],
-    species: ["rockfish-cabezon","striped-bass","chinook-salmon","white-seabass","x-shark"],
+    species: ["rockfish-cabezon","striped-bass","chinook-salmon","white-seabass","shark"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -1190,7 +1216,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "The Scallywag",
     locations: [{"kind":"departure","value":"Martinez, CA"}],
     sources: [{"kind":"official","url":"https://www.goldenstateguideservice.com/fishing-info"}],
-    species: ["rockfish-cabezon","halibut","lingcod","bluefin-tuna","striped-bass","chinook-salmon","albacore","sturgeon"],
+    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","bluefin-tuna","chinook-salmon","albacore","x-sturgeon"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -1199,7 +1225,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"locality","value":"Vallejo, CA"}],
     sources: [{"kind":"official","url":"https://www.hookdupsportfishing.com/rates.html"}],
-    species: ["rockfish-cabezon","halibut","striped-bass","albacore","sturgeon","x-shark"],
+    species: ["rockfish-cabezon","halibut","striped-bass","albacore","shark","x-sturgeon"],
   },
   {
     id: "ca-mackenzie-on-the-fly",
@@ -1216,7 +1242,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"base","value":"Fisherman’s Wharf, San Francisco, CA"}],
     sources: [{"kind":"official","url":"https://solemanfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","striped-bass","chinook-salmon","sturgeon","x-blue-shark","x-leopard-shark","x-sevengill-shark","x-sixgill-shark","x-smoothhound-shark","x-soupfin-shark"],
+    species: ["rockfish-cabezon","halibut","striped-bass","chinook-salmon","shark","x-white-sturgeon"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -1235,7 +1261,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "The Reel Affair",
     locations: [{"kind":"service-area","value":"San Francisco Bay, CA"}],
     sources: [{"kind":"official","url":"https://www.tankercity.com/"}],
-    species: ["rockfish-cabezon","halibut","bluefin-tuna","striped-bass","salmon-other","albacore"],
+    species: ["rockfish-cabezon","halibut","striped-bass","bluefin-tuna","salmon-other","albacore"],
     waterTypes: ["offshore","bay"],
   },
   {
@@ -1244,7 +1270,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"base","value":"Fisherman’s Wharf, San Francisco, CA"}],
     sources: [{"kind":"official","url":"https://www.unforgettablefishing.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","chinook-salmon","x-shark"],
+    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","chinook-salmon","shark"],
     waterTypes: ["nearshore","bay"],
   },
   {
@@ -1253,7 +1279,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"departure","value":"Hyde Street Fishing Harbor, San Francisco, CA"}],
     sources: [{"kind":"official","url":"https://www.warriorpoetsportfishing.com/"}],
-    species: ["rockfish-cabezon","salmon-other","sturgeon"],
+    species: ["rockfish-cabezon","salmon-other","x-white-sturgeon"],
     waterTypes: ["bay"],
   },
   {
@@ -1270,7 +1296,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "san-francisco-bay-half-moon-bay",
     locations: [{"kind":"departure","value":"Berkeley Marina, Berkeley, CA"}],
     sources: [{"kind":"official","url":"https://fishinvader.net/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","bluefin-tuna","chinook-salmon","albacore","sturgeon","x-dungeness-crab","x-leopard-shark","x-sevengill-shark","x-soupfin-shark","x-thresher-shark"],
+    species: ["rockfish-cabezon","halibut","lingcod","bluefin-tuna","chinook-salmon","albacore","shark","x-dungeness-crab","x-white-sturgeon"],
     waterTypes: ["offshore","nearshore","bay","river-or-stream"],
   },
   {
@@ -1355,7 +1381,8 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     name: "C'mon Sportfishing",
     region: "north-coast",
     locations: [{"kind":"locality","value":"Shelter Cove, CA"}],
-    sources: [{"kind":"tourism-directory","url":"https://visithumboldt.com/things-to-do/cmon-sportfishing/"}],
+    sources: [{"kind":"official","url":"https://captjmorris707.wixsite.com/cmon-sport-fishing"},{"kind":"tourism-directory","url":"https://visithumboldt.com/things-to-do/cmon-sportfishing/"}],
+    species: ["halibut","salmon-other"],
   },
   {
     id: "wind-rose-charters-trinidad",
@@ -1409,7 +1436,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     vessel: "Reel Steel",
     locations: [{"kind":"base","value":"Woodley Island Marina, Eureka, CA"}],
     sources: [{"kind":"official","url":"https://reelsteelsportfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","salmon-other","tuna-other","x-bat-ray","x-shark"],
+    species: ["rockfish-cabezon","halibut","lingcod","salmon-other","tuna-other","shark","x-bat-ray"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -1443,7 +1470,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "north-coast",
     locations: [{"kind":"departure","value":"North Bay Fishing Charters Dock, Bodega Bay, CA"}],
     sources: [{"kind":"official","url":"https://northbayfishingcharters.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","bluefin-tuna","chinook-salmon","albacore","tuna-other","x-dungeness-crab","x-sablefish-black-cod"],
+    species: ["rockfish-cabezon","halibut","lingcod","bluefin-tuna","chinook-salmon","tuna-other","albacore","x-dungeness-crab","x-sablefish-black-cod"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -1461,7 +1488,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "north-coast",
     locations: [{"kind":"departure","value":"Bodega Bay, CA"}],
     sources: [{"kind":"official","url":"https://sonomacoastadventures.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","bluefin-tuna","striped-bass","chinook-salmon","albacore","tuna-other","x-flounder"],
+    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","bluefin-tuna","chinook-salmon","tuna-other","albacore","x-flounder"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -1470,6 +1497,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "north-coast",
     locations: [{"kind":"service-area","value":"Pacific Ocean off Bodega Bay, CA"}],
     sources: [{"kind":"official","url":"https://www.bodegabayfishing.com/"}],
+    species: ["halibut","lingcod","shark","x-kokanee-salmon","x-rockfish","x-trout"],
   },
   {
     id: "ca-sea-shift-sport-fishing",
@@ -1576,6 +1604,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"service-area","value":"Sacramento and Feather Rivers"}],
     sources: [{"kind":"official","url":"https://norcalsalmonguide.com/"}],
+    species: ["striped-bass","chinook-salmon","rainbow-trout","steelhead","x-shad","x-sturgeon"],
   },
   {
     id: "tidal-ca-delta-fishing",
@@ -1583,6 +1612,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"service-area","value":"California Delta"}],
     sources: [{"kind":"official","url":"https://tidalcadeltafishing.com/"}],
+    species: ["striped-bass","x-largemouth-bass"],
   },
   {
     id: "team-mc-fishing-guide-service",
@@ -1590,6 +1620,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"service-area","value":"California Delta"}],
     sources: [{"kind":"official","url":"https://www.team-mc-fishing.com/our-charter-trips.html"}],
+    species: ["striped-bass","chinook-salmon","x-catfish","x-kokanee-salmon","x-panfish","x-sturgeon","x-trout"],
   },
   {
     id: "quetzal-adventures",
@@ -1597,6 +1628,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"base","value":"Bethel Harbor Marina, Bethel Island, CA"},{"kind":"service-area","value":"California Delta"}],
     sources: [{"kind":"official","url":"https://www.deltafishingguide.com/"}],
+    species: ["striped-bass","salmon-other","x-sturgeon"],
   },
   {
     id: "trophy-catcher-guide-service",
@@ -1604,6 +1636,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"service-area","value":"Folsom Lake"}],
     sources: [{"kind":"official","url":"https://www.rudystrophycatcherguideservice.com/"}],
+    species: ["chinook-salmon","rainbow-trout","x-catfish","x-crappie","x-kokanee-salmon"],
   },
   {
     id: "out-cast-guide-service",
@@ -1618,7 +1651,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"locality","value":"Isleton / Rio Vista"}],
     sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/15110"}],
-    species: ["striped-bass","sturgeon","x-largemouth-bass"],
+    species: ["striped-bass","x-largemouth-bass","x-sturgeon"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1644,6 +1677,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"service-area","value":"Sacramento, Feather and American Rivers and the California Delta"}],
     sources: [{"kind":"official","url":"https://www.jpsreeladventures.com/"}],
+    species: ["striped-bass","x-shad"],
   },
   {
     id: "hookem-heckys",
@@ -1651,6 +1685,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"service-area","value":"Sacramento and Trinity Rivers"}],
     sources: [{"kind":"official","url":"https://www.hookemheckys.com/"}],
+    species: ["salmon-other","rainbow-trout","steelhead"],
   },
   {
     id: "ca-delta-pro-fishing",
@@ -1658,7 +1693,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"service-area","value":"California Delta, CA"}],
     sources: [{"kind":"official","url":"https://deltaprofishing.com/"}],
-    species: ["striped-bass","salmon-other","sturgeon"],
+    species: ["striped-bass","salmon-other","x-sturgeon"],
   },
   {
     id: "ca-stoddard-guide-service",
@@ -1683,7 +1718,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"base","value":"Sacramento, CA"}],
     sources: [{"kind":"official","url":"https://bitemebaits.net/"}],
-    species: ["striped-bass","chinook-salmon","steelhead","sturgeon","x-american-shad"],
+    species: ["striped-bass","chinook-salmon","steelhead","x-american-shad","x-sturgeon"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1692,7 +1727,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"base","value":"Yuba City, CA"}],
     sources: [{"kind":"official","url":"https://www.rhguideservice.com/"}],
-    species: ["striped-bass","chinook-salmon","steelhead","sturgeon","x-kokanee-salmon","x-shad","x-trout"],
+    species: ["striped-bass","chinook-salmon","steelhead","x-kokanee-salmon","x-shad","x-sturgeon","x-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1701,7 +1736,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"service-area","value":"Sacramento River; Feather River"}],
     sources: [{"kind":"official","url":"https://www.916fish.com/"}],
-    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","chinook-salmon","steelhead","rainbow-trout","brown-trout","sturgeon","x-shad","x-shark"],
+    species: ["rockfish-cabezon","halibut","lingcod","striped-bass","chinook-salmon","rainbow-trout","steelhead","brown-trout","shark","x-shad","x-sturgeon"],
     waterTypes: ["bay","reservoir","river-or-stream"],
   },
   {
@@ -1710,7 +1745,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"service-area","value":"California Delta, Sacramento River, and Feather River"}],
     sources: [{"kind":"official","url":"https://www.deltastriperfishing.com/"}],
-    species: ["striped-bass","chinook-salmon","sturgeon"],
+    species: ["striped-bass","chinook-salmon","x-sturgeon"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1746,7 +1781,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"departure","value":"Pittsburg, CA"}],
     sources: [{"kind":"official","url":"https://www.dragonsportfishing.com/"}],
-    species: ["rockfish-cabezon","halibut","striped-bass","albacore","sturgeon"],
+    species: ["rockfish-cabezon","halibut","striped-bass","albacore","x-sturgeon"],
   },
   {
     id: "ca-big-nate-s-guide-service",
@@ -1754,7 +1789,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "sacramento-delta",
     locations: [{"kind":"base","value":"Sacramento, CA"}],
     sources: [{"kind":"official","url":"https://bignatesguideservice.com/"}],
-    species: ["striped-bass","chinook-salmon","rainbow-trout","bass-other","brown-trout","x-catfish","x-crappie","x-kokanee-salmon"],
+    species: ["striped-bass","chinook-salmon","rainbow-trout","brown-trout","bass-other","x-catfish","x-crappie","x-kokanee-salmon"],
   },
   {
     id: "sc-guide-service",
@@ -1762,6 +1797,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"service-area","value":"Shasta Lake and North State waters"}],
     sources: [{"kind":"official","url":"https://www.caldwellfishing.com/"}],
+    species: ["chinook-salmon","rainbow-trout","steelhead","brown-trout","bass-other","x-crappie","x-kokanee-salmon"],
   },
   {
     id: "jeff-goodwin-fishing",
@@ -1769,6 +1805,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"base","value":"Palo Cedro, CA"},{"kind":"service-area","value":"Shasta Lake, Sacramento River and Feather River"}],
     sources: [{"kind":"official","url":"https://www.jeffgoodwinfishing.com/guided-trips"}],
+    species: ["striped-bass","chinook-salmon","rainbow-trout","steelhead","brown-trout","x-kokanee-salmon"],
   },
   {
     id: "sac-river-guide",
@@ -1776,6 +1813,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"base","value":"Redding, CA"},{"kind":"service-area","value":"Sacramento River, Shasta Lake and Whiskeytown"}],
     sources: [{"kind":"official","url":"https://www.sacriverguide.com/"}],
+    species: ["striped-bass","chinook-salmon","rainbow-trout","steelhead","brown-trout","bass-other","x-kokanee-salmon"],
   },
   {
     id: "jacob-fryes-guide-service",
@@ -1791,6 +1829,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"base","value":"Redding, CA"},{"kind":"service-area","value":"Sacramento River"}],
     sources: [{"kind":"official","url":"https://www.fryesfishing.com/guide-jerry-frye-of-redding"}],
+    species: ["striped-bass","chinook-salmon","rainbow-trout","steelhead"],
   },
   {
     id: "taco-fly-fishing-company",
@@ -1816,7 +1855,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"service-area","value":"Sacramento River"}],
     sources: [{"kind":"official","url":"https://mikebogue.com/"}],
-    species: ["chinook-salmon","steelhead","rainbow-trout","x-shad"],
+    species: ["chinook-salmon","rainbow-trout","steelhead","x-shad"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1825,7 +1864,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"base","value":"Redding, CA"}],
     sources: [{"kind":"official","url":"https://www.justinthompsonfishing.com/"}],
-    species: ["striped-bass","chinook-salmon","steelhead","rainbow-trout","bass-other","brown-trout","x-kokanee-salmon"],
+    species: ["striped-bass","chinook-salmon","rainbow-trout","steelhead","brown-trout","bass-other","x-kokanee-salmon"],
     waterTypes: ["reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1834,7 +1873,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"base","value":"Redding, CA"}],
     sources: [{"kind":"official","url":"https://www.sacramentofishing.com/"}],
-    species: ["striped-bass","chinook-salmon","steelhead","sturgeon","x-trout"],
+    species: ["striped-bass","chinook-salmon","steelhead","x-trout","x-white-sturgeon"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1843,7 +1882,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"service-area","value":"Northern California"}],
     sources: [{"kind":"official","url":"https://norcalfishingguides.com/"}],
-    species: ["striped-bass","chinook-salmon","steelhead","rainbow-trout","bass-other","brown-trout","x-largemouth-bass","x-smallmouth-bass"],
+    species: ["striped-bass","chinook-salmon","rainbow-trout","steelhead","brown-trout","bass-other","x-largemouth-bass","x-smallmouth-bass"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1852,7 +1891,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"service-area","value":"Northern California"}],
     sources: [{"kind":"official","url":"https://norcalflyguides.com/"}],
-    species: ["striped-bass","salmon-other","steelhead","rainbow-trout","brown-trout","x-american-shad"],
+    species: ["striped-bass","salmon-other","rainbow-trout","steelhead","brown-trout","x-american-shad"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1870,7 +1909,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"service-area","value":"Northern California"}],
     sources: [{"kind":"official","url":"https://onwaterguideservice.com/"}],
-    species: ["chinook-salmon","steelhead","rainbow-trout","x-trout"],
+    species: ["chinook-salmon","rainbow-trout","steelhead","x-trout"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1879,7 +1918,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"service-area","value":"Northern California"}],
     sources: [{"kind":"official","url":"https://www.rjsflytrips.com/"}],
-    species: ["striped-bass","steelhead","rainbow-trout","bass-other"],
+    species: ["striped-bass","rainbow-trout","steelhead","bass-other"],
     waterTypes: ["reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1897,7 +1936,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"base","value":"Douglas City, CA"}],
     sources: [{"kind":"official","url":"https://steelbridgeguides.com/"}],
-    species: ["steelhead","rainbow-trout"],
+    species: ["rainbow-trout","steelhead"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1951,7 +1990,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"service-area","value":"Northern California"}],
     sources: [{"kind":"official","url":"https://www.mikehibbardflyfishing.com/"}],
-    species: ["steelhead","rainbow-trout"],
+    species: ["rainbow-trout","steelhead"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1969,7 +2008,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"base","value":"Redding, CA"}],
     sources: [{"kind":"official","url":"https://www.theflyshop.com/"}],
-    species: ["steelhead","rainbow-trout","bass-other","x-largemouth-bass","x-smallmouth-bass"],
+    species: ["rainbow-trout","steelhead","bass-other","x-largemouth-bass","x-smallmouth-bass"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1995,6 +2034,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "lake-tahoe",
     locations: [{"kind":"departure","value":"Tahoe City Marina, CA"}],
     sources: [{"kind":"official","url":"https://tahoefishingcharters.com/"}],
+    species: ["rainbow-trout","x-lake-trout"],
   },
   {
     id: "tahoe-sportfishing",
@@ -2002,6 +2042,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "lake-tahoe",
     locations: [{"kind":"departure","value":"Ski Run Marina, South Lake Tahoe, CA"}],
     sources: [{"kind":"official","url":"https://tahoesportfishing.com/"}],
+    species: ["rainbow-trout","brown-trout","x-kokanee-salmon","x-lake-trout"],
   },
   {
     id: "mile-high-fishing-charters",
@@ -2009,6 +2050,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "lake-tahoe",
     locations: [{"kind":"departure","value":"Tahoe Keys Marina, South Lake Tahoe, CA"}],
     sources: [{"kind":"official","url":"https://fishtahoe.com/"}],
+    species: ["rainbow-trout","brown-trout","x-kokanee-salmon","x-lake-trout"],
   },
   {
     id: "tahoe-fly-fishing-outfitters",
@@ -2016,6 +2058,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "lake-tahoe",
     locations: [{"kind":"base","value":"South Lake Tahoe, CA"},{"kind":"service-area","value":"Lake Tahoe and adjacent Sierra waters"}],
     sources: [{"kind":"official","url":"https://tahoeflyfishing.com/guide-services"}],
+    species: ["rainbow-trout","brown-trout"],
   },
   {
     id: "nor-cal-charters",
@@ -2023,6 +2066,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "lake-tahoe",
     locations: [{"kind":"departure","value":"Camp Richardson Marina, South Lake Tahoe, CA"},{"kind":"service-area","value":"Lake Tahoe; California departure points"}],
     sources: [{"kind":"official","url":"https://fishingintahoe.com/charters/"}],
+    species: ["rainbow-trout","brown-trout","x-kokanee-salmon","x-lake-trout"],
   },
   {
     id: "hooked-up-sport-fishing",
@@ -2030,6 +2074,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "lake-tahoe",
     locations: [{"kind":"departure","value":"Carnelian Bay, CA"}],
     sources: [{"kind":"official","url":"https://hookeduplaketahoe.com/"}],
+    species: ["rainbow-trout","brown-trout","x-kokanee-salmon","x-lake-trout"],
   },
   {
     id: "pyramid-lake-fishing-trips-tahoe",
@@ -2037,6 +2082,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "lake-tahoe",
     locations: [{"kind":"base","value":"Carnelian Bay, CA"},{"kind":"service-area","value":"Lake Tahoe (North Shore: Tahoe Vista and Carnelian Bay, CA)"}],
     sources: [{"kind":"official","url":"https://www.laketahoefishingtrips.com/lake-tahoe-fishing-trips"}],
+    species: ["rainbow-trout","brown-trout","x-kokanee-salmon","x-lahontan-cutthroat-trout","x-lake-trout"],
   },
   {
     id: "ca-double-down-guide-service",
@@ -2053,6 +2099,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "truckee-eastern-sierra",
     locations: [{"kind":"base","value":"Truckee, CA"},{"kind":"service-area","value":"Truckee and Little Truckee Rivers and area reservoirs"}],
     sources: [{"kind":"official","url":"https://www.flyfishingtruckee-tahoe.com/guided-trips"}],
+    species: ["rainbow-trout","brown-trout","x-brook-trout","x-smallmouth-bass"],
   },
   {
     id: "trout-creek-outfitters",
@@ -2060,6 +2107,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "truckee-eastern-sierra",
     locations: [{"kind":"base","value":"Truckee, CA"},{"kind":"service-area","value":"Truckee and Little Truckee Rivers, Yuba River and stillwaters"}],
     sources: [{"kind":"official","url":"https://www.troutcreekoutfitters.com/pages/guided-trips"}],
+    species: ["rainbow-trout","brown-trout","x-cutthroat-trout","x-whitefish"],
   },
   {
     id: "gilligans-guide-service",
@@ -2074,6 +2122,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "truckee-eastern-sierra",
     locations: [{"kind":"base","value":"Truckee, CA"},{"kind":"service-area","value":"Truckee and Little Truckee Rivers and Middle Fork Feather River"}],
     sources: [{"kind":"official","url":"https://mattheronflyfishing.com/"}],
+    species: ["rainbow-trout","brown-trout","bass-other","x-kokanee-salmon"],
   },
   {
     id: "shauns-guide-service",
@@ -2081,6 +2130,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "truckee-eastern-sierra",
     locations: [{"kind":"service-area","value":"Donner, Collins, Stampede, Boca, Sacramento River and Feather River waters"}],
     sources: [{"kind":"official","url":"https://shaunsguideservice.com/"}],
+    species: ["striped-bass","chinook-salmon","rainbow-trout","brown-trout","x-lahontan-cutthroat-trout","x-lake-trout"],
   },
   {
     id: "christophels-guide-service",
@@ -2088,6 +2138,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "truckee-eastern-sierra",
     locations: [{"kind":"service-area","value":"Donner Lake and Stampede Reservoir"}],
     sources: [{"kind":"official","url":"https://www.truckeefishingguide.com/"}],
+    species: ["rainbow-trout","x-lake-trout"],
   },
   {
     id: "sierra-drifters-guide-service",
@@ -2095,6 +2146,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "truckee-eastern-sierra",
     locations: [{"kind":"service-area","value":"Mammoth Lakes, Crowley Lake, Bishop, Bridgeport and nearby Eastern Sierra waters"}],
     sources: [{"kind":"official","url":"https://sierradrifters.com/"}],
+    species: ["rainbow-trout","brown-trout","x-cutthroat-trout"],
   },
   {
     id: "fishmammoth",
@@ -2116,6 +2168,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "truckee-eastern-sierra",
     locations: [{"kind":"service-area","value":"Mammoth Lakes and Eastern Sierra"}],
     sources: [{"kind":"official","url":"https://mfsflyfishing.com/guide-trips/"}],
+    species: ["rainbow-trout"],
   },
   {
     id: "performance-anglers-guide-service",
@@ -2130,7 +2183,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "truckee-eastern-sierra",
     locations: [{"kind":"service-area","value":"Bridgeport and Twin Lakes, CA"}],
     sources: [{"kind":"official","url":"https://greylightguide.com/"}],
-    species: ["striped-bass","salmon-other","rainbow-trout","bass-other","brown-trout","sturgeon","x-kokanee-salmon","x-trout"],
+    species: ["striped-bass","salmon-other","rainbow-trout","brown-trout","bass-other","x-kokanee-salmon","x-sturgeon","x-trout"],
     waterTypes: ["lake","reservoir","river-or-stream"],
   },
   {
@@ -2147,7 +2200,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "other-california-waters",
     locations: [{"kind":"service-area","value":"Huntington Beach, CA"}],
     sources: [{"kind":"official","url":"https://www.americanseafishing.com/fishing-trips"}],
-    species: ["halibut","x-leopard-shark"],
+    species: ["halibut","shark"],
   },
   {
     id: "ca-big-daddys-guide-service",
@@ -2299,6 +2352,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "other-california-waters",
     locations: [{"kind":"service-area","value":"Southern California Coast"}],
     sources: [{"kind":"official","url":"https://www.sport-fishing.com/"}],
+    species: ["halibut","yellowtail","tuna-other","calico-sand-bass","barracuda","x-mahi-mahi","x-marlin","x-white-seabass"],
   },
   {
     id: "ca-taylored-guide-service",
@@ -2395,29 +2449,28 @@ export const californiaSpeciesLabels: Readonly<Record<CaliforniaSpeciesId, strin
   'halibut': 'Halibut',
   'lingcod': 'Lingcod',
   'yellowtail': 'Yellowtail',
-  'bluefin-tuna': 'Bluefin tuna',
   'striped-bass': 'Striped bass',
-  'salmon-other': 'Salmon (other)',
+  'bluefin-tuna': 'Bluefin tuna',
   'chinook-salmon': 'Chinook salmon',
-  'white-seabass': 'White seabass',
-  'albacore': 'Albacore',
-  'tuna-other': 'Tuna (other)',
-  'steelhead': 'Steelhead',
+  'salmon-other': 'Salmon (other)',
   'rainbow-trout': 'Rainbow trout',
+  'white-seabass': 'White seabass',
+  'tuna-other': 'Tuna (other)',
+  'albacore': 'Albacore',
+  'steelhead': 'Steelhead',
+  'brown-trout': 'Brown trout',
+  'calico-sand-bass': 'Calico & sand bass',
   'bass-other': 'Bass (other)',
   'yellowfin-tuna': 'Yellowfin tuna',
-  'calico-sand-bass': 'Calico & sand bass',
-  'brown-trout': 'Brown trout',
-  'mahi-mahi': 'Mahi-mahi',
-  'sturgeon': 'Sturgeon',
+  'bonito': 'Bonito',
   'barracuda': 'Barracuda',
+  'shark': 'Shark',
+  'x-amberjack': 'Amberjack',
   'x-american-shad': 'American shad',
   'x-bat-ray': 'Bat ray',
-  'x-blue-shark': 'Blue shark',
   'x-bluefin-tuna': 'Bluefin tuna',
   'x-bluegill': 'Bluegill',
   'x-bocaccio': 'Bocaccio',
-  'x-bonito': 'Bonito',
   'x-brook-trout': 'Brook trout',
   'x-california-sheephead': 'California sheephead',
   'x-carp': 'Carp',
@@ -2429,40 +2482,41 @@ export const californiaSpeciesLabels: Readonly<Record<CaliforniaSpeciesId, strin
   'x-dungeness-crab': 'Dungeness crab',
   'x-flounder': 'Flounder',
   'x-golden-trout': 'Golden trout',
+  'x-grouper': 'Grouper',
   'x-kokanee-salmon': 'Kokanee salmon',
+  'x-lahontan-cutthroat-trout': 'Lahontan cutthroat trout',
   'x-lake-trout': 'Lake trout',
   'x-largemouth-bass': 'Largemouth bass',
-  'x-leopard-shark': 'Leopard shark',
   'x-lobster': 'Lobster',
   'x-mackerel': 'Mackerel',
   'x-mahi-mahi': 'Mahi-mahi',
-  'x-mako-shark': 'Mako shark',
   'x-marlin': 'Marlin',
   'x-ocean-whitefish': 'Ocean whitefish',
   'x-panfish': 'Panfish',
   'x-petrale-sole': 'Petrale sole',
+  'x-ray': 'Ray',
   'x-red-snapper': 'Red snapper',
   'x-rock-crab': 'Rock crab',
   'x-rockfish': 'Rockfish',
   'x-sablefish-black-cod': 'Sablefish (black cod)',
+  'x-sailfish': 'Sailfish',
   'x-sanddab': 'Sanddab',
   'x-sculpin': 'Sculpin',
-  'x-sevengill-shark': 'Sevengill shark',
   'x-shad': 'Shad',
-  'x-shark': 'Shark',
-  'x-sixgill-shark': 'Sixgill shark',
+  'x-sheepshead': 'Sheepshead',
   'x-skipjack-tuna': 'Skipjack tuna',
   'x-smallmouth-bass': 'Smallmouth bass',
-  'x-smoothhound-shark': 'Smoothhound shark',
   'x-snapper': 'Snapper',
-  'x-soupfin-shark': 'Soupfin shark',
+  'x-sole': 'Sole',
   'x-southern-flounder': 'Southern flounder',
   'x-striped-marlin': 'Striped marlin',
+  'x-sturgeon': 'Sturgeon',
   'x-swordfish': 'Swordfish',
-  'x-thresher-shark': 'Thresher shark',
   'x-triggerfish': 'Triggerfish',
   'x-trout': 'Trout',
   'x-wahoo': 'Wahoo',
+  'x-white-seabass': 'White seabass',
+  'x-white-sturgeon': 'White sturgeon',
   'x-whitefish': 'Whitefish',
   'x-yellowfin-tuna': 'Yellowfin tuna',
   'x-yellowtail-amberjack-california-yellowtail': 'Yellowtail amberjack (California yellowtail)',
@@ -2473,23 +2527,23 @@ export const californiaSpeciesOptions: readonly CaliforniaFilterOption<Californi
   { id: 'halibut', label: 'Halibut', members: ['halibut'] },
   { id: 'lingcod', label: 'Lingcod', members: ['lingcod'] },
   { id: 'yellowtail', label: 'Yellowtail', members: ['yellowtail'] },
-  { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
-  { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
+  { id: 'bluefin-tuna', label: 'Bluefin tuna', members: ['bluefin-tuna'] },
   { id: 'chinook-salmon', label: 'Chinook salmon', members: ['chinook-salmon'] },
-  { id: 'white-seabass', label: 'White seabass', members: ['white-seabass'] },
-  { id: 'albacore', label: 'Albacore', members: ['albacore'] },
-  { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
-  { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
+  { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
+  { id: 'white-seabass', label: 'White seabass', members: ['white-seabass'] },
+  { id: 'tuna-other', label: 'Tuna (other)', members: ['tuna-other'] },
+  { id: 'albacore', label: 'Albacore', members: ['albacore'] },
+  { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
+  { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
+  { id: 'calico-sand-bass', label: 'Calico & sand bass', members: ['calico-sand-bass'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'yellowfin-tuna', label: 'Yellowfin tuna', members: ['yellowfin-tuna'] },
-  { id: 'calico-sand-bass', label: 'Calico & sand bass', members: ['calico-sand-bass'] },
-  { id: 'brown-trout', label: 'Brown trout', members: ['brown-trout'] },
-  { id: 'mahi-mahi', label: 'Mahi-mahi', members: ['mahi-mahi'] },
-  { id: 'sturgeon', label: 'Sturgeon', members: ['sturgeon'] },
+  { id: 'bonito', label: 'Bonito', members: ['bonito'] },
   { id: 'barracuda', label: 'Barracuda', members: ['barracuda'] },
-  { id: 'other-species', label: 'Other species', members: ['x-american-shad', 'x-bat-ray', 'x-blue-shark', 'x-bluefin-tuna', 'x-bluegill', 'x-bocaccio', 'x-bonito', 'x-brook-trout', 'x-california-sheephead', 'x-carp', 'x-catfish', 'x-coho-salmon-silver-salmon', 'x-crab', 'x-crappie', 'x-cutthroat-trout', 'x-dungeness-crab', 'x-flounder', 'x-golden-trout', 'x-kokanee-salmon', 'x-lake-trout', 'x-largemouth-bass', 'x-leopard-shark', 'x-lobster', 'x-mackerel', 'x-mahi-mahi', 'x-mako-shark', 'x-marlin', 'x-ocean-whitefish', 'x-panfish', 'x-petrale-sole', 'x-red-snapper', 'x-rock-crab', 'x-rockfish', 'x-sablefish-black-cod', 'x-sanddab', 'x-sculpin', 'x-sevengill-shark', 'x-shad', 'x-shark', 'x-sixgill-shark', 'x-skipjack-tuna', 'x-smallmouth-bass', 'x-smoothhound-shark', 'x-snapper', 'x-soupfin-shark', 'x-southern-flounder', 'x-striped-marlin', 'x-swordfish', 'x-thresher-shark', 'x-triggerfish', 'x-trout', 'x-wahoo', 'x-whitefish', 'x-yellowfin-tuna', 'x-yellowtail-amberjack-california-yellowtail'] },
+  { id: 'shark', label: 'Shark', members: ['shark'] },
+  { id: 'other-species', label: 'Other species', members: ['x-amberjack', 'x-american-shad', 'x-bat-ray', 'x-bluefin-tuna', 'x-bluegill', 'x-bocaccio', 'x-brook-trout', 'x-california-sheephead', 'x-carp', 'x-catfish', 'x-coho-salmon-silver-salmon', 'x-crab', 'x-crappie', 'x-cutthroat-trout', 'x-dungeness-crab', 'x-flounder', 'x-golden-trout', 'x-grouper', 'x-kokanee-salmon', 'x-lahontan-cutthroat-trout', 'x-lake-trout', 'x-largemouth-bass', 'x-lobster', 'x-mackerel', 'x-mahi-mahi', 'x-marlin', 'x-ocean-whitefish', 'x-panfish', 'x-petrale-sole', 'x-ray', 'x-red-snapper', 'x-rock-crab', 'x-rockfish', 'x-sablefish-black-cod', 'x-sailfish', 'x-sanddab', 'x-sculpin', 'x-shad', 'x-sheepshead', 'x-skipjack-tuna', 'x-smallmouth-bass', 'x-snapper', 'x-sole', 'x-southern-flounder', 'x-striped-marlin', 'x-sturgeon', 'x-swordfish', 'x-triggerfish', 'x-trout', 'x-wahoo', 'x-white-seabass', 'x-white-sturgeon', 'x-whitefish', 'x-yellowfin-tuna', 'x-yellowtail-amberjack-california-yellowtail'] },
 ];
 
 export const californiaWaterTypeLabels: Readonly<Record<CaliforniaWaterTypeId, string>> = {
