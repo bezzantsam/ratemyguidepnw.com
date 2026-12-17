@@ -67,7 +67,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "lake-michigan",
     locations: [{"kind":"base","value":"Michigan City, IN"}],
     sources: [{"kind":"official","url":"https://www.boatredamecharters.com/"}],
-    species: ["coho-salmon","trout-general"],
+    species: ["coho-salmon","lake-trout","chinook-salmon","steelhead","trout-general"],
     waterTypes: ["lake"],
   },
   {
@@ -258,7 +258,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "central-indiana-rivers",
     locations: [{"kind":"service-area","value":"Sugar Creek near Crawfordsville, Indiana"}],
     sources: [{"kind":"official","url":"https://www.indiana-flyfishing.com/sugar-creek.html"}],
-    species: ["smallmouth-bass"],
+    species: ["smallmouth-bass","trout-general","musky","x-northern-pike"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {

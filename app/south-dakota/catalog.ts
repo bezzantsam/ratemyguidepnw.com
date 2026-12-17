@@ -5,7 +5,7 @@ export type SouthDakotaLocationKind = 'departure' | 'base' | 'service-area' | 'l
 export type SouthDakotaLocation = Readonly<{ kind: SouthDakotaLocationKind; value: string }>;
 export type SouthDakotaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type SouthDakotaSource = Readonly<{ kind: SouthDakotaSourceKind; url: `https://${string}`; label?: string }>;
-export type SouthDakotaSpeciesId = 'walleye' | 'northern-pike' | 'perch' | 'smallmouth-bass' | 'crappie' | 'panfish' | 'catfish' | 'x-bass' | 'x-brown-trout' | 'x-carp' | 'x-gar' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-rainbow-trout' | 'x-salmon' | 'x-sauger' | 'x-trout' | 'x-white-bass';
+export type SouthDakotaSpeciesId = 'walleye' | 'northern-pike' | 'perch' | 'smallmouth-bass' | 'crappie' | 'panfish' | 'catfish' | 'x-bass' | 'x-brook-trout' | 'x-brown-trout' | 'x-carp' | 'x-gar' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-rainbow-trout' | 'x-salmon' | 'x-sauger' | 'x-trout' | 'x-white-bass';
 export type SouthDakotaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type SouthDakotaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type SouthDakotaPublicListing = Readonly<{
@@ -260,7 +260,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "pierre-and-lake-oahe",
     locations: [{"kind":"service-area","value":"Pierre area"}],
     sources: [{"kind":"official","url":"https://www.davespaid.com/about-your-guide/"}],
-    species: ["walleye"],
+    species: ["walleye","northern-pike","smallmouth-bass","catfish","x-salmon"],
   },
   {
     id: "sd-hank-asher-fishing",
@@ -276,7 +276,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "pierre-and-lake-oahe",
     locations: [{"kind":"base","value":"Mobridge, SD"}],
     sources: [{"kind":"official","url":"https://www.lakeoaheadventures.com/guide-service/"}],
-    species: ["walleye"],
+    species: ["walleye","northern-pike","smallmouth-bass","catfish"],
     waterTypes: ["lake"],
   },
   {
@@ -327,7 +327,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "pierre-and-lake-oahe",
     locations: [{"kind":"base","value":"Pierre, SD"}],
     sources: [{"kind":"official","url":"https://www.nebraskajohn.com/"}],
-    species: ["walleye"],
+    species: ["walleye","smallmouth-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -370,7 +370,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "chamberlain-and-lake-francis-case",
     locations: [{"kind":"base","value":"Academy, SD"}],
     sources: [{"kind":"official","url":"https://www.qualmguideservice.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/36495"}],
-    species: ["walleye"],
+    species: ["walleye","northern-pike","perch","catfish"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -379,7 +379,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "chamberlain-and-lake-francis-case",
     locations: [{"kind":"service-area","value":"Missouri River reservoirs near Chamberlain, SD"}],
     sources: [{"kind":"official","url":"https://www.dakotalands.com/sd/ce/DakotaPrairieGuide/"}],
-    species: ["walleye"],
+    species: ["walleye","northern-pike","smallmouth-bass","crappie","catfish","x-white-bass"],
     waterTypes: ["reservoir","river-or-stream"],
   },
   {
@@ -448,7 +448,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "black-hills",
     locations: [{"kind":"base","value":"Rapid City, SD"}],
     sources: [{"kind":"official","url":"https://blackhillsflyfishing.com/"}],
-    species: ["x-trout"],
+    species: ["x-brown-trout","x-trout"],
     waterTypes: ["fly-and-wade-water"],
   },
   {
@@ -457,7 +457,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "black-hills",
     locations: [{"kind":"service-area","value":"Pactola, Sheridan and Deerfield lakes, SD"}],
     sources: [{"kind":"official","url":"https://www.blackhillsfishingguide.com/"}],
-    species: ["x-lake-trout","x-rainbow-trout"],
+    species: ["x-brook-trout","x-brown-trout","x-lake-trout","x-rainbow-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -484,7 +484,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "other-south-dakota-waters",
     locations: [{"kind":"departure","value":"Geddes, SD"}],
     sources: [{"kind":"official","url":"https://www.sdoutfittersunlimited.com/"}],
-    species: ["walleye","perch"],
+    species: ["walleye","perch","smallmouth-bass","x-largemouth-bass"],
   },
   {
     id: "sd-walleye-assassins-guide-service",
@@ -527,6 +527,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     region: "other-south-dakota-waters",
     locations: [{"kind":"base","value":"Kimball, SD"}],
     sources: [{"kind":"official","url":"https://nedvedguideservice.com/"}],
+    species: ["walleye"],
   },
 ];
 
@@ -541,6 +542,7 @@ export const southDakotaSpeciesLabels: Readonly<Record<SouthDakotaSpeciesId, str
   'panfish': 'Panfish',
   'catfish': 'Catfish',
   'x-bass': 'Bass',
+  'x-brook-trout': 'Brook trout',
   'x-brown-trout': 'Brown trout',
   'x-carp': 'Carp',
   'x-gar': 'Gar',
@@ -561,7 +563,7 @@ export const southDakotaSpeciesOptions: readonly SouthDakotaFilterOption<SouthDa
   { id: 'crappie', label: 'Crappie', members: ['crappie'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-brown-trout', 'x-carp', 'x-gar', 'x-lake-trout', 'x-largemouth-bass', 'x-rainbow-trout', 'x-salmon', 'x-sauger', 'x-trout', 'x-white-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-brook-trout', 'x-brown-trout', 'x-carp', 'x-gar', 'x-lake-trout', 'x-largemouth-bass', 'x-rainbow-trout', 'x-salmon', 'x-sauger', 'x-trout', 'x-white-bass'] },
 ];
 
 export const southDakotaWaterTypeLabels: Readonly<Record<SouthDakotaWaterTypeId, string>> = {

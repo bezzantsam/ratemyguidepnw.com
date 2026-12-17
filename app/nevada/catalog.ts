@@ -75,7 +75,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "lake-tahoe",
     locations: [{"kind":"departure","value":"Roundhill Pines Resort, Zephyr Cove, NV"}],
     sources: [{"kind":"official","url":"https://fishingintahoe.com/faqs/"}],
-    species: ["kokanee"],
+    species: ["lake-trout","kokanee"],
     waterTypes: ["lake"],
   },
   {
@@ -91,7 +91,8 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     name: "Tahoe Topliners Sportfishing",
     region: "lake-tahoe",
     locations: [{"kind":"service-area","value":"Lake Tahoe, NV"}],
-    sources: [{"kind":"state-directory","url":"https://www.ndow.org/wp-content/uploads/2026/06/2026-Licensed-Masterguides.pdf","label":"Nevada’s guide directory"}],
+    sources: [{"kind":"official","url":"https://tahoetopliners.com/"},{"kind":"state-directory","url":"https://www.ndow.org/wp-content/uploads/2026/06/2026-Licensed-Masterguides.pdf","label":"Nevada’s guide directory"}],
+    species: ["rainbow-trout","lake-trout","kokanee"],
   },
   {
     id: "nv-great-basin-guide-service",
@@ -108,7 +109,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "reno-carson-valley-and-the-east-walker-river",
     locations: [{"kind":"service-area","value":"Reno, Nevada"}],
     sources: [{"kind":"official","url":"https://www.arlosflyfishing.com/"}],
-    species: ["cutthroat-trout","brown-trout"],
+    species: ["cutthroat-trout","brown-trout","rainbow-trout","smallmouth-bass","x-brook-trout","x-carp"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -126,7 +127,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "reno-carson-valley-and-the-east-walker-river",
     locations: [{"kind":"service-area","value":"East Walker River south of Wellington, Nevada"}],
     sources: [{"kind":"official","url":"https://sweetwateroutpost.com/trips"}],
-    species: ["trout-general"],
+    species: ["brown-trout","rainbow-trout","trout-general"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -144,7 +145,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "reno-carson-valley-and-the-east-walker-river",
     locations: [{"kind":"service-area","value":"Sceirine Ranch, East Walker River, Nevada"}],
     sources: [{"kind":"official","url":"https://www.walkerriveroutfitters.com/guides"}],
-    species: ["brown-trout","trout-general"],
+    species: ["brown-trout","rainbow-trout","trout-general"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -160,7 +161,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "reno-carson-valley-and-the-east-walker-river",
     locations: [{"kind":"service-area","value":"Reno, NV"}],
     sources: [{"kind":"official","url":"https://www.currentflyfishing.com/"}],
-    species: ["trout-general"],
+    species: ["brown-trout","rainbow-trout","trout-general"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -329,7 +330,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "elko-the-ruby-mountains-and-northeast-nevada",
     locations: [{"kind":"service-area","value":"Alpine lakes in the Ruby Mountains, Nevada"}],
     sources: [{"kind":"official","url":"https://nhdo.com/summer_pack_trips.html"}],
-    species: ["rainbow-trout","x-brook-trout"],
+    species: ["cutthroat-trout","rainbow-trout","x-brook-trout"],
   },
   {
     id: "nv-jarbidge-wilderness-guide-and-packing",
@@ -412,7 +413,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "lake-mead-and-laughlin",
     locations: [{"kind":"locality","value":"Las Vegas, NV"}],
     sources: [{"kind":"official","url":"https://www.lakemeadfishingguide.com/"}],
-    species: ["striped-bass"],
+    species: ["smallmouth-bass","striped-bass","x-largemouth-bass"],
   },
   {
     id: "nv-las-vegas-fishing-tours",
@@ -420,7 +421,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "lake-mead-and-laughlin",
     locations: [{"kind":"service-area","value":"Lake Mead and Colorado River"}],
     sources: [{"kind":"official","url":"https://lasvegasfishingtours.com/"}],
-    species: ["smallmouth-bass","striped-bass"],
+    species: ["smallmouth-bass","striped-bass","x-largemouth-bass"],
     waterTypes: ["lake"],
   },
 ];

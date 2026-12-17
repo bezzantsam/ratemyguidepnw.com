@@ -223,7 +223,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "pass-christian-and-bay-st-louis",
     locations: [{"kind":"base","value":"Long Beach, MS"}],
     sources: [{"kind":"official","url":"https://captainscottsimpson.com/rates.htm"}],
-    species: ["redfish","speckled-trout"],
+    species: ["redfish","speckled-trout","shark","flounder","black-drum","jack-crevalle","king-mackerel","spanish-mackerel","x-pompano-florida-pompano","x-sand-seatrout","x-tarpon"],
   },
   {
     id: "ms-captain-rons-charters",
@@ -617,7 +617,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "biloxi-and-ocean-springs",
     locations: [{"kind":"service-area","value":"Mississippi Gulf Coast"}],
     sources: [{"kind":"official","url":"https://www.chasingdots.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/15626"}],
-    species: ["red-snapper"],
+    species: ["redfish","flounder","black-drum","red-snapper","x-sand-seatrout"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -805,7 +805,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "mississippi-gulf-coast",
     locations: [{"kind":"locality","value":"Mississippi Gulf Coast, MS"}],
     sources: [{"kind":"official","url":"https://www.goincoastalcharters.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/goin-coastal-charters/"}],
-    species: ["cobia","snapper-other"],
+    species: ["cobia","tripletail","snapper-other"],
   },
   {
     id: "ms-coastal-waters-outfitters",
@@ -984,7 +984,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "north-mississippi-lakes",
     locations: [{"kind":"service-area","value":"Grenada Lake, Enid Lake, and Sardis Lake, MS"}],
     sources: [{"kind":"official","url":"https://franklinfishing.com/"}],
-    species: ["crappie"],
+    species: ["crappie","x-catfish"],
     waterTypes: ["reservoir"],
   },
   {

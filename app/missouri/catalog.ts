@@ -5,7 +5,7 @@ export type MissouriLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type MissouriLocation = Readonly<{ kind: MissouriLocationKind; value: string }>;
 export type MissouriSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type MissouriSource = Readonly<{ kind: MissouriSourceKind; url: `https://${string}`; label?: string }>;
-export type MissouriSpeciesId = 'crappie' | 'largemouth-bass' | 'bass-other' | 'smallmouth-bass' | 'walleye' | 'rainbow-trout' | 'brown-trout' | 'catfish' | 'trout-general' | 'white-bass' | 'paddlefish' | 'panfish' | 'x-alligator-gar' | 'x-bighead-carp' | 'x-buffalo-buffalofish' | 'x-carp' | 'x-grass-carp' | 'x-hybrid-striped-bass' | 'x-longnose-gar' | 'x-shortnose-gar' | 'x-silver-carp' | 'x-steelhead' | 'x-striped-bass';
+export type MissouriSpeciesId = 'crappie' | 'largemouth-bass' | 'bass-other' | 'smallmouth-bass' | 'walleye' | 'rainbow-trout' | 'brown-trout' | 'catfish' | 'trout-general' | 'white-bass' | 'paddlefish' | 'panfish' | 'x-alligator-gar' | 'x-bighead-carp' | 'x-buffalo-buffalofish' | 'x-carp' | 'x-freshwater-drum' | 'x-grass-carp' | 'x-hybrid-striped-bass' | 'x-longnose-gar' | 'x-perch' | 'x-shortnose-gar' | 'x-silver-carp' | 'x-steelhead' | 'x-striped-bass';
 export type MissouriWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MissouriFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MissouriPublicListing = Readonly<{
@@ -350,7 +350,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"locality","value":"Branson, MO"}],
     sources: [{"kind":"official","url":"https://bransonfishingguide.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/32864"}],
-    species: ["largemouth-bass","brown-trout"],
+    species: ["crappie","largemouth-bass","bass-other","walleye","brown-trout"],
   },
   {
     id: "mo-greenoughs-guide-service",
@@ -384,7 +384,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"service-area","value":"Table Rock Lake near Branson"}],
     sources: [{"kind":"official","url":"https://www.strikebass.com/"}],
-    species: ["bass-other","paddlefish"],
+    species: ["crappie","bass-other","smallmouth-bass","walleye","paddlefish"],
     waterTypes: ["lake"],
   },
   {
@@ -492,7 +492,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "branson-and-table-rock-lake",
     locations: [{"kind":"service-area","value":"Lake Taneycomo"}],
     sources: [{"kind":"official","url":"https://www.taneycomotroutguide.com/"}],
-    species: ["brown-trout","trout-general"],
+    species: ["rainbow-trout","brown-trout","trout-general"],
     waterTypes: ["lake"],
   },
   {
@@ -553,7 +553,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "stockton-and-pomme-de-terre-lakes",
     locations: [{"kind":"locality","value":"Stockton, MO"}],
     sources: [{"kind":"official","url":"https://booknhookfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/48430"}],
-    species: ["walleye"],
+    species: ["walleye","rainbow-trout","brown-trout","catfish"],
     waterTypes: ["lake"],
   },
   {
@@ -606,7 +606,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "lake-of-the-ozarks",
     locations: [{"kind":"locality","value":"Camdenton, MO"}],
     sources: [{"kind":"official","url":"https://ripplingwatersresort.com/Unreel-Guide-Service.html"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/35871"}],
-    species: ["crappie","largemouth-bass"],
+    species: ["crappie","largemouth-bass","catfish","white-bass"],
   },
   {
     id: "mo-show-me-fish-guide-service",
@@ -656,7 +656,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "lake-of-the-ozarks",
     locations: [{"kind":"departure","value":"MDC Wigwam school access, Stover, MO"}],
     sources: [{"kind":"official","url":"https://www.midmoalloutfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/19408"}],
-    species: ["paddlefish"],
+    species: ["crappie","largemouth-bass","smallmouth-bass","paddlefish","x-carp","x-freshwater-drum","x-perch"],
   },
   {
     id: "mo-mike-doll-fishing-guide-best-fishing-value",
@@ -681,7 +681,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "lake-of-the-ozarks",
     locations: [{"kind":"departure","value":"Shawnee Bend Ramp or PB2 Boat Launch, Lake of the Ozarks, MO"}],
     sources: [{"kind":"official","url":"https://lakeozarksfishingguide.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38769"}],
-    species: ["crappie","largemouth-bass"],
+    species: ["crappie","largemouth-bass","bass-other"],
   },
   {
     id: "mo-obscure-adventures-guide-services",
@@ -833,7 +833,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "other-missouri-waters",
     locations: [{"kind":"service-area","value":"Lake of the Ozarks, MO"}],
     sources: [{"kind":"official","url":"https://caseyscanlonfishing.com/"}],
-    species: ["crappie","bass-other"],
+    species: ["crappie","largemouth-bass","bass-other"],
   },
   {
     id: "mo-lilleys-landing-resort-marina",
@@ -865,6 +865,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     region: "other-missouri-waters",
     locations: [{"kind":"base","value":"Pontiac, MO"}],
     sources: [{"kind":"official","url":"https://allbrightpontiaclodge.com/"}],
+    species: ["x-striped-bass"],
   },
   {
     id: "mo-skyes-limit-guide-service",
@@ -922,9 +923,11 @@ export const missouriSpeciesLabels: Readonly<Record<MissouriSpeciesId, string>> 
   'x-bighead-carp': 'Bighead carp',
   'x-buffalo-buffalofish': 'Buffalo (buffalofish)',
   'x-carp': 'Carp',
+  'x-freshwater-drum': 'Freshwater drum',
   'x-grass-carp': 'Grass carp',
   'x-hybrid-striped-bass': 'Hybrid striped bass',
   'x-longnose-gar': 'Longnose gar',
+  'x-perch': 'Perch',
   'x-shortnose-gar': 'Shortnose gar',
   'x-silver-carp': 'Silver carp',
   'x-steelhead': 'Steelhead',
@@ -944,7 +947,7 @@ export const missouriSpeciesOptions: readonly MissouriFilterOption<MissouriSpeci
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
   { id: 'paddlefish', label: 'Paddlefish', members: ['paddlefish'] },
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
-  { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-bighead-carp', 'x-buffalo-buffalofish', 'x-carp', 'x-grass-carp', 'x-hybrid-striped-bass', 'x-longnose-gar', 'x-shortnose-gar', 'x-silver-carp', 'x-steelhead', 'x-striped-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-bighead-carp', 'x-buffalo-buffalofish', 'x-carp', 'x-freshwater-drum', 'x-grass-carp', 'x-hybrid-striped-bass', 'x-longnose-gar', 'x-perch', 'x-shortnose-gar', 'x-silver-carp', 'x-steelhead', 'x-striped-bass'] },
 ];
 
 export const missouriWaterTypeLabels: Readonly<Record<MissouriWaterTypeId, string>> = {

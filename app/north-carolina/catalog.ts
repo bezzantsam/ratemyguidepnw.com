@@ -5,7 +5,7 @@ export type NorthCarolinaLocationKind = 'departure' | 'base' | 'service-area' | 
 export type NorthCarolinaLocation = Readonly<{ kind: NorthCarolinaLocationKind; value: string }>;
 export type NorthCarolinaSourceKind = 'official' | 'tourism-directory';
 export type NorthCarolinaSource = Readonly<{ kind: NorthCarolinaSourceKind; url: `https://${string}`; label?: string }>;
-export type NorthCarolinaSpeciesId = 'redfish' | 'spanish-mackerel' | 'flounder' | 'king-mackerel' | 'mahi-mahi' | 'bluefish' | 'cobia' | 'wahoo' | 'speckled-trout' | 'tuna-other' | 'black-sea-bass' | 'amberjack' | 'grouper' | 'sailfish' | 'shark' | 'black-drum' | 'marlin' | 'striped-bass' | 'triggerfish' | 'snapper-other' | 'x-albacore-tuna' | 'x-american-shad' | 'x-atlantic-spadefish' | 'x-barracuda' | 'x-bass' | 'x-billfish' | 'x-black-crappie' | 'x-blue-catfish' | 'x-bluefin-tuna' | 'x-bonito' | 'x-brook-trout' | 'x-brown-trout' | 'x-catfish' | 'x-crappie' | 'x-crevalle-jack-jack-crevalle' | 'x-croaker' | 'x-drum' | 'x-flathead-catfish' | 'x-golden-tilefish' | 'x-great-barracuda' | 'x-grunt' | 'x-hake' | 'x-hickory-shad' | 'x-hybrid-striped-bass' | 'x-jack' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-lookdown' | 'x-mackerel' | 'x-mahi-mahi' | 'x-mullet' | 'x-perch' | 'x-pigfish' | 'x-pinfish' | 'x-pompano-florida-pompano' | 'x-porgy' | 'x-pufferfish-blowfish' | 'x-rainbow-trout' | 'x-red-snapper' | 'x-ribbonfish-cutlassfish' | 'x-scup' | 'x-sea-bream' | 'x-shad' | 'x-sheepshead' | 'x-smallmouth-bass' | 'x-spot' | 'x-spotted-bass' | 'x-spotted-seatrout' | 'x-swordfish' | 'x-tarpon' | 'x-tautog-blackfish' | 'x-tilefish' | 'x-tripletail' | 'x-trout' | 'x-weakfish' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-yellowfin-tuna';
+export type NorthCarolinaSpeciesId = 'redfish' | 'spanish-mackerel' | 'flounder' | 'king-mackerel' | 'mahi-mahi' | 'bluefish' | 'cobia' | 'wahoo' | 'speckled-trout' | 'tuna-other' | 'black-sea-bass' | 'amberjack' | 'grouper' | 'sailfish' | 'shark' | 'black-drum' | 'marlin' | 'striped-bass' | 'triggerfish' | 'snapper-other' | 'x-african-pompano' | 'x-albacore-tuna' | 'x-american-shad' | 'x-atlantic-spadefish' | 'x-barracuda' | 'x-bass' | 'x-billfish' | 'x-black-crappie' | 'x-blue-catfish' | 'x-bluefin-tuna' | 'x-bluegill' | 'x-bonito' | 'x-bowfin' | 'x-brook-trout' | 'x-brown-trout' | 'x-bullhead' | 'x-california-sheephead' | 'x-carp' | 'x-catfish' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-crappie' | 'x-crevalle-jack-jack-crevalle' | 'x-croaker' | 'x-dogfish' | 'x-drum' | 'x-flathead-catfish' | 'x-golden-tilefish' | 'x-gray-tilefish' | 'x-great-barracuda' | 'x-grunt' | 'x-hake' | 'x-hickory-shad' | 'x-hybrid-striped-bass' | 'x-jack' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-lookdown' | 'x-mackerel' | 'x-mahi-mahi' | 'x-mullet' | 'x-muskellunge-muskie' | 'x-panfish' | 'x-perch' | 'x-pigfish' | 'x-pinfish' | 'x-pompano-florida-pompano' | 'x-porgy' | 'x-pufferfish-blowfish' | 'x-rainbow-trout' | 'x-red-snapper' | 'x-ribbonfish-cutlassfish' | 'x-scup' | 'x-sea-bream' | 'x-shad' | 'x-sheepshead' | 'x-smallmouth-bass' | 'x-spot' | 'x-spotted-bass' | 'x-spotted-seatrout' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tarpon' | 'x-tautog-blackfish' | 'x-tilefish' | 'x-tripletail' | 'x-trout' | 'x-weakfish' | 'x-white-catfish' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-perch' | 'x-yellowfin-tuna';
 export type NorthCarolinaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NorthCarolinaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NorthCarolinaPublicListing = Readonly<{
@@ -408,7 +408,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "outer-banks",
     locations: [{"kind":"base","value":"Manteo, NC"}],
     sources: [{"kind":"official","url":"https://countrygirlcharters.com/"}],
-    species: ["black-sea-bass"],
+    species: ["king-mackerel","bluefish","wahoo","tuna-other","black-sea-bass","amberjack","sailfish","shark","marlin","triggerfish","x-gray-tilefish"],
     waterTypes: ["offshore"],
   },
   {
@@ -479,7 +479,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "outer-banks",
     locations: [{"kind":"service-area","value":"Outer Banks, NC"}],
     sources: [{"kind":"official","url":"https://www.rocksolidfishing.com/"}],
-    species: ["redfish"],
+    species: ["redfish","cobia","black-sea-bass","shark","x-albacore-tuna","x-dogfish","x-mackerel","x-sheepshead","x-trout"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -488,6 +488,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "outer-banks",
     locations: [{"kind":"service-area","value":"Outer Banks, NC"}],
     sources: [{"kind":"official","url":"https://www.sportsmansparadiseadventures.com/"}],
+    species: ["redfish","mahi-mahi","x-trout"],
   },
   {
     id: "nc-corolla-bait-tackle",
@@ -504,7 +505,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "outer-banks",
     locations: [{"kind":"service-area","value":"Outer Banks, NC"}],
     sources: [{"kind":"official","url":"https://www.backwateradventures.com/"}],
-    species: ["x-bass"],
+    species: ["redfish","flounder","striped-bass","x-bass","x-bowfin","x-catfish","x-chain-pickerel","x-crappie","x-largemouth-bass","x-sheepshead","x-sunfish-bream","x-white-perch","x-yellow-perch"],
   },
   {
     id: "nc-stolat-fishing-charters",
@@ -561,6 +562,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "outer-banks",
     locations: [{"kind":"departure","value":"Wanchese, NC"}],
     sources: [{"kind":"official","url":"https://creativeadventuresobx.com/"}],
+    species: ["redfish","spanish-mackerel","king-mackerel","mahi-mahi","bluefish","cobia","wahoo","tuna-other","black-sea-bass","amberjack","grouper","sailfish","shark","marlin","striped-bass","x-bass","x-dogfish","x-swordfish","x-tilefish","x-yellowfin-tuna"],
   },
   {
     id: "nc-carly-a-sportfishing",
@@ -881,6 +883,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "crystal-coast",
     locations: [{"kind":"base","value":"Emerald Isle, NC"}],
     sources: [{"kind":"official","url":"https://emeraldisle-charterfishing.com/"}],
+    species: ["redfish","spanish-mackerel","flounder","king-mackerel","mahi-mahi"],
   },
   {
     id: "nc-coastal-carolina-guide-service",
@@ -1217,7 +1220,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "wilmington-and-carolina-beach",
     locations: [{"kind":"base","value":"Wilmington, NC"}],
     sources: [{"kind":"official","url":"https://www.wilmingtoninshorefishingcharters.com/"}],
-    species: ["redfish"],
+    species: ["redfish","flounder","shark","black-drum","x-sheepshead","x-trout"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -1306,7 +1309,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "wilmington-and-carolina-beach",
     locations: [{"kind":"base","value":"Carolina Beach, NC"}],
     sources: [{"kind":"official","url":"https://fishwitch.com/"}],
-    species: ["amberjack"],
+    species: ["spanish-mackerel","flounder","king-mackerel","mahi-mahi","bluefish","cobia","wahoo","speckled-trout","tuna-other","black-sea-bass","amberjack","grouper","sailfish","shark","marlin","triggerfish","snapper-other","x-african-pompano","x-barracuda","x-grunt","x-little-tunny-false-albacore","x-red-snapper","x-whiting-kingfish-sea-mullet","x-yellowfin-tuna"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -1449,7 +1452,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     vessel: "Hookin' Gingers",
     locations: [{"kind":"base","value":"South Harbour Village, Southport, NC"}],
     sources: [{"kind":"official","url":"https://www.hookingingerssportfishing.com/"}],
-    species: ["x-swordfish"],
+    species: ["marlin","x-swordfish"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -1459,6 +1462,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     vessel: "Tag Team",
     locations: [{"kind":"service-area","value":"Oak Island / Holden Beach / Ocean Isle / Sunset Beach area"}],
     sources: [{"kind":"official","url":"https://www.littlesecretcharters.com/"}],
+    species: ["spanish-mackerel","flounder"],
   },
   {
     id: "nc-live-action-charters-oki",
@@ -1502,7 +1506,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     vessel: "Yeah Right II",
     locations: [{"kind":"service-area","value":"Southport, NC"}],
     sources: [{"kind":"official","url":"https://fishontackle.wixsite.com/yeahrightcharters"}],
-    species: ["spanish-mackerel"],
+    species: ["redfish","spanish-mackerel","flounder","bluefish","black-drum","x-california-sheephead","x-trout"],
     waterTypes: ["offshore","inshore-and-flats"],
   },
   {
@@ -1538,6 +1542,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "brunswick-islands-and-cape-fear-coast",
     locations: [{"kind":"base","value":"Oak Island, NC"}],
     sources: [{"kind":"official","url":"https://www.fugitivecharters.com/"}],
+    species: ["redfish","flounder","grouper","snapper-other"],
   },
   {
     id: "nc-ollie-raja-charters",
@@ -1642,6 +1647,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "topsail-island",
     locations: [{"kind":"base","value":"Sneads Ferry, NC"}],
     sources: [{"kind":"official","url":"https://www.dockshockercharters.com/"}],
+    species: ["redfish","spanish-mackerel","king-mackerel","mahi-mahi","bluefish","cobia","amberjack","grouper","shark","snapper-other","x-trout"],
   },
   {
     id: "nc-one-more-cast-fishing-adventures",
@@ -1810,7 +1816,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "lake-norman",
     locations: [{"kind":"service-area","value":"Lake Norman"}],
     sources: [{"kind":"official","url":"https://fishlakenorman.com/"}],
-    species: ["x-largemouth-bass","x-spotted-bass"],
+    species: ["x-bluegill","x-catfish","x-largemouth-bass","x-spotted-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -1819,7 +1825,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "other-north-carolina-waters",
     locations: [{"kind":"service-area","value":"French Broad River, NC"}],
     sources: [{"kind":"official","url":"https://www.beastcoastanglers.com/"}],
-    species: ["x-smallmouth-bass"],
+    species: ["x-brown-trout","x-rainbow-trout","x-smallmouth-bass"],
   },
   {
     id: "nc-davidson-river-outfitters",
@@ -1827,7 +1833,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "other-north-carolina-waters",
     locations: [{"kind":"base","value":"Pisgah Forest, NC"}],
     sources: [{"kind":"official","url":"https://www.davidsonflyfishing.com/"}],
-    species: ["x-trout"],
+    species: ["x-brook-trout","x-muskellunge-muskie","x-smallmouth-bass","x-trout"],
   },
   {
     id: "nc-family-time-fishing-charters",
@@ -1835,7 +1841,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "other-north-carolina-waters",
     locations: [{"kind":"base","value":"Atlantic Beach, NC"}],
     sources: [{"kind":"official","url":"https://www.familytimefishingcharters.com/"}],
-    species: ["x-bluefin-tuna"],
+    species: ["redfish","spanish-mackerel","flounder","king-mackerel","mahi-mahi","bluefish","cobia","wahoo","tuna-other","black-sea-bass","amberjack","grouper","sailfish","shark","marlin","triggerfish","snapper-other","x-albacore-tuna","x-bluefin-tuna","x-bonito","x-little-tunny-false-albacore","x-porgy","x-trout"],
   },
   {
     id: "nc-farwell-fishing-guide-service",
@@ -1851,7 +1857,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "other-north-carolina-waters",
     locations: [{"kind":"service-area","value":"Lake Tillery, NC"}],
     sources: [{"kind":"official","url":"https://www.fishingwithfergy.com/"}],
-    species: ["x-crappie"],
+    species: ["x-catfish","x-crappie","x-white-perch"],
   },
   {
     id: "nc-franklin-north-carolina-fishing-guide",
@@ -1859,7 +1865,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "other-north-carolina-waters",
     locations: [{"kind":"service-area","value":"Franklin, NC"}],
     sources: [{"kind":"official","url":"https://fishingsiestakey.com/"}],
-    species: ["x-smallmouth-bass","x-trout"],
+    species: ["x-brook-trout","x-brown-trout","x-largemouth-bass","x-panfish","x-rainbow-trout","x-smallmouth-bass","x-trout"],
   },
   {
     id: "nc-headwaters-outfitters",
@@ -1867,7 +1873,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "other-north-carolina-waters",
     locations: [{"kind":"base","value":"Rosman, NC"}],
     sources: [{"kind":"official","url":"https://headwatersoutfitters.com/"}],
-    species: ["x-smallmouth-bass"],
+    species: ["x-brook-trout","x-brown-trout","x-muskellunge-muskie","x-rainbow-trout","x-smallmouth-bass"],
   },
   {
     id: "nc-maggie-valley-fly-shop",
@@ -1891,7 +1897,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "other-north-carolina-waters",
     locations: [{"kind":"service-area","value":"Pamlico River, NC"}],
     sources: [{"kind":"official","url":"https://tarpamguide.com/"}],
-    species: ["redfish"],
+    species: ["redfish","spanish-mackerel","flounder","bluefish","striped-bass","x-american-shad","x-hickory-shad","x-little-tunny-false-albacore","x-smallmouth-bass","x-tarpon","x-weakfish"],
   },
   {
     id: "nc-tar-river-co",
@@ -1899,7 +1905,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "other-north-carolina-waters",
     locations: [{"kind":"service-area","value":"Tar River, NC"}],
     sources: [{"kind":"official","url":"https://www.tarriverco.com/"}],
-    species: ["x-american-shad","x-hickory-shad"],
+    species: ["striped-bass","x-american-shad","x-bluegill","x-bowfin","x-carp","x-hickory-shad","x-largemouth-bass"],
   },
   {
     id: "nc-the-carolina-angler-llc",
@@ -1915,7 +1921,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "other-north-carolina-waters",
     locations: [{"kind":"base","value":"Blowing Rock, NC"}],
     sources: [{"kind":"official","url":"https://thespeckledtroutoutfitters.com/pages/guided-fishing"}],
-    species: ["x-brook-trout","x-trout"],
+    species: ["x-brook-trout","x-brown-trout","x-trout"],
   },
   {
     id: "nc-tuckaseegee-fly-shop",
@@ -1923,7 +1929,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "other-north-carolina-waters",
     locations: [{"kind":"base","value":"Sylva, NC"}],
     sources: [{"kind":"official","url":"https://www.tuckflyshop.com/guided-fly-fishing"}],
-    species: ["x-smallmouth-bass","x-trout"],
+    species: ["x-brook-trout","x-brown-trout","x-rainbow-trout","x-smallmouth-bass","x-spotted-bass","x-trout"],
   },
   {
     id: "nc-west-wind-charters",
@@ -1939,6 +1945,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "other-north-carolina-waters",
     locations: [{"kind":"service-area","value":"Roanoke River, NC"}],
     sources: [{"kind":"official","url":"https://www.southernsunguidesllc.com/"}],
+    species: ["striped-bass","x-blue-catfish","x-bullhead","x-channel-catfish","x-flathead-catfish","x-largemouth-bass","x-shad","x-spotted-bass","x-white-catfish"],
   },
   {
     id: "nc-trout-trails",
@@ -2005,6 +2012,7 @@ export const northCarolinaSpeciesLabels: Readonly<Record<NorthCarolinaSpeciesId,
   'striped-bass': 'Striped bass',
   'triggerfish': 'Triggerfish',
   'snapper-other': 'Snapper (other)',
+  'x-african-pompano': 'African pompano',
   'x-albacore-tuna': 'Albacore tuna',
   'x-american-shad': 'American shad',
   'x-atlantic-spadefish': 'Atlantic spadefish',
@@ -2014,16 +2022,25 @@ export const northCarolinaSpeciesLabels: Readonly<Record<NorthCarolinaSpeciesId,
   'x-black-crappie': 'Black crappie',
   'x-blue-catfish': 'Blue catfish',
   'x-bluefin-tuna': 'Bluefin tuna',
+  'x-bluegill': 'Bluegill',
   'x-bonito': 'Bonito',
+  'x-bowfin': 'Bowfin',
   'x-brook-trout': 'Brook trout',
   'x-brown-trout': 'Brown trout',
+  'x-bullhead': 'Bullhead',
+  'x-california-sheephead': 'California sheephead',
+  'x-carp': 'Carp',
   'x-catfish': 'Catfish',
+  'x-chain-pickerel': 'Chain pickerel',
+  'x-channel-catfish': 'Channel catfish',
   'x-crappie': 'Crappie',
   'x-crevalle-jack-jack-crevalle': 'Crevalle jack (jack crevalle)',
   'x-croaker': 'Croaker',
+  'x-dogfish': 'Dogfish',
   'x-drum': 'Drum',
   'x-flathead-catfish': 'Flathead catfish',
   'x-golden-tilefish': 'Golden tilefish',
+  'x-gray-tilefish': 'Gray tilefish',
   'x-great-barracuda': 'Great barracuda',
   'x-grunt': 'Grunt',
   'x-hake': 'Hake',
@@ -2038,6 +2055,8 @@ export const northCarolinaSpeciesLabels: Readonly<Record<NorthCarolinaSpeciesId,
   'x-mackerel': 'Mackerel',
   'x-mahi-mahi': 'Mahi-mahi',
   'x-mullet': 'Mullet',
+  'x-muskellunge-muskie': 'Muskellunge (muskie)',
+  'x-panfish': 'Panfish',
   'x-perch': 'Perch',
   'x-pigfish': 'Pigfish',
   'x-pinfish': 'Pinfish',
@@ -2055,6 +2074,7 @@ export const northCarolinaSpeciesLabels: Readonly<Record<NorthCarolinaSpeciesId,
   'x-spot': 'Spot',
   'x-spotted-bass': 'Spotted bass',
   'x-spotted-seatrout': 'Spotted seatrout',
+  'x-sunfish-bream': 'Sunfish (bream)',
   'x-swordfish': 'Swordfish',
   'x-tarpon': 'Tarpon',
   'x-tautog-blackfish': 'Tautog (blackfish)',
@@ -2062,8 +2082,10 @@ export const northCarolinaSpeciesLabels: Readonly<Record<NorthCarolinaSpeciesId,
   'x-tripletail': 'Tripletail',
   'x-trout': 'Trout',
   'x-weakfish': 'Weakfish',
+  'x-white-catfish': 'White catfish',
   'x-white-perch': 'White perch',
   'x-whiting-kingfish-sea-mullet': 'Whiting (kingfish, sea mullet)',
+  'x-yellow-perch': 'Yellow perch',
   'x-yellowfin-tuna': 'Yellowfin tuna',
 };
 
@@ -2088,7 +2110,7 @@ export const northCarolinaSpeciesOptions: readonly NorthCarolinaFilterOption<Nor
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
   { id: 'triggerfish', label: 'Triggerfish', members: ['triggerfish'] },
   { id: 'snapper-other', label: 'Snapper (other)', members: ['snapper-other'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-american-shad', 'x-atlantic-spadefish', 'x-barracuda', 'x-bass', 'x-billfish', 'x-black-crappie', 'x-blue-catfish', 'x-bluefin-tuna', 'x-bonito', 'x-brook-trout', 'x-brown-trout', 'x-catfish', 'x-crappie', 'x-crevalle-jack-jack-crevalle', 'x-croaker', 'x-drum', 'x-flathead-catfish', 'x-golden-tilefish', 'x-great-barracuda', 'x-grunt', 'x-hake', 'x-hickory-shad', 'x-hybrid-striped-bass', 'x-jack', 'x-king-mackerel-kingfish', 'x-ladyfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-lookdown', 'x-mackerel', 'x-mahi-mahi', 'x-mullet', 'x-perch', 'x-pigfish', 'x-pinfish', 'x-pompano-florida-pompano', 'x-porgy', 'x-pufferfish-blowfish', 'x-rainbow-trout', 'x-red-snapper', 'x-ribbonfish-cutlassfish', 'x-scup', 'x-sea-bream', 'x-shad', 'x-sheepshead', 'x-smallmouth-bass', 'x-spot', 'x-spotted-bass', 'x-spotted-seatrout', 'x-swordfish', 'x-tarpon', 'x-tautog-blackfish', 'x-tilefish', 'x-tripletail', 'x-trout', 'x-weakfish', 'x-white-perch', 'x-whiting-kingfish-sea-mullet', 'x-yellowfin-tuna'] },
+  { id: 'other-species', label: 'Other species', members: ['x-african-pompano', 'x-albacore-tuna', 'x-american-shad', 'x-atlantic-spadefish', 'x-barracuda', 'x-bass', 'x-billfish', 'x-black-crappie', 'x-blue-catfish', 'x-bluefin-tuna', 'x-bluegill', 'x-bonito', 'x-bowfin', 'x-brook-trout', 'x-brown-trout', 'x-bullhead', 'x-california-sheephead', 'x-carp', 'x-catfish', 'x-chain-pickerel', 'x-channel-catfish', 'x-crappie', 'x-crevalle-jack-jack-crevalle', 'x-croaker', 'x-dogfish', 'x-drum', 'x-flathead-catfish', 'x-golden-tilefish', 'x-gray-tilefish', 'x-great-barracuda', 'x-grunt', 'x-hake', 'x-hickory-shad', 'x-hybrid-striped-bass', 'x-jack', 'x-king-mackerel-kingfish', 'x-ladyfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-lookdown', 'x-mackerel', 'x-mahi-mahi', 'x-mullet', 'x-muskellunge-muskie', 'x-panfish', 'x-perch', 'x-pigfish', 'x-pinfish', 'x-pompano-florida-pompano', 'x-porgy', 'x-pufferfish-blowfish', 'x-rainbow-trout', 'x-red-snapper', 'x-ribbonfish-cutlassfish', 'x-scup', 'x-sea-bream', 'x-shad', 'x-sheepshead', 'x-smallmouth-bass', 'x-spot', 'x-spotted-bass', 'x-spotted-seatrout', 'x-sunfish-bream', 'x-swordfish', 'x-tarpon', 'x-tautog-blackfish', 'x-tilefish', 'x-tripletail', 'x-trout', 'x-weakfish', 'x-white-catfish', 'x-white-perch', 'x-whiting-kingfish-sea-mullet', 'x-yellow-perch', 'x-yellowfin-tuna'] },
 ];
 
 export const northCarolinaWaterTypeLabels: Readonly<Record<NorthCarolinaWaterTypeId, string>> = {

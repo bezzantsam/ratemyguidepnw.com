@@ -124,7 +124,7 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     region: "western-kentucky-lakes-and-the-ohio-river",
     locations: [{"kind":"locality","value":"Hopkinsville, KY"}],
     sources: [{"kind":"official","url":"https://www.mitchellfortfishing.com/"}],
-    species: ["crappie"],
+    species: ["crappie","catfish","smallmouth-bass","panfish"],
     waterTypes: ["lake"],
   },
   {
@@ -166,6 +166,7 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     region: "western-kentucky-lakes-and-the-ohio-river",
     locations: [{"kind":"service-area","value":"Kentucky Lake, KY"}],
     sources: [{"kind":"official","url":"https://harlanthomasfishing.com/"},{"kind":"state-directory","url":"https://fw.ky.gov/Licenses/Documents/Commercial_Guide_Info.pdf","label":"Kentucky’s fishing and hunting guide directory"}],
+    species: ["crappie","panfish"],
   },
   {
     id: "ky-barken-guide-service",
@@ -173,6 +174,7 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     region: "western-kentucky-lakes-and-the-ohio-river",
     locations: [{"kind":"service-area","value":"Lake Barkley, KY"}],
     sources: [{"kind":"official","url":"https://barkenguide.com/"}],
+    species: ["crappie","white-bass","bass-other"],
   },
   {
     id: "ky-mad-jack-fishing",
@@ -358,7 +360,7 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     region: "lake-cumberland-and-the-cumberland-river",
     locations: [{"kind":"service-area","value":"Cumberland River below Wolf Creek Dam, KY"}],
     sources: [{"kind":"official","url":"https://www.cumberlandtroutfitters.net/"}],
-    species: ["trout-general"],
+    species: ["trout-general","x-brook-trout","x-brown-trout","x-rainbow-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -471,6 +473,7 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     region: "central-and-eastern-kentucky",
     locations: [{"kind":"locality","value":"Lexington, KY"}],
     sources: [{"kind":"official","url":"https://www.kentuckywildoutdoors.com/"}],
+    species: ["smallmouth-bass","x-rainbow-trout"],
   },
   {
     id: "ky-fly-upstream-outfitters-llc",
@@ -780,7 +783,8 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     name: "SAF Guide Services, LLC",
     region: "other-kentucky-waters",
     locations: [{"kind":"locality","value":"Lexington, KY"}],
-    sources: [{"kind":"state-directory","url":"https://fw.ky.gov/Licenses/Documents/Commercial_Guide_Info.pdf","label":"Kentucky’s fishing and hunting guide directory"}],
+    sources: [{"kind":"official","url":"https://safguideservices.com/"},{"kind":"state-directory","url":"https://fw.ky.gov/Licenses/Documents/Commercial_Guide_Info.pdf","label":"Kentucky’s fishing and hunting guide directory"}],
+    species: ["x-muskellunge-muskie"],
   },
   {
     id: "ky-sam-moll-guide-service",

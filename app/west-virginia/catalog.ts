@@ -5,7 +5,7 @@ export type WestVirginiaLocationKind = 'departure' | 'base' | 'service-area' | '
 export type WestVirginiaLocation = Readonly<{ kind: WestVirginiaLocationKind; value: string }>;
 export type WestVirginiaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type WestVirginiaSource = Readonly<{ kind: WestVirginiaSourceKind; url: `https://${string}`; label?: string }>;
-export type WestVirginiaSpeciesId = 'smallmouth-bass' | 'trout-general' | 'musky' | 'rainbow-trout' | 'brown-trout' | 'walleye' | 'brook-trout' | 'catfish' | 'x-bass' | 'x-bluegill' | 'x-carp' | 'x-crappie' | 'x-largemouth-bass' | 'x-river-carpsucker';
+export type WestVirginiaSpeciesId = 'smallmouth-bass' | 'trout-general' | 'musky' | 'rainbow-trout' | 'brown-trout' | 'walleye' | 'brook-trout' | 'catfish' | 'x-bass' | 'x-bluegill' | 'x-carp' | 'x-crappie' | 'x-largemouth-bass' | 'x-perch' | 'x-river-carpsucker';
 export type WestVirginiaWaterTypeId = 'lake' | 'river-or-stream' | 'fly-and-wade-water';
 export type WestVirginiaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type WestVirginiaPublicListing = Readonly<{
@@ -45,7 +45,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "northern-west-virginia-rivers",
     locations: [{"kind":"service-area","value":"Elk River, West Virginia"}],
     sources: [{"kind":"official","url":"https://elkspringswv.com/fly-shop/"}],
-    species: ["rainbow-trout","brown-trout"],
+    species: ["rainbow-trout","brown-trout","brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -79,7 +79,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "potomac-highlands-and-eastern-panhandle",
     locations: [{"kind":"service-area","value":"Shavers Fork, WV"}],
     sources: [{"kind":"official","url":"https://www.coolwateroutfitters.com/rates"}],
-    species: ["rainbow-trout","brown-trout"],
+    species: ["rainbow-trout","brown-trout","brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -149,7 +149,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "potomac-highlands-and-eastern-panhandle",
     locations: [{"kind":"service-area","value":"Potomac River near Harpers Ferry, WV"}],
     sources: [{"kind":"official","url":"https://ashbygapadventures.com/"}],
-    species: ["smallmouth-bass","catfish"],
+    species: ["smallmouth-bass","catfish","x-carp"],
   },
   {
     id: "wv-harmans-luxury-log-cabins",
@@ -157,7 +157,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "potomac-highlands-and-eastern-panhandle",
     locations: [{"kind":"service-area","value":"North Fork, Grant County"}],
     sources: [{"kind":"official","url":"https://www.wvlogcabins.com/fishing/"}],
-    species: ["trout-general"],
+    species: ["trout-general","rainbow-trout","brown-trout","brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -173,7 +173,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "potomac-highlands-and-eastern-panhandle",
     locations: [{"kind":"base","value":"Cabins, WV"}],
     sources: [{"kind":"official","url":"https://www.smokeholeoutfitters.com/"}],
-    species: ["trout-general"],
+    species: ["trout-general","rainbow-trout","brown-trout","brook-trout"],
   },
   {
     id: "wv-otters-guide-service",
@@ -285,7 +285,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "new-river-gorge-and-southern-west-virginia",
     locations: [{"kind":"service-area","value":"New River Gorge, WV"}],
     sources: [{"kind":"official","url":"https://fishandhuntwv.com/"}],
-    species: ["smallmouth-bass","rainbow-trout"],
+    species: ["smallmouth-bass","rainbow-trout","brown-trout"],
   },
   {
     id: "wv-nbd-fishing-inc",
@@ -293,6 +293,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "new-river-gorge-and-southern-west-virginia",
     locations: [{"kind":"service-area","value":"New River Gorge, WV"}],
     sources: [{"kind":"official","url":"https://www.nbdfishing.com/"}],
+    species: ["smallmouth-bass","walleye","x-perch"],
   },
   {
     id: "wv-cantrell-ultimate-rafting",
@@ -387,7 +388,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "new-river-gorge-and-southern-west-virginia",
     locations: [{"kind":"base","value":"Meadow Creek, WV"}],
     sources: [{"kind":"official","url":"https://www.newrivertrophyoutfitters.com/"}],
-    species: ["smallmouth-bass"],
+    species: ["smallmouth-bass","musky"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -405,7 +406,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "new-river-gorge-and-southern-west-virginia",
     locations: [{"kind":"service-area","value":"Southern West Virginia"}],
     sources: [{"kind":"official","url":"https://nrgowv.com/"}],
-    species: ["smallmouth-bass","musky"],
+    species: ["smallmouth-bass","musky","walleye"],
     waterTypes: ["river-or-stream"],
   },
 ];
@@ -426,6 +427,7 @@ export const westVirginiaSpeciesLabels: Readonly<Record<WestVirginiaSpeciesId, s
   'x-carp': 'Carp',
   'x-crappie': 'Crappie',
   'x-largemouth-bass': 'Largemouth bass',
+  'x-perch': 'Perch',
   'x-river-carpsucker': 'River carpsucker',
 };
 
@@ -438,7 +440,7 @@ export const westVirginiaSpeciesOptions: readonly WestVirginiaFilterOption<WestV
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bluegill', 'x-carp', 'x-crappie', 'x-largemouth-bass', 'x-river-carpsucker'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bluegill', 'x-carp', 'x-crappie', 'x-largemouth-bass', 'x-perch', 'x-river-carpsucker'] },
 ];
 
 export const westVirginiaWaterTypeLabels: Readonly<Record<WestVirginiaWaterTypeId, string>> = {

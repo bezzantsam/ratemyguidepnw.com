@@ -66,7 +66,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "western-connecticut-shoreline",
     locations: [{"kind":"locality","value":"Milford, CT"}],
     sources: [{"kind":"official","url":"https://www.risingtidefishingct.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/29336"}],
-    species: ["striped-bass","x-bass"],
+    species: ["striped-bass","bluefish","flounder","tautog","black-sea-bass","scup","shark","false-albacore","x-bass"],
     waterTypes: ["fly-and-wade-water"],
   },
   {
@@ -613,7 +613,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "farmington-river-and-western-connecticut",
     locations: [{"kind":"service-area","value":"Farmington River and Salmon River, CT"}],
     sources: [{"kind":"official","url":"https://www.chocolatedogflyfishing.com/"}],
-    species: ["smallmouth-bass","trout-general"],
+    species: ["smallmouth-bass","trout-general","brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -667,7 +667,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "farmington-river-and-western-connecticut",
     locations: [{"kind":"service-area","value":"Candlewood Lake"}],
     sources: [{"kind":"official","url":"https://bassmantours.com/"}],
-    species: ["smallmouth-bass","largemouth-bass"],
+    species: ["striped-bass","smallmouth-bass","largemouth-bass"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -810,7 +810,7 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     region: "other-connecticut-waters",
     locations: [{"kind":"base","value":"New Hartford, CT"}],
     sources: [{"kind":"official","url":"https://localflyco.com/blogs/guided-trips"}],
-    species: ["trout-general"],
+    species: ["striped-bass","smallmouth-bass","trout-general","largemouth-bass","x-carp"],
   },
   {
     id: "ct-ct-fishing-company",
@@ -853,7 +853,8 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     name: "Cote Kosak",
     region: "other-connecticut-waters",
     locations: [{"kind":"service-area","value":"Connecticut River, CT"}],
-    sources: [{"kind":"state-directory","url":"https://portal.ct.gov/DEEP/Fishing/General-Information/Guide-Services","label":"Connecticut’s guide directory"}],
+    sources: [{"kind":"official","url":"https://www.tightenupcharterscc.com/"},{"kind":"state-directory","url":"https://portal.ct.gov/DEEP/Fishing/General-Information/Guide-Services","label":"Connecticut’s guide directory"}],
+    species: ["striped-bass","bluefish","flounder","bluefin-tuna"],
   },
   {
     id: "ct-nathan-camp",

@@ -66,7 +66,7 @@ test('sitemap contains exactly the indexable paths and middleware leaves them al
  const site=await after('app/sitemap').default(),urls=new Set(site.map(s=>s.url));
  // The region pages are added; every other address is the one the sitemap had before them.
  assert.deepEqual([...urls].map(u=>u.slice(PUBLIC_ORIGIN.length)).filter(p=>p.includes('/areas/')).sort(),[...areas.keys()].sort());
- assert.equal(digest([...urls].filter(u=>!u.includes('/areas/'))),'1188b0360604128725bab1fc47b28b958a33d11762fdea342ec9113f87e2bdcf');
+ assert.equal(digest([...urls].filter(u=>!u.includes('/areas/'))),'f581b38b95f45705389f60971671e2ccac1c0f567f890a528ae06bda09cb6510');
  assert.equal(urls.size,site.length);
  for(const url of urls){
   const u=new URL(url);
@@ -101,7 +101,7 @@ test('real /search route after redirects, without live updates',async t=>{
   t.diagnostic(JSON.stringify([q,r.query.scope.name,r.total,r.rows[0]?.name]));
   assert.deepEqual([r.query.scope.name,r.query.q,r.query.species],[state,text,fish]);
   assert.ok(r.total&&new Set(r.ids).size===r.total);
-  const totals={'Portland OR':2,'Portland ME':19,'Michigan City salmon':6,'Delaware River':31,'Miami tarpon':11,'':9151};
+  const totals={'Portland OR':2,'Portland ME':19,'Michigan City salmon':6,'Delaware River':31,'Miami tarpon':12,'':9151};
   if(q in totals)assert.equal(r.total,totals[q]);
   if(boat)assert.equal(r.rows[0].name,boat);
   if(!q)assert.equal(r.total,after('lib/scoped-search/live').scopedRecords().length);

@@ -5,7 +5,7 @@ export type PennsylvaniaLocationKind = 'departure' | 'base' | 'service-area' | '
 export type PennsylvaniaLocation = Readonly<{ kind: PennsylvaniaLocationKind; value: string }>;
 export type PennsylvaniaSourceKind = 'official' | 'marketplace' | 'state-directory';
 export type PennsylvaniaSource = Readonly<{ kind: PennsylvaniaSourceKind; url: `https://${string}`; label?: string }>;
-export type PennsylvaniaSpeciesId = 'smallmouth-bass' | 'walleye' | 'steelhead' | 'lake-trout' | 'brown-trout' | 'perch' | 'rainbow-trout' | 'trout-general' | 'musky' | 'striped-bass' | 'brook-trout' | 'catfish' | 'bass-other' | 'largemouth-bass' | 'x-american-shad' | 'x-bluefish' | 'x-bluegill' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-hybrid-striped-bass' | 'x-northern-pike' | 'x-panfish' | 'x-redhorse-sucker' | 'x-shad' | 'x-weakfish' | 'x-white-bass' | 'x-white-perch';
+export type PennsylvaniaSpeciesId = 'smallmouth-bass' | 'walleye' | 'steelhead' | 'lake-trout' | 'brown-trout' | 'perch' | 'rainbow-trout' | 'trout-general' | 'musky' | 'striped-bass' | 'brook-trout' | 'catfish' | 'bass-other' | 'largemouth-bass' | 'x-american-shad' | 'x-atlantic-salmon' | 'x-bluefish' | 'x-bluegill' | 'x-bullhead' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-cutthroat-trout' | 'x-hybrid-striped-bass' | 'x-northern-pike' | 'x-panfish' | 'x-redhorse-sucker' | 'x-rock-bass' | 'x-salmon' | 'x-shad' | 'x-weakfish' | 'x-white-bass' | 'x-white-perch';
 export type PennsylvaniaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type PennsylvaniaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type PennsylvaniaPublicListing = Readonly<{
@@ -174,7 +174,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Pittsburgh, PA"}],
     sources: [{"kind":"official","url":"https://legacyfishingcharter.com/"}],
-    species: ["walleye"],
+    species: ["smallmouth-bass","walleye","steelhead","perch"],
     waterTypes: ["lake"],
   },
   {
@@ -228,7 +228,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"base","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.steelheadjones.com/"}],
-    species: ["steelhead","brown-trout"],
+    species: ["steelhead","brown-trout","brook-trout","x-chinook-salmon-king-salmon","x-cutthroat-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -255,7 +255,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"departure","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://biteforcefishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/36811"}],
-    species: ["walleye"],
+    species: ["walleye","steelhead","lake-trout","brown-trout","x-salmon"],
     waterTypes: ["nearshore"],
   },
   {
@@ -282,7 +282,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"locality","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://eriewalleyefishingcharter.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38514"}],
-    species: ["walleye","lake-trout"],
+    species: ["walleye","steelhead","lake-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -309,7 +309,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"service-area","value":"Lake Erie"}],
     sources: [{"kind":"official","url":"https://www.rampagefishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/43674"}],
-    species: ["walleye","trout-general"],
+    species: ["walleye","lake-trout","trout-general"],
     waterTypes: ["offshore","inshore-and-flats","lake"],
   },
   {
@@ -354,6 +354,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"service-area","value":"Lake Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.bwfishing.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","walleye","lake-trout"],
   },
   {
     id: "pa-ditch-chicken-charters",
@@ -361,6 +362,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"departure","value":"Erie, PA"}],
     sources: [{"kind":"official","url":"https://ditchchickencharters.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["walleye","steelhead","lake-trout","perch"],
   },
   {
     id: "pa-erie-doghouse-charters",
@@ -368,6 +370,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"service-area","value":"Lake Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.eriedoghousecharters.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["walleye","steelhead","lake-trout","perch","x-salmon"],
   },
   {
     id: "pa-fish-math",
@@ -375,6 +378,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"service-area","value":"Lake Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.fishmath.net/charters"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["walleye","lake-trout"],
   },
   {
     id: "pa-gypsylyn-fishing-charters",
@@ -382,6 +386,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"service-area","value":"Lake Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.gypsylynfishingcharters.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["walleye","steelhead","lake-trout","perch"],
   },
   {
     id: "pa-jc-sport-fishing",
@@ -389,6 +394,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "lake-erie-and-presque-isle-bay",
     locations: [{"kind":"service-area","value":"Lake Erie, PA"}],
     sources: [{"kind":"official","url":"https://www.jcsportfishingpa.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["walleye","steelhead","lake-trout"],
   },
   {
     id: "pa-a-a-fishing",
@@ -467,7 +473,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "western-pennsylvania",
     locations: [{"kind":"service-area","value":"Northcentral Pennsylvania"}],
     sources: [{"kind":"official","url":"https://darkskiesflyfishing.com/"}],
-    species: ["trout-general"],
+    species: ["brown-trout","trout-general"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -503,7 +509,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "western-pennsylvania",
     locations: [{"kind":"service-area","value":"Pittsburgh area, PA"}],
     sources: [{"kind":"official","url":"https://www.smalliesontheyough.com/"}],
-    species: ["smallmouth-bass"],
+    species: ["smallmouth-bass","brown-trout","rainbow-trout","largemouth-bass","x-northern-pike"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -521,6 +527,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "western-pennsylvania",
     locations: [{"kind":"service-area","value":"Clarion River, PA"}],
     sources: [{"kind":"official","url":"https://www.browntroutaddiction.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["brown-trout"],
   },
   {
     id: "pa-angry-musky-outfitters",
@@ -555,7 +562,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "central-pennsylvania-trout-streams-and-raystown-lake",
     locations: [{"kind":"service-area","value":"Pine Creek and the Juniata River watershed, PA"}],
     sources: [{"kind":"official","url":"https://www.flyfishingjulieszur.com/"}],
-    species: ["trout-general"],
+    species: ["steelhead","brown-trout","rainbow-trout","trout-general","musky","brook-trout","bass-other","x-carp"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -606,7 +613,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "central-pennsylvania-trout-streams-and-raystown-lake",
     locations: [{"kind":"service-area","value":"Bedford to State College, PA"}],
     sources: [{"kind":"official","url":"https://www.troutyeah.com/"}],
-    species: ["steelhead","brown-trout"],
+    species: ["steelhead","brown-trout","rainbow-trout","x-cutthroat-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -640,7 +647,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "central-pennsylvania-trout-streams-and-raystown-lake",
     locations: [{"kind":"service-area","value":"Little Juniata River, PA"}],
     sources: [{"kind":"official","url":"https://www.juniatatroutfitters.com/"}],
-    species: ["brown-trout"],
+    species: ["smallmouth-bass","brown-trout","rainbow-trout","brook-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -700,6 +707,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "central-pennsylvania-trout-streams-and-raystown-lake",
     locations: [{"kind":"base","value":"Coburn, PA"}],
     sources: [{"kind":"official","url":"https://twflyfishing.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["trout-general"],
   },
   {
     id: "pa-juniata-river-guides",
@@ -714,6 +722,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "central-pennsylvania-trout-streams-and-raystown-lake",
     locations: [{"kind":"service-area","value":"Raystown Lake, PA"}],
     sources: [{"kind":"official","url":"https://www.lunkerguide.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["lake-trout","perch","musky","striped-bass","bass-other"],
   },
   {
     id: "pa-randall-rydes-fishing-charter-llc",
@@ -835,7 +844,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "susquehanna-river-and-the-endless-mountains",
     locations: [{"kind":"service-area","value":"Susquehanna River, PA"}],
     sources: [{"kind":"official","url":"https://reelriveradventure.com/"}],
-    species: ["smallmouth-bass"],
+    species: ["smallmouth-bass","bass-other"],
   },
   {
     id: "pa-koinonia-guide-service",
@@ -843,6 +852,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "susquehanna-river-and-the-endless-mountains",
     locations: [{"kind":"service-area","value":"Susquehanna River, PA"}],
     sources: [{"kind":"official","url":"https://www.koinoniaguideservice.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","catfish"],
   },
   {
     id: "pa-crooked-creek-outdoor-adventures",
@@ -857,6 +867,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "susquehanna-river-and-the-endless-mountains",
     locations: [{"kind":"service-area","value":"Susquehanna River, PA"}],
     sources: [{"kind":"official","url":"https://susquehannabassfishing.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass"],
   },
   {
     id: "pa-sweetwater-guide-service",
@@ -873,7 +884,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "poconos-lehigh-valley-and-the-delaware-river",
     locations: [{"kind":"base","value":"Starlight, PA"}],
     sources: [{"kind":"official","url":"https://crosscurrentguideservice.com/"}],
-    species: ["smallmouth-bass","trout-general"],
+    species: ["smallmouth-bass","brown-trout","rainbow-trout","trout-general","musky","brook-trout","x-carp","x-northern-pike"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -882,7 +893,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "poconos-lehigh-valley-and-the-delaware-river",
     locations: [{"kind":"service-area","value":"Lake Wallenpaupack"}],
     sources: [{"kind":"official","url":"https://castforbass.com/"}],
-    species: ["bass-other","largemouth-bass"],
+    species: ["smallmouth-bass","bass-other","largemouth-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -918,7 +929,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "poconos-lehigh-valley-and-the-delaware-river",
     locations: [{"kind":"service-area","value":"Lake Nockamixon"}],
     sources: [{"kind":"official","url":"https://www.awgulfishing.com/"}],
-    species: ["bass-other"],
+    species: ["smallmouth-bass","bass-other","largemouth-bass","x-panfish"],
     waterTypes: ["reservoir"],
   },
   {
@@ -1021,6 +1032,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "poconos-lehigh-valley-and-the-delaware-river",
     locations: [{"kind":"service-area","value":"Delaware River, PA"}],
     sources: [{"kind":"official","url":"https://www.bigdriverguide.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","walleye","striped-bass","catfish","largemouth-bass","x-carp","x-rock-bass"],
   },
   {
     id: "pa-big-rock-fishing-charters",
@@ -1052,7 +1064,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"service-area","value":"Schuylkill River, PA"}],
     sources: [{"kind":"official","url":"https://www.relentlessflyfishing.com/float-trip"}],
-    species: ["smallmouth-bass","trout-general"],
+    species: ["smallmouth-bass","steelhead","brown-trout","trout-general","musky"],
   },
   {
     id: "pa-tackle-shack",
@@ -1068,7 +1080,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"service-area","value":"Spruce Creek, PA"}],
     sources: [{"kind":"official","url":"https://www.tightlinevideo.com/sprucecreekpa"}],
-    species: ["brown-trout","brook-trout"],
+    species: ["steelhead","brown-trout","rainbow-trout","brook-trout"],
   },
   {
     id: "pa-due-north-fishing",
@@ -1076,7 +1088,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"service-area","value":"Blue Marsh Lake, Reading, PA"}],
     sources: [{"kind":"official","url":"https://www.duenorthfishing.com/"}],
-    species: ["bass-other"],
+    species: ["smallmouth-bass","bass-other","largemouth-bass"],
     waterTypes: ["reservoir","river-or-stream"],
   },
   {
@@ -1121,7 +1133,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "2 Rocky Rivers Guide Service, LLC",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Elizabethtown, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.2rockyrivers.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","x-crappie"],
   },
   {
     id: "pa-accommodate-charters",
@@ -1142,7 +1155,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "All Out Tours LLC",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Lancaster, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.allouttours.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","brook-trout","bass-other"],
   },
   {
     id: "pa-allegheny-guide-service",
@@ -1157,6 +1171,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Lake City and Murrysville, PA"}],
     sources: [{"kind":"official","url":"https://www.amazinggracecharters.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["walleye","steelhead","lake-trout","rainbow-trout","x-salmon"],
   },
   {
     id: "pa-american-fly-fishing-company",
@@ -1164,6 +1179,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Bellefonte, PA"}],
     sources: [{"kind":"official","url":"https://www.americanflyfishingcompany.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["brown-trout","brook-trout"],
   },
   {
     id: "pa-angleharder-the-fishing-charter",
@@ -1191,7 +1207,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "Barbless River Outfitters LLC",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Milford, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://barblessriveroutfitters.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","walleye","brown-trout","rainbow-trout","trout-general","musky","striped-bass","brook-trout","catfish","largemouth-bass","x-bluegill","x-crappie"],
   },
   {
     id: "pa-battlecat-catfishing-guide-service",
@@ -1205,7 +1222,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "Beaver Creek Anglers",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Farmington, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://beavercreekanglers.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["brown-trout","rainbow-trout","trout-general","brook-trout"],
   },
   {
     id: "pa-berger-man-charters",
@@ -1226,7 +1244,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "Bigbearfishingguide Service",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Lackawaxen, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://bigbearfishingguideservicepa.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","walleye","musky"],
   },
   {
     id: "pa-bill-longstreet",
@@ -1262,6 +1281,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Lake City, PA"}],
     sources: [{"kind":"official","url":"https://bfflyfishing.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","steelhead","trout-general","musky","x-northern-pike"],
   },
   {
     id: "pa-brad-frankhouser",
@@ -1318,6 +1338,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Duncannon, PA"}],
     sources: [{"kind":"official","url":"https://castsandcurrents.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["trout-general","bass-other"],
   },
   {
     id: "pa-cgsflyfishing",
@@ -1381,6 +1402,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Somerset, PA"}],
     sources: [{"kind":"official","url":"https://coxescreekcharters.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["rainbow-trout","x-northern-pike","x-salmon"],
   },
   {
     id: "pa-crawl-daddy-fishing",
@@ -1443,7 +1465,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "Dogs Life Sport Fishing",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Erie, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.dogslifesportfishing.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["walleye","lake-trout","perch","rainbow-trout"],
   },
   {
     id: "pa-dry-creek-charters",
@@ -1451,6 +1474,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"service-area","value":"Harveys Lake, PA"}],
     sources: [{"kind":"official","url":"https://www.drycreekcharters.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","walleye","steelhead","lake-trout","brown-trout","rainbow-trout","x-atlantic-salmon","x-chinook-salmon-king-salmon","x-coho-salmon-silver-salmon"],
   },
   {
     id: "pa-ds-fishing-and-guide-services-llc",
@@ -1500,6 +1524,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Narvon, PA"}],
     sources: [{"kind":"official","url":"https://www.fallentimberoutdoors.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","trout-general","musky"],
   },
   {
     id: "pa-familytime-sportfishing",
@@ -1513,7 +1538,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "Fin and Fly Adventures",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Warren, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://finandflyadventures.blogspot.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["walleye","steelhead","perch","trout-general","musky","x-northern-pike"],
   },
   {
     id: "pa-fin-seeker-river-guide-service",
@@ -1535,6 +1561,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"McKees Rocks, PA"}],
     sources: [{"kind":"official","url":"https://www.fishonsportfishing.net"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["walleye","steelhead"],
   },
   {
     id: "pa-fish-on-the-fly",
@@ -1584,6 +1611,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Butler, PA"}],
     sources: [{"kind":"official","url":"https://www.fleegersflies.com/guide-service"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["steelhead","brown-trout","rainbow-trout","trout-general","brook-trout"],
   },
   {
     id: "pa-flyfishingswpa-eric-bailey",
@@ -1591,6 +1619,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Avella, PA"}],
     sources: [{"kind":"official","url":"https://www.flyfishingswpa.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","trout-general","musky","x-northern-pike"],
   },
   {
     id: "pa-fogg-fly-fishing",
@@ -1612,6 +1641,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Perkasie, PA"}],
     sources: [{"kind":"official","url":"https://freedomoutfittersofmaine.com/pennsylvania-fishing"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["trout-general"],
   },
   {
     id: "pa-freshwater-krew",
@@ -1703,6 +1733,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"East Freedom, PA"}],
     sources: [{"kind":"official","url":"https://www.holsingersguideservice.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","trout-general"],
   },
   {
     id: "pa-huntin-bronzeback-guide-service",
@@ -1807,7 +1838,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "Juniata Valley Outfitters LLC",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Huntingdon, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://juniatavalleyoutfitters.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass"],
   },
   {
     id: "pa-justin-pribanic-fly-fishing",
@@ -1933,7 +1965,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "Mike's Guide Service",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Wyalusing, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.susquehannariverguide.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","walleye","perch","catfish","largemouth-bass","x-bluegill","x-bullhead","x-crappie","x-northern-pike","x-rock-bass"],
   },
   {
     id: "pa-misfit-charters",
@@ -2045,7 +2078,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "Outcast Fishing Charters LLC",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Franklin, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.outcastfishingcharter.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","walleye","steelhead","lake-trout"],
   },
   {
     id: "pa-pa-native-and-ice-guide-services",
@@ -2067,6 +2101,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Mt Holly Springs, PA"}],
     sources: [{"kind":"official","url":"https://www.precisionflyandtackle.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","steelhead","trout-general","musky"],
   },
   {
     id: "pa-raise-the-barr-guide-service-llc",
@@ -2074,6 +2109,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Burgettstown, PA"}],
     sources: [{"kind":"official","url":"https://rtbguideservice.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["steelhead"],
   },
   {
     id: "pa-ray-s-fishing-guide-service",
@@ -2095,6 +2131,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Wyoming, PA"}],
     sources: [{"kind":"official","url":"https://www.redeyesmallieguide.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","catfish"],
   },
   {
     id: "pa-reel-hawg-fishing-charters",
@@ -2165,6 +2202,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Schwenksville, PA"}],
     sources: [{"kind":"official","url":"https://www.rockpileangling.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["trout-general","musky","bass-other","x-carp"],
   },
   {
     id: "pa-rockin-reels-adventures-llc",
@@ -2186,6 +2224,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Warminster, PA"}],
     sources: [{"kind":"official","url":"https://ruchangling.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass"],
   },
   {
     id: "pa-rusty-balls-tackle-guide-service",
@@ -2214,6 +2253,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Fairview, PA"}],
     sources: [{"kind":"official","url":"https://www.fishfry.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","walleye","steelhead","perch","x-salmon"],
   },
   {
     id: "pa-semper-fly-guide-service",
@@ -2305,6 +2345,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Latrobe, PA"}],
     sources: [{"kind":"official","url":"https://www.stephennymickflyfishing.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","steelhead","brown-trout","musky","x-northern-pike"],
   },
   {
     id: "pa-still-fishin-charters",
@@ -2333,6 +2374,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Royersford, PA"}],
     sources: [{"kind":"official","url":"https://www.streambredanglers.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","trout-general","musky","x-carp"],
   },
   {
     id: "pa-strictly-fishin-charters",
@@ -2354,6 +2396,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Bloomsburg, PA"}],
     sources: [{"kind":"official","url":"https://www.suskycharters.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","musky","catfish"],
   },
   {
     id: "pa-susky-smalljaws-guide-service",
@@ -2382,6 +2425,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Chambersburg, PA"}],
     sources: [{"kind":"official","url":"https://taggedoutadventures.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["trout-general","musky","catfish","bass-other","x-crappie","x-panfish"],
   },
   {
     id: "pa-tailwind-outfitters-llc",
@@ -2430,7 +2474,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "The Lodge at Glendorn",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Bradford, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.glendorn.com/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","brown-trout","rainbow-trout","musky","brook-trout","x-carp","x-northern-pike"],
   },
   {
     id: "pa-tom-s-fishing-guide-service",
@@ -2459,6 +2504,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Anita, Doylestown, Laughlintown and Roaring Spring, PA"}],
     sources: [{"kind":"official","url":"https://truttagoods.com/pages/guides"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["trout-general"],
   },
   {
     id: "pa-urban-fly-company",
@@ -2466,6 +2512,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Hermitage, PA"}],
     sources: [{"kind":"official","url":"https://urbanflycompany.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["smallmouth-bass","musky"],
   },
   {
     id: "pa-versaw-guides-llc",
@@ -2480,6 +2527,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"North East, PA"}],
     sources: [{"kind":"official","url":"https://visionquestfishing.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["walleye","trout-general","x-salmon"],
   },
   {
     id: "pa-weirich-guide-fishing",
@@ -2494,6 +2542,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Lehighton, PA"}],
     sources: [{"kind":"official","url":"https://www.westernpoconoflyfishing.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["trout-general"],
   },
   {
     id: "pa-wet-fly-waterguides",
@@ -2515,6 +2564,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Cranberry Township, PA"}],
     sources: [{"kind":"official","url":"https://www.christianshaneauthor.com/guiding.html"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["steelhead","trout-general"],
   },
 ];
 
@@ -2536,16 +2586,21 @@ export const pennsylvaniaSpeciesLabels: Readonly<Record<PennsylvaniaSpeciesId, s
   'bass-other': 'Bass (other)',
   'largemouth-bass': 'Largemouth bass',
   'x-american-shad': 'American shad',
+  'x-atlantic-salmon': 'Atlantic salmon',
   'x-bluefish': 'Bluefish',
   'x-bluegill': 'Bluegill',
+  'x-bullhead': 'Bullhead',
   'x-carp': 'Carp',
   'x-chinook-salmon-king-salmon': 'Chinook salmon (king salmon)',
   'x-coho-salmon-silver-salmon': 'Coho salmon (silver salmon)',
   'x-crappie': 'Crappie',
+  'x-cutthroat-trout': 'Cutthroat trout',
   'x-hybrid-striped-bass': 'Hybrid striped bass',
   'x-northern-pike': 'Northern pike',
   'x-panfish': 'Panfish',
   'x-redhorse-sucker': 'Redhorse sucker',
+  'x-rock-bass': 'Rock bass',
+  'x-salmon': 'Salmon',
   'x-shad': 'Shad',
   'x-weakfish': 'Weakfish',
   'x-white-bass': 'White bass',
@@ -2567,7 +2622,7 @@ export const pennsylvaniaSpeciesOptions: readonly PennsylvaniaFilterOption<Penns
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-american-shad', 'x-bluefish', 'x-bluegill', 'x-carp', 'x-chinook-salmon-king-salmon', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-hybrid-striped-bass', 'x-northern-pike', 'x-panfish', 'x-redhorse-sucker', 'x-shad', 'x-weakfish', 'x-white-bass', 'x-white-perch'] },
+  { id: 'other-species', label: 'Other species', members: ['x-american-shad', 'x-atlantic-salmon', 'x-bluefish', 'x-bluegill', 'x-bullhead', 'x-carp', 'x-chinook-salmon-king-salmon', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-cutthroat-trout', 'x-hybrid-striped-bass', 'x-northern-pike', 'x-panfish', 'x-redhorse-sucker', 'x-rock-bass', 'x-salmon', 'x-shad', 'x-weakfish', 'x-white-bass', 'x-white-perch'] },
 ];
 
 export const pennsylvaniaWaterTypeLabels: Readonly<Record<PennsylvaniaWaterTypeId, string>> = {

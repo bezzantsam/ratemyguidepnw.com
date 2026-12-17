@@ -136,7 +136,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     vessel: "Pirate King II",
     locations: [{"kind":"locality","value":"Lewes, DE"}],
     sources: [{"kind":"official","url":"https://anglersfishingcenter.com/"}],
-    species: ["shark"],
+    species: ["flounder","black-sea-bass","shark","tautog","bluefish","tuna-other","mahi-mahi","marlin","wahoo"],
     waterTypes: ["bay"],
   },
   {

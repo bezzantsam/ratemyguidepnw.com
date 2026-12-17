@@ -5,7 +5,7 @@ export type OklahomaLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type OklahomaLocation = Readonly<{ kind: OklahomaLocationKind; value: string }>;
 export type OklahomaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type OklahomaSource = Readonly<{ kind: OklahomaSourceKind; url: `https://${string}`; label?: string }>;
-export type OklahomaSpeciesId = 'striped-bass' | 'catfish' | 'crappie' | 'white-bass' | 'paddlefish' | 'smallmouth-bass' | 'bass-other' | 'hybrid-striped-bass' | 'largemouth-bass' | 'trout-general' | 'x-alligator-gar' | 'x-bluegill' | 'x-carp' | 'x-drum' | 'x-freshwater-drum' | 'x-gar' | 'x-hybrid-striped-bass' | 'x-paddlefish-spoonbill' | 'x-rainbow-trout' | 'x-sunfish-bream' | 'x-walleye' | 'x-white-bass';
+export type OklahomaSpeciesId = 'striped-bass' | 'catfish' | 'crappie' | 'white-bass' | 'paddlefish' | 'smallmouth-bass' | 'bass-other' | 'hybrid-striped-bass' | 'largemouth-bass' | 'trout-general' | 'x-alligator-gar' | 'x-bluegill' | 'x-brown-trout' | 'x-carp' | 'x-drum' | 'x-freshwater-drum' | 'x-gar' | 'x-hybrid-striped-bass' | 'x-paddlefish-spoonbill' | 'x-perch' | 'x-rainbow-trout' | 'x-redear-sunfish-shellcracker' | 'x-saugeye' | 'x-sunfish-bream' | 'x-walleye' | 'x-white-bass';
 export type OklahomaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type OklahomaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type OklahomaPublicListing = Readonly<{
@@ -297,7 +297,8 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     name: "Action Guide Service",
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma and Red River, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://actionguideservice.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass"],
   },
   {
     id: "ok-advantage-guide-services",
@@ -311,14 +312,16 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     name: "Adventure Texoma",
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://adventuretex.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass","catfish","white-bass","bass-other"],
   },
   {
     id: "ok-adventure-texoma-outdoors",
     name: "Adventure Texoma Outdoors",
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://adventuretexomaoutdoors.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass"],
   },
   {
     id: "ok-air-force-one-fishing",
@@ -390,6 +393,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
     sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass","catfish","smallmouth-bass","bass-other"],
   },
   {
     id: "ok-coltons-guide-services",
@@ -410,7 +414,8 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     name: "Deep Sea Drifters",
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, Lake Eufaula, Keystone Lake, Lake Tenkiller, Grand Lake and Broken Bow Lake, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://deepseadrifters.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass","catfish","smallmouth-bass","largemouth-bass"],
   },
   {
     id: "ok-donald-risner-striper-guide",
@@ -480,14 +485,16 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     name: "Jd Lyle’s Guide Service",
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://texomaguide.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass","white-bass"],
   },
   {
     id: "ok-jerrys-guide-service",
     name: "Jerry’s Guide Service",
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://jerrysguide-service.base44.app"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass"],
   },
   {
     id: "ok-justin-parkers-guide-service",
@@ -495,7 +502,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma and Red River, OK"}],
     sources: [{"kind":"official","url":"https://jpfishing-hunting.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
-    species: ["striped-bass"],
+    species: ["striped-bass","catfish","smallmouth-bass"],
   },
   {
     id: "ok-killa-beas-guide-service",
@@ -517,7 +524,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
     sources: [{"kind":"official","url":"https://www.laketexomacatfishguide.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
-    species: ["catfish"],
+    species: ["striped-bass","catfish","smallmouth-bass"],
   },
   {
     id: "ok-larry-williams-guide-service",
@@ -531,7 +538,8 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     name: "Little Daves Guide Service",
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://littledavesguideservice.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass"],
   },
   {
     id: "ok-live-line-guide-service",
@@ -546,6 +554,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
     sources: [{"kind":"official","url":"https://texomamike.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass"],
   },
   {
     id: "ok-moe-rogers-guide-service",
@@ -574,6 +583,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
     sources: [{"kind":"official","url":"https://okietexoutfitters.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass","catfish"],
   },
   {
     id: "ok-phils-guide-service",
@@ -581,6 +591,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
     sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass","smallmouth-bass","bass-other"],
   },
   {
     id: "ok-price-guide-service",
@@ -638,6 +649,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
     sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass"],
   },
   {
     id: "ok-ricksons-guide-service",
@@ -659,6 +671,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
     sources: [{"kind":"official","url":"https://www.rondobbstexomaguide.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass"],
   },
   {
     id: "ok-ross-guide-service",
@@ -687,13 +700,15 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
     sources: [{"kind":"official","url":"https://southernwindlaketexomaguideservice.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass","catfish","smallmouth-bass","largemouth-bass"],
   },
   {
     id: "ok-story-maker-guide-service",
     name: "Story Maker Guide Service",
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://storymakerguideservice.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass"],
   },
   {
     id: "ok-stovers-striper-guide-service-lake-texoma",
@@ -766,6 +781,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
     sources: [{"kind":"official","url":"https://www.thfgtx.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass"],
   },
   {
     id: "ok-trophy-fishing-adventures",
@@ -780,6 +796,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma and Red River, OK"}],
     sources: [{"kind":"official","url":"https://www.trophyhuntersguideservice.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass"],
   },
   {
     id: "ok-xtreme-guide-service",
@@ -835,7 +852,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "southern-and-central-oklahoma",
     locations: [{"kind":"service-area","value":"Lower Mountain Fork River, Beavers Bend State Park, OK"}],
     sources: [{"kind":"official","url":"https://www.beaversbendflyshop.com/guided-fly-fishing-trips/"}],
-    species: ["trout-general"],
+    species: ["trout-general","x-brown-trout","x-rainbow-trout"],
     waterTypes: ["fly-and-wade-water"],
   },
   {
@@ -907,7 +924,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "southern-and-central-oklahoma",
     locations: [{"kind":"base","value":"Broken Bow, OK"}],
     sources: [{"kind":"official","url":"https://www.ontherivers.com/"}],
-    species: ["trout-general"],
+    species: ["trout-general","x-brown-trout","x-rainbow-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -964,7 +981,8 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     name: "Broken Bow Lake Guide Service",
     region: "southern-and-central-oklahoma",
     locations: [{"kind":"service-area","value":"Broken Bow Lake, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://guidebrokenbowlake.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["white-bass","smallmouth-bass","bass-other","largemouth-bass","x-walleye"],
   },
   {
     id: "ok-bruces-guide-service",
@@ -1354,7 +1372,8 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     name: "Paul’s Guide Service LLC",
     region: "keystone-lake-tulsa-and-north-central-oklahoma",
     locations: [{"kind":"service-area","value":"Oologah Lake, Copan Lake, Hulah Lake, Kaw Lake, Keystone Lake and Fort Gibson Lake, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://paulsguideserviceok.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["catfish","paddlefish"],
   },
   {
     id: "ok-perriers-guide-service",
@@ -1396,7 +1415,8 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     name: "Tallman Dans Guide Service",
     region: "keystone-lake-tulsa-and-north-central-oklahoma",
     locations: [{"kind":"service-area","value":"Keystone Lake, Skiatook Lake, Sooner Lake, Fort Gibson Lake, Oologah Lake and Birch Lake, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://tallmandan.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass","catfish","white-bass"],
   },
   {
     id: "ok-toews-guide-service",
@@ -1411,7 +1431,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-eufaula-and-eastern-oklahoma",
     locations: [{"kind":"locality","value":"Wagoner, OK"}],
     sources: [{"kind":"official","url":"https://www.bandcfishingadventures.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/8266"}],
-    species: ["catfish","white-bass"],
+    species: ["catfish","white-bass","paddlefish"],
     waterTypes: ["lake"],
   },
   {
@@ -1438,7 +1458,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-eufaula-and-eastern-oklahoma",
     locations: [{"kind":"service-area","value":"Northeastern Oklahoma"}],
     sources: [{"kind":"official","url":"https://www.starkeyoutdoors.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/46053"}],
-    species: ["paddlefish"],
+    species: ["striped-bass","catfish","crappie","paddlefish","x-saugeye","x-walleye"],
     waterTypes: ["lake"],
   },
   {
@@ -1447,7 +1467,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-eufaula-and-eastern-oklahoma",
     locations: [{"kind":"service-area","value":"Skiatook Lake, Sooner Lake, Keystone Lake, Oologah Lake, and Fort Gibson Lake, OK"}],
     sources: [{"kind":"official","url":"https://www.fishonok.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/14769"}],
-    species: ["catfish","paddlefish"],
+    species: ["striped-bass","catfish","crappie","paddlefish","x-saugeye"],
     waterTypes: ["lake"],
   },
   {
@@ -1635,7 +1655,8 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     name: "Outdoor Adventure Guide Service",
     region: "lake-eufaula-and-eastern-oklahoma",
     locations: [{"kind":"service-area","value":"Lake Eufaula, Lake Tenkiller, Lower Illinois River and Lake Texoma, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://larrys-guide-service.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass","catfish","crappie","white-bass","paddlefish","hybrid-striped-bass"],
   },
   {
     id: "ok-ozark-river-guides",
@@ -1664,6 +1685,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "lake-eufaula-and-eastern-oklahoma",
     locations: [{"kind":"service-area","value":"Lake Eufaula, OK"}],
     sources: [{"kind":"official","url":"https://www.selfoutdoorguideservice.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["crappie","paddlefish","bass-other"],
   },
   {
     id: "ok-sethros-slab-service",
@@ -1910,7 +1932,8 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     name: "Spoonbill Wreckers",
     region: "grand-lake-and-northeast-oklahoma",
     locations: [{"kind":"service-area","value":"Grand Lake, Neosho River, Grand River and Lake Hudson, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.cranewreckers.com/spoonbill-wreckers"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["crappie"],
   },
   {
     id: "ok-thomas-guide-service",
@@ -1918,6 +1941,7 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     region: "grand-lake-and-northeast-oklahoma",
     locations: [{"kind":"service-area","value":"Grand Lake, Lake Tenkiller, Illinois River, Lake Spavinaw, Oologah Lake, Lake Hudson, Lake Eucha, Greenleaf Lake, Fort Gibson Lake, Skiatook Lake, Kaw Lake, Lake Eufaula, Broken Bow Lake, McGee Creek Reservoir, Lake Texoma, Lake Murray and Lake Lawtonka, OK"}],
     sources: [{"kind":"official","url":"https://www.thomasguideservice.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["catfish","crappie","white-bass","smallmouth-bass","bass-other","largemouth-bass","x-bluegill","x-perch","x-rainbow-trout","x-redear-sunfish-shellcracker","x-walleye"],
   },
   {
     id: "ok-adrenaline-rush-adventures",
@@ -1992,13 +2016,17 @@ export const oklahomaSpeciesLabels: Readonly<Record<OklahomaSpeciesId, string>> 
   'trout-general': 'Trout (general)',
   'x-alligator-gar': 'Alligator gar',
   'x-bluegill': 'Bluegill',
+  'x-brown-trout': 'Brown trout',
   'x-carp': 'Carp',
   'x-drum': 'Drum',
   'x-freshwater-drum': 'Freshwater drum',
   'x-gar': 'Gar',
   'x-hybrid-striped-bass': 'Hybrid striped bass',
   'x-paddlefish-spoonbill': 'Paddlefish (spoonbill)',
+  'x-perch': 'Perch',
   'x-rainbow-trout': 'Rainbow trout',
+  'x-redear-sunfish-shellcracker': 'Redear sunfish (shellcracker)',
+  'x-saugeye': 'Saugeye',
   'x-sunfish-bream': 'Sunfish (bream)',
   'x-walleye': 'Walleye',
   'x-white-bass': 'White bass',
@@ -2015,7 +2043,7 @@ export const oklahomaSpeciesOptions: readonly OklahomaFilterOption<OklahomaSpeci
   { id: 'hybrid-striped-bass', label: 'Hybrid striped bass', members: ['hybrid-striped-bass'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
-  { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-bluegill', 'x-carp', 'x-drum', 'x-freshwater-drum', 'x-gar', 'x-hybrid-striped-bass', 'x-paddlefish-spoonbill', 'x-rainbow-trout', 'x-sunfish-bream', 'x-walleye', 'x-white-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-bluegill', 'x-brown-trout', 'x-carp', 'x-drum', 'x-freshwater-drum', 'x-gar', 'x-hybrid-striped-bass', 'x-paddlefish-spoonbill', 'x-perch', 'x-rainbow-trout', 'x-redear-sunfish-shellcracker', 'x-saugeye', 'x-sunfish-bream', 'x-walleye', 'x-white-bass'] },
 ];
 
 export const oklahomaWaterTypeLabels: Readonly<Record<OklahomaWaterTypeId, string>> = {

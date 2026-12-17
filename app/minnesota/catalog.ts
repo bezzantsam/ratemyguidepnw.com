@@ -5,7 +5,7 @@ export type MinnesotaLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type MinnesotaLocation = Readonly<{ kind: MinnesotaLocationKind; value: string }>;
 export type MinnesotaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type MinnesotaSource = Readonly<{ kind: MinnesotaSourceKind; url: `https://${string}`; label?: string }>;
-export type MinnesotaSpeciesId = 'walleye' | 'northern-pike' | 'smallmouth-bass' | 'crappie' | 'musky' | 'panfish' | 'perch' | 'largemouth-bass' | 'lake-trout' | 'bass-other' | 'brown-trout' | 'sturgeon' | 'rainbow-trout' | 'chinook-salmon' | 'coho-salmon' | 'steelhead' | 'salmon-other' | 'trout-general' | 'brook-trout' | 'catfish' | 'x-burbot' | 'x-carp' | 'x-chain-pickerel' | 'x-cisco' | 'x-drum' | 'x-lake-whitefish' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-sauger' | 'x-sucker' | 'x-yellow-bass';
+export type MinnesotaSpeciesId = 'walleye' | 'northern-pike' | 'smallmouth-bass' | 'crappie' | 'musky' | 'panfish' | 'perch' | 'largemouth-bass' | 'lake-trout' | 'bass-other' | 'brown-trout' | 'sturgeon' | 'rainbow-trout' | 'chinook-salmon' | 'coho-salmon' | 'steelhead' | 'salmon-other' | 'trout-general' | 'brook-trout' | 'catfish' | 'x-buffalo-buffalofish' | 'x-burbot' | 'x-carp' | 'x-chain-pickerel' | 'x-cisco' | 'x-drum' | 'x-lake-whitefish' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-sauger' | 'x-sucker' | 'x-whitefish' | 'x-yellow-bass';
 export type MinnesotaWaterTypeId = 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MinnesotaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MinnesotaPublicListing = Readonly<{
@@ -139,7 +139,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Lake Vermilion, MN"}],
     sources: [{"kind":"official","url":"https://vermilionwalleyehunter.com/"}],
-    species: ["walleye"],
+    species: ["walleye","crappie","perch"],
     waterTypes: ["lake"],
   },
   {
@@ -148,7 +148,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"departure","value":"Baudette, MN"}],
     sources: [{"kind":"official","url":"https://ballardsresort.com/summer/"}],
-    species: ["walleye"],
+    species: ["walleye","x-sauger"],
   },
   {
     id: "mn-ken-mar-ke-resort",
@@ -156,7 +156,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"departure","value":"Bostic Bay, MN"}],
     sources: [{"kind":"official","url":"https://kenmarke.com/"}],
-    species: ["walleye"],
+    species: ["walleye","northern-pike","x-sauger"],
   },
   {
     id: "mn-sunset-lodge",
@@ -164,7 +164,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Oak Island, MN"}],
     sources: [{"kind":"official","url":"https://www.sunsetlodgeresort.com/guided-fishing.html"}],
-    species: ["walleye","x-muskellunge-muskie"],
+    species: ["walleye","northern-pike","crappie","musky","perch","lake-trout","x-cisco","x-sauger","x-whitefish"],
   },
   {
     id: "mn-sweets-fishing",
@@ -172,7 +172,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"service-area","value":"Lake of the Woods, MN"}],
     sources: [{"kind":"official","url":"https://sweetsfishing.com/services/"}],
-    species: ["walleye"],
+    species: ["walleye","northern-pike","perch","x-cisco","x-sauger"],
   },
   {
     id: "mn-border-view-lodge",
@@ -180,7 +180,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Baudette, MN"}],
     sources: [{"kind":"official","url":"https://borderviewlodge.com/"}],
-    species: ["walleye"],
+    species: ["walleye","sturgeon"],
     waterTypes: ["lake"],
   },
   {
@@ -421,7 +421,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "lake-of-the-woods-and-northern-minnesota",
     locations: [{"kind":"base","value":"Ash River, MN"}],
     sources: [{"kind":"official","url":"https://northernlimitsguiding.com/"}],
-    species: ["walleye","northern-pike"],
+    species: ["walleye","northern-pike","sturgeon"],
     waterTypes: ["lake"],
   },
   {
@@ -737,7 +737,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "duluth-and-lake-superior",
     locations: [{"kind":"departure","value":"Grand Marais Marina, Grand Marais, MN"}],
     sources: [{"kind":"official","url":"https://www.asuperiorcharters.com/"}],
-    species: ["lake-trout","salmon-other"],
+    species: ["lake-trout","chinook-salmon","coho-salmon","salmon-other"],
     waterTypes: ["lake"],
   },
   {
@@ -780,7 +780,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "leech-lake",
     locations: [{"kind":"base","value":"Longville, MN"}],
     sources: [{"kind":"official","url":"https://danryanguideservice.com/"}],
-    species: ["walleye"],
+    species: ["walleye","sturgeon"],
     waterTypes: ["lake"],
   },
   {
@@ -946,7 +946,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "brainerd-lakes-and-central-minnesota",
     locations: [{"kind":"service-area","value":"Gull Lake, MN"}],
     sources: [{"kind":"official","url":"https://walleyedan.com/"}],
-    species: ["walleye","x-muskellunge-muskie"],
+    species: ["walleye","northern-pike","smallmouth-bass","crappie","musky","panfish","perch","largemouth-bass","x-muskellunge-muskie"],
     waterTypes: ["lake"],
   },
   {
@@ -1083,7 +1083,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "mille-lacs",
     locations: [{"kind":"service-area","value":"Mille Lacs Lake, MN"}],
     sources: [{"kind":"official","url":"https://www.brainerdguide.com/"}],
-    species: ["smallmouth-bass"],
+    species: ["walleye","northern-pike","smallmouth-bass","crappie","musky","panfish","largemouth-bass"],
   },
   {
     id: "mn-trevor-lo-fishing",
@@ -1091,7 +1091,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "mille-lacs",
     locations: [{"kind":"service-area","value":"Mille Lacs Lake, MN"}],
     sources: [{"kind":"official","url":"https://www.trevorlofishing.com/mille-lacs-lake-fishing-guide"}],
-    species: ["smallmouth-bass"],
+    species: ["smallmouth-bass","largemouth-bass"],
   },
   {
     id: "mn-twin-pines-resort",
@@ -1334,7 +1334,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "twin-cities-and-lake-minnetonka",
     locations: [{"kind":"service-area","value":"Lake Minnetonka and the Twin Cities, MN"}],
     sources: [{"kind":"official","url":"https://www.parkerknudsenfishing.com/"}],
-    species: ["bass-other"],
+    species: ["largemouth-bass","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -1352,6 +1352,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "twin-cities-and-lake-minnetonka",
     locations: [{"kind":"service-area","value":"Lake Waconia"}],
     sources: [{"kind":"official","url":"https://www.nocturnalguideandrentalservices.com/"}],
+    species: ["walleye"],
   },
   {
     id: "mn-3-rivers-fishing-adventures",
@@ -1395,7 +1396,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "boundary-waters-and-ely",
     locations: [{"kind":"base","value":"Ely, MN"}],
     sources: [{"kind":"official","url":"https://www.piragis.com/"}],
-    species: ["smallmouth-bass"],
+    species: ["walleye","northern-pike","smallmouth-bass","panfish","lake-trout","trout-general"],
     waterTypes: ["lake"],
   },
   {
@@ -1466,7 +1467,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"service-area","value":"Mississippi River, MN"}],
     sources: [{"kind":"official","url":"https://theridgeflyfishing.com/"}],
-    species: ["smallmouth-bass","x-muskellunge-muskie"],
+    species: ["smallmouth-bass","musky","brown-trout","rainbow-trout","x-buffalo-buffalofish","x-carp","x-muskellunge-muskie"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -1510,6 +1511,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"base","value":"Waskish, MN"}],
     sources: [{"kind":"official","url":"https://bearpawguides.com/"}],
+    species: ["walleye","crappie"],
   },
   {
     id: "mn-david-holmes-guiding-llc",
@@ -1580,7 +1582,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"base","value":"Grand Rapids, MN"}],
     sources: [{"kind":"official","url":"https://www.royalguideservice.com/"}],
-    species: ["walleye"],
+    species: ["walleye","northern-pike","crappie","musky","panfish","perch","lake-trout","bass-other","sturgeon"],
   },
   {
     id: "mn-sportsmans-lodge",
@@ -1588,7 +1590,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"departure","value":"Sportsman’s Lodge, Baudette, MN"}],
     sources: [{"kind":"official","url":"https://www.sportsmanslodges.com/fishing/charter-fishing/"}],
-    species: ["walleye","x-sauger"],
+    species: ["walleye","northern-pike","musky","bass-other","sturgeon","x-sauger"],
   },
   {
     id: "mn-st-croix-river-fishing-guide",
@@ -1630,6 +1632,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"service-area","value":"Alexandria, Osakis, and Miltona areas, MN"}],
     sources: [{"kind":"official","url":"https://goodiesicefishing.com/"}],
+    species: ["walleye","x-carp"],
   },
   {
     id: "mn-minnesota-guide-service",
@@ -1646,6 +1649,7 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     region: "other-minnesota-waters",
     locations: [{"kind":"base","value":"Starbuck, MN"}],
     sources: [{"kind":"official","url":"https://www.lastcastbaitandtackle.com/"}],
+    species: ["walleye","northern-pike","panfish"],
   },
   {
     id: "mn-front-20-outfitters",
@@ -1712,6 +1716,7 @@ export const minnesotaSpeciesLabels: Readonly<Record<MinnesotaSpeciesId, string>
   'trout-general': 'Trout (general)',
   'brook-trout': 'Brook trout',
   'catfish': 'Catfish',
+  'x-buffalo-buffalofish': 'Buffalo (buffalofish)',
   'x-burbot': 'Burbot',
   'x-carp': 'Carp',
   'x-chain-pickerel': 'Chain pickerel',
@@ -1722,6 +1727,7 @@ export const minnesotaSpeciesLabels: Readonly<Record<MinnesotaSpeciesId, string>
   'x-rock-bass': 'Rock bass',
   'x-sauger': 'Sauger',
   'x-sucker': 'Sucker',
+  'x-whitefish': 'Whitefish',
   'x-yellow-bass': 'Yellow bass',
 };
 
@@ -1746,7 +1752,7 @@ export const minnesotaSpeciesOptions: readonly MinnesotaFilterOption<MinnesotaSp
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
-  { id: 'other-species', label: 'Other species', members: ['x-burbot', 'x-carp', 'x-chain-pickerel', 'x-cisco', 'x-drum', 'x-lake-whitefish', 'x-muskellunge-muskie', 'x-rock-bass', 'x-sauger', 'x-sucker', 'x-yellow-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-buffalo-buffalofish', 'x-burbot', 'x-carp', 'x-chain-pickerel', 'x-cisco', 'x-drum', 'x-lake-whitefish', 'x-muskellunge-muskie', 'x-rock-bass', 'x-sauger', 'x-sucker', 'x-whitefish', 'x-yellow-bass'] },
 ];
 
 export const minnesotaWaterTypeLabels: Readonly<Record<MinnesotaWaterTypeId, string>> = {

@@ -5,7 +5,7 @@ export type NewMexicoLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type NewMexicoLocation = Readonly<{ kind: NewMexicoLocationKind; value: string }>;
 export type NewMexicoSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type NewMexicoSource = Readonly<{ kind: NewMexicoSourceKind; url: `https://${string}`; label?: string }>;
-export type NewMexicoSpeciesId = 'rainbow-trout' | 'brown-trout' | 'trout-general' | 'cutthroat-trout' | 'northern-pike' | 'smallmouth-bass' | 'brook-trout' | 'largemouth-bass' | 'perch' | 'walleye' | 'bass-other' | 'kokanee' | 'x-blue-catfish' | 'x-bluegill' | 'x-carp' | 'x-catfish' | 'x-crappie' | 'x-salmon' | 'x-striped-bass' | 'x-white-bass';
+export type NewMexicoSpeciesId = 'rainbow-trout' | 'brown-trout' | 'trout-general' | 'cutthroat-trout' | 'northern-pike' | 'smallmouth-bass' | 'brook-trout' | 'largemouth-bass' | 'perch' | 'walleye' | 'bass-other' | 'kokanee' | 'x-blue-catfish' | 'x-bluegill' | 'x-carp' | 'x-catfish' | 'x-crappie' | 'x-panfish' | 'x-salmon' | 'x-striped-bass' | 'x-white-bass';
 export type NewMexicoWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NewMexicoFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NewMexicoPublicListing = Readonly<{
@@ -54,7 +54,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"San Juan River below Navajo Dam, New Mexico"}],
     sources: [{"kind":"official","url":"https://fishingjackgs.com/"}],
-    species: ["trout-general"],
+    species: ["rainbow-trout","brown-trout","trout-general"],
     waterTypes: ["fly-and-wade-water"],
   },
   {
@@ -72,7 +72,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"San Juan River, New Mexico"}],
     sources: [{"kind":"official","url":"https://sanjuanriverfishingguides.com/"}],
-    species: ["brown-trout"],
+    species: ["rainbow-trout","brown-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -97,7 +97,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"San Juan River Quality Waters, New Mexico"}],
     sources: [{"kind":"official","url":"https://www.down2fish.net/"}],
-    species: ["trout-general"],
+    species: ["rainbow-trout","brown-trout","trout-general"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -131,7 +131,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"San Juan River, New Mexico"}],
     sources: [{"kind":"official","url":"https://sanjuanworm.com/"}],
-    species: ["rainbow-trout","trout-general"],
+    species: ["rainbow-trout","brown-trout","trout-general","northern-pike","smallmouth-bass","largemouth-bass","x-carp","x-crappie"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -140,7 +140,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"San Juan River below Navajo Dam, New Mexico"}],
     sources: [{"kind":"official","url":"https://www.ichthysguidesanjuan.com/"}],
-    species: ["brown-trout","trout-general"],
+    species: ["rainbow-trout","brown-trout","trout-general"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -219,7 +219,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"San Juan River near Navajo Dam, New Mexico"}],
     sources: [{"kind":"official","url":"https://www.sanjuanflyfishing.net/our-guides.html"}],
-    species: ["rainbow-trout","brown-trout"],
+    species: ["rainbow-trout","brown-trout","northern-pike","smallmouth-bass","largemouth-bass","x-carp","x-crappie"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -237,7 +237,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"San Juan River, NM"}],
     sources: [{"kind":"official","url":"https://www.fisheadsofthesanjuan.com/san-juan-river-fishing-guides/"}],
-    species: ["brown-trout"],
+    species: ["rainbow-trout","brown-trout"],
   },
   {
     id: "nm-float-n-fish",
@@ -245,7 +245,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"San Juan River near Navajo Dam, New Mexico"}],
     sources: [{"kind":"official","url":"https://www.sanjuanfloatnfish.com/guided-trips.html"}],
-    species: ["brown-trout"],
+    species: ["rainbow-trout","brown-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -472,7 +472,8 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     name: "Wilderness Outfitter Productions",
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"Navajo Lake State Park, NM"}],
-    sources: [{"kind":"state-directory","url":"https://wwwapps.emnrd.nm.gov/SPD/OutfitterPublic/Default.aspx","label":"New Mexico State Parks’ fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://wildoutpro.com/"},{"kind":"state-directory","url":"https://wwwapps.emnrd.nm.gov/SPD/OutfitterPublic/Default.aspx","label":"New Mexico State Parks’ fishing guide directory"}],
+    species: ["rainbow-trout"],
   },
   {
     id: "nm-chama-trout-stalkers",
@@ -498,7 +499,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "santa-fe-taos-and-northern-new-mexico",
     locations: [{"kind":"service-area","value":"Red River and Rio Costilla, New Mexico"}],
     sources: [{"kind":"official","url":"https://sitzmarknm.com/guided-fly-fishing/"}],
-    species: ["trout-general","cutthroat-trout"],
+    species: ["rainbow-trout","brown-trout","trout-general","cutthroat-trout","brook-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -514,7 +515,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "santa-fe-taos-and-northern-new-mexico",
     locations: [{"kind":"base","value":"Ranchos de Taos, NM"}],
     sources: [{"kind":"official","url":"https://www.ramblinflyfishing.com/"}],
-    species: ["brown-trout","smallmouth-bass"],
+    species: ["rainbow-trout","brown-trout","cutthroat-trout","northern-pike","smallmouth-bass","brook-trout","x-carp"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -669,7 +670,8 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     name: "Rivers and Mountains LLC",
     region: "santa-fe-taos-and-northern-new-mexico",
     locations: [{"kind":"service-area","value":"Cimarron Canyon State Park, NM"}],
-    sources: [{"kind":"state-directory","url":"https://wwwapps.emnrd.nm.gov/SPD/OutfitterPublic/Default.aspx","label":"New Mexico State Parks’ fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://riversandmountainsnm.com/"},{"kind":"state-directory","url":"https://wwwapps.emnrd.nm.gov/SPD/OutfitterPublic/Default.aspx","label":"New Mexico State Parks’ fishing guide directory"}],
+    species: ["cutthroat-trout"],
   },
   {
     id: "nm-jewell-expeditions",
@@ -677,6 +679,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "elephant-butte-and-southern-new-mexico",
     locations: [{"kind":"service-area","value":"Ruidoso, New Mexico"}],
     sources: [{"kind":"official","url":"https://jewellexpeditions.com/"}],
+    species: ["trout-general"],
   },
   {
     id: "nm-sky-island-adventures",
@@ -684,7 +687,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "elephant-butte-and-southern-new-mexico",
     locations: [{"kind":"service-area","value":"Rio Peñasco and Sacramento Mountains, New Mexico"}],
     sources: [{"kind":"official","url":"https://skyislandadv.com/"}],
-    species: ["trout-general","bass-other"],
+    species: ["rainbow-trout","brown-trout","trout-general","cutthroat-trout","smallmouth-bass","brook-trout","largemouth-bass","bass-other","x-carp","x-catfish","x-panfish"],
     waterTypes: ["lake","fly-and-wade-water"],
   },
   {
@@ -785,6 +788,7 @@ export const newMexicoSpeciesLabels: Readonly<Record<NewMexicoSpeciesId, string>
   'x-carp': 'Carp',
   'x-catfish': 'Catfish',
   'x-crappie': 'Crappie',
+  'x-panfish': 'Panfish',
   'x-salmon': 'Salmon',
   'x-striped-bass': 'Striped bass',
   'x-white-bass': 'White bass',
@@ -803,7 +807,7 @@ export const newMexicoSpeciesOptions: readonly NewMexicoFilterOption<NewMexicoSp
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'kokanee', label: 'Kokanee', members: ['kokanee'] },
-  { id: 'other-species', label: 'Other species', members: ['x-blue-catfish', 'x-bluegill', 'x-carp', 'x-catfish', 'x-crappie', 'x-salmon', 'x-striped-bass', 'x-white-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-blue-catfish', 'x-bluegill', 'x-carp', 'x-catfish', 'x-crappie', 'x-panfish', 'x-salmon', 'x-striped-bass', 'x-white-bass'] },
 ];
 
 export const newMexicoWaterTypeLabels: Readonly<Record<NewMexicoWaterTypeId, string>> = {

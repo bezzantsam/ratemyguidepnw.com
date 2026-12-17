@@ -91,7 +91,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "south-county",
     locations: [{"kind":"locality","value":"Narragansett, RI"}],
     sources: [{"kind":"official","url":"https://spearfishcharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/25887"}],
-    species: ["tautog"],
+    species: ["striped-bass","bluefish","black-sea-bass","tautog","scup","bluefin-tuna","bonito","false-albacore","mahi-mahi","yellowfin-tuna"],
   },
   {
     id: "ri-northeast-anglers",
@@ -135,7 +135,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "south-county",
     locations: [{"kind":"departure","value":"Galilee state docks, RI"}],
     sources: [{"kind":"official","url":"https://greatruncharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/40926"}],
-    species: ["shark","tuna-other"],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","scup","shark","tuna-other"],
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
@@ -213,7 +213,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "south-county",
     locations: [{"kind":"service-area","value":"Watch Hill, Westerly, RI"}],
     sources: [{"kind":"official","url":"https://watchhillcharters.com/"}],
-    species: ["bass-other"],
+    species: ["striped-bass","bluefish","false-albacore","bass-other"],
     waterTypes: ["fly-and-wade-water"],
   },
   {
@@ -330,7 +330,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "south-county",
     locations: [{"kind":"service-area","value":"Wood River, RI"}],
     sources: [{"kind":"official","url":"https://www.edlombardoflyfishing.com/"}],
-    species: ["x-brown-trout","x-rainbow-trout"],
+    species: ["striped-bass","bluefish","x-brown-trout","x-rainbow-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -391,6 +391,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "south-county",
     locations: [{"kind":"base","value":"Galilee, RI"}],
     sources: [{"kind":"official","url":"https://www.snappacharters.com/"}],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","scup","bluefin-tuna","bonito","mahi-mahi","yellowfin-tuna","cod","marlin","x-wahoo"],
   },
   {
     id: "ri-big-game-sportfishing-charters",
@@ -485,7 +486,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "newport-and-narragansett-bay",
     locations: [{"kind":"base","value":"Newport, RI"}],
     sources: [{"kind":"official","url":"https://www.sarastarcharters.com/"}],
-    species: ["striped-bass","tautog"],
+    species: ["striped-bass","tautog","shark","tuna-other","cod"],
     waterTypes: ["nearshore"],
   },
   {
@@ -503,7 +504,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "newport-and-narragansett-bay",
     locations: [{"kind":"service-area","value":"Newport, RI"}],
     sources: [{"kind":"official","url":"https://www.flippinoutchartersnewportri.com/"}],
-    species: ["shark"],
+    species: ["striped-bass","shark"],
   },
   {
     id: "ri-bare-bones-charters",
@@ -582,7 +583,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "newport-and-narragansett-bay",
     locations: [{"kind":"base","value":"Newport, RI"}],
     sources: [{"kind":"official","url":"https://citybytheseacharters.com/"}],
-    species: ["striped-bass"],
+    species: ["striped-bass","black-sea-bass","tautog","tuna-other"],
     waterTypes: ["nearshore","bay"],
   },
   {

@@ -5,7 +5,7 @@ export type TennesseeLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type TennesseeLocation = Readonly<{ kind: TennesseeLocationKind; value: string }>;
 export type TennesseeSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type TennesseeSource = Readonly<{ kind: TennesseeSourceKind; url: `https://${string}`; label?: string }>;
-export type TennesseeSpeciesId = 'striped-bass' | 'smallmouth-bass' | 'trout-general' | 'catfish' | 'crappie' | 'brown-trout' | 'largemouth-bass' | 'bass-other' | 'rainbow-trout' | 'hybrid-striped-bass' | 'walleye' | 'panfish' | 'musky' | 'white-bass' | 'brook-trout' | 'x-carp' | 'x-freshwater-drum' | 'x-gar' | 'x-lake-trout' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-sauger';
+export type TennesseeSpeciesId = 'striped-bass' | 'smallmouth-bass' | 'trout-general' | 'catfish' | 'crappie' | 'brown-trout' | 'largemouth-bass' | 'bass-other' | 'rainbow-trout' | 'hybrid-striped-bass' | 'walleye' | 'panfish' | 'musky' | 'white-bass' | 'brook-trout' | 'x-buffalo-buffalofish' | 'x-carp' | 'x-cutthroat-trout' | 'x-freshwater-drum' | 'x-gar' | 'x-grass-carp' | 'x-lake-trout' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-sauger';
 export type TennesseeWaterTypeId = 'inshore-and-flats' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type TennesseeFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type TennesseePublicListing = Readonly<{
@@ -68,7 +68,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "reelfoot-lake-and-west-tennessee",
     locations: [{"kind":"locality","value":"Hornbeak, TN"}],
     sources: [{"kind":"official","url":"https://jeffriddlesguideservices.com/about"}],
-    species: ["crappie"],
+    species: ["crappie","panfish"],
     waterTypes: ["lake"],
   },
   {
@@ -158,7 +158,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "nashville-and-middle-tennessee",
     locations: [{"kind":"locality","value":"Nashville, TN"}],
     sources: [{"kind":"official","url":"https://www.nashvillefishingcharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/40865"}],
-    species: ["striped-bass"],
+    species: ["striped-bass","smallmouth-bass","crappie","largemouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -210,7 +210,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "nashville-and-middle-tennessee",
     locations: [{"kind":"base","value":"Nashville, TN"}],
     sources: [{"kind":"official","url":"https://tennesseeflyfisher.com/"}],
-    species: ["smallmouth-bass","trout-general"],
+    species: ["smallmouth-bass","trout-general","brown-trout","rainbow-trout","brook-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -280,7 +280,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "nashville-and-middle-tennessee",
     locations: [{"kind":"locality","value":"Silver Point, TN"}],
     sources: [{"kind":"official","url":"https://www.andymahurinflyfishing.com/our-fishery"}],
-    species: ["trout-general"],
+    species: ["smallmouth-bass","trout-general","musky"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -351,7 +351,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "chattanooga-and-lake-chickamauga",
     locations: [{"kind":"base","value":"Jasper, TN"}],
     sources: [{"kind":"official","url":"https://www.platinumfishingguides.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/36223"}],
-    species: ["largemouth-bass"],
+    species: ["smallmouth-bass","catfish","crappie","brown-trout","largemouth-bass","rainbow-trout","panfish","brook-trout"],
   },
   {
     id: "tn-chattanooga-fly-fish",
@@ -469,7 +469,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "knoxville-and-east-tennessee",
     locations: [{"kind":"locality","value":"Dandridge, TN"}],
     sources: [{"kind":"official","url":"https://nathanmountainoutdoors.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/10987"}],
-    species: ["largemouth-bass"],
+    species: ["striped-bass","smallmouth-bass","trout-general","catfish","crappie","largemouth-bass","bass-other","panfish","x-buffalo-buffalofish","x-carp","x-grass-carp"],
     waterTypes: ["lake"],
   },
   {
@@ -548,7 +548,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "knoxville-and-east-tennessee",
     locations: [{"kind":"base","value":"Maryville, TN"}],
     sources: [{"kind":"official","url":"https://www.frontieranglerstn.com/"}],
-    species: ["smallmouth-bass","trout-general"],
+    species: ["smallmouth-bass","trout-general","brown-trout","rainbow-trout","brook-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -593,7 +593,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "knoxville-and-east-tennessee",
     locations: [{"kind":"base","value":"Knoxville, TN"}],
     sources: [{"kind":"official","url":"https://meltonhillbill.com/"}],
-    species: ["striped-bass"],
+    species: ["striped-bass","crappie"],
     waterTypes: ["reservoir","river-or-stream"],
   },
   {
@@ -602,7 +602,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "knoxville-and-east-tennessee",
     locations: [{"kind":"service-area","value":"Clinch and Holston Rivers, TN"}],
     sources: [{"kind":"official","url":"https://sharpefly.com/"}],
-    species: ["brown-trout","rainbow-trout"],
+    species: ["smallmouth-bass","brown-trout","rainbow-trout","brook-trout","x-cutthroat-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -611,6 +611,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "knoxville-and-east-tennessee",
     locations: [{"kind":"service-area","value":"Knoxville area, TN"}],
     sources: [{"kind":"official","url":"https://www.wanderappalachia.com/"}],
+    species: ["rainbow-trout"],
   },
   {
     id: "tn-mike-bone-fly-fishing",
@@ -652,7 +653,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "great-smoky-mountains",
     locations: [{"kind":"base","value":"Townsend, TN"}],
     sources: [{"kind":"official","url":"https://randrflyfishing.com/trips-rates/"}],
-    species: ["trout-general"],
+    species: ["trout-general","brown-trout","rainbow-trout","brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -696,7 +697,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "south-holston-and-watauga-rivers",
     locations: [{"kind":"base","value":"Bristol, TN"}],
     sources: [{"kind":"official","url":"https://southholstonriverflyshop.com/"}],
-    species: ["rainbow-trout"],
+    species: ["brown-trout","rainbow-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -714,7 +715,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "south-holston-and-watauga-rivers",
     locations: [{"kind":"service-area","value":"Bristol and Elizabethton, TN"}],
     sources: [{"kind":"official","url":"https://www.southholstonangler.com/fly-fishing-guide-trips"}],
-    species: ["trout-general"],
+    species: ["trout-general","brown-trout","rainbow-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -750,7 +751,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "south-holston-and-watauga-rivers",
     locations: [{"kind":"base","value":"Johnson City, TN"}],
     sources: [{"kind":"official","url":"https://highcountryangler.com/"}],
-    species: ["trout-general"],
+    species: ["trout-general","brown-trout","rainbow-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -759,7 +760,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "south-holston-and-watauga-rivers",
     locations: [{"kind":"service-area","value":"Watauga Lake, Johnson County, TN"}],
     sources: [{"kind":"official","url":"https://www.appalachianflyandyak.com/"}],
-    species: ["smallmouth-bass","x-lake-trout"],
+    species: ["smallmouth-bass","largemouth-bass","bass-other","x-lake-trout"],
     waterTypes: ["reservoir"],
   },
   {
@@ -777,7 +778,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "south-holston-and-watauga-rivers",
     locations: [{"kind":"base","value":"Elizabethton, TN"}],
     sources: [{"kind":"official","url":"https://riverdogsadventure.com/"}],
-    species: ["trout-general"],
+    species: ["trout-general","brown-trout","rainbow-trout"],
   },
   {
     id: "tn-ellis-ward-guide-service",
@@ -830,7 +831,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "other-tennessee-waters",
     locations: [{"kind":"base","value":"Reliance, TN"}],
     sources: [{"kind":"official","url":"https://www.southeasternanglers.com/"}],
-    species: ["trout-general"],
+    species: ["striped-bass","trout-general","brown-trout","rainbow-trout","brook-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -839,7 +840,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "other-tennessee-waters",
     locations: [{"kind":"base","value":"Tellico Plains, TN"}],
     sources: [{"kind":"official","url":"https://www.tellicooutfitters.com/"}],
-    species: ["trout-general","brook-trout"],
+    species: ["trout-general","brown-trout","rainbow-trout","brook-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -856,7 +857,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "other-tennessee-waters",
     locations: [{"kind":"service-area","value":"South Holston River, TN"}],
     sources: [{"kind":"official","url":"https://holstonriverflyfishing.com/"}],
-    species: ["brown-trout"],
+    species: ["smallmouth-bass","brown-trout","rainbow-trout","brook-trout","x-carp"],
   },
   {
     id: "tn-tennessee-river-monsters",
@@ -864,7 +865,7 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     region: "other-tennessee-waters",
     locations: [{"kind":"base","value":"Knoxville, TN"}],
     sources: [{"kind":"official","url":"https://www.tennesseerivermonsters.com/"}],
-    species: ["catfish"],
+    species: ["striped-bass","catfish","largemouth-bass"],
   },
   {
     id: "tn-cedar-ridge-guide-service",
@@ -895,9 +896,12 @@ export const tennesseeSpeciesLabels: Readonly<Record<TennesseeSpeciesId, string>
   'musky': 'Musky',
   'white-bass': 'White bass',
   'brook-trout': 'Brook trout',
+  'x-buffalo-buffalofish': 'Buffalo (buffalofish)',
   'x-carp': 'Carp',
+  'x-cutthroat-trout': 'Cutthroat trout',
   'x-freshwater-drum': 'Freshwater drum',
   'x-gar': 'Gar',
+  'x-grass-carp': 'Grass carp',
   'x-lake-trout': 'Lake trout',
   'x-muskellunge-muskie': 'Muskellunge (muskie)',
   'x-rock-bass': 'Rock bass',
@@ -920,7 +924,7 @@ export const tennesseeSpeciesOptions: readonly TennesseeFilterOption<TennesseeSp
   { id: 'musky', label: 'Musky', members: ['musky'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
-  { id: 'other-species', label: 'Other species', members: ['x-carp', 'x-freshwater-drum', 'x-gar', 'x-lake-trout', 'x-muskellunge-muskie', 'x-rock-bass', 'x-sauger'] },
+  { id: 'other-species', label: 'Other species', members: ['x-buffalo-buffalofish', 'x-carp', 'x-cutthroat-trout', 'x-freshwater-drum', 'x-gar', 'x-grass-carp', 'x-lake-trout', 'x-muskellunge-muskie', 'x-rock-bass', 'x-sauger'] },
 ];
 
 export const tennesseeWaterTypeLabels: Readonly<Record<TennesseeWaterTypeId, string>> = {

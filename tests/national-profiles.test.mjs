@@ -183,7 +183,7 @@ test('a guide known from a state agency list says which list, links to a page a 
     if (profile.sources.length === 1 && profile.locations[0].kind === 'locality') assert.match(profile.region, /^Other /, profile.id);
   }
   assert.equal(lists.size, 11);
-  assert.ok(only > 1000);
+  assert.ok(only > 800); // 894 after release 62 gave 108 of these guides a link to their own site
 });
 
 test('every link passes the link-destination guard and is https without tracking', () => {

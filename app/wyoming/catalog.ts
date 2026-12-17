@@ -5,7 +5,7 @@ export type WyomingLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type WyomingLocation = Readonly<{ kind: WyomingLocationKind; value: string }>;
 export type WyomingSourceKind = 'official';
 export type WyomingSource = Readonly<{ kind: WyomingSourceKind; url: `https://${string}`; label?: string }>;
-export type WyomingSpeciesId = 'brown-trout' | 'rainbow-trout' | 'cutthroat-trout' | 'trout-general' | 'brook-trout' | 'lake-trout' | 'x-arctic-grayling' | 'x-bass' | 'x-bluegill' | 'x-catfish' | 'x-crappie' | 'x-kokanee-salmon' | 'x-largemouth-bass' | 'x-mountain-whitefish' | 'x-perch' | 'x-sauger' | 'x-walleye' | 'x-whitefish';
+export type WyomingSpeciesId = 'brown-trout' | 'rainbow-trout' | 'cutthroat-trout' | 'trout-general' | 'brook-trout' | 'lake-trout' | 'x-arctic-grayling' | 'x-bass' | 'x-bluegill' | 'x-carp' | 'x-catfish' | 'x-crappie' | 'x-kokanee-salmon' | 'x-largemouth-bass' | 'x-mountain-whitefish' | 'x-perch' | 'x-sauger' | 'x-walleye' | 'x-whitefish';
 export type WyomingWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type WyomingFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type WyomingPublicListing = Readonly<{
@@ -39,7 +39,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "jackson-hole-and-pinedale",
     locations: [{"kind":"service-area","value":"Snake River in Jackson Hole, Wyoming"}],
     sources: [{"kind":"official","url":"https://www.jacksonholeanglers.com/rivers/snake-river"}],
-    species: ["cutthroat-trout"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","lake-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -57,7 +57,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "jackson-hole-and-pinedale",
     locations: [{"kind":"service-area","value":"Snake River in Jackson Hole, Wyoming"}],
     sources: [{"kind":"official","url":"https://westbankanglers.com/pages/snake-river-guided-fly-fishing-trips"}],
-    species: ["cutthroat-trout"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -259,7 +259,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "jackson-hole-and-pinedale",
     locations: [{"kind":"base","value":"Alpine, WY"}],
     sources: [{"kind":"official","url":"https://www.greysriversports.com/"}],
-    species: ["cutthroat-trout"],
+    species: ["brown-trout","cutthroat-trout"],
   },
   {
     id: "wy-mule-shoe-outfitters-kendall-valley-lodge",
@@ -316,7 +316,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "cody-and-the-bighorn-basin",
     locations: [{"kind":"base","value":"Thermopolis, WY"}],
     sources: [{"kind":"official","url":"https://www.riversongflyfishing.com/"}],
-    species: ["trout-general"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","trout-general"],
   },
   {
     id: "wy-wysco-anglers-outfitters",
@@ -430,7 +430,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "cody-and-the-bighorn-basin",
     locations: [{"kind":"service-area","value":"Bighorn River near Thermopolis"}],
     sources: [{"kind":"official","url":"https://bighorndrifters.com/guides/"}],
-    species: ["trout-general"],
+    species: ["brown-trout","rainbow-trout","trout-general"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -497,7 +497,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "wind-river-country-and-southwest-wyoming",
     locations: [{"kind":"base","value":"Lander, WY"}],
     sources: [{"kind":"official","url":"https://www.sweetwaterfishing.com/"}],
-    species: ["brown-trout","trout-general"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","trout-general","brook-trout","lake-trout"],
   },
   {
     id: "wy-cottonwood-fly-fishing",
@@ -520,7 +520,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "wind-river-country-and-southwest-wyoming",
     locations: [{"kind":"service-area","value":"Wind River Canyon"}],
     sources: [{"kind":"official","url":"https://www.windrivercanyon.com/"}],
-    species: ["brown-trout","rainbow-trout"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","x-carp","x-whitefish"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -551,7 +551,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "north-platte-river-and-southeast-wyoming",
     locations: [{"kind":"service-area","value":"North Platte River around Saratoga and Casper, Wyoming"}],
     sources: [{"kind":"official","url":"https://highplainsflyfishing.com/about/"}],
-    species: ["trout-general"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","trout-general","brook-trout","x-walleye"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -569,7 +569,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "north-platte-river-and-southeast-wyoming",
     locations: [{"kind":"service-area","value":"North Platte River and Bighorn River"}],
     sources: [{"kind":"official","url":"https://platteriverguides.com/"}],
-    species: ["trout-general"],
+    species: ["brown-trout","rainbow-trout","trout-general"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -578,7 +578,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "north-platte-river-and-southeast-wyoming",
     locations: [{"kind":"service-area","value":"Grey Reef and the North Platte River near Casper, Wyoming"}],
     sources: [{"kind":"official","url":"https://crazyrainbow.net/guided-fishing-trips/"}],
-    species: ["trout-general"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","trout-general","x-carp"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -650,7 +650,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "north-platte-river-and-southeast-wyoming",
     locations: [{"kind":"service-area","value":"North Platte River, Big Horn River, and Sweetwater River, WY"}],
     sources: [{"kind":"official","url":"https://bucktroutoutfitters.com/"}],
-    species: ["brown-trout","rainbow-trout"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -702,7 +702,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "north-platte-river-and-southeast-wyoming",
     locations: [{"kind":"service-area","value":"Laramie area"}],
     sources: [{"kind":"official","url":"https://www.fourseasonsanglers.com/"}],
-    species: ["brown-trout","rainbow-trout"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","brook-trout","lake-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -742,7 +742,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "other-wyoming-waters",
     locations: [{"kind":"base","value":"Jackson, WY"}],
     sources: [{"kind":"official","url":"https://www.grandtetonflyfishing.com/"}],
-    species: ["cutthroat-trout"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","lake-trout","x-mountain-whitefish"],
   },
   {
     id: "wy-imagine-that-outfitters",
@@ -750,7 +750,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "other-wyoming-waters",
     locations: [{"kind":"base","value":"Pinedale, WY"}],
     sources: [{"kind":"official","url":"https://www.imaginethatoutfitters.com/"}],
-    species: ["brown-trout"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","brook-trout"],
   },
   {
     id: "wy-yellowstone-angler",
@@ -758,7 +758,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "other-wyoming-waters",
     locations: [{"kind":"service-area","value":"Lamar River, WY"}],
     sources: [{"kind":"official","url":"https://www.yellowstoneangler.com/pages/yellowstone-national-park-fly-fishing"}],
-    species: ["rainbow-trout","cutthroat-trout"],
+    species: ["brown-trout","rainbow-trout","cutthroat-trout","brook-trout"],
   },
   {
     id: "wy-altitude-outdoors",
@@ -774,6 +774,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "other-wyoming-waters",
     locations: [{"kind":"service-area","value":"Firehole River, WY"}],
     sources: [{"kind":"official","url":"https://www.bighornwildernesstours.com/bighorn-angling-expeditions/"}],
+    species: ["brown-trout"],
   },
   {
     id: "wy-casanova-guided-tours",
@@ -796,6 +797,7 @@ export const wyomingSpeciesLabels: Readonly<Record<WyomingSpeciesId, string>> = 
   'x-arctic-grayling': 'Arctic grayling',
   'x-bass': 'Bass',
   'x-bluegill': 'Bluegill',
+  'x-carp': 'Carp',
   'x-catfish': 'Catfish',
   'x-crappie': 'Crappie',
   'x-kokanee-salmon': 'Kokanee salmon',
@@ -814,7 +816,7 @@ export const wyomingSpeciesOptions: readonly WyomingFilterOption<WyomingSpeciesI
   { id: 'trout-general', label: 'Trout (general)', members: ['trout-general'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
-  { id: 'other-species', label: 'Other species', members: ['x-arctic-grayling', 'x-bass', 'x-bluegill', 'x-catfish', 'x-crappie', 'x-kokanee-salmon', 'x-largemouth-bass', 'x-mountain-whitefish', 'x-perch', 'x-sauger', 'x-walleye', 'x-whitefish'] },
+  { id: 'other-species', label: 'Other species', members: ['x-arctic-grayling', 'x-bass', 'x-bluegill', 'x-carp', 'x-catfish', 'x-crappie', 'x-kokanee-salmon', 'x-largemouth-bass', 'x-mountain-whitefish', 'x-perch', 'x-sauger', 'x-walleye', 'x-whitefish'] },
 ];
 
 export const wyomingWaterTypeLabels: Readonly<Record<WyomingWaterTypeId, string>> = {

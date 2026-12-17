@@ -5,7 +5,7 @@ export type GeorgiaLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type GeorgiaLocation = Readonly<{ kind: GeorgiaLocationKind; value: string }>;
 export type GeorgiaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type GeorgiaSource = Readonly<{ kind: GeorgiaSourceKind; url: `https://${string}`; label?: string }>;
-export type GeorgiaSpeciesId = 'striped-bass' | 'redfish' | 'flounder' | 'shark' | 'tarpon' | 'speckled-trout' | 'bass-other' | 'sheepshead' | 'crappie' | 'kingfish-whiting' | 'tripletail' | 'trout-general' | 'black-drum' | 'brown-trout' | 'hybrid-striped-bass' | 'rainbow-trout' | 'cobia' | 'largemouth-bass' | 'spanish-mackerel' | 'black-sea-bass' | 'x-african-pompano' | 'x-almaco-jack' | 'x-amberjack' | 'x-atlantic-spadefish' | 'x-banded-rudderfish' | 'x-barracuda' | 'x-blue-catfish' | 'x-bluefish' | 'x-brook-trout' | 'x-catfish' | 'x-channel-catfish' | 'x-crevalle-jack-jack-crevalle' | 'x-croaker' | 'x-drum' | 'x-flathead-catfish' | 'x-grouper' | 'x-grunt' | 'x-jack' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-mahi-mahi' | 'x-mangrove-snapper-gray-snapper' | 'x-mutton-snapper' | 'x-panfish' | 'x-pigfish' | 'x-red-snapper' | 'x-redear-sunfish-shellcracker' | 'x-sailfish' | 'x-scup' | 'x-smallmouth-bass' | 'x-snapper' | 'x-stingray' | 'x-sunfish-bream' | 'x-triggerfish' | 'x-tuna' | 'x-vermilion-snapper-beeliner' | 'x-wahoo' | 'x-walleye' | 'x-weakfish' | 'x-white-bass' | 'x-white-catfish' | 'x-white-perch' | 'x-yellow-perch' | 'x-yellowtail-snapper';
+export type GeorgiaSpeciesId = 'striped-bass' | 'redfish' | 'flounder' | 'shark' | 'tarpon' | 'speckled-trout' | 'bass-other' | 'sheepshead' | 'crappie' | 'kingfish-whiting' | 'tripletail' | 'trout-general' | 'black-drum' | 'brown-trout' | 'hybrid-striped-bass' | 'rainbow-trout' | 'cobia' | 'largemouth-bass' | 'spanish-mackerel' | 'black-sea-bass' | 'x-african-pompano' | 'x-almaco-jack' | 'x-amberjack' | 'x-atlantic-spadefish' | 'x-banded-rudderfish' | 'x-barracuda' | 'x-blue-catfish' | 'x-bluefish' | 'x-brook-trout' | 'x-carp' | 'x-catfish' | 'x-channel-catfish' | 'x-crevalle-jack-jack-crevalle' | 'x-croaker' | 'x-drum' | 'x-flathead-catfish' | 'x-grouper' | 'x-grunt' | 'x-jack' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-little-tunny-false-albacore' | 'x-mackerel' | 'x-mahi-mahi' | 'x-mangrove-snapper-gray-snapper' | 'x-mutton-snapper' | 'x-panfish' | 'x-pigfish' | 'x-red-snapper' | 'x-redear-sunfish-shellcracker' | 'x-sailfish' | 'x-scup' | 'x-smallmouth-bass' | 'x-snapper' | 'x-stingray' | 'x-sunfish-bream' | 'x-triggerfish' | 'x-tuna' | 'x-vermilion-snapper-beeliner' | 'x-wahoo' | 'x-walleye' | 'x-weakfish' | 'x-white-bass' | 'x-white-catfish' | 'x-white-perch' | 'x-yellow-perch' | 'x-yellowtail-snapper';
 export type GeorgiaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type GeorgiaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type GeorgiaPublicListing = Readonly<{
@@ -43,7 +43,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "blue-ridge-and-the-toccoa-river",
     locations: [{"kind":"base","value":"Fannin County, GA"}],
     sources: [{"kind":"official","url":"https://blueridgetroutfishing.com/"}],
-    species: ["trout-general"],
+    species: ["trout-general","brown-trout","rainbow-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -70,7 +70,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "blue-ridge-and-the-toccoa-river",
     locations: [{"kind":"service-area","value":"Blue Ridge, GA"}],
     sources: [{"kind":"official","url":"https://www.hulseyflyfishing.com/"}],
-    species: ["trout-general"],
+    species: ["trout-general","brown-trout","rainbow-trout","x-brook-trout","x-smallmouth-bass"],
     waterTypes: ["fly-and-wade-water"],
   },
   {
@@ -160,7 +160,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "lake-lanier",
     locations: [{"kind":"service-area","value":"Lake Lanier, GA"}],
     sources: [{"kind":"official","url":"https://lanierguideservice.com/"}],
-    species: ["striped-bass","bass-other"],
+    species: ["striped-bass","bass-other","crappie","largemouth-bass","x-white-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -169,7 +169,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "lake-lanier",
     locations: [{"kind":"service-area","value":"Lake Lanier, GA"}],
     sources: [{"kind":"official","url":"https://jeffblairstriperguides.com/"}],
-    species: ["striped-bass"],
+    species: ["striped-bass","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -205,7 +205,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "lake-lanier",
     locations: [{"kind":"service-area","value":"Lake Lanier, GA"}],
     sources: [{"kind":"official","url":"https://www.catchingnotfishing.com/"}],
-    species: ["striped-bass"],
+    species: ["striped-bass","crappie"],
     waterTypes: ["lake"],
   },
   {
@@ -241,7 +241,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "lake-lanier",
     locations: [{"kind":"service-area","value":"Lake Lanier, GA"}],
     sources: [{"kind":"official","url":"https://www.lakelanierfishingco.com/"}],
-    species: ["striped-bass"],
+    species: ["striped-bass","bass-other"],
     waterTypes: ["reservoir"],
   },
   {
@@ -277,7 +277,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "lake-lanier",
     locations: [{"kind":"service-area","value":"Lake Lanier and the Chattahoochee River, GA"}],
     sources: [{"kind":"official","url":"https://thinlinefly.com/"}],
-    species: ["striped-bass","trout-general"],
+    species: ["striped-bass","bass-other","trout-general","brown-trout","rainbow-trout","largemouth-bass"],
     waterTypes: ["reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -295,7 +295,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "lake-lanier",
     locations: [{"kind":"service-area","value":"Lake Lanier, GA"}],
     sources: [{"kind":"official","url":"https://www.crappieonlanier.com/"}],
-    species: ["crappie"],
+    species: ["striped-bass","bass-other","crappie","x-catfish"],
   },
   {
     id: "ga-wild-side-fishing-guide-service",
@@ -365,6 +365,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "lakes-oconee-and-sinclair",
     locations: [{"kind":"service-area","value":"Lake Jackson, Lake Oconee, and Lake Sinclair"}],
     sources: [{"kind":"official","url":"https://barrystokesfishing.com/"}],
+    species: ["bass-other"],
   },
   {
     id: "ga-miss-judy-charters",
@@ -400,7 +401,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "savannah-and-tybee-island",
     locations: [{"kind":"base","value":"Savanna Bend Marina, Savannah, GA"}],
     sources: [{"kind":"official","url":"https://topofthelinecharters.com/fishing-charters.php"}],
-    species: ["shark","tarpon"],
+    species: ["redfish","flounder","shark","tarpon","speckled-trout","cobia","black-sea-bass","x-snapper"],
     waterTypes: ["nearshore","inshore-and-flats","river-or-stream"],
   },
   {
@@ -513,6 +514,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "savannah-and-tybee-island",
     locations: [{"kind":"base","value":"Richmond Hill, GA"}],
     sources: [{"kind":"official","url":"https://www.vindicatorcharterfishing.com/"}],
+    species: ["x-snapper"],
   },
   {
     id: "ga-coastal-ga-fishing",
@@ -646,7 +648,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "golden-isles-and-st-marys",
     locations: [{"kind":"service-area","value":"St. Simons Island and Jekyll Island, GA"}],
     sources: [{"kind":"official","url":"https://www.kennedyfishinglegacy.com/"}],
-    species: ["shark"],
+    species: ["redfish","flounder","shark","tarpon","sheepshead","tripletail","trout-general","black-drum"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -788,7 +790,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "lake-allatoona",
     locations: [{"kind":"base","value":"Cartersville, GA"}],
     sources: [{"kind":"official","url":"https://www.thefishschool.com/"}],
-    species: ["largemouth-bass"],
+    species: ["bass-other","largemouth-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -815,7 +817,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "lake-allatoona",
     locations: [{"kind":"service-area","value":"Carters Lake and Lake Allatoona"}],
     sources: [{"kind":"official","url":"https://carterslakefishingguide.com/"}],
-    species: ["striped-bass","hybrid-striped-bass"],
+    species: ["striped-bass","bass-other","hybrid-striped-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -842,7 +844,7 @@ export const georgiaPublicListings: readonly GeorgiaPublicListing[] = [
     region: "other-georgia-waters",
     locations: [{"kind":"base","value":"Blue Ridge, GA"}],
     sources: [{"kind":"official","url":"https://cohuttafishingco.com/"}],
-    species: ["brown-trout","rainbow-trout"],
+    species: ["striped-bass","bass-other","brown-trout","rainbow-trout","x-carp","x-smallmouth-bass"],
   },
   {
     id: "ga-joey-mines-guide-service",
@@ -974,6 +976,7 @@ export const georgiaSpeciesLabels: Readonly<Record<GeorgiaSpeciesId, string>> = 
   'x-blue-catfish': 'Blue catfish',
   'x-bluefish': 'Bluefish',
   'x-brook-trout': 'Brook trout',
+  'x-carp': 'Carp',
   'x-catfish': 'Catfish',
   'x-channel-catfish': 'Channel catfish',
   'x-crevalle-jack-jack-crevalle': 'Crevalle jack (jack crevalle)',
@@ -1034,7 +1037,7 @@ export const georgiaSpeciesOptions: readonly GeorgiaFilterOption<GeorgiaSpeciesI
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'spanish-mackerel', label: 'Spanish mackerel', members: ['spanish-mackerel'] },
   { id: 'black-sea-bass', label: 'Black sea bass', members: ['black-sea-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-african-pompano', 'x-almaco-jack', 'x-amberjack', 'x-atlantic-spadefish', 'x-banded-rudderfish', 'x-barracuda', 'x-blue-catfish', 'x-bluefish', 'x-brook-trout', 'x-catfish', 'x-channel-catfish', 'x-crevalle-jack-jack-crevalle', 'x-croaker', 'x-drum', 'x-flathead-catfish', 'x-grouper', 'x-grunt', 'x-jack', 'x-king-mackerel-kingfish', 'x-ladyfish', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-mahi-mahi', 'x-mangrove-snapper-gray-snapper', 'x-mutton-snapper', 'x-panfish', 'x-pigfish', 'x-red-snapper', 'x-redear-sunfish-shellcracker', 'x-sailfish', 'x-scup', 'x-smallmouth-bass', 'x-snapper', 'x-stingray', 'x-sunfish-bream', 'x-triggerfish', 'x-tuna', 'x-vermilion-snapper-beeliner', 'x-wahoo', 'x-walleye', 'x-weakfish', 'x-white-bass', 'x-white-catfish', 'x-white-perch', 'x-yellow-perch', 'x-yellowtail-snapper'] },
+  { id: 'other-species', label: 'Other species', members: ['x-african-pompano', 'x-almaco-jack', 'x-amberjack', 'x-atlantic-spadefish', 'x-banded-rudderfish', 'x-barracuda', 'x-blue-catfish', 'x-bluefish', 'x-brook-trout', 'x-carp', 'x-catfish', 'x-channel-catfish', 'x-crevalle-jack-jack-crevalle', 'x-croaker', 'x-drum', 'x-flathead-catfish', 'x-grouper', 'x-grunt', 'x-jack', 'x-king-mackerel-kingfish', 'x-ladyfish', 'x-little-tunny-false-albacore', 'x-mackerel', 'x-mahi-mahi', 'x-mangrove-snapper-gray-snapper', 'x-mutton-snapper', 'x-panfish', 'x-pigfish', 'x-red-snapper', 'x-redear-sunfish-shellcracker', 'x-sailfish', 'x-scup', 'x-smallmouth-bass', 'x-snapper', 'x-stingray', 'x-sunfish-bream', 'x-triggerfish', 'x-tuna', 'x-vermilion-snapper-beeliner', 'x-wahoo', 'x-walleye', 'x-weakfish', 'x-white-bass', 'x-white-catfish', 'x-white-perch', 'x-yellow-perch', 'x-yellowtail-snapper'] },
 ];
 
 export const georgiaWaterTypeLabels: Readonly<Record<GeorgiaWaterTypeId, string>> = {

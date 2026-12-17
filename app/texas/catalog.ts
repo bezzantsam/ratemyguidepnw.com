@@ -5,7 +5,7 @@ export type TexasLocationKind = 'departure' | 'base' | 'service-area' | 'localit
 export type TexasLocation = Readonly<{ kind: TexasLocationKind; value: string }>;
 export type TexasSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type TexasSource = Readonly<{ kind: TexasSourceKind; url: `https://${string}`; label?: string }>;
-export type TexasSpeciesId = 'redfish' | 'flounder' | 'black-drum' | 'speckled-trout' | 'sheepshead' | 'shark' | 'crappie' | 'catfish' | 'red-snapper' | 'largemouth-bass' | 'striped-bass' | 'king-mackerel' | 'trout-general' | 'bass-other' | 'white-bass' | 'mahi-mahi' | 'cobia' | 'snapper-other' | 'snook' | 'tarpon' | 'x-alligator-gar' | 'x-amberjack' | 'x-angelfish' | 'x-atlantic-croaker' | 'x-atlantic-spadefish' | 'x-barracuda' | 'x-barrelfish' | 'x-billfish' | 'x-black-grouper' | 'x-blackfin-tuna' | 'x-blue-marlin' | 'x-bluegill' | 'x-bonito' | 'x-bowfin' | 'x-brown-trout' | 'x-carp' | 'x-chain-pickerel' | 'x-crab' | 'x-crevalle-jack-jack-crevalle' | 'x-drum' | 'x-filefish' | 'x-freshwater-drum' | 'x-gag-grouper' | 'x-gar' | 'x-goliath-grouper' | 'x-grass-carp' | 'x-grouper' | 'x-hybrid-striped-bass' | 'x-jack' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-little-tunny-false-albacore' | 'x-lookdown' | 'x-mackerel' | 'x-mahi-mahi' | 'x-mangrove-snapper-gray-snapper' | 'x-marlin' | 'x-panfish' | 'x-permit' | 'x-pompano-florida-pompano' | 'x-rainbow-runner' | 'x-rainbow-trout' | 'x-ray' | 'x-rio-grande-cichlid' | 'x-sailfish' | 'x-sand-seatrout' | 'x-scamp-grouper' | 'x-skipjack-tuna' | 'x-smallmouth-bass' | 'x-spanish-mackerel' | 'x-spotted-seatrout' | 'x-stingray' | 'x-striped-bass' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tilapia' | 'x-tilefish' | 'x-triggerfish' | 'x-tripletail' | 'x-tuna' | 'x-wahoo' | 'x-warsaw-grouper' | 'x-white-marlin' | 'x-whiting-kingfish-sea-mullet' | 'x-yellowedge-grouper' | 'x-yellowfin-tuna';
+export type TexasSpeciesId = 'redfish' | 'flounder' | 'black-drum' | 'speckled-trout' | 'sheepshead' | 'shark' | 'crappie' | 'catfish' | 'red-snapper' | 'largemouth-bass' | 'striped-bass' | 'king-mackerel' | 'trout-general' | 'bass-other' | 'white-bass' | 'mahi-mahi' | 'cobia' | 'snapper-other' | 'snook' | 'tarpon' | 'x-alligator-gar' | 'x-amberjack' | 'x-angelfish' | 'x-atlantic-croaker' | 'x-atlantic-spadefish' | 'x-barracuda' | 'x-barrelfish' | 'x-billfish' | 'x-black-grouper' | 'x-blackfin-tuna' | 'x-blue-marlin' | 'x-bluegill' | 'x-bonito' | 'x-bowfin' | 'x-brown-trout' | 'x-carp' | 'x-chain-pickerel' | 'x-crab' | 'x-crevalle-jack-jack-crevalle' | 'x-drum' | 'x-filefish' | 'x-freshwater-drum' | 'x-gag-grouper' | 'x-gar' | 'x-goliath-grouper' | 'x-grass-carp' | 'x-grouper' | 'x-hybrid-striped-bass' | 'x-jack' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-little-tunny-false-albacore' | 'x-longnose-gar' | 'x-lookdown' | 'x-mackerel' | 'x-mahi-mahi' | 'x-mangrove-snapper-gray-snapper' | 'x-marlin' | 'x-panfish' | 'x-permit' | 'x-pompano-florida-pompano' | 'x-rainbow-runner' | 'x-rainbow-trout' | 'x-ray' | 'x-rio-grande-cichlid' | 'x-sailfish' | 'x-sand-seatrout' | 'x-scamp-grouper' | 'x-skipjack-tuna' | 'x-smallmouth-bass' | 'x-spanish-mackerel' | 'x-spotted-seatrout' | 'x-stingray' | 'x-striped-bass' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tilapia' | 'x-tilefish' | 'x-triggerfish' | 'x-tripletail' | 'x-tuna' | 'x-wahoo' | 'x-warsaw-grouper' | 'x-white-marlin' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-bass' | 'x-yellowedge-grouper' | 'x-yellowfin-tuna';
 export type TexasWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type TexasFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type TexasPublicListing = Readonly<{
@@ -114,6 +114,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "sabine-lake-and-port-arthur",
     locations: [{"kind":"service-area","value":"Sabine Pass, TX"}],
     sources: [{"kind":"official","url":"https://www.n2fishingcharters.com/"}],
+    species: ["redfish","flounder","trout-general","snook"],
   },
   {
     id: "tx-neches-sabine-guide-services",
@@ -330,6 +331,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "galveston-bay",
     locations: [{"kind":"service-area","value":"Galveston, TX"}],
     sources: [{"kind":"official","url":"https://www.earlyoutfishingcharters.com/"}],
+    species: ["cobia"],
   },
   {
     id: "tx-fishin-addiction-charters",
@@ -653,7 +655,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "galveston-bay",
     locations: [{"kind":"service-area","value":"Galveston, TX"}],
     sources: [{"kind":"official","url":"https://upscaleanglers.com/"}],
-    species: ["shark"],
+    species: ["redfish","flounder","black-drum","sheepshead","shark","trout-general","mahi-mahi","cobia","snapper-other","x-atlantic-spadefish","x-jack","x-pompano-florida-pompano","x-spanish-mackerel","x-stingray"],
     waterTypes: ["bay"],
   },
   {
@@ -859,7 +861,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "freeport-and-matagorda-bay",
     locations: [{"kind":"base","value":"Surfside, TX"}],
     sources: [{"kind":"official","url":"https://www.kiddfishing.com/"}],
-    species: ["red-snapper","king-mackerel"],
+    species: ["red-snapper","king-mackerel","snapper-other","x-amberjack","x-grouper","x-swordfish","x-tuna","x-wahoo"],
   },
   {
     id: "tx-oilfield-outkasts-charters",
@@ -1048,7 +1050,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "port-oconnor-and-seadrift",
     locations: [{"kind":"base","value":"Seadrift, TX"}],
     sources: [{"kind":"official","url":"https://www.redfishroundup.com/"}],
-    species: ["redfish","speckled-trout"],
+    species: ["redfish","speckled-trout","trout-general"],
     waterTypes: ["inshore-and-flats","bay"],
   },
   {
@@ -1057,6 +1059,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "port-oconnor-and-seadrift",
     locations: [{"kind":"departure","value":"Port O’Connor, TX"}],
     sources: [{"kind":"official","url":"https://captaincoffey.com/"}],
+    species: ["redfish","trout-general"],
   },
   {
     id: "tx-castaway-lodge",
@@ -1073,7 +1076,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "port-oconnor-and-seadrift",
     locations: [{"kind":"service-area","value":"Port O’Connor, Texas"}],
     sources: [{"kind":"official","url":"https://www.backbayguideservice.com/"}],
-    species: ["redfish","trout-general"],
+    species: ["redfish","flounder","speckled-trout","trout-general"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -1107,7 +1110,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "port-oconnor-and-seadrift",
     locations: [{"kind":"base","value":"Port O’Connor, TX"}],
     sources: [{"kind":"official","url":"https://www.captaintomhorbey.com/"}],
-    species: ["redfish","speckled-trout"],
+    species: ["redfish","speckled-trout","tarpon"],
   },
   {
     id: "tx-db-coastal-outfitters",
@@ -1115,6 +1118,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "port-oconnor-and-seadrift",
     locations: [{"kind":"service-area","value":"Port O’Connor, Texas"}],
     sources: [{"kind":"official","url":"https://www.saltwaterfishingguidetexas.com/"}],
+    species: ["redfish","trout-general"],
   },
   {
     id: "tx-first-cast-guide-service",
@@ -1243,7 +1247,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "rockport-and-aransas-bay",
     locations: [{"kind":"departure","value":"Port Aransas Municipal Boat Harbor, TX"}],
     sources: [{"kind":"official","url":"https://www.jawjackersfishingcharters.com/"}],
-    species: ["redfish","red-snapper"],
+    species: ["redfish","flounder","black-drum","speckled-trout","sheepshead","red-snapper","king-mackerel","mahi-mahi","cobia","x-jack","x-marlin","x-sailfish","x-spanish-mackerel","x-tuna"],
   },
   {
     id: "tx-weller-water-outdoors",
@@ -1411,7 +1415,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "rockport-and-aransas-bay",
     locations: [{"kind":"service-area","value":"Rockport, Texas"}],
     sources: [{"kind":"official","url":"https://redfishcharters.com/"}],
-    species: ["redfish"],
+    species: ["redfish","flounder"],
   },
   {
     id: "tx-salt-flats-bay-adventures",
@@ -1426,7 +1430,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "rockport-and-aransas-bay",
     locations: [{"kind":"service-area","value":"Rockport, Texas"}],
     sources: [{"kind":"official","url":"https://www.saltitudeoutfitters.com/fishing.html"}],
-    species: ["redfish","speckled-trout"],
+    species: ["redfish","flounder","black-drum","speckled-trout"],
     waterTypes: ["bay","fly-and-wade-water"],
   },
   {
@@ -1494,7 +1498,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "port-aransas",
     locations: [{"kind":"service-area","value":"Port Aransas, TX"}],
     sources: [{"kind":"official","url":"https://www.aggieguideservice.net/"}],
-    species: ["redfish","x-spotted-seatrout"],
+    species: ["redfish","flounder","black-drum","speckled-trout","sheepshead","x-spotted-seatrout"],
     waterTypes: ["bay"],
   },
   {
@@ -1620,7 +1624,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "port-aransas",
     locations: [{"kind":"service-area","value":"Port Aransas, Texas"}],
     sources: [{"kind":"official","url":"https://kenjofly.com/"}],
-    species: ["redfish","trout-general"],
+    species: ["redfish","flounder","black-drum","shark","king-mackerel","trout-general","tarpon","x-alligator-gar","x-jack","x-spanish-mackerel","x-tripletail"],
     waterTypes: ["inshore-and-flats","bay","fly-and-wade-water"],
   },
   {
@@ -1656,7 +1660,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "port-aransas",
     locations: [{"kind":"service-area","value":"Port Aransas and Rockport, Texas"}],
     sources: [{"kind":"official","url":"https://www.portaransasflyfish.com/"}],
-    species: ["redfish","speckled-trout"],
+    species: ["redfish","black-drum","speckled-trout","red-snapper","king-mackerel","cobia","x-jack","x-spanish-mackerel"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -1720,6 +1724,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "port-aransas",
     locations: [{"kind":"service-area","value":"Port Aransas, Texas"}],
     sources: [{"kind":"official","url":"https://www.wintonsguideservice.com/"}],
+    species: ["redfish","x-drum"],
   },
   {
     id: "tx-woods-guide-service",
@@ -1727,6 +1732,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "port-aransas",
     locations: [{"kind":"service-area","value":"Port Aransas, TX"}],
     sources: [{"kind":"official","url":"https://www.woodsguideservice.com/about-captain-jr-wood"}],
+    species: ["black-drum"],
   },
   {
     id: "tx-d-reel-guiding",
@@ -1750,7 +1756,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "port-aransas",
     locations: [{"kind":"service-area","value":"Aransas Pass, TX"}],
     sources: [{"kind":"official","url":"https://www.wadeitoutguideservice.com/"}],
-    species: ["redfish","x-spotted-seatrout"],
+    species: ["redfish","flounder","black-drum","speckled-trout","sheepshead","catfish","largemouth-bass","king-mackerel","white-bass","cobia","snapper-other","x-jack","x-spanish-mackerel","x-spotted-seatrout"],
   },
   {
     id: "tx-doug-allen-fishing-guide-service",
@@ -1857,7 +1863,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "corpus-christi-and-laguna-madre",
     locations: [{"kind":"service-area","value":"Baffin Bay, TX"}],
     sources: [{"kind":"official","url":"https://www.paradiseguideservices.com/"}],
-    species: ["speckled-trout"],
+    species: ["redfish","flounder","black-drum","speckled-trout"],
     waterTypes: ["bay","fly-and-wade-water"],
   },
   {
@@ -1938,6 +1944,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "corpus-christi-and-laguna-madre",
     locations: [{"kind":"service-area","value":"Corpus Christi, Texas"}],
     sources: [{"kind":"official","url":"https://clearwateradventuresguideservice.com/"}],
+    species: ["redfish","black-drum","sheepshead","trout-general"],
   },
   {
     id: "tx-fins-pins-coastal-guide-service",
@@ -1981,7 +1988,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "corpus-christi-and-laguna-madre",
     locations: [{"kind":"service-area","value":"Corpus Christi, Texas"}],
     sources: [{"kind":"official","url":"https://www.fowlmouthoutdoorsfishing.com/"}],
-    species: ["redfish","trout-general"],
+    species: ["redfish","flounder","black-drum","sheepshead","trout-general"],
   },
   {
     id: "tx-get-bent-charters",
@@ -2678,7 +2685,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "east-texas-lakes",
     locations: [{"kind":"service-area","value":"Lake Conroe, TX"}],
     sources: [{"kind":"official","url":"https://www.hookandreelguideservices.com/"}],
-    species: ["crappie","largemouth-bass"],
+    species: ["crappie","largemouth-bass","x-smallmouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -2750,7 +2757,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "east-texas-lakes",
     locations: [{"kind":"base","value":"Montgomery, TX"}],
     sources: [{"kind":"official","url":"https://lakeconroefishingadventures.com/"}],
-    species: ["catfish","x-hybrid-striped-bass"],
+    species: ["crappie","catfish","largemouth-bass","white-bass","x-hybrid-striped-bass","x-yellow-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -2777,7 +2784,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "east-texas-lakes",
     locations: [{"kind":"service-area","value":"Lake Livingston and Lake Raven, TX"}],
     sources: [{"kind":"official","url":"https://palmettoguideservice.com/"}],
-    species: ["largemouth-bass"],
+    species: ["crappie","catfish","largemouth-bass","bass-other","white-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -2865,7 +2872,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "east-texas-lakes",
     locations: [{"kind":"service-area","value":"Sam Rayburn Reservoir, Texas"}],
     sources: [{"kind":"official","url":"https://www.lakesamrayburnguide.com/about"}],
-    species: ["bass-other"],
+    species: ["largemouth-bass","bass-other"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -2918,7 +2925,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "east-texas-lakes",
     locations: [{"kind":"service-area","value":"Lake Naconiche, TX"}],
     sources: [{"kind":"official","url":"https://www.nacotackfishing.com/"}],
-    species: ["bass-other"],
+    species: ["largemouth-bass","bass-other"],
   },
   {
     id: "tx-m-o-a-guide-services",
@@ -2942,7 +2949,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "east-texas-lakes",
     locations: [{"kind":"service-area","value":"Toledo Bend, TX"}],
     sources: [{"kind":"official","url":"https://www.borderlinecrappietrips.com/"}],
-    species: ["crappie"],
+    species: ["crappie","catfish","bass-other"],
   },
   {
     id: "tx-jay-bonner-lake-fork-guide-service",
@@ -2959,7 +2966,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "lake-fork",
     locations: [{"kind":"base","value":"Quitman, TX"}],
     sources: [{"kind":"official","url":"https://www.lakeforktexasbigbass.com/"}],
-    species: ["largemouth-bass"],
+    species: ["largemouth-bass","bass-other"],
     waterTypes: ["reservoir"],
   },
   {
@@ -3013,7 +3020,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "lake-fork",
     locations: [{"kind":"locality","value":"Yantis, TX"}],
     sources: [{"kind":"official","url":"https://bassfishinglakefork.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/49684"}],
-    species: ["crappie","largemouth-bass"],
+    species: ["crappie","largemouth-bass","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -3314,7 +3321,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "lake-texoma",
     locations: [{"kind":"locality","value":"Pottsboro, TX"}],
     sources: [{"kind":"official","url":"https://www.crosscreekguideservice.com/"}],
-    species: ["striped-bass"],
+    species: ["catfish","largemouth-bass","striped-bass","white-bass","x-smallmouth-bass"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -3350,7 +3357,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "lake-texoma",
     locations: [{"kind":"base","value":"Gordonville, TX"}],
     sources: [{"kind":"official","url":"https://www.flatwatercharter.us/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/26352"}],
-    species: ["catfish","striped-bass"],
+    species: ["catfish","striped-bass","white-bass","x-hybrid-striped-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -3472,7 +3479,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "hill-country-and-south-texas-lakes",
     locations: [{"kind":"service-area","value":"Lake Buchanan"}],
     sources: [{"kind":"official","url":"https://www.fishingforstripers.com/"}],
-    species: ["striped-bass"],
+    species: ["catfish","striped-bass","white-bass","x-hybrid-striped-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -3506,7 +3513,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "hill-country-and-south-texas-lakes",
     locations: [{"kind":"service-area","value":"Central, South, and West Texas lakes"}],
     sources: [{"kind":"official","url":"https://texasbassadventures.com/"}],
-    species: ["largemouth-bass"],
+    species: ["crappie","catfish","largemouth-bass","bass-other","white-bass","x-bluegill"],
     waterTypes: ["reservoir"],
   },
   {
@@ -3584,7 +3591,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "hill-country-and-south-texas-lakes",
     locations: [{"kind":"base","value":"Austin, TX"}],
     sources: [{"kind":"official","url":"https://www.torwicksguidingservice.com/"}],
-    species: ["striped-bass","bass-other"],
+    species: ["crappie","largemouth-bass","striped-bass","bass-other","white-bass","x-hybrid-striped-bass","x-smallmouth-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -3610,7 +3617,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "hill-country-and-south-texas-lakes",
     locations: [{"kind":"base","value":"Zapata, TX"}],
     sources: [{"kind":"official","url":"https://lakefalconguideservice.com/"}],
-    species: ["bass-other"],
+    species: ["largemouth-bass","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -3619,7 +3626,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "hill-country-and-south-texas-lakes",
     locations: [{"kind":"service-area","value":"Central Texas lakes"}],
     sources: [{"kind":"official","url":"https://www.barefootfishingtours.com/"}],
-    species: ["crappie"],
+    species: ["crappie","largemouth-bass"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -3655,7 +3662,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "hill-country-and-south-texas-lakes",
     locations: [{"kind":"service-area","value":"Guadalupe and San Marcos rivers, TX"}],
     sources: [{"kind":"official","url":"https://www.lonestarflyfishing.com/"}],
-    species: ["trout-general","white-bass"],
+    species: ["largemouth-bass","striped-bass","trout-general","bass-other","white-bass","x-carp","x-gar","x-rainbow-trout","x-rio-grande-cichlid","x-smallmouth-bass","x-sunfish-bream"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -3664,7 +3671,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "hill-country-and-south-texas-lakes",
     locations: [{"kind":"service-area","value":"Guadalupe and San Marcos rivers, TX"}],
     sources: [{"kind":"official","url":"https://www.reelfly.com/"}],
-    species: ["x-rainbow-trout"],
+    species: ["catfish","largemouth-bass","striped-bass","bass-other","x-brown-trout","x-carp","x-gar","x-rainbow-trout","x-rio-grande-cichlid","x-smallmouth-bass","x-sunfish-bream"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -3673,7 +3680,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "hill-country-and-south-texas-lakes",
     locations: [{"kind":"service-area","value":"Lake Amistad near Del Rio, TX"}],
     sources: [{"kind":"official","url":"https://amistadfishingguide.com/"}],
-    species: ["bass-other"],
+    species: ["catfish","striped-bass","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -3724,7 +3731,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "other-texas-waters",
     locations: [{"kind":"departure","value":"West Tawakoni, TX"}],
     sources: [{"kind":"official","url":"https://www.johnnyscatfishguideservice.com/"}],
-    species: ["catfish"],
+    species: ["catfish","striped-bass","white-bass","x-hybrid-striped-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -3733,7 +3740,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "other-texas-waters",
     locations: [{"kind":"departure","value":"West Tawakoni, TX"}],
     sources: [{"kind":"official","url":"https://www.hooknreelfishingguide.com/"}],
-    species: ["catfish"],
+    species: ["crappie","catfish","bass-other","x-hybrid-striped-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -3796,7 +3803,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "other-texas-waters",
     locations: [{"kind":"base","value":"Graford, TX"}],
     sources: [{"kind":"official","url":"https://possumkingdomfishingguide.com/"}],
-    species: ["striped-bass"],
+    species: ["crappie","catfish","largemouth-bass","striped-bass","white-bass","x-carp","x-gar","x-rainbow-trout"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -3893,7 +3900,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "other-texas-waters",
     locations: [{"kind":"service-area","value":"Trinity River, TX"}],
     sources: [{"kind":"official","url":"https://www.xtremealligatorgarfishing.com/"}],
-    species: ["catfish","x-alligator-gar"],
+    species: ["catfish","x-alligator-gar","x-gar","x-longnose-gar"],
   },
   {
     id: "tx-finstincts",
@@ -3901,7 +3908,7 @@ export const texasPublicListings: readonly TexasPublicListing[] = [
     region: "other-texas-waters",
     locations: [{"kind":"base","value":"Graford, TX"}],
     sources: [{"kind":"official","url":"https://www.finstincts.net/"}],
-    species: ["striped-bass","x-rainbow-trout"],
+    species: ["striped-bass","bass-other","x-rainbow-trout"],
   },
 ];
 
@@ -3960,6 +3967,7 @@ export const texasSpeciesLabels: Readonly<Record<TexasSpeciesId, string>> = {
   'x-king-mackerel-kingfish': 'King mackerel (kingfish)',
   'x-ladyfish': 'Ladyfish',
   'x-little-tunny-false-albacore': 'Little tunny (false albacore)',
+  'x-longnose-gar': 'Longnose gar',
   'x-lookdown': 'Lookdown',
   'x-mackerel': 'Mackerel',
   'x-mahi-mahi': 'Mahi-mahi',
@@ -3992,6 +4000,7 @@ export const texasSpeciesLabels: Readonly<Record<TexasSpeciesId, string>> = {
   'x-warsaw-grouper': 'Warsaw grouper',
   'x-white-marlin': 'White marlin',
   'x-whiting-kingfish-sea-mullet': 'Whiting (kingfish, sea mullet)',
+  'x-yellow-bass': 'Yellow bass',
   'x-yellowedge-grouper': 'Yellowedge grouper',
   'x-yellowfin-tuna': 'Yellowfin tuna',
 };
@@ -4017,7 +4026,7 @@ export const texasSpeciesOptions: readonly TexasFilterOption<TexasSpeciesId>[] =
   { id: 'snapper-other', label: 'Snapper (other)', members: ['snapper-other'] },
   { id: 'snook', label: 'Snook', members: ['snook'] },
   { id: 'tarpon', label: 'Tarpon', members: ['tarpon'] },
-  { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-amberjack', 'x-angelfish', 'x-atlantic-croaker', 'x-atlantic-spadefish', 'x-barracuda', 'x-barrelfish', 'x-billfish', 'x-black-grouper', 'x-blackfin-tuna', 'x-blue-marlin', 'x-bluegill', 'x-bonito', 'x-bowfin', 'x-brown-trout', 'x-carp', 'x-chain-pickerel', 'x-crab', 'x-crevalle-jack-jack-crevalle', 'x-drum', 'x-filefish', 'x-freshwater-drum', 'x-gag-grouper', 'x-gar', 'x-goliath-grouper', 'x-grass-carp', 'x-grouper', 'x-hybrid-striped-bass', 'x-jack', 'x-king-mackerel-kingfish', 'x-ladyfish', 'x-little-tunny-false-albacore', 'x-lookdown', 'x-mackerel', 'x-mahi-mahi', 'x-mangrove-snapper-gray-snapper', 'x-marlin', 'x-panfish', 'x-permit', 'x-pompano-florida-pompano', 'x-rainbow-runner', 'x-rainbow-trout', 'x-ray', 'x-rio-grande-cichlid', 'x-sailfish', 'x-sand-seatrout', 'x-scamp-grouper', 'x-skipjack-tuna', 'x-smallmouth-bass', 'x-spanish-mackerel', 'x-spotted-seatrout', 'x-stingray', 'x-striped-bass', 'x-sunfish-bream', 'x-swordfish', 'x-tilapia', 'x-tilefish', 'x-triggerfish', 'x-tripletail', 'x-tuna', 'x-wahoo', 'x-warsaw-grouper', 'x-white-marlin', 'x-whiting-kingfish-sea-mullet', 'x-yellowedge-grouper', 'x-yellowfin-tuna'] },
+  { id: 'other-species', label: 'Other species', members: ['x-alligator-gar', 'x-amberjack', 'x-angelfish', 'x-atlantic-croaker', 'x-atlantic-spadefish', 'x-barracuda', 'x-barrelfish', 'x-billfish', 'x-black-grouper', 'x-blackfin-tuna', 'x-blue-marlin', 'x-bluegill', 'x-bonito', 'x-bowfin', 'x-brown-trout', 'x-carp', 'x-chain-pickerel', 'x-crab', 'x-crevalle-jack-jack-crevalle', 'x-drum', 'x-filefish', 'x-freshwater-drum', 'x-gag-grouper', 'x-gar', 'x-goliath-grouper', 'x-grass-carp', 'x-grouper', 'x-hybrid-striped-bass', 'x-jack', 'x-king-mackerel-kingfish', 'x-ladyfish', 'x-little-tunny-false-albacore', 'x-longnose-gar', 'x-lookdown', 'x-mackerel', 'x-mahi-mahi', 'x-mangrove-snapper-gray-snapper', 'x-marlin', 'x-panfish', 'x-permit', 'x-pompano-florida-pompano', 'x-rainbow-runner', 'x-rainbow-trout', 'x-ray', 'x-rio-grande-cichlid', 'x-sailfish', 'x-sand-seatrout', 'x-scamp-grouper', 'x-skipjack-tuna', 'x-smallmouth-bass', 'x-spanish-mackerel', 'x-spotted-seatrout', 'x-stingray', 'x-striped-bass', 'x-sunfish-bream', 'x-swordfish', 'x-tilapia', 'x-tilefish', 'x-triggerfish', 'x-tripletail', 'x-tuna', 'x-wahoo', 'x-warsaw-grouper', 'x-white-marlin', 'x-whiting-kingfish-sea-mullet', 'x-yellow-bass', 'x-yellowedge-grouper', 'x-yellowfin-tuna'] },
 ];
 
 export const texasWaterTypeLabels: Readonly<Record<TexasWaterTypeId, string>> = {

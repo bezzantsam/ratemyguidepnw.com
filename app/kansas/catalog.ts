@@ -138,7 +138,7 @@ export const kansasPublicListings: readonly KansasPublicListing[] = [
     region: "milford-lake",
     locations: [{"kind":"service-area","value":"Milford Lake, KS"}],
     sources: [{"kind":"official","url":"https://bpinick.wixsite.com/fish/blank"}],
-    species: ["catfish"],
+    species: ["catfish","hybrid-striped-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -173,6 +173,7 @@ export const kansasPublicListings: readonly KansasPublicListing[] = [
     region: "central-kansas-reservoirs",
     locations: [{"kind":"service-area","value":"Cedar Bluff Reservoir, KS"}],
     sources: [{"kind":"official","url":"https://www.mr-gsfishon.com/about"}],
+    species: ["catfish","crappie","walleye","white-bass","largemouth-bass","x-bluegill"],
   },
   {
     id: "ks-lakeside-ranch-kansas",
@@ -205,6 +206,7 @@ export const kansasPublicListings: readonly KansasPublicListing[] = [
     region: "central-kansas-reservoirs",
     locations: [{"kind":"service-area","value":"Kanopolis, Marion and Milford lakes, KS"}],
     sources: [{"kind":"official","url":"https://2fishinfools.com/"}],
+    species: ["catfish","crappie","bass-other"],
   },
   {
     id: "ks-kansas-outdoor-sports",

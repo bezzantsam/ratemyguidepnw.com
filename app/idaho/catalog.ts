@@ -112,7 +112,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "coeur-dalene-and-north-idaho",
     locations: [{"kind":"service-area","value":"Lake Pend Oreille near Hope, Idaho"}],
     sources: [{"kind":"official","url":"https://www.pendoreillecharters.com/"}],
-    species: ["rainbow-trout"],
+    species: ["rainbow-trout","kokanee","northern-pike","bass-other","x-lake-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -130,6 +130,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "coeur-dalene-and-north-idaho",
     locations: [{"kind":"service-area","value":"Lake Pend Oreille"}],
     sources: [{"kind":"official","url":"https://northidahocharter.com/"}],
+    species: ["rainbow-trout","brown-trout","kokanee","northern-pike","x-lake-trout","x-walleye"],
   },
   {
     id: "id-north-star-charters",
@@ -188,7 +189,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "clearwater-river-and-dworshak-reservoir",
     locations: [{"kind":"service-area","value":"Clearwater River between Kooskia and Lewiston, Idaho"}],
     sources: [{"kind":"official","url":"https://clearwaterrivercompany.com/clearwater-river-idaho"}],
-    species: ["steelhead","salmon-other"],
+    species: ["steelhead","chinook-salmon","salmon-other"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -197,7 +198,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "clearwater-river-and-dworshak-reservoir",
     locations: [{"kind":"service-area","value":"Clearwater River near Kamiah, Idaho"}],
     sources: [{"kind":"official","url":"https://www.flyingbranch.com/fishing"}],
-    species: ["cutthroat-trout","smallmouth-bass"],
+    species: ["cutthroat-trout","steelhead","smallmouth-bass","chinook-salmon"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -268,7 +269,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"base","value":"Salmon, ID"}],
     sources: [{"kind":"official","url":"https://www.idahoriveradventures.com/middle-fork-salmon-river-fishing/"}],
-    species: ["cutthroat-trout"],
+    species: ["cutthroat-trout","bass-other"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -277,7 +278,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"base","value":"Salmon, ID"}],
     sources: [{"kind":"official","url":"https://www.wildernessriver.com/fishing"}],
-    species: ["cutthroat-trout"],
+    species: ["cutthroat-trout","steelhead","smallmouth-bass","x-bull-trout"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -286,7 +287,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"departure","value":"Salmon, ID"}],
     sources: [{"kind":"official","url":"https://idahoriverjourneys.com/middle-fork-salmon-river-fly-fishing/"}],
-    species: ["rainbow-trout"],
+    species: ["cutthroat-trout","rainbow-trout"],
   },
   {
     id: "id-kingfisher-river-company",
@@ -328,7 +329,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"service-area","value":"Salmon River near Riggins, Idaho"}],
     sources: [{"kind":"official","url":"https://www.rubiconraft.com/steelhead-fishing"}],
-    species: ["steelhead"],
+    species: ["steelhead","smallmouth-bass","sturgeon"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -337,7 +338,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"service-area","value":"Salmon River near Stanley, Idaho"}],
     sources: [{"kind":"official","url":"https://salmonriveranglers.com/"}],
-    species: ["trout-general"],
+    species: ["cutthroat-trout","trout-general"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -373,7 +374,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"service-area","value":"Middle Fork Salmon River, Idaho"}],
     sources: [{"kind":"official","url":"https://www.floatidaho.com/fishing-trips"}],
-    species: ["cutthroat-trout"],
+    species: ["cutthroat-trout","rainbow-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -400,7 +401,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"service-area","value":"Salmon River near Riggins, Idaho"}],
     sources: [{"kind":"official","url":"https://www.salmonriverdrifters.com/riggins-idaho-fishing"}],
-    species: ["smallmouth-bass"],
+    species: ["steelhead","smallmouth-bass","chinook-salmon"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -463,7 +464,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "salmon-river",
     locations: [{"kind":"service-area","value":"Middle Fork Salmon River, ID"}],
     sources: [{"kind":"official","url":"https://www.middleforkadventures.com/fall-fishing-trips"}],
-    species: ["trout-general"],
+    species: ["cutthroat-trout","trout-general"],
   },
   {
     id: "id-shepp-ranch",
@@ -487,7 +488,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "boise-and-southwest-idaho",
     locations: [{"kind":"service-area","value":"North Fork Payette River, Idaho"}],
     sources: [{"kind":"official","url":"https://www.flyfishmccall.com/fishing-trips"}],
-    species: ["trout-general"],
+    species: ["cutthroat-trout","trout-general"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -541,7 +542,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "sun-valley-and-wood-river",
     locations: [{"kind":"service-area","value":"Big Lost and Big Wood rivers, Idaho"}],
     sources: [{"kind":"official","url":"https://www.lostriveroutfitters.com/guided-fly-fishing"}],
-    species: ["steelhead"],
+    species: ["cutthroat-trout","steelhead","rainbow-trout","brown-trout","x-brook-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -568,7 +569,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "eastern-idaho",
     locations: [{"kind":"service-area","value":"Henry’s Fork and eastern Idaho rivers"}],
     sources: [{"kind":"official","url":"https://henrysforkanglers.com/"}],
-    species: ["trout-general"],
+    species: ["cutthroat-trout","rainbow-trout","trout-general","brown-trout","x-brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -586,7 +587,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "eastern-idaho",
     locations: [{"kind":"service-area","value":"Henrys Fork at Last Chance, Idaho"}],
     sources: [{"kind":"official","url":"https://trouthunt.com/lodge/"}],
-    species: ["trout-general"],
+    species: ["rainbow-trout","trout-general"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -646,7 +647,7 @@ export const idahoPublicListings: readonly IdahoPublicListing[] = [
     region: "other-idaho-waters",
     locations: [{"kind":"service-area","value":"Kootenai River, Payette Lake, Snake River, Main and Upper Salmon rivers"}],
     sources: [{"kind":"official","url":"https://www.tlrog.com/trout"}],
-    species: ["trout-general"],
+    species: ["cutthroat-trout","steelhead","rainbow-trout","smallmouth-bass","trout-general","brown-trout","kokanee","x-brook-trout","x-bull-trout","x-carp","x-crappie","x-lake-trout","x-largemouth-bass","x-tiger-muskie"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {

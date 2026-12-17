@@ -52,7 +52,7 @@ export const nebraskaPublicListings: readonly NebraskaPublicListing[] = [
     region: "lake-mcconaughy",
     locations: [{"kind":"locality","value":"Ogallala, NE"}],
     sources: [{"kind":"official","url":"https://macattackguides.com/"}],
-    species: ["walleye"],
+    species: ["walleye","catfish","northern-pike","panfish","x-bass","x-smallmouth-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -118,6 +118,7 @@ export const nebraskaPublicListings: readonly NebraskaPublicListing[] = [
     region: "merritt-reservoir-and-the-sandhills",
     locations: [{"kind":"service-area","value":"Private lake near Anselmo, Nebraska"}],
     sources: [{"kind":"official","url":"https://staycedarlakefarm.com/"}],
+    species: ["x-bass"],
   },
   {
     id: "ne-merritt-trading-post",
@@ -148,7 +149,7 @@ export const nebraskaPublicListings: readonly NebraskaPublicListing[] = [
     region: "central-and-southwest-nebraska",
     locations: [{"kind":"locality","value":"McCook, NE"}],
     sources: [{"kind":"official","url":"https://www.stevelytle.com/about"}],
-    species: ["hybrid-striped-bass"],
+    species: ["walleye","crappie","catfish","hybrid-striped-bass","musky","northern-pike","perch","x-largemouth-bass","x-smallmouth-bass","x-white-bass"],
   },
   {
     id: "ne-whiskey-sloughs-outfitters",

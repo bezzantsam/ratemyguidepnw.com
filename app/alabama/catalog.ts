@@ -1298,7 +1298,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "eastern-shore-and-mobile-bay",
     locations: [{"kind":"departure","value":"Fairhope, AL"}],
     sources: [{"kind":"official","url":"https://reelfroggycharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/46282"}],
-    species: ["redfish","flounder"],
+    species: ["red-snapper","king-mackerel","redfish","spanish-mackerel","cobia","sheepshead","flounder","mangrove-snapper","grouper","triggerfish","shark","jack-crevalle","black-drum","pompano","x-bonito","x-tarpon","x-tripletail","x-trout"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -1639,7 +1639,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "lake-martin-and-coosa-river",
     locations: [{"kind":"locality","value":"Jacksons’ Gap, AL"}],
     sources: [{"kind":"official","url":"https://alexcityguideservice.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/12801"}],
-    species: ["x-striped-bass"],
+    species: ["bass-other","x-striped-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -1828,7 +1828,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "lake-guntersville",
     locations: [{"kind":"service-area","value":"Lake Guntersville, Wheeler Lake, and Wilson Lake, AL"}],
     sources: [{"kind":"official","url":"https://alabamabassguide.com/"}],
-    species: ["x-smallmouth-bass"],
+    species: ["bass-other","x-smallmouth-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -1864,7 +1864,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "lake-guntersville",
     locations: [{"kind":"service-area","value":"Lake Guntersville, Smith Lake, and Logan Martin Lake"}],
     sources: [{"kind":"official","url":"https://guntersvilleguideservice.com/"}],
-    species: ["bass-other"],
+    species: ["bass-other","x-crappie"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -1873,7 +1873,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "lake-guntersville",
     locations: [{"kind":"service-area","value":"Lake Guntersville, AL"}],
     sources: [{"kind":"official","url":"https://fishlakeguntersvilleguideservice.com/"}],
-    species: ["bass-other","x-crappie"],
+    species: ["bass-other","x-crappie","x-largemouth-bass"],
     waterTypes: ["reservoir"],
   },
   {
@@ -1909,7 +1909,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "lake-guntersville",
     locations: [{"kind":"service-area","value":"Lake Guntersville, AL"}],
     sources: [{"kind":"official","url":"https://hydrillagorillaguideservice.com/"}],
-    species: ["bass-other"],
+    species: ["bass-other","x-largemouth-bass","x-smallmouth-bass"],
   },
   {
     id: "al-spinnerbait-kid-guide-service",
@@ -1925,7 +1925,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "wheeler-lake-and-northwest-alabama",
     locations: [{"kind":"locality","value":"Decatur, AL"}],
     sources: [{"kind":"official","url":"https://www.southerncatsguideservice.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/49892"}],
-    species: ["x-catfish"],
+    species: ["x-catfish","x-flathead-catfish"],
   },
   {
     id: "al-casey-ball-fishing",

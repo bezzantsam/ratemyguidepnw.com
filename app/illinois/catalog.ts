@@ -239,7 +239,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "waukegan-and-winthrop-harbor",
     locations: [{"kind":"base","value":"Winthrop Harbor, IL"}],
     sources: [{"kind":"official","url":"https://renegadecharters.com/"}],
-    species: ["salmon-other","trout-general"],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","salmon-other","trout-general","steelhead"],
     waterTypes: ["lake"],
   },
   {
@@ -248,7 +248,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "waukegan-and-winthrop-harbor",
     locations: [{"kind":"service-area","value":"Lake Michigan"}],
     sources: [{"kind":"official","url":"https://migratorcharters.com/"}],
-    species: ["salmon-other","trout-general"],
+    species: ["lake-trout","brown-trout","coho-salmon","salmon-other","trout-general","steelhead"],
     waterTypes: ["lake"],
   },
   {
@@ -344,7 +344,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "chain-olakes-and-northern-illinois",
     locations: [{"kind":"base","value":"Itasca, IL"}],
     sources: [{"kind":"official","url":"https://www.bassguideservice.com/"}],
-    species: ["largemouth-bass","smallmouth-bass"],
+    species: ["largemouth-bass","smallmouth-bass","trout-general"],
     waterTypes: ["lake","reservoir","river-or-stream"],
   },
   {
@@ -353,6 +353,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "chain-olakes-and-northern-illinois",
     locations: [{"kind":"service-area","value":"Shabbona Lake and Illinois River"}],
     sources: [{"kind":"official","url":"https://www.mikenorrisoutdoors.com/"}],
+    species: ["largemouth-bass","walleye","northern-pike","panfish"],
   },
   {
     id: "il-midwest-waters-angling",
@@ -581,7 +582,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "central-illinois-lakes",
     locations: [{"kind":"service-area","value":"Lake Shelbyville, IL"}],
     sources: [{"kind":"official","url":"https://ramblingroseguideservice.com/"}],
-    species: ["crappie"],
+    species: ["crappie","walleye"],
   },
   {
     id: "il-mitchs-guide-service",
@@ -659,7 +660,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "rend-lake",
     locations: [{"kind":"locality","value":"Ina, IL"}],
     sources: [{"kind":"official","url":"https://lakesideguideservices.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/37709"}],
-    species: ["crappie","largemouth-bass"],
+    species: ["crappie","largemouth-bass","bass-other"],
     waterTypes: ["lake"],
   },
   {
@@ -703,7 +704,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "southern-illinois-lakes",
     locations: [{"kind":"locality","value":"Carlyle, IL"}],
     sources: [{"kind":"official","url":"https://www.precisionfishing.org/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/37627"}],
-    species: ["catfish"],
+    species: ["crappie","catfish"],
     waterTypes: ["lake"],
   },
   {

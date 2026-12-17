@@ -48,7 +48,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "lees-ferry-lake-powell-and-page",
     locations: [{"kind":"service-area","value":"Lees Ferry, AZ"}],
     sources: [{"kind":"official","url":"https://flyfishleesferry.com/about-us/"}],
-    species: ["trout-general"],
+    species: ["trout-general","rainbow-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -74,7 +74,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "lees-ferry-lake-powell-and-page",
     locations: [{"kind":"locality","value":"Wahweap Marina, AZ"}],
     sources: [{"kind":"official","url":"https://fishingpowell.com/"}],
-    species: ["bass-other"],
+    species: ["largemouth-bass","striped-bass","bass-other","smallmouth-bass","crappie","catfish","x-bluegill","x-walleye"],
     waterTypes: ["lake"],
   },
   {
@@ -83,7 +83,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "lees-ferry-lake-powell-and-page",
     locations: [{"kind":"service-area","value":"Lees Ferry, AZ"}],
     sources: [{"kind":"official","url":"https://kellyoutfitters.com/"}],
-    species: ["trout-general"],
+    species: ["trout-general","rainbow-trout","brown-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -246,6 +246,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "phoenix-and-lake-pleasant",
     locations: [{"kind":"service-area","value":"Bartlett Lake, Roosevelt Lake and Lake Pleasant, AZ"}],
     sources: [{"kind":"official","url":"https://fishingwithgarysenft.com/services/"}],
+    species: ["bass-other"],
   },
   {
     id: "az-matt-shura-fishing",
@@ -269,7 +270,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "phoenix-and-lake-pleasant",
     locations: [{"kind":"service-area","value":"Lake Pleasant, AZ"}],
     sources: [{"kind":"official","url":"https://www.justinpattioutdoors.com/"}],
-    species: ["striped-bass","bass-other"],
+    species: ["largemouth-bass","striped-bass","bass-other","crappie","white-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -296,7 +297,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "phoenix-and-lake-pleasant",
     locations: [{"kind":"departure","value":"Roosevelt, AZ"}],
     sources: [{"kind":"official","url":"https://www.addictedbassguides.com/tours/roosevelt-lake-guide-fishing-trip/"}],
-    species: ["bass-other"],
+    species: ["largemouth-bass","bass-other","smallmouth-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -439,7 +440,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "mogollon-rim-and-white-mountains",
     locations: [{"kind":"service-area","value":"Big Lake, AZ"}],
     sources: [{"kind":"official","url":"https://brownrhodesfishingco.com/big-lake"}],
-    species: ["trout-general"],
+    species: ["bass-other","trout-general"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -471,7 +472,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "other-arizona-waters",
     locations: [{"kind":"service-area","value":"Roosevelt Lake, AZ"}],
     sources: [{"kind":"official","url":"https://joshbertrandfishing.com/arizona-guided-bass-fishing/"}],
-    species: ["largemouth-bass","smallmouth-bass"],
+    species: ["largemouth-bass","striped-bass","smallmouth-bass"],
   },
   {
     id: "az-yuma-outfitter",

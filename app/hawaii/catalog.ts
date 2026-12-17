@@ -519,6 +519,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"base","value":"Honolulu, HI"}],
     sources: [{"kind":"official","url":"https://ruckusfishinganddiving.com/"}],
+    species: ["marlin"],
   },
   {
     id: "hi-ohana-deep-sea-fishing",
@@ -576,6 +577,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "oahu",
     locations: [{"kind":"service-area","value":"Haleʻiwa, HI"}],
     sources: [{"kind":"official","url":"https://oceanaddicthawaii.com/"}],
+    species: ["marlin","mahi-mahi","wahoo","yellowfin-tuna"],
   },
   {
     id: "hi-lanai-ocean-adventures",
@@ -627,7 +629,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "molokai-and-lanai",
     locations: [{"kind":"service-area","value":"Molokai, HI"}],
     sources: [{"kind":"official","url":"https://www.bucksandbones.com/"}],
-    species: ["bonefish"],
+    species: ["trevally","bonefish"],
     waterTypes: ["inshore-and-flats","fly-and-wade-water"],
   },
   {
@@ -653,6 +655,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "maui",
     locations: [{"kind":"base","value":"Lahaina, HI"}],
     sources: [{"kind":"official","url":"https://www.808fishingtale.com/"}],
+    species: ["snapper-other","triggerfish"],
   },
   {
     id: "hi-boomkanani-inshore-adventure-club",
@@ -945,7 +948,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"service-area","value":"Kona Coast"}],
     sources: [{"kind":"official","url":"https://fishingnorthernlights.com/"}],
-    species: ["x-billfish"],
+    species: ["marlin","x-billfish"],
     waterTypes: ["offshore"],
   },
   {
@@ -999,7 +1002,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"base","value":"Kona, HI"}],
     sources: [{"kind":"official","url":"https://konacowboysportfishing.com/"}],
-    species: ["marlin","mahi-mahi"],
+    species: ["marlin","mahi-mahi","wahoo","x-shortbill-spearfish"],
   },
   {
     id: "hi-night-runner-sportfishing",
@@ -1075,7 +1078,7 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     region: "kona-coast",
     locations: [{"kind":"departure","value":"Kailua-Kona, HI"}],
     sources: [{"kind":"official","url":"https://www.skilletsportfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/29295"}],
-    species: ["marlin"],
+    species: ["marlin","mahi-mahi","wahoo","tuna-other","yellowfin-tuna","x-shortbill-spearfish"],
     waterTypes: ["offshore"],
   },
   {

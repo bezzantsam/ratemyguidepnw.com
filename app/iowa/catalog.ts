@@ -5,7 +5,7 @@ export type IowaLocationKind = 'base' | 'service-area' | 'locality';
 export type IowaLocation = Readonly<{ kind: IowaLocationKind; value: string }>;
 export type IowaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type IowaSource = Readonly<{ kind: IowaSourceKind; url: `https://${string}`; label?: string }>;
-export type IowaSpeciesId = 'walleye' | 'crappie' | 'panfish' | 'bass-other' | 'musky' | 'trout-general' | 'largemouth-bass' | 'smallmouth-bass' | 'brown-trout' | 'catfish' | 'northern-pike' | 'brook-trout' | 'perch' | 'rainbow-trout' | 'white-bass' | 'x-hybrid-striped-bass' | 'x-yellow-bass';
+export type IowaSpeciesId = 'walleye' | 'crappie' | 'panfish' | 'bass-other' | 'musky' | 'trout-general' | 'largemouth-bass' | 'smallmouth-bass' | 'brown-trout' | 'catfish' | 'northern-pike' | 'brook-trout' | 'perch' | 'rainbow-trout' | 'white-bass' | 'x-carp' | 'x-hybrid-striped-bass' | 'x-yellow-bass';
 export type IowaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type IowaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type IowaPublicListing = Readonly<{
@@ -73,7 +73,7 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "iowa-great-lakes-and-okoboji",
     locations: [{"kind":"service-area","value":"Okoboji / Iowa Great Lakes area"}],
     sources: [{"kind":"official","url":"https://www.iaguideservicellc.com/"}],
-    species: ["walleye","bass-other"],
+    species: ["walleye","panfish","bass-other","largemouth-bass"],
   },
   {
     id: "ia-the-iowa-guide-service",
@@ -160,7 +160,7 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "northeast-iowa-driftless",
     locations: [{"kind":"service-area","value":"Northeast Iowa to Iowa City, Dubuque and Des Moines"}],
     sources: [{"kind":"official","url":"https://www.driftlessonthefly.com/"}],
-    species: ["trout-general","smallmouth-bass"],
+    species: ["trout-general","smallmouth-bass","brown-trout","brook-trout","rainbow-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -290,7 +290,7 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "central-and-southeast-iowa",
     locations: [{"kind":"service-area","value":"Des Moines area and statewide Iowa"}],
     sources: [{"kind":"official","url":"https://www.flyfishia.com/"}],
-    species: ["trout-general"],
+    species: ["panfish","bass-other","trout-general","brown-trout","brook-trout","rainbow-trout","x-carp"],
     waterTypes: ["fly-and-wade-water"],
   },
   {
@@ -371,6 +371,7 @@ export const iowaSpeciesLabels: Readonly<Record<IowaSpeciesId, string>> = {
   'perch': 'Perch',
   'rainbow-trout': 'Rainbow trout',
   'white-bass': 'White bass',
+  'x-carp': 'Carp',
   'x-hybrid-striped-bass': 'Hybrid striped bass',
   'x-yellow-bass': 'Yellow bass',
 };
@@ -391,7 +392,7 @@ export const iowaSpeciesOptions: readonly IowaFilterOption<IowaSpeciesId>[] = [
   { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-hybrid-striped-bass', 'x-yellow-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-carp', 'x-hybrid-striped-bass', 'x-yellow-bass'] },
 ];
 
 export const iowaWaterTypeLabels: Readonly<Record<IowaWaterTypeId, string>> = {

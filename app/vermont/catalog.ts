@@ -5,7 +5,7 @@ export type VermontLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type VermontLocation = Readonly<{ kind: VermontLocationKind; value: string }>;
 export type VermontSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type VermontSource = Readonly<{ kind: VermontSourceKind; url: `https://${string}`; label?: string }>;
-export type VermontSpeciesId = 'brown-trout' | 'northern-pike' | 'smallmouth-bass' | 'lake-trout' | 'rainbow-trout' | 'trout-general' | 'atlantic-salmon' | 'bass-other' | 'brook-trout' | 'salmon-other' | 'largemouth-bass' | 'panfish' | 'perch' | 'steelhead' | 'striped-bass' | 'walleye' | 'x-bonefish' | 'x-bowfin' | 'x-burbot' | 'x-carp' | 'x-chain-pickerel' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-lake-whitefish' | 'x-longnose-gar' | 'x-rock-bass';
+export type VermontSpeciesId = 'brown-trout' | 'northern-pike' | 'smallmouth-bass' | 'lake-trout' | 'rainbow-trout' | 'trout-general' | 'atlantic-salmon' | 'bass-other' | 'brook-trout' | 'salmon-other' | 'largemouth-bass' | 'panfish' | 'perch' | 'steelhead' | 'striped-bass' | 'walleye' | 'x-bonefish' | 'x-bowfin' | 'x-bullhead' | 'x-burbot' | 'x-carp' | 'x-chain-pickerel' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-lake-whitefish' | 'x-longnose-gar' | 'x-rock-bass';
 export type VermontWaterTypeId = 'offshore' | 'nearshore' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type VermontFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type VermontPublicListing = Readonly<{
@@ -110,7 +110,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "lake-champlain",
     locations: [{"kind":"locality","value":"Isle La Motte, VT"}],
     sources: [{"kind":"official","url":"https://www.troutscoutchartersvt.com/fishing-faqs"}],
-    species: ["salmon-other"],
+    species: ["brown-trout","northern-pike","lake-trout","atlantic-salmon","bass-other","salmon-other","perch","steelhead","walleye"],
     waterTypes: ["lake"],
   },
   {
@@ -146,7 +146,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "lake-champlain",
     locations: [{"kind":"locality","value":"Benson, VT"}],
     sources: [{"kind":"official","url":"https://fishhoundsoutdoors.com/"}],
-    species: ["striped-bass","x-crappie"],
+    species: ["bass-other","striped-bass","x-crappie"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -155,7 +155,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "lake-champlain",
     locations: [{"kind":"service-area","value":"Champlain Islands"}],
     sources: [{"kind":"official","url":"https://www.lastcastbass.com/"}],
-    species: ["bass-other"],
+    species: ["northern-pike","smallmouth-bass","lake-trout","bass-other","largemouth-bass","panfish"],
     waterTypes: ["lake"],
   },
   {
@@ -191,7 +191,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "northern-and-central-vermont-rivers",
     locations: [{"kind":"service-area","value":"Northern Vermont, VT"}],
     sources: [{"kind":"official","url":"https://www.maplecountryanglers.com/who-we-are.html"}],
-    species: ["trout-general"],
+    species: ["brown-trout","northern-pike","smallmouth-bass","rainbow-trout","trout-general","atlantic-salmon","brook-trout","largemouth-bass","steelhead","x-chain-pickerel"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -207,7 +207,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "northern-and-central-vermont-rivers",
     locations: [{"kind":"service-area","value":"Central Vermont"}],
     sources: [{"kind":"official","url":"https://www.woodstockinn.com/woodstock-fly-fishing-program"}],
-    species: ["trout-general","panfish"],
+    species: ["trout-general","bass-other","panfish"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -225,7 +225,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "northern-and-central-vermont-rivers",
     locations: [{"kind":"base","value":"Stowe, VT"}],
     sources: [{"kind":"official","url":"https://www.flyrodshop.com/"}],
-    species: ["steelhead"],
+    species: ["brown-trout","northern-pike","smallmouth-bass","lake-trout","rainbow-trout","atlantic-salmon","brook-trout","panfish","perch","steelhead","x-bullhead"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -243,7 +243,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "northern-and-central-vermont-rivers",
     locations: [{"kind":"service-area","value":"White River, VT"}],
     sources: [{"kind":"official","url":"https://www.vttroutbum.com/"}],
-    species: ["smallmouth-bass","trout-general"],
+    species: ["brown-trout","smallmouth-bass","rainbow-trout","trout-general","salmon-other","steelhead"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -338,6 +338,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "southwestern-vermont-and-the-battenkill",
     locations: [{"kind":"service-area","value":"Vermont"}],
     sources: [{"kind":"official","url":"https://mcguinessguideservice.com/"}],
+    species: ["brook-trout"],
   },
   {
     id: "vt-peacock-outfitters",
@@ -354,7 +355,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "southwestern-vermont-and-the-battenkill",
     locations: [{"kind":"service-area","value":"Battenkill, White River, Otter Creek, Lake Bomoseen, and Chittenden Reservoir, VT"}],
     sources: [{"kind":"official","url":"https://www.coldriveroutfitters.com/"}],
-    species: ["northern-pike","trout-general"],
+    species: ["northern-pike","smallmouth-bass","trout-general","largemouth-bass","panfish"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -397,7 +398,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "southwestern-vermont-and-the-battenkill",
     locations: [{"kind":"base","value":"Battenkill River near Manchester, VT"}],
     sources: [{"kind":"official","url":"https://www.battenkilloutfitters.com/"}],
-    species: ["brown-trout"],
+    species: ["brown-trout","northern-pike","rainbow-trout","bass-other","brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -440,6 +441,7 @@ export const vermontSpeciesLabels: Readonly<Record<VermontSpeciesId, string>> = 
   'walleye': 'Walleye',
   'x-bonefish': 'Bonefish',
   'x-bowfin': 'Bowfin',
+  'x-bullhead': 'Bullhead',
   'x-burbot': 'Burbot',
   'x-carp': 'Carp',
   'x-chain-pickerel': 'Chain pickerel',
@@ -468,7 +470,7 @@ export const vermontSpeciesOptions: readonly VermontFilterOption<VermontSpeciesI
   { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bonefish', 'x-bowfin', 'x-burbot', 'x-carp', 'x-chain-pickerel', 'x-chinook-salmon-king-salmon', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-lake-whitefish', 'x-longnose-gar', 'x-rock-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bonefish', 'x-bowfin', 'x-bullhead', 'x-burbot', 'x-carp', 'x-chain-pickerel', 'x-chinook-salmon-king-salmon', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-lake-whitefish', 'x-longnose-gar', 'x-rock-bass'] },
 ];
 
 export const vermontWaterTypeLabels: Readonly<Record<VermontWaterTypeId, string>> = {
