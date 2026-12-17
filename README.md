@@ -73,3 +73,13 @@ on either app host. Application sign-in returns to the requesting app host,
 including protected QA when authorized. `auth.rateyourguide.com` is the chosen
 sender domain. SMTP, Auth delivery templates, and provider return URL approval
 are configured outside this repository.
+
+## Open items for the CLI team (added 2026-12-17)
+
+Found during a read-only check of production (`rateyourguide.com`). None of these are fixed yet.
+
+- **Guide Finder AI mode:** production runs in search-only mode. The `GUIDE_FINDER_*` settings exist for Preview only and no AI provider key is set for Production. Needs a provider key added to Production (with a spend limit), the settings copied to Production, and a redeploy.
+- **Premium checkout:** has never been run end to end. There are no subscribers and no Stripe events. Needs one real run-through from an approved claim to checkout to the webhook granting Premium.
+- **Trip lengths:** requested options are 4 hours, 8 hours, 8+ hours and half-day. Needs the site source.
+- **Smoking field:** requested as part of structured amenities on guide profiles. Needs the site source.
+- **Vercel analytics:** Web Analytics is enabled on the Vercel project but records zero pageviews, so the analytics component still has to be added in the site source.
