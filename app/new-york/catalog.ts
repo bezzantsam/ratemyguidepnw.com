@@ -777,7 +777,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "Cold Steel Sportfishing",
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"locality","value":"Altmar, NY"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/cold-steel-sportfishing/33069/"}],
+    sources: [{"kind":"official","url":"https://www.coldsteelsportfishing.com/"},{"kind":"tourism-directory","url":"https://www.iloveny.com/listing/cold-steel-sportfishing/33069/"}],
+    species: ["brown-trout","steelhead","salmon-other","x-coho-salmon-silver-salmon"],
   },
   {
     id: "ny-fishin-magician-charters",
@@ -952,6 +953,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "lake-ontario-and-thousand-islands",
     locations: [{"kind":"service-area","value":"Salmon River, NY"}],
     sources: [{"kind":"official","url":"https://catskillcc.com/fly-fishing-2"},{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
+    species: ["steelhead","salmon-other","x-trout"],
   },
   {
     id: "ny-salmon-country-guide-service",
@@ -3167,7 +3169,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "Lisharkman",
     region: "other-new-york-waters",
     locations: [{"kind":"service-area","value":"Long Island, NY"}],
-    sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
+    sources: [{"kind":"official","url":"https://sharkbitegear.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
+    species: ["shark"],
   },
   {
     id: "ny-halcyon-fly-fishing",
@@ -3470,7 +3473,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "Adios",
     region: "other-new-york-waters",
     locations: [{"kind":"locality","value":"Montauk, NY"}],
-    sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+    sources: [{"kind":"official","url":"https://adiosboat.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","shark","cod"],
   },
   {
     id: "ny-island-girl-adventures-inc",
@@ -3964,7 +3968,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "FV Aphotic LLC",
     region: "other-new-york-waters",
     locations: [{"kind":"locality","value":"Bellmore, NY"}],
-    sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+    sources: [{"kind":"official","url":"https://fvaphotic.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+    species: ["flounder","tautog","tuna-other","x-swordfish"],
   },
   {
     id: "ny-canvasback",
@@ -3999,7 +4004,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "Rocket Charters LLC",
     region: "other-new-york-waters",
     locations: [{"kind":"locality","value":"New York, NY"}],
-    sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+    sources: [{"kind":"official","url":"https://www.rocketcharters.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+    species: ["striped-bass","flounder","bluefish"],
   },
   {
     id: "ny-herl-s-girl",
@@ -4207,7 +4213,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "Rainbow Charters Inc",
     region: "other-new-york-waters",
     locations: [{"kind":"locality","value":"Southold, NY"}],
-    sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+    sources: [{"kind":"official","url":"https://rainbowcharters.net/"},{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","scup","tautog","tuna-other","shark","cod"],
   },
   {
     id: "ny-aqualina-iii",
@@ -4630,7 +4637,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "Wiley's Flies",
     region: "other-new-york-waters",
     locations: [{"kind":"locality","value":"Saranac Lake, NY"}],
-    sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
+    sources: [{"kind":"official","url":"https://www.wileysflies.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
+    species: ["bass-other","x-northern-pike","x-trout"],
   },
 ];
 

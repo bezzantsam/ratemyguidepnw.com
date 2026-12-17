@@ -878,7 +878,8 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     name: "Beach to Bay Guide Service LLC",
     region: "chesapeake-bay",
     locations: [{"kind":"service-area","value":"Upper Chesapeake Bay, Middle Chesapeake Bay, Lower Chesapeake Bay and Tangier Sound, MD"}],
-    sources: [{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://beachtobayguides.com/"},{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    species: ["striped-bass","bluefish","spanish-mackerel","cobia","flounder","perch","redfish","black-drum","tautog","x-atlantic-spadefish"],
   },
   {
     id: "md-salt-tale-charters",
@@ -975,6 +976,7 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     region: "chesapeake-bay",
     locations: [{"kind":"service-area","value":"Chesapeake Bay, MD"}],
     sources: [{"kind":"official","url":"https://www.gatlingguideservice.com/"},{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    species: ["striped-bass","x-white-perch"],
   },
   {
     id: "md-rock-on-charter-fishing",
@@ -1012,7 +1014,8 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     name: "FinNFeatherChesapeake",
     region: "chesapeake-bay",
     locations: [{"kind":"service-area","value":"Upper Chesapeake Bay, Middle Chesapeake Bay, Western Maryland, Central Maryland and Eastern Maryland, MD"}],
-    sources: [{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://finnfeatherchesapeake.com/"},{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    species: ["striped-bass","catfish","x-snakehead","x-spot","x-white-perch"],
   },
   {
     id: "md-fishpit-charters",
@@ -1034,7 +1037,8 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     name: "Intimidator Fishing Charters",
     region: "chesapeake-bay",
     locations: [{"kind":"service-area","value":"Upper Chesapeake Bay, Middle Chesapeake Bay and Eastern Maryland, MD"}],
-    sources: [{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://rockhallintimidatorfishing.com/"},{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    species: ["catfish","perch","trout-general"],
   },
   {
     id: "md-nauti-blue-charters",
@@ -1048,7 +1052,8 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     name: "Salty Siren Fishing",
     region: "chesapeake-bay",
     locations: [{"kind":"service-area","value":"Upper Chesapeake Bay, Middle Chesapeake Bay and Lower Chesapeake Bay, MD"}],
-    sources: [{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://saltysirenfishing.com/"},{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    species: ["striped-bass","bluefish","cobia","catfish","perch","redfish","trout-general","x-chain-pickerel"],
   },
   {
     id: "md-cross-current-light-tackle",
@@ -1083,7 +1088,8 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     name: "LunaSea Charters, LLC",
     region: "chesapeake-bay",
     locations: [{"kind":"service-area","value":"Middle Chesapeake Bay and Eastern Maryland, MD"}],
-    sources: [{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.lunaseacharters.net/"},{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    species: ["striped-bass","bluefish","spanish-mackerel","cobia","perch","redfish","trout-general"],
   },
   {
     id: "md-stella-charters-llc",
@@ -1330,7 +1336,8 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     name: "Fish Finder Adventures",
     region: "ocean-city-and-the-atlantic-coast",
     locations: [{"kind":"service-area","value":"Coastal Bays, Atlantic Ocean and Eastern Maryland, MD"}],
-    sources: [{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://bigsharks.com/"},{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    species: ["bluefish","shark","x-king-mackerel-kingfish"],
   },
   {
     id: "md-ocean-city-guide-service",
@@ -1476,14 +1483,16 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     name: "John's Guide Service",
     region: "other-maryland-waters",
     locations: [{"kind":"service-area","value":"Potomac River, MD"}],
-    sources: [{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://fishwithjgs.com/"},{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    species: ["x-largemouth-bass","x-smallmouth-bass"],
   },
   {
     id: "md-david-kashuba-dave-the-fishpimp",
     name: "David Kashuba (Dave the Fishpimp)",
     region: "other-maryland-waters",
     locations: [{"kind":"service-area","value":"Western Maryland, MD"}],
-    sources: [{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://612677b372228.site123.me/"},{"kind":"state-directory","url":"https://dnr.maryland.gov/Fisheries/Pages/charters/map.aspx","label":"Maryland’s charter boat and fishing guide directory"}],
+    species: ["x-largemouth-bass","x-smallmouth-bass"],
   },
   {
     id: "md-goldfisch-charters",

@@ -1082,7 +1082,8 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     name: "No Excuses Fishing Charters",
     region: "wilmington-and-carolina-beach",
     locations: [{"kind":"locality","value":"Wilmington, NC"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.wilmingtonandbeaches.com/listing/no-excuses-fishing-charters/608/"}],
+    sources: [{"kind":"official","url":"https://noexcuses.fishing/"},{"kind":"tourism-directory","url":"https://www.wilmingtonandbeaches.com/listing/no-excuses-fishing-charters/608/"}],
+    species: ["redfish","spanish-mackerel","flounder","king-mackerel","bluefish","cobia","grouper","shark","x-bonito","x-sheepshead","x-trout"],
   },
   {
     id: "nc-profishnc-charters",

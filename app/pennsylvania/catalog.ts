@@ -1302,7 +1302,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "Breakline Charters LLC",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Mechanicsburg, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.breaklinecharters.com"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["catfish","bass-other"],
   },
   {
     id: "pa-broken-rod-fly-fishing",
@@ -1810,7 +1811,8 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     name: "Journey on the Fly Guide Service",
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"New Castle, PA"}],
-    sources: [{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://journeyonthefly.fish/"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
+    species: ["steelhead","trout-general"],
   },
   {
     id: "pa-jp-outdoors",

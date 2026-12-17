@@ -305,7 +305,8 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     name: "Advantage Guide Services",
     region: "lake-texoma-oklahoma-side",
     locations: [{"kind":"service-area","value":"Lake Texoma, OK"}],
-    sources: [{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.advantageguideservice.com/"},{"kind":"state-directory","url":"https://www.wildlifedepartment.com/fishing/fishing-guides","label":"Oklahoma’s fishing guide directory"}],
+    species: ["striped-bass","catfish"],
   },
   {
     id: "ok-adventure-texoma",
@@ -1228,7 +1229,8 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     name: "Kaff Charters LLC",
     region: "keystone-lake-tulsa-and-north-central-oklahoma",
     locations: [{"kind":"locality","value":"Ponca City, OK"}],
-    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/52137"}],
+    sources: [{"kind":"official","url":"https://kaffcharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/52137"}],
+    species: ["paddlefish"],
   },
   {
     id: "ok-rodneys-guide-service",

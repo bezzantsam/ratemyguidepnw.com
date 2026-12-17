@@ -306,14 +306,6 @@ export const hawaiiPublicListings: readonly HawaiiPublicListing[] = [
     waterTypes: ["inshore-and-flats"],
   },
   {
-    id: "hi-hawaii-sports-events-and-adventures",
-    name: "Hawaii Sports Events and Adventures",
-    region: "oahu",
-    vessel: "Grand Slam",
-    locations: [{"kind":"service-area","value":"Haleiwa"}],
-    sources: [{"kind":"official","url":"https://sportfishinghawaii.com/"}],
-  },
-  {
     id: "hi-live-bait-sport-fishing",
     name: "Live Bait Sport Fishing",
     region: "oahu",

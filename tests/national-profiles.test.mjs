@@ -353,11 +353,11 @@ const retiredGone = Object.entries(registry.retired).filter(([, r]) => !r.redire
 
 test('retired ids: every published id that became a held card is registered, and redirects exactly when it has a keeper', () => {
   assert.equal(registry.version, 2);
-  // 7 published profiles became held cards in assembly pass 11: four have a keeper, three have none
+  // 7 published profiles became held cards in assembly pass 11: four have a keeper, three have none. Release 63 removed hi-hawaii-sports-events-and-adventures (only link became a gambling site): no keeper, so a 404
   const publishedThenHeld = Object.entries(registry.retired).filter(([, r]) => /^(duplicate-of:|third audit hold)/.test(r.reason) && !/^was withheld/.test(r.reason));
   assert.equal(publishedThenHeld.length, 7);
   assert.equal(retiredWithKeeper.length, 4);
-  assert.deepEqual(retiredGone.filter(([, r]) => !/^was withheld/.test(r.reason)).map(([id]) => id).sort(), ['ny-reel-easy-charters', 'sc-aquasafaris-inshore-offshore-fishing', 'wv-women-wine-waders']);
+  assert.deepEqual(retiredGone.filter(([, r]) => !/^was withheld/.test(r.reason)).map(([id]) => id).sort(), ['hi-hawaii-sports-events-and-adventures', 'ny-reel-easy-charters', 'sc-aquasafaris-inshore-offshore-fishing', 'wv-women-wine-waders']);
   assert.deepEqual(redirectsFile.redirects.map(r => r.from).sort(), retiredWithKeeper.map(([id, r]) => `/${r.state}/${id}`).sort());
   const expected = {
     '/hawaii/hi-deep-sea-fishing-kauai': '/hawaii/hi-captain-js-deep-sea-fishing-kauai',

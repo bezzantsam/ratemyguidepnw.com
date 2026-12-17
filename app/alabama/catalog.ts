@@ -2039,7 +2039,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "other-alabama-waters",
     locations: [{"kind":"departure","value":"Gulf Shores, AL"}],
     sources: [{"kind":"official","url":"https://www.6deepfishing.com/"}],
-    species: ["red-snapper"],
+    species: ["red-snapper","king-mackerel","redfish","spanish-mackerel","sheepshead","flounder","mangrove-snapper","grouper","jack-crevalle","black-drum","x-trout","x-tuna"],
   },
   {
     id: "al-boat-day-cruises",

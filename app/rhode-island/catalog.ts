@@ -205,7 +205,8 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     name: "Persuader Sportfishing Charters",
     region: "south-county",
     locations: [{"kind":"locality","value":"Point Judith, RI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.visitrhodeisland.com/listing/persuader-sportfishing-charters/8460/"}],
+    sources: [{"kind":"official","url":"https://www.persuaderboat.com/Home.html"},{"kind":"tourism-directory","url":"https://www.visitrhodeisland.com/listing/persuader-sportfishing-charters/8460/"}],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","scup","shark","bluefin-tuna","bonito","mahi-mahi","yellowfin-tuna","cod","marlin","swordfish","x-wahoo"],
   },
   {
     id: "ri-watch-hill-charters",

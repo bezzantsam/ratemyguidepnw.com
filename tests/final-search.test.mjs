@@ -56,7 +56,7 @@ test('every published vessel finds its operator, including punctuation, shared n
   const {interpretPhrase,listingsCalled}=load('lib/scoped-search/phrase');
   const boats=load('lib/national-profiles/profiles-index.json').flatMap(p=>p.vessel?
     p.vessel.split(/[,;]|\s+\/\s+/).map(name=>[p.id,name.trim()]):[]);
-  assert.ok(boats.length>=254);
+  assert.ok(boats.length>=253); // release 63 removed a Hawaii listing that named a boat
   for(const [id,name] of boats){
     assert.ok(listingsCalled(name,records)?.some(r=>r.id===id),name);
     const query=interpretPhrase('"'+name+'"',records,scopeGeo).query;

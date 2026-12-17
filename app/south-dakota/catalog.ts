@@ -66,7 +66,8 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     name: "Reel Therapy Guide Service",
     region: "glacial-lakes",
     locations: [{"kind":"service-area","value":"Webster region"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.sdglaciallakes.com/directory/reel-therapy-guide-service/"}],
+    sources: [{"kind":"official","url":"https://www.reeltherapyguideservice.com/"},{"kind":"tourism-directory","url":"https://www.sdglaciallakes.com/directory/reel-therapy-guide-service/"}],
+    species: ["walleye","perch"],
   },
   {
     id: "sd-waubay-lake-guide-service",

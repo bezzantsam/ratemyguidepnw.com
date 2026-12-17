@@ -531,7 +531,8 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     name: "Mushin Sportfishing LLC",
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"base","value":"Manasquan Inlet, NJ"}],
-    sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+    sources: [{"kind":"official","url":"https://mushinsportfishing.com/"},{"kind":"state-directory","url":"https://data.ny.gov/d/mxx4-xx35","label":"New York State’s party and charter boat directory"}],
+    species: ["striped-bass","flounder","black-sea-bass","tautog","bluefish","tuna-other","shark","tilefish","marlin","cod","x-spanish-mackerel","x-swordfish"],
   },
   {
     id: "nj-shore-catch-sportfishing",

@@ -2364,7 +2364,6 @@
    "hi-go-fishing-hawaii",
    "hi-hawaii-flats-fishing",
    "hi-hawaii-on-the-fly",
-   "hi-hawaii-sports-events-and-adventures",
    "hi-live-bait-sport-fishing",
    "hi-lucky-lass-haleiwa-charters",
    "hi-magic-sport-fishing",
@@ -8217,6 +8216,11 @@
    "state": "hawaii",
    "reason": "duplicate-of:hawaii:hi-captain-js-deep-sea-fishing-kauai",
    "redirect": "/hawaii/hi-captain-js-deep-sea-fishing-kauai"
+  },
+  "hi-hawaii-sports-events-and-adventures": {
+   "state": "hawaii",
+   "reason": "owner decision: removed",
+   "redirect": null
   },
   "id-boise-river-guides": {
    "state": "idaho",

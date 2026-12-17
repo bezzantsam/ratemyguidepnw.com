@@ -1265,7 +1265,8 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "Rednek Outfitters",
     region: "lake-erie-port-not-listed",
     locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
-    sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.rednekoutfitters.com/"},{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    species: ["walleye"],
   },
   {
     id: "oh-meye-time-charters",
@@ -1782,7 +1783,8 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "In the Net Charters",
     region: "lake-erie-port-not-listed",
     locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
-    sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://inthenetcharters.com/"},{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    species: ["walleye","perch","x-chinook-salmon-king-salmon","x-trout"],
   },
   {
     id: "oh-b-r-fishing-charters",
@@ -2034,7 +2036,8 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "JK Charters",
     region: "lake-erie-port-not-listed",
     locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
-    sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://lakeeriesportfishingcharter.com/"},{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    species: ["walleye","smallmouth-bass"],
   },
   {
     id: "oh-wanderer-charters",
@@ -2073,7 +2076,8 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "Eye Detective Sport Fishing",
     region: "lake-erie-port-not-listed",
     locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
-    sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://eyedetectivecharters.com/"},{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    species: ["walleye","perch"],
   },
   {
     id: "oh-slo-trolln-llc",
@@ -2146,7 +2150,8 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "Irish Eyes Sportfishing",
     region: "lake-erie-port-not-listed",
     locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
-    sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://irisheyessportfishing.com/"},{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    species: ["perch","steelhead"],
   },
   {
     id: "oh-pistols-charters",
@@ -2160,7 +2165,8 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "Billy Joe Charters",
     region: "lake-erie-port-not-listed",
     locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
-    sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.billyjoecharters.com/"},{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    species: ["walleye","perch"],
   },
   {
     id: "oh-its-about-time-fishing-charter-llc",
@@ -2550,7 +2556,8 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "Anger Mgmt Fishing Charters",
     region: "lake-erie-port-not-listed",
     locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
-    sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.angermanagementfishingteam.com/"},{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    species: ["walleye"],
   },
   {
     id: "oh-wanna-walleye-sportfishing",
@@ -2628,7 +2635,8 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "Wild Water Charters",
     region: "lake-erie-port-not-listed",
     locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
-    sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://wildwatercharters.com/"},{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    species: ["walleye"],
   },
   {
     id: "oh-captain-parks-charters",
@@ -2925,7 +2933,8 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "Offshore A-Count Sportfishing Inc.",
     region: "lake-erie-port-not-listed",
     locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
-    sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.offshoreacount.com/"},{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    species: ["walleye","perch","x-salmon","x-trout"],
   },
   {
     id: "oh-team-kat-tagious",
@@ -2962,7 +2971,8 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "Stackin Fish Charters LLC",
     region: "lake-erie-port-not-listed",
     locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
-    sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://stackinfishcharters.com/"},{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    species: ["walleye"],
   },
   {
     id: "oh-stackineyescharters",
@@ -3088,7 +3098,8 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "Bob Troxel's Guide Service",
     region: "lake-erie-port-not-listed",
     locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
-    sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://www.lakeeriesmallmouth.com/"},{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    species: ["smallmouth-bass"],
   },
   {
     id: "oh-erie-sunrise-charters-llc",

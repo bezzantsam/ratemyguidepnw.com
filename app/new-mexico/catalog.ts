@@ -360,7 +360,8 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     name: "Mountaineer Outdoors Guide Service LLC",
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"Navajo Lake State Park, NM"}],
-    sources: [{"kind":"state-directory","url":"https://wwwapps.emnrd.nm.gov/SPD/OutfitterPublic/Default.aspx","label":"New Mexico State Parks’ fishing guide directory"}],
+    sources: [{"kind":"official","url":"https://mountaineeroutdoorsguideservices.com/"},{"kind":"state-directory","url":"https://wwwapps.emnrd.nm.gov/SPD/OutfitterPublic/Default.aspx","label":"New Mexico State Parks’ fishing guide directory"}],
+    species: ["rainbow-trout","brown-trout"],
   },
   {
     id: "nm-osprey-angler",

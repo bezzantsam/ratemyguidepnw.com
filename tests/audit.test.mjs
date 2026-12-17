@@ -31,7 +31,7 @@ async function route(load,file,params){
   heading:list.filter(n=>n.type==='h1').map(n=>n.props.children),links:list.map(n=>n.props.href).filter(h=>typeof h==='string')};
 }
 test('published profile URLs, exact titles and H1s survive the release',async t=>{
- assert.equal(profiles.size,9153);
+ assert.equal(profiles.size,9152); // release 63 removed hi-hawaii-sports-events-and-adventures
  const groups={national:[],OR:[],WA:[]};
  const other=new Set();let external=0;
  for(const [path,[file,params]] of profiles){
@@ -55,7 +55,7 @@ test('published profile URLs, exact titles and H1s survive the release',async t=
  }
  const hashes=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,digest(v)]));
  assert.deepEqual(hashes,{
-  "national": "6646824354e3a698e8ac8e3aad50d4cb05f9b7159794c3765122efff6433fcf1",
+  "national": "043f39915f58655d7c7d9fc659c29e0cffd4f97cd66a106da823b7ea2cb82956",
   "OR": "7b0ed3067d32648b13a4e3672c0006609c8958c7e3036dda4c822826c22aa2d6",
   "WA": "52ca19cd12d39cc16ed796c729d73c459199ec1f52b23aafcc519ccc5da4cb53"
  });
@@ -66,7 +66,7 @@ test('sitemap contains exactly the indexable paths and middleware leaves them al
  const site=await after('app/sitemap').default(),urls=new Set(site.map(s=>s.url));
  // The region pages are added; every other address is the one the sitemap had before them.
  assert.deepEqual([...urls].map(u=>u.slice(PUBLIC_ORIGIN.length)).filter(p=>p.includes('/areas/')).sort(),[...areas.keys()].sort());
- assert.equal(digest([...urls].filter(u=>!u.includes('/areas/'))),'f581b38b95f45705389f60971671e2ccac1c0f567f890a528ae06bda09cb6510');
+ assert.equal(digest([...urls].filter(u=>!u.includes('/areas/'))),'1a10cb3fee29602a9a13d566c9432659f1a422d55e258a5dd9537a746e8c30de');
  assert.equal(urls.size,site.length);
  for(const url of urls){
   const u=new URL(url);
@@ -101,7 +101,7 @@ test('real /search route after redirects, without live updates',async t=>{
   t.diagnostic(JSON.stringify([q,r.query.scope.name,r.total,r.rows[0]?.name]));
   assert.deepEqual([r.query.scope.name,r.query.q,r.query.species],[state,text,fish]);
   assert.ok(r.total&&new Set(r.ids).size===r.total);
-  const totals={'Portland OR':2,'Portland ME':19,'Michigan City salmon':6,'Delaware River':31,'Miami tarpon':12,'':9151};
+  const totals={'Portland OR':2,'Portland ME':19,'Michigan City salmon':6,'Delaware River':31,'Miami tarpon':12,'':9150};
   if(q in totals)assert.equal(r.total,totals[q]);
   if(boat)assert.equal(r.rows[0].name,boat);
   if(!q)assert.equal(r.total,after('lib/scoped-search/live').scopedRecords().length);

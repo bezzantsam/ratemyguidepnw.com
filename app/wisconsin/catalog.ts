@@ -5,7 +5,7 @@ export type WisconsinLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type WisconsinLocation = Readonly<{ kind: WisconsinLocationKind; value: string }>;
 export type WisconsinSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type WisconsinSource = Readonly<{ kind: WisconsinSourceKind; url: `https://${string}`; label?: string }>;
-export type WisconsinSpeciesId = 'walleye' | 'chinook-salmon' | 'brown-trout' | 'lake-trout' | 'coho-salmon' | 'salmon-other' | 'trout-general' | 'musky' | 'northern-pike' | 'smallmouth-bass' | 'perch' | 'panfish' | 'rainbow-trout' | 'crappie' | 'steelhead' | 'largemouth-bass' | 'bass-other' | 'catfish' | 'x-brook-trout' | 'x-burbot' | 'x-carp' | 'x-cisco' | 'x-hybrid-striped-bass' | 'x-lake-sturgeon' | 'x-muskellunge-muskie' | 'x-sauger' | 'x-white-bass' | 'x-whitefish';
+export type WisconsinSpeciesId = 'walleye' | 'chinook-salmon' | 'brown-trout' | 'lake-trout' | 'coho-salmon' | 'salmon-other' | 'trout-general' | 'musky' | 'northern-pike' | 'smallmouth-bass' | 'perch' | 'panfish' | 'rainbow-trout' | 'crappie' | 'steelhead' | 'largemouth-bass' | 'bass-other' | 'catfish' | 'x-brook-trout' | 'x-burbot' | 'x-carp' | 'x-cisco' | 'x-hybrid-striped-bass' | 'x-lake-sturgeon' | 'x-muskellunge-muskie' | 'x-sauger' | 'x-smelt' | 'x-white-bass' | 'x-whitefish';
 export type WisconsinWaterTypeId = 'offshore' | 'nearshore' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type WisconsinFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type WisconsinPublicListing = Readonly<{
@@ -803,7 +803,8 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     name: "Door County Charters",
     region: "door-county",
     locations: [{"kind":"locality","value":"Baileys Harbor, WI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.doorcounty.com/business-directory/water-activities/door-county-charters/"}],
+    sources: [{"kind":"official","url":"https://www.doorcountycharters.com/"},{"kind":"tourism-directory","url":"https://www.doorcounty.com/business-directory/water-activities/door-county-charters/"}],
+    species: ["walleye","brown-trout","lake-trout","salmon-other","northern-pike","perch","rainbow-trout","bass-other","x-burbot","x-carp","x-smelt","x-whitefish"],
   },
   {
     id: "wi-hook-em-cook-em-llc",
@@ -1610,6 +1611,7 @@ export const wisconsinSpeciesLabels: Readonly<Record<WisconsinSpeciesId, string>
   'x-lake-sturgeon': 'Lake sturgeon',
   'x-muskellunge-muskie': 'Muskellunge (muskie)',
   'x-sauger': 'Sauger',
+  'x-smelt': 'Smelt',
   'x-white-bass': 'White bass',
   'x-whitefish': 'Whitefish',
 };
@@ -1633,7 +1635,7 @@ export const wisconsinSpeciesOptions: readonly WisconsinFilterOption<WisconsinSp
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
-  { id: 'other-species', label: 'Other species', members: ['x-brook-trout', 'x-burbot', 'x-carp', 'x-cisco', 'x-hybrid-striped-bass', 'x-lake-sturgeon', 'x-muskellunge-muskie', 'x-sauger', 'x-white-bass', 'x-whitefish'] },
+  { id: 'other-species', label: 'Other species', members: ['x-brook-trout', 'x-burbot', 'x-carp', 'x-cisco', 'x-hybrid-striped-bass', 'x-lake-sturgeon', 'x-muskellunge-muskie', 'x-sauger', 'x-smelt', 'x-white-bass', 'x-whitefish'] },
 ];
 
 export const wisconsinWaterTypeLabels: Readonly<Record<WisconsinWaterTypeId, string>> = {
