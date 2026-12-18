@@ -171,7 +171,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "beaver-lake-and-northwest-arkansas",
     locations: [{"kind":"base","value":"Rogers, AR"}],
     sources: [{"kind":"official","url":"https://charliesfishingguidebeaverlake.com/"}],
-    species: ["striped-bass"],
+    species: ["striped-bass","bass-other"],
     waterTypes: ["reservoir"],
   },
   {

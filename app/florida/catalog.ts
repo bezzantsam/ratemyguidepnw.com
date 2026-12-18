@@ -981,7 +981,8 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     name: "Sweet E'Nuf Charters",
     region: "marathon-and-middle-keys",
     locations: [{"kind":"locality","value":"Marathon, FL"}],
-    sources: [{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/sweet-enuf-charters"}],
+    sources: [{"kind":"official","url":"https://www.sweetenufcharters.com/"},{"kind":"tourism-directory","url":"https://visitfloridakeys.com/business-directory/sweet-enuf-charters"}],
+    species: ["tarpon","grouper","snook","snapper-other","cobia","wahoo","sailfish","tuna-other","amberjack","mangrove-snapper","x-african-pompano","x-cero-mackerel","x-swordfish"],
   },
   {
     id: "rippin-line-charters",
@@ -1943,7 +1944,8 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     name: "Backcountry Outfitters Destin",
     region: "pensacola-destin-and-the-emerald-coast",
     locations: [{"kind":"locality","value":"Fort Walton Beach, FL"}],
-    sources: [{"kind":"marketplace","url":"https://captainexperiences.com/guides/backcountry-outfitters-destin-llc"}],
+    sources: [{"kind":"official","url":"https://backcountryoutfittersdestin.com/"},{"kind":"marketplace","url":"https://captainexperiences.com/guides/backcountry-outfitters-destin-llc"}],
+    species: ["grouper","shark","tuna-other","amberjack"],
   },
   {
     id: "fl-backlash-charter-fishing",
@@ -2421,7 +2423,8 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     name: "Bout Time Charters",
     region: "pensacola-destin-and-the-emerald-coast",
     locations: [{"kind":"locality","value":"Pensacola Beach, FL"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.visitpensacola.com/directory/bout-time-charters/"}],
+    sources: [{"kind":"official","url":"https://www.bouttimecharters.net/"},{"kind":"tourism-directory","url":"https://www.visitpensacola.com/directory/bout-time-charters/"}],
+    species: ["redfish","tarpon","grouper","shark","mahi-mahi","cobia","wahoo","king-mackerel","tuna-other","amberjack","sheepshead","flounder","x-spanish-mackerel","x-swordfish","x-yellowfin-tuna"],
   },
   {
     id: "fl-chulamar-inc-fishing-fleet",
@@ -3606,7 +3609,8 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     name: "Capt. Jared Fishing Charters",
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"locality","value":"Dunedin, FL"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.visitstpeteclearwater.com/profile/capt-jared-fishing-charters/139390"}],
+    sources: [{"kind":"official","url":"https://www.captjared.com/"},{"kind":"tourism-directory","url":"https://www.visitstpeteclearwater.com/profile/capt-jared-fishing-charters/139390"}],
+    species: ["redfish","tarpon","snook","snapper-other","shark","sheepshead","flounder","black-drum","x-jack","x-ladyfish","x-pompano-florida-pompano","x-spanish-mackerel"],
   },
   {
     id: "fl-captain-dustin-fishing-charters-3147",
@@ -3863,7 +3867,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "nature-coast-and-tampa-bay",
     locations: [{"kind":"base","value":"CW Resort & Marina, Clearwater Beach, FL"}],
     sources: [{"kind":"official","url":"https://ucatchfish.com/"},{"kind":"tourism-directory","url":"https://www.visitstpeteclearwater.com/profile/unreel-fishing-outfitters/143076"}],
-    species: ["shark"],
+    species: ["grouper","shark","wahoo","sailfish","tuna-other","amberjack","x-hogfish","x-red-snapper","x-spanish-mackerel"],
     waterTypes: ["offshore","nearshore"],
   },
   {
@@ -4995,7 +4999,7 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     region: "treasure-coast-palm-beaches-and-south-florida",
     locations: [{"kind":"service-area","value":"Lake Okeechobee, FL"}],
     sources: [{"kind":"official","url":"https://jjbassfishing.com/"}],
-    species: ["x-bass","x-crappie"],
+    species: ["x-bass","x-crappie","x-peacock-bass"],
     waterTypes: ["lake"],
   },
   {

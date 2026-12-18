@@ -445,7 +445,8 @@ export const marylandPublicListings: readonly MarylandPublicListing[] = [
     name: "Double D Charter Fishing",
     region: "chesapeake-bay",
     locations: [{"kind":"locality","value":"Solomons, MD"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.visitmaryland.org/listing/fishing/double-d-charter-fishing"}],
+    sources: [{"kind":"official","url":"https://www.doubledcharterfishing.com/"},{"kind":"tourism-directory","url":"https://www.visitmaryland.org/listing/fishing/double-d-charter-fishing"}],
+    species: ["striped-bass"],
   },
   {
     id: "md-chesapeake-bay-fishing-parties",

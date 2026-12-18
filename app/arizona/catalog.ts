@@ -480,7 +480,7 @@ export const arizonaPublicListings: readonly ArizonaPublicListing[] = [
     region: "other-arizona-waters",
     locations: [{"kind":"base","value":"Yuma, AZ"}],
     sources: [{"kind":"official","url":"https://yumaoutfitter.com/"}],
-    species: ["bass-other"],
+    species: ["bass-other","catfish"],
     waterTypes: ["lake","river-or-stream"],
   },
 ];

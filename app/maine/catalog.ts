@@ -262,7 +262,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "york-and-the-southern-maine-coast",
     locations: [{"kind":"base","value":"Wells, ME"}],
     sources: [{"kind":"official","url":"https://springtidechartersmaine.com/"}],
-    species: ["striped-bass","tuna-other"],
+    species: ["striped-bass","cod","haddock","bluefin-tuna","tuna-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -524,7 +524,7 @@ export const mainePublicListings: readonly MainePublicListing[] = [
     region: "boothbay-harbor-and-midcoast-maine",
     locations: [{"kind":"base","value":"Bath, ME"}],
     sources: [{"kind":"official","url":"https://obsessioncharters.com/"}],
-    species: ["striped-bass"],
+    species: ["striped-bass","bluefish"],
     waterTypes: ["inshore-and-flats","river-or-stream"],
   },
   {

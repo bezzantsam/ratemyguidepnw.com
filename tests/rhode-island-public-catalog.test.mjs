@@ -21,14 +21,14 @@ function load(path, imports = {}) {
 
 const expectedIds = ["ri-pamela-may","ri-hooked-on-a-feeling-charters","ri-pushing-limits-sportfishing","ri-sakarak-charters","ri-jl-charters","ri-reel-to-reel-sportfishing-llc","ri-spearit-charters-rhode-island","ri-northeast-anglers","ri-eternal-sportfishing","ri-l-il-toot-charters-inc","ri-maverick-charters","ri-great-run-fishing-charters","ri-captain-sheriff-s-fishing-charters","ri-maridee-sportfishing-charters","ri-adventure-rhode-island-fishing-charters","ri-flukin-sport-fishing-charters","ri-patty-j-charter-fishing","ri-drifter-too-sportfishing-charters","ri-miller-time-sportfishing-charters","ri-thomcat-charters","ri-persuader-sportfishing-charters","ri-watch-hill-charters","ri-blue-line-charters","ri-angler-management-fishing-charters","ri-adventure-charters","ri-east-coast-charters","ri-semper-gratus-fishing-charters","ri-jimmy-ocean-fishing-guide-service","ri-rogue-charter","ri-rhode-island-sport-fishing","ri-fish-trap-sportfishing","ri-soco-fishing","ri-fishing-charters-ri","ri-priority-charters","ri-ed-lombardos-new-england-fly-fishing-school","ri-aerie-charters","ri-days-work-charters","ri-aces-wild-charters","ri-misty-charters","ri-c-devil-ii-sportfishing","ri-frances-fleet","ri-snappa-charters","ri-big-game-sportfishing-charters","ri-booked-off-charters","ri-sea-hawk-charters","ri-reel-addiction-charters","ri-captain-cook-charters","ri-rigid-fishing-charters","ri-mv-charters","ri-bragaboutit-charters","ri-skinny-water-charters","ri-patterson-guide-service","ri-sara-star-fishing-charters","ri-fishnewportri-fishing-charters","ri-flippin-out-charters","ri-bare-bones-charters","ri-coastal-current-charters","ri-overtime-sportfishing","ri-blitzen-fishing-charters","ri-island-time-fishing","ri-no-fluke-fishing-charters-tours","ri-islander-charters","ri-archangel-fishing-charters","ri-city-by-the-sea-charters","ri-newport-sport-fishing-charters","ri-on-the-rocks-charters","ri-tall-tailz-charters","ri-b-hagz-baits-adventures","ri-spearfishing-ri","ri-snowfly-charters","ri-block-island-fishworks","ri-hula-charters","ri-block-island-fishing-charters","ri-carol-j-charters","ri-charter-boat-mako-ii","ri-played-for-it-charters"];
 const expectedCount = 76;
-const expectedLinkCount = 87;
-const expectedDigest = "b89567c5bdc6d3058b80e050ed39cab5dedd25ffc1e28e5535432685583f8c77";
+const expectedLinkCount = 88;
+const expectedDigest = "84616da82d3135c26b369c30670fe0933bc439bcef18404ef3d8638b5a258c48";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["south-county","South County"],["newport-and-narragansett-bay","Newport and Narragansett Bay"],["block-island","Block Island"],["other-rhode-island-waters","Other Rhode Island waters"]];
 const expectedRegionCounts = {"south-county":45,"newport-and-narragansett-bay":24,"block-island":4,"other-rhode-island-waters":3};
 const expectedKindCounts = {"service-area":20,"base":21,"locality":18,"departure":17};
-const expectedSourceCounts = {"official":62,"marketplace":15,"tourism-directory":10};
+const expectedSourceCounts = {"official":63,"marketplace":15,"tourism-directory":10};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
 const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","tourism-directory":"Tourism directory listing"};
 const urlPrefixes = {"marketplace":"https://fishingbooker.com/charters/view/"};
@@ -41,7 +41,7 @@ const unusedLabels = /State directory listing/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
 const speciesLabels = {"striped-bass":"Striped bass","flounder":"Flounder","bluefish":"Bluefish","black-sea-bass":"Black sea bass","tautog":"Tautog","scup":"Scup","shark":"Shark","bluefin-tuna":"Bluefin tuna","tuna-other":"Tuna (other)","bonito":"Bonito","false-albacore":"False albacore","mahi-mahi":"Mahi-mahi","yellowfin-tuna":"Yellowfin tuna","cod":"Cod","marlin":"Marlin","swordfish":"Swordfish","bass-other":"Bass (other)","x-albacore-tuna":"Albacore tuna","x-atlantic-mackerel":"Atlantic mackerel","x-billfish":"Billfish","x-brown-trout":"Brown trout","x-cunner":"Cunner","x-dogfish":"Dogfish","x-jack":"Jack","x-mackerel":"Mackerel","x-mahi-mahi":"Mahi-mahi","x-rainbow-trout":"Rainbow trout","x-sea-robin":"Sea robin","x-skate":"Skate","x-snapper":"Snapper","x-spanish-mackerel":"Spanish mackerel","x-squid":"Squid","x-tautog-blackfish":"Tautog (blackfish)","x-triggerfish":"Triggerfish","x-wahoo":"Wahoo","x-weakfish":"Weakfish"};
 const waterLabels = {"offshore":"Offshore","nearshore":"Nearshore","inshore-and-flats":"Inshore and flats","bay":"Bay","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 68;
+const expectedSpeciesCards = 70;
 const expectedWaterCards = 52;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";

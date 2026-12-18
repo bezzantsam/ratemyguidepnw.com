@@ -201,6 +201,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "raritan-bay-and-sandy-hook",
     locations: [{"kind":"departure","value":"Perth Amboy Harborside Marina, Perth Amboy, NJ"}],
     sources: [{"kind":"official","url":"https://morningdewfishing.com/"}],
+    species: ["flounder","tautog"],
   },
   {
     id: "nj-panfish-on-fly",

@@ -537,7 +537,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "central-illinois-lakes",
     locations: [{"kind":"service-area","value":"Central Illinois"}],
     sources: [{"kind":"official","url":"https://centralilcrappieguide.com/"}],
-    species: ["crappie","white-bass"],
+    species: ["crappie","white-bass","x-yellow-bass"],
     waterTypes: ["lake"],
   },
   {

@@ -147,7 +147,7 @@ test('all published route titles, profile links, state return links and sitemap 
       for(const href of [regionHref(slug,p.regionId),'/'+slug,'/search?scope='+slug,...p.sources.map(s=>s.url)])assert.ok(links.includes(href),path);
     }
   }
-  assert.deepEqual([paths.size,national,thin],[9152,7967,76]);
+  assert.deepEqual([paths.size,national,thin],[9152,7967,75]);
   const redirects=load('lib/national-profiles/profile-redirects.json').redirects;
   for(const {from,to,status} of redirects){
     assert.equal(status,301);assert.equal(profileRedirectTarget(from),to);

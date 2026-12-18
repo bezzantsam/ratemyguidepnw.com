@@ -153,7 +153,8 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     name: "The Angler’s Edge",
     region: "reno-carson-valley-and-the-east-walker-river",
     locations: [{"kind":"base","value":"Gardnerville, NV"}],
-    sources: [{"kind":"tourism-directory","url":"https://everythingcarson.com/listings/anglers-edge"}],
+    sources: [{"kind":"official","url":"https://www.theanglersedge.com/"},{"kind":"tourism-directory","url":"https://everythingcarson.com/listings/anglers-edge"}],
+    species: ["cutthroat-trout","brown-trout","rainbow-trout","trout-general","x-brook-trout"],
   },
   {
     id: "nv-current-fly-fishing",

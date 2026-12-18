@@ -48,7 +48,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     vessel: "Easy Ryder",
     locations: [{"kind":"locality","value":"Ketchikan, AK"}],
     sources: [{"kind":"official","url":"https://ketchikansportfishingcharters.com/"}],
-    species: ["halibut","salmon-other"],
+    species: ["halibut","salmon-other","rockfish-cabezon","lingcod"],
   },
   {
     id: "alaska-sportfishing-adventures-ketchikan",
@@ -734,7 +734,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "prince-william-sound-and-seward",
     locations: [{"kind":"base","value":"Valdez Small Boat Harbor, AK"}],
     sources: [{"kind":"official","url":"https://valdezwatertaxiandcharters.com/"}],
-    species: ["salmon-other","rockfish-cabezon"],
+    species: ["coho-salmon","salmon-other","rockfish-cabezon"],
   },
   {
     id: "big-alaska-fishing-charters-valdez",
@@ -2156,7 +2156,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "copper-river-valley",
     locations: [{"kind":"base","value":"Chitina, AK"}],
     sources: [{"kind":"official","url":"https://ak-x.com/"}],
-    species: ["salmon-other"],
+    species: ["chinook-salmon","salmon-other","sockeye-salmon"],
   },
   {
     id: "ak-klutina-salmon-charters-campground",
@@ -2394,7 +2394,7 @@ export const alaskaPublicListings: readonly AlaskaPublicListing[] = [
     region: "other-alaska-waters",
     locations: [{"kind":"base","value":"Cantwell, AK"}],
     sources: [{"kind":"official","url":"https://denaliflyfishing.com/"}],
-    species: ["grayling"],
+    species: ["rainbow-trout","grayling"],
     waterTypes: ["river-or-stream"],
   },
   {

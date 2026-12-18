@@ -66,7 +66,7 @@ test('sitemap contains exactly the indexable paths and middleware leaves them al
  const site=await after('app/sitemap').default(),urls=new Set(site.map(s=>s.url));
  // The region pages are added; every other address is the one the sitemap had before them.
  assert.deepEqual([...urls].map(u=>u.slice(PUBLIC_ORIGIN.length)).filter(p=>p.includes('/areas/')).sort(),[...areas.keys()].sort());
- assert.equal(digest([...urls].filter(u=>!u.includes('/areas/'))),'1a10cb3fee29602a9a13d566c9432659f1a422d55e258a5dd9537a746e8c30de');
+ assert.equal(digest([...urls].filter(u=>!u.includes('/areas/'))),'4fbfb9282131459d5f2eae51679cf113edccc12db8e42dbaa07c79a475c6cd4c');
  assert.equal(urls.size,site.length);
  for(const url of urls){
   const u=new URL(url);

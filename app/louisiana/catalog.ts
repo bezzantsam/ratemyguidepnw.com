@@ -1399,7 +1399,7 @@ export const louisianaPublicListings: readonly LouisianaPublicListing[] = [
     region: "delacroix-and-st-bernard-parish",
     locations: [{"kind":"base","value":"Shell Beach, LA"}],
     sources: [{"kind":"official","url":"https://www.unitedcharters.com/"}],
-    species: ["redfish","speckled-trout"],
+    species: ["redfish","speckled-trout","flounder","sheepshead","x-sand-seatrout"],
     waterTypes: ["inshore-and-flats"],
   },
   {

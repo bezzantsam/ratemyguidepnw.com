@@ -565,7 +565,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "roaring-fork-vail-and-colorado-river-valley",
     locations: [{"kind":"departure","value":"Beacon Landing Marina, Grand Lake, CO"}],
     sources: [{"kind":"official","url":"https://beaconlanding.com/"}],
-    species: ["lake-trout"],
+    species: ["rainbow-trout","brown-trout","kokanee","lake-trout"],
     waterTypes: ["reservoir"],
   },
   {
@@ -574,7 +574,7 @@ export const coloradoPublicListings: readonly ColoradoPublicListing[] = [
     region: "roaring-fork-vail-and-colorado-river-valley",
     locations: [{"kind":"base","value":"Granby, CO"}],
     sources: [{"kind":"official","url":"https://granbybaitandtackle.com/"}],
-    species: ["rainbow-trout","brown-trout"],
+    species: ["rainbow-trout","brown-trout","lake-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {

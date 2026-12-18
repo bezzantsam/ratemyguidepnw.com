@@ -111,7 +111,8 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     name: "Rig 3 Adventures",
     region: "orange-beach-and-gulf-shores",
     locations: [{"kind":"locality","value":"Orange Beach, AL"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.gulfshores.com/things-to-do/rig-3-adventures/"}],
+    sources: [{"kind":"official","url":"https://rig3adventures.com/"},{"kind":"tourism-directory","url":"https://www.gulfshores.com/things-to-do/rig-3-adventures/"}],
+    species: ["red-snapper","king-mackerel","flounder"],
   },
   {
     id: "al-blue-line-charters-llc",
@@ -1726,7 +1727,7 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     region: "lake-martin-and-coosa-river",
     locations: [{"kind":"service-area","value":"Tallapoosa River, AL"}],
     sources: [{"kind":"official","url":"https://eastalabamaflyfishing.com/"}],
-    species: ["bass-other"],
+    species: ["bass-other","x-carp"],
   },
   {
     id: "al-southern-slab-guide-service-llc",

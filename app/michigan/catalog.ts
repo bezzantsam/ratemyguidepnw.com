@@ -171,6 +171,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "monroe-detroit-river-and-lake-st-clair",
     locations: [{"kind":"service-area","value":"Detroit River, MI"}],
     sources: [{"kind":"official","url":"https://42degreesnorthguideservice.com/"}],
+    species: ["walleye","sturgeon"],
   },
   {
     id: "mi-eastside-fishing-charters",
@@ -2213,6 +2214,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "northern-michigan",
     locations: [{"kind":"service-area","value":"Northern Michigan"}],
     sources: [{"kind":"official","url":"https://wingandhook.com/"}],
+    species: ["brown-trout","brook-trout"],
   },
   {
     id: "mi-north-branch-outing-club",

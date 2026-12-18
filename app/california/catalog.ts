@@ -431,6 +431,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "orange-county",
     locations: [{"kind":"base","value":"Newport Beach, CA"}],
     sources: [{"kind":"official","url":"https://www.sealutionscharters.com/"}],
+    species: ["rockfish-cabezon","halibut","yellowtail","bluefin-tuna","white-seabass","yellowfin-tuna","calico-sand-bass","barracuda","x-bonito","x-marlin"],
   },
   {
     id: "ca-stoked-on-fishing-charters",
@@ -490,7 +491,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "los-angeles-long-beach",
     locations: [{"kind":"locality","value":"Long Beach, CA"}],
     sources: [{"kind":"official","url":"https://breakwallfishing.com/"}],
-    species: ["calico-sand-bass","x-mahi-mahi"],
+    species: ["calico-sand-bass","mahi-mahi","barracuda","x-bonito"],
   },
   {
     id: "ca-catalina-coastal-tours-fishing",
@@ -2003,7 +2004,7 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     region: "shasta-north-state",
     locations: [{"kind":"base","value":"Redding, CA"}],
     sources: [{"kind":"official","url":"https://www.fishkennedybrothers.com/"}],
-    species: ["steelhead","x-trout"],
+    species: ["steelhead","rainbow-trout","x-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {

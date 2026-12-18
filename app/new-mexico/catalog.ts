@@ -81,6 +81,7 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     region: "san-juan-river-and-navajo-lake",
     locations: [{"kind":"service-area","value":"San Juan River, New Mexico"}],
     sources: [{"kind":"official","url":"https://boneflyfishing.com/"}],
+    species: ["rainbow-trout","brown-trout"],
   },
   {
     id: "nm-desert-drifts-angling",

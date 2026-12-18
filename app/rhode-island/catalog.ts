@@ -181,7 +181,8 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "south-county",
     vessel: "Drifter Too",
     locations: [{"kind":"base","value":"Jerusalem, South Kingstown, RI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.visitrhodeisland.com/listing/drifter-too-sportfishing-charters/8325/"}],
+    sources: [{"kind":"official","url":"https://charterfishingadventure.net/"},{"kind":"tourism-directory","url":"https://www.visitrhodeisland.com/listing/drifter-too-sportfishing-charters/8325/"}],
+    species: ["striped-bass","flounder","bluefish","black-sea-bass","tautog","scup","shark","tuna-other","cod"],
   },
   {
     id: "ri-miller-time-sportfishing-charters",
@@ -687,6 +688,7 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     region: "other-rhode-island-waters",
     locations: [{"kind":"service-area","value":"Narragansett Bay, RI"}],
     sources: [{"kind":"official","url":"https://playedforitcharters.com/"}],
+    species: ["striped-bass","bluefish","tautog"],
   },
 ];
 

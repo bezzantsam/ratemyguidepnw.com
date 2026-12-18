@@ -21,14 +21,14 @@ function load(path, imports = {}) {
 
 const expectedIds = ["nv-tahoe-sport-fishing","nv-tessies-guide-service","nv-reel-lentless-fishing-charters","nv-sierra-fin-addicts","nv-nor-cal-charters","nv-tahoe-trophy-trout","nv-tahoe-topliners-sportfishing","nv-great-basin-guide-service","nv-arlos-fly-fishing","nv-gilligans-guide-service","nv-sweetwater-outpost","nv-matt-heron-fly-fishing","nv-walker-river-outfitters","nv-the-anglers-edge","nv-current-fly-fishing","nv-reno-fly-shop","nv-bucking-trout-outfitters","nv-jd-richey-sportfishing","nv-pyramid-fly-guy","nv-trout-creek-outfitters","nv-sierra-drifters-guide-service","nv-pyramid-lake-fishing-trips","nv-pyramid-lake-fly-fishing","nv-pyramid-fly-co","nv-pilot-peak-guide-service","nv-pyramid-lake-anglers","nv-lacey-s-guide-service","nv-off-the-hook-fly-fishing","nv-chrome-charters","nv-paba-pa-a-pakwega","nv-kooyooe-pa-a-guides","nv-sierra-troutdoorsman","nv-lake-tahoe-fishing-trips","nv-nevada-high-desert-outfitters","nv-jarbidge-wilderness-guide-and-packing","nv-hidden-lake-outfitters","nv-g-j-outdoors","nv-elko-guide-service","nv-western-wildlife-adventures","nv-flies-by-vickie","nv-steckel-fishing","nv-hooked-on-stripers","nv-las-vegas-sportfishing","nv-fishfinders-guide-service","nv-las-vegas-fishing-tours"];
 const expectedCount = 45;
-const expectedLinkCount = 48;
-const expectedDigest = "eb95c1716fd0b36c38e2632f4ecf9cea755c25d9ae47f84cfbd4722d5d165859";
+const expectedLinkCount = 49;
+const expectedDigest = "bdcbd19b3c57da154955d918454db7815225d20f20be294685a0c54895b32cbc";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["lake-tahoe","Lake Tahoe"],["reno-carson-valley-and-the-east-walker-river","Reno, Carson Valley and the East Walker River"],["pyramid-lake","Pyramid Lake"],["elko-the-ruby-mountains-and-northeast-nevada","Elko, the Ruby Mountains and northeast Nevada"],["lake-mead-and-laughlin","Lake Mead and Laughlin"]];
 const expectedRegionCounts = {"lake-tahoe":7,"reno-carson-valley-and-the-east-walker-river":9,"pyramid-lake":17,"elko-the-ruby-mountains-and-northeast-nevada":7,"lake-mead-and-laughlin":5};
 const expectedKindCounts = {"locality":8,"service-area":34,"departure":1,"base":2};
-const expectedSourceCounts = {"official":42,"state-directory":1,"tourism-directory":2,"marketplace":3};
+const expectedSourceCounts = {"official":43,"state-directory":1,"tourism-directory":2,"marketplace":3};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
 const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","tourism-directory":"Tourism directory listing","state-directory":"State directory listing"};
 const urlPrefixes = {"marketplace":"https://fishingbooker.com/charters/view/"};
@@ -41,7 +41,7 @@ const unusedLabels = null;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
 const speciesLabels = {"cutthroat-trout":"Cutthroat trout","brown-trout":"Brown trout","rainbow-trout":"Rainbow trout","trout-general":"Trout (general)","lake-trout":"Lake trout","kokanee":"Kokanee","smallmouth-bass":"Smallmouth bass","striped-bass":"Striped bass","x-bass":"Bass","x-bonefish":"Bonefish","x-brook-trout":"Brook trout","x-carp":"Carp","x-catfish":"Catfish","x-largemouth-bass":"Largemouth bass","x-peacock-bass":"Peacock bass","x-permit":"Permit","x-shad":"Shad","x-tarpon":"Tarpon","x-whitefish":"Whitefish"};
 const waterLabels = {"inshore-and-flats":"Inshore and flats","lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 40;
+const expectedSpeciesCards = 41;
 const expectedWaterCards = 36;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";

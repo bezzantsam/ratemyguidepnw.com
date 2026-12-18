@@ -782,6 +782,7 @@ export const wyomingPublicListings: readonly WyomingPublicListing[] = [
     region: "other-wyoming-waters",
     locations: [{"kind":"service-area","value":"Firehole River, WY"}],
     sources: [{"kind":"official","url":"https://casanovaguidedtours.com/fly-fishing-tours"}],
+    species: ["cutthroat-trout"],
   },
 ];
 

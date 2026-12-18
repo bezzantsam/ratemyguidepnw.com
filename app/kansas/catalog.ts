@@ -250,7 +250,7 @@ export const kansasPublicListings: readonly KansasPublicListing[] = [
     region: "central-kansas-reservoirs",
     locations: [{"kind":"base","value":"McPherson, KS"}],
     sources: [{"kind":"official","url":"https://allamericanfishingtours.com/about"}],
-    species: ["striped-bass"],
+    species: ["crappie","walleye","hybrid-striped-bass","white-bass","striped-bass"],
     waterTypes: ["reservoir"],
   },
   {
