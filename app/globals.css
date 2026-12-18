@@ -580,3 +580,11 @@ nav.crumbs, nav.state-regions, nav.state-jump, nav.state-links, nav.footer-state
 .amenities-checklist .amenity-more{border-top:0}
 .amenities-checklist .amenity-more > summary{display:inline-flex;min-height:44px;font-weight:600;text-decoration:underline}
 .amenities-checklist .amenity-row{margin:.4rem 0}
+
+/* Patch 67: admin-only Dock Talk under Pulse. */
+.admin-dock-talk { margin: 0 0 28px; }
+.admin-dock-talk .admin-dock-talk-private { font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 999px; padding: 2px 8px; vertical-align: middle; margin-left: 6px; }
+.admin-dock-talk ul { max-height: 70vh; overflow-y: auto; margin-top: 12px; }
+.admin-dock-talk-badge { flex-shrink: 0; font-size: .72rem; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; }
+.admin-dock-talk-badge.is-pending { color: #b26a00; }
+.admin-dock-talk-badge.is-rejected { color: #b3261e; }
