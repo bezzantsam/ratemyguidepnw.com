@@ -12,6 +12,7 @@ const flag={id,kind:'report',reviewId,guideName:'Flagged guide',createdAt:'2026-
 function ClaimEvidenceFacts(){return null}
 // Patch 49: the Pulse bar is tested in admin-pulse.test.mjs; here only what the console hands it.
 function AdminPulse(){return null}
+function AdminDockTalk(){return null}
 const pulseWaiting=tree=>{const pulse=find(tree,n=>n.type===AdminPulse);return pulse.props.enabledQueues.reduce((sum,id)=>sum+(pulse.props.counts?.[id]??0),0)};
 function find(node,predicate){
  if(!node||typeof node!=='object')return;
@@ -47,7 +48,7 @@ function harness({authorized=true,resolveReport,queueItems,suggestionsEnabled=fa
  function AuthPanel(){}function TripProposalQueue(){}function ListingSuggestionQueue(){}function WebsiteRequestQueue(){}function AdminPeople(){}function ProfileConfirmationEditor(){}
  const imports={react,'@/lib/public-guide-ratings':{notifyGuideRatingChange:(...args)=>calls.push({operation:'publicChange',args})},'@/components/AuthPanel':{__esModule:true,default:AuthPanel,client:{auth:{
   getSession:async()=>({data:{session:currentSession}}),onAuthStateChange(fn){listener=fn;return {data:{subscription:{unsubscribe(){}}}}},
- }}},'@/lib/launch-client':{createLaunchClient:()=>api,LaunchClientError},'./ProfileConfirmationEditor':{__esModule:true,default:ProfileConfirmationEditor},'./AdminPeople':{__esModule:true,default:AdminPeople},'./GuidePhotos':{GuidePhotoReports:()=>null},'./LinkedModeratorReview':{__esModule:true,default:()=>null},'./TripProposalQueue':{__esModule:true,default:TripProposalQueue},'./ListingSuggestionQueue':{__esModule:true,default:ListingSuggestionQueue},'./WebsiteRequestQueue':{__esModule:true,default:WebsiteRequestQueue},'./ClaimIntakeAnswers':{__esModule:true,default:()=>null},'./ClaimAlertStatus':{__esModule:true,default:()=>null},'./ClaimEvidenceFacts':{__esModule:true,default:ClaimEvidenceFacts},'./AdminPulse':{__esModule:true,default:AdminPulse},'@/lib/site-preview/paths.mjs':{sitePreviewPathForProfile:()=>null},'@/lib/admin-attention':attentionModule()};
+ }}},'@/lib/launch-client':{createLaunchClient:()=>api,LaunchClientError},'./ProfileConfirmationEditor':{__esModule:true,default:ProfileConfirmationEditor},'./AdminPeople':{__esModule:true,default:AdminPeople},'./GuidePhotos':{GuidePhotoReports:()=>null},'./LinkedModeratorReview':{__esModule:true,default:()=>null},'./TripProposalQueue':{__esModule:true,default:TripProposalQueue},'./ListingSuggestionQueue':{__esModule:true,default:ListingSuggestionQueue},'./WebsiteRequestQueue':{__esModule:true,default:WebsiteRequestQueue},'./ClaimIntakeAnswers':{__esModule:true,default:()=>null},'./ClaimAlertStatus':{__esModule:true,default:()=>null},'./ClaimEvidenceFacts':{__esModule:true,default:ClaimEvidenceFacts},'./AdminPulse':{__esModule:true,default:AdminPulse},'./AdminDockTalk':{__esModule:true,default:AdminDockTalk},'@/lib/site-preview/paths.mjs':{sitePreviewPathForProfile:()=>null},'@/lib/admin-attention':attentionModule()};
  const exports={},code=ts.transpileModule(readFileSync('components/launch/'+(selectedPanel?'LinkedModeratorReview':'AdminConsole')+'.tsx','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
  vm.runInNewContext(code,{exports,require:name=>imports[name]??require(name),fetch:async(url,init)=>{calls.push({operation:'sideCount',url,body:init?.body});if(!sideFetch)throw Error('offline');return sideFetch(url,init)},
   window:{setTimeout:fn=>setTimeout(fn,0),clearTimeout,location:{hash,reload(){throw Error('Unexpected reload')}}},document:{getElementById:id=>({focus(){focused.push(id)}})}});
@@ -74,6 +75,7 @@ test('claims alone load no other queues, Pulse or bookmarked tools',async()=>{
   assert.equal(h.tab(tree,'Pending claims').props['aria-pressed'],true);
   assert.equal(h.tab(tree,'People'),undefined);
   assert.equal(h.tab(tree,'Pending reviews'),undefined);
+  assert.equal(find(tree,node=>node.type===AdminDockTalk),undefined,'claims-only admin shows no review feed');
   assert.equal(find(tree,node=>node.type===AdminPulse),undefined);
   assert.ok(h.calls.length>0&&h.calls.every(c=>c.operation==='queue'&&c.kind==='claim'));
  }
