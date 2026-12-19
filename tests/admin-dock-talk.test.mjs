@@ -47,3 +47,14 @@ test('the feed is wired into the admin console only', ()=>{
   for(const page of ['../app/page.tsx','../app/reviews/page.tsx'])
     assert.doesNotMatch(readFileSync(new URL(page,import.meta.url),'utf8'),/AdminDockTalk|admin-reviews/);
 });
+
+test('accounts with more than 2 reviews are flagged; email and counts carried', ()=>{
+  const base={id:'4dd500fd-d29f-4b1d-a611-3643d3caa5eb',status:'published',quality:4,body:null,createdAt:'2026-12-17T21:05:48Z',publishedAt:null,guideName:'A'};
+  const [two,three,bad]=parseAdminReviews([
+    {...base,authorEmail:'a@x.com',authorReviews:2,authorSameGuide:1},
+    {...base,id:'5dd500fd-d29f-4b1d-a611-3643d3caa5eb',authorEmail:'b@x.com',authorReviews:3,authorSameGuide:2},
+    {...base,id:'6dd500fd-d29f-4b1d-a611-3643d3caa5eb',authorEmail:7,authorReviews:'9'}]);
+  assert.equal(two.flagged,false);
+  assert.equal(three.flagged,true);assert.equal(three.authorEmail,'b@x.com');assert.equal(three.authorSameGuide,2);
+  assert.equal(bad.flagged,false);assert.equal(bad.authorEmail,null);assert.equal(bad.authorReviews,null);
+});

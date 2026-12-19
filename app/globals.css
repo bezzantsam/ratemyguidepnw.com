@@ -588,3 +588,5 @@ nav.crumbs, nav.state-regions, nav.state-jump, nav.state-links, nav.footer-state
 .admin-dock-talk-badge { flex-shrink: 0; font-size: .72rem; font-weight: 600; border-radius: 999px; padding: 1px 8px; border: 1px solid currentColor; }
 .admin-dock-talk-badge.is-pending { color: var(--accent); }
 .admin-dock-talk-badge.is-rejected { color: var(--danger); }
+.admin-dock-talk-author { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 6px; font-size: .83rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.admin-dock-talk-author.is-flagged { color: var(--danger); font-weight: 600; }
