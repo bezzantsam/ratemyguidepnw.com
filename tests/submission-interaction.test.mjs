@@ -1,3 +1,7 @@
+import * as waterCatalog from '../lib/trip-features/waters.mjs';
+import * as contextOptions from '../lib/trip-features/context-options.mjs';
+import * as fishingCatalog from '../lib/captain-fishing/catalog.mjs';
+import * as reviewSpecies from '../lib/guide-offerings/review-species.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -7,14 +11,34 @@ import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const ts=require('typescript');
 const receiptId='10000000-0000-4000-8000-000000000001';
-const trip=compile('components/launch/trip-responses.ts');
-const draftStorage=compile('components/launch/review-draft-storage.ts',{'./submission-model':compile('components/launch/submission-model.ts'),'./trip-responses':trip});
+const equipmentTripPicker={EquipmentTripPicker:()=>null};
+const trip=compile('components/launch/trip-responses.ts',{'../../lib/guide-offerings/review-species.mjs':reviewSpecies});
 const details={TripDetails:function TripDetails(){},TripFields:function TripFields(){}};
+function OverallRating(){}
+function TripFeaturesEditor(){}
+function RestroomQuestion(){}
+function FishingPlacePicker(){}
 function compile(path, imports={}) {
   const code=ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
   const exports={};
-  vm.runInNewContext(code,{exports,require:name=>imports[name]??require(name)});
+  vm.runInNewContext(code,{exports,crypto:globalThis.crypto,require:name=>imports[name]??require(name)});
   return exports;
+}
+function compileSubmissionViews(hooks,model) {
+  return compile('components/launch/SubmissionViews.tsx',{
+    react:hooks.react,
+    '@/lib/trip-features/waters.mjs':waterCatalog,
+    '../../lib/trip-features/context-options.mjs':contextOptions,
+    '../../lib/captain-fishing/catalog.mjs':fishingCatalog,
+    './EquipmentTripPicker':equipmentTripPicker,
+    './FishingPlacePicker':{FishingPlacePicker},
+    './submission-model':model,
+    './trip-responses':trip,
+    './TripDetails':details,
+    './TripFeaturesEditor':{TripFeaturesEditor,RestroomQuestion},
+    './review-draft-storage':{},
+    '@/components/launch/OverallRating':{default:OverallRating},
+  });
 }
 function hookHarness() {
   const cells=[];let cursor=0;
@@ -22,9 +46,9 @@ function hookHarness() {
     reset(){cursor=0},
     react:{
       useId:()=>':test:',
+      useEffect(){cursor++},
       useState(initial){const slot=cursor++;if(!(slot in cells))cells[slot]=typeof initial==='function'?initial():initial;return [cells[slot],value=>{cells[slot]=typeof value==='function'?value(cells[slot]):value}]},
       useRef(initial){const slot=cursor++;if(!(slot in cells))cells[slot]={current:initial};return cells[slot]},
-      useEffect(){cursor++},
     },
   };
 }
@@ -34,10 +58,27 @@ function find(element, predicate) {
   for(const child of [element.props?.children].flat(Infinity)) {const match=find(child,predicate);if(match)return match}
   return undefined;
 }
+function equipmentSection(form) {
+  const hasSummary=(node,label)=>node.type==='details'&&[node.props.children].flat().some(child=>
+    child?.type==='summary'&&child.props.children===label);
+  const details=find(form,node=>hasSummary(node,'Add details (optional)'));
+  return find(details,node=>hasSummary(node,'Boat, electronics and fishing details')||
+    hasSummary(node,'Equipment, ports, prices and catch'));
+}
+function openEquipmentEditor(render) {
+  const section=equipmentSection(render());
+  assert.ok(section,'The optional trip details contain an equipment disclosure');
+  const mounted=find(section,node=>node.type===TripFeaturesEditor);
+  if(mounted)return mounted;
+  section.props.onToggle({currentTarget:{open:true}});
+  const editor=find(equipmentSection(render()),node=>node.type===TripFeaturesEditor);
+  assert.ok(editor,'Opening the equipment disclosure mounts the angler editor');
+  return editor;
+}
 function setup(onSubmit,allowTripResponses=false,props={}) {
   const hooks=hookHarness();
   const model=compile('components/launch/submission-model.ts');
-  const views=compile('components/launch/SubmissionViews.tsx',{react:hooks.react,'./submission-model':model,'./trip-responses':trip,'./TripDetails':details,'./review-draft-storage':draftStorage});
+  const views=compileSubmissionViews(hooks,model);
   const render=()=>{hooks.reset();return views.ReviewSubmission({onSubmit,allowTripResponses,...props})};
   return {render,views};
 }
@@ -54,15 +95,14 @@ test('optional trip answers are validated and passed without inventing unanswere
 });
 function enterReview(render,booking='no') {
   const tree=render();
-  for(const [suffix,value] of [['-quality','5'],['-intensity','3'],['-relationship','none'],['-body','A firsthand description of the fishing trip. '.repeat(3)]]) {
+  find(tree,node=>node.type===OverallRating).props.onChange('5');
+  for(const [suffix,value] of [['-intensity','3'],['-body','A firsthand description of the fishing trip. '.repeat(3)]]) {
     const control=find(tree,node=>node.props?.id?.endsWith(suffix));
     if(!control&&suffix==='-intensity')continue;
     assert.ok(control,suffix);
     control.props.onChange({target:{value}});
   }
-  if(booking)find(tree,node=>node.type==='input'&&node.props.type==='radio'&&node.props.value===booking).props.onChange({target:{value:booking}});
-  const checkbox=find(tree,node=>node.type==='input'&&node.props.type==='checkbox');
-  checkbox.props.onChange({target:{checked:true}});
+  if(booking)find(tree,node=>node.props?.id?.endsWith('-again')).props.onChange({target:{value:booking}});
 }
 
 test('submission sends user answers once and shows only the confirmed receipt',async()=>{
@@ -112,6 +152,27 @@ test('automatic publication and approved edits show their confirmed public outco
   }
 });
 
+test('legacy-live create and edit disclose public submission while keeping the existing unmarked wire',async()=>{
+  for(const [mode,status,button] of [
+    ['review','published','Confirm and publish review'],
+    ['revision','approved','Confirm and publish changes'],
+  ]){
+    const calls=[];
+    const {render,views}=setup(async(draft,requestId)=>{calls.push({draft,requestId});return {id:receiptId,status}},false,{mode,legacyLivePublication:true});
+    enterReview(render, '');
+    const form=render();
+    assert.ok(find(form,node=>node.type==='button'&&node.props.children===button));
+    assert.ok(find(form,node=>node.type==='p'&&[node.props.children].flat().some(text=>typeof text==='string'&&text.includes('will be public after submission'))));
+    await form.props.onSubmit({preventDefault(){}});
+    assert.equal(calls.length,1);
+    assert.equal(calls[0].requestId,undefined);
+    assert.equal(calls[0].draft.ratingVersion,1);
+    assert.equal(calls[0].draft.wouldBookAgain,null);
+    assert.equal(render().type,views.SubmissionStatus);
+    assert.equal(render().props.receipt.status,status);
+  }
+});
+
 test('an unconfirmed submission stays on the form and offers no false success',async()=>{
   const {render}=setup(async()=>({status:'not-a-real-status'}));
   enterReview(render);
@@ -122,26 +183,11 @@ test('an unconfirmed submission stays on the form and offers no false success',a
   assert.match(alert.props.children,/could not confirm/i);
 });
 
-test('claim submission preserves the persisted denied state',async()=>{
-  const hooks=hookHarness();
-  const model=compile('components/launch/submission-model.ts');
-  const views=compile('components/launch/SubmissionViews.tsx',{react:hooks.react,'./submission-model':model,'./trip-responses':trip,'./TripDetails':details,'./review-draft-storage':draftStorage});
-  let captured;
-  const render=()=>{hooks.reset();return views.ClaimSubmission({onSubmit:async draft=>{captured=draft;return {id:receiptId,status:'denied'}}})};
-  find(render(),node=>node.props?.id?.endsWith('-claimant')).props.onChange({target:{value:' A Guide '}});
-  find(render(),node=>node.type==='textarea').props.onChange({target:{value:' I operate this listed business. '}});
-  await render().props.onSubmit({preventDefault(){}});
-  const result=render();
-  assert.equal(captured.claimantName,'A Guide');
-  assert.equal(captured.evidence,'I operate this listed business.');
-  assert.equal(result.type,views.SubmissionStatus);
-  assert.equal(result.props.receipt.status,'denied');
-});
-
+// Patch 38: the claim form moved to ClaimForm.tsx (guided steps); its submission is tested in claim-website-upsell.test.mjs.
 test('moderation requires a rejection reason and waits for the actual decision',async()=>{
   const hooks=hookHarness();
   const model=compile('components/launch/submission-model.ts');
-  const views=compile('components/launch/SubmissionViews.tsx',{react:hooks.react,'./submission-model':model,'./trip-responses':trip,'./TripDetails':details,'./review-draft-storage':draftStorage});
+  const views=compileSubmissionViews(hooks,model);
   const queue=compile('components/launch/ModerationQueue.tsx',{react:hooks.react,'./submission-model':model,'./SubmissionViews':views});
   let calls=0,resolveDecision,captured;
   const item={id:receiptId,kind:'claim',guideName:'Guide',description:'Evidence',submittedAt:'2026-11-17'};
@@ -167,13 +213,29 @@ test('moderation requires a rejection reason and waits for the actual decision',
 });
 
 
-test('new review waits for a booking choice and sends selected ratings only',async()=>{
+test('stars alone submit only the selected overall rating and the explicit confirmation',async()=>{
   let captured;
   const {render}=setup(async draft=>{captured=draft;return {id:receiptId,status:'pending'}},true);
-  enterReview(render,null);
-  await render().props.onSubmit({preventDefault(){}});
+  const form=render();
+  const button=find(form,node=>node.type==='button'&&node.props.type==='submit');
+  assert.equal(button.props.children,'Confirm and submit review');
+  assert.equal(find(form,node=>node.props?.id===button.props['aria-describedby']).props.children,'By submitting, I confirm I personally took this trip.');
+  await form.props.onSubmit({preventDefault(){}});
   assert.equal(captured,undefined);
-  assert.match(find(render(),node=>node.props?.role==='alert').props.children,/Choose Yes or No/);
+  find(form,node=>node.type===OverallRating).props.onChange('5');
+  await render().props.onSubmit({preventDefault(){}});
+  assert.equal(captured.quality,5);
+  assert.equal(captured.wouldBookAgain,null);
+  assert.equal(captured.body,'');
+  assert.equal(captured.firsthand,true);
+  assert.equal(captured.relationship,'none');
+  assert.equal(captured.ratings,undefined);
+  assert.equal(captured.tripResponses,undefined);
+});
+
+test('optional booking and individual ratings send selected answers only',async()=>{
+  let captured;
+  const {render}=setup(async draft=>{captured=draft;return {id:receiptId,status:'pending'}},true);
   enterReview(render,'yes');
   const fields=find(render(),node=>node.type?.name==='ReviewDimensionFields');
   fields.props.onChange('safety','4');
@@ -195,7 +257,6 @@ test('edit starts with real answers, patches an explicit clear, and carries hist
   assert.equal(fields.props.ratings.communication,3);
   fields.props.onChange('value','');
   fields.props.onChange('knowledge','5');
-  find(render(),node=>node.type==='input'&&node.props.type==='checkbox').props.onChange({target:{checked:true}});
   await render().props.onSubmit({preventDefault(){}});
   assert.equal(captured.wouldBookAgain,null);
   assert.deepEqual(JSON.parse(JSON.stringify(captured.ratings)),{knowledge:5,value:null});
@@ -217,11 +278,10 @@ test('revision omits unchanged Yes and No, including after switching back, and s
       tripMonth:null,relationship:'none'};
     const {render}=setup(async draft=>{captured=draft;return {id:receiptId,status:'pending'}},true,{mode:'revision',initial});
     for(const choice of choices) {
-      find(render(),node=>node.type==='input'&&node.props.type==='radio'&&node.props.value===choice)
+      find(render(),node=>node.props?.id?.endsWith('-again'))
         .props.onChange({target:{value:choice}});
     }
-    find(render(),node=>node.type==='input'&&node.props.type==='checkbox').props.onChange({target:{checked:true}});
-    await render().props.onSubmit({preventDefault(){}});
+      await render().props.onSubmit({preventDefault(){}});
     assert.equal(captured.wouldBookAgain,expected);
   }
 });
@@ -238,7 +298,6 @@ test('survey edits distinguish intentional clears from untouched skips and retai
   assert.equal(catchField.props.draft.fish_landed,'value:0');
   // The blank optional fields were removed from the draft by their controls.
   catchField.props.onChange({fishiness:'value:2',effort:'value:3'});
-  find(render(),node=>node.type==='input'&&node.props.type==='checkbox').props.onChange({target:{checked:true}});
   await render().props.onSubmit({preventDefault(){}});
   const answers=JSON.parse(JSON.stringify(captured.tripResponses.answers));
   assert.deepEqual(answers,{
@@ -246,4 +305,233 @@ test('survey edits distinguish intentional clears from untouched skips and retai
     fish_landed:{state:'not_applicable'},effort:{state:'answered',value:3},
   });
   assert.equal(Object.hasOwn(answers,'kindness'),false);
+});
+
+test('angler editor preloads features, preserves untouched answers, and submits intentional clears',async()=>{
+ const {anglerFeatures}=await import('./angler-trip-features-fixture.mjs');
+ const initial={quality:4,intensity:null,wouldBookAgain:null,body:'',firsthand:false,relationship:'none',tripMonth:null,tripFeatures:anglerFeatures};
+ const formOptions={initial,mode:'revision',instantPublication:true,allowTripFeatures:true};
+ const capture=()=>{
+   let submitted;
+   const {render}=setup(async value=>{submitted=value;return {id:receiptId,status:'approved'}},true,formOptions);
+   return {render,submitted:()=>submitted};
+ };
+ const edit=capture(),editor=openEquipmentEditor(edit.render);
+ assert.equal(editor.props.role,'angler');assert.deepEqual(editor.props.value,anglerFeatures);
+ await edit.render().props.onSubmit({preventDefault(){}});
+ assert.equal(Object.hasOwn(edit.submitted(),'tripFeatures'),false);
+ const changed=capture();
+ openEquipmentEditor(changed.render).props.onChange({});
+ await changed.render().props.onSubmit({preventDefault(){}});
+ assert.equal(changed.submitted().tripFeatures,null);
+ const fresh=setup(async()=>({id:receiptId,status:'published'}),true,{instantPublication:true,allowTripFeatures:true});
+ openEquipmentEditor(fresh.render).props.onChange(anglerFeatures);
+ assert.deepEqual(find(fresh.render(),node=>node.type===TripFeaturesEditor).props.value,anglerFeatures);
+ for(const options of [{instantPublication:false,allowTripFeatures:true},{instantPublication:true,allowTripFeatures:false}]){
+   const disabled=setup(async()=>({id:receiptId,status:'pending'}),true,options);
+   assert.equal(equipmentSection(disabled.render()),undefined);
+   assert.equal(find(disabled.render(),node=>node.type===TripFeaturesEditor),undefined);
+ }
+});
+
+test('a definitive feature pause preserves selections and lets an angler publish stars without them',async()=>{
+ const {anglerFeatures}=await import('./angler-trip-features-fixture.mjs');
+ let submissions=0;const {render}=setup(async draft=>{
+   submissions++;
+   if(draft.tripFeatures)throw Object.assign(Error('feature paused'),{code:'trip_features_unavailable'});
+   return {id:receiptId,status:'published'};
+ },true,{instantPublication:true,allowTripFeatures:true,onCheckBeforeRetry:async()=>{throw Error('unexpected retry check')}});
+ find(render(),node=>node.type===OverallRating).props.onChange('4');
+ openEquipmentEditor(render).props.onChange(anglerFeatures);
+ await render().props.onSubmit({preventDefault(){}});
+ assert.equal(submissions,1);
+ assert.deepEqual(find(render(),node=>node.type===TripFeaturesEditor).props.value,anglerFeatures);
+ const omit=find(render(),node=>node.type==='button'&&node.props.children==='Discard saved trip feature changes');
+ assert.ok(omit);omit.props.onClick();
+ await render().props.onSubmit({preventDefault(){}});
+ assert.equal(submissions,2);
+});
+
+test('named water is optional, retains untouched published water, and allows author change or clear',async()=>{
+ const initial={quality:5,intensity:null,wouldBookAgain:null,body:'',firsthand:false,relationship:'none',tripMonth:null,
+  tripWaterwayId:'or-wilson-river',tripResponses:{version:2,answers:{target_species:{state:'answered',value:['Halibut']}}}};
+ for(const replacement of [undefined,'wa-quinault-river',null]){
+   let sent;
+   const {render}=setup(async value=>{sent=value;return {id:receiptId,status:'approved'}},true,
+     {initial,mode:'revision',instantPublication:true,allowNamedWater:true});
+   const field=find(render(),node=>node.type===FishingPlacePicker);
+   assert.equal(field.props.value,'or-wilson-river');
+   if(replacement!==undefined)field.props.onChange(replacement);
+   await render().props.onSubmit({preventDefault(){}});
+   assert.equal(Object.hasOwn(sent,'tripWaterwayId'),replacement!==undefined);
+   assert.equal(sent.tripWaterwayId,replacement);
+   assert.deepEqual(JSON.parse(JSON.stringify(sent.tripResponses)),initial.tripResponses);
+ }
+ const hidden=setup(async()=>({id:receiptId,status:'pending'}),true,{allowNamedWater:true,instantPublication:false});
+ assert.equal(find(hidden.render(),node=>node.type===FishingPlacePicker),undefined);
+});
+
+test('a confirmed discovery pause retains the selected place and lets the reviewer publish without changing it',async()=>{
+ const received=[];
+ const {render}=setup(async draft=>{
+  received.push(draft);
+  if(draft.tripWaterwayId)throw Object.assign(Error('paused'),{code:'trip_discovery_unavailable'});
+  return {id:receiptId,status:'published'};
+ },true,{instantPublication:true,allowNamedWater:true,onCheckBeforeRetry:async()=>{throw Error('unexpected retry check')}});
+ find(render(),node=>node.type===OverallRating).props.onChange('4');
+ find(render(),node=>node.type===FishingPlacePicker).props.onChange('wa-quinault-reservation');
+ await render().props.onSubmit({preventDefault(){}});
+ assert.equal(find(render(),node=>node.type===FishingPlacePicker).props.value,'wa-quinault-reservation');
+ const discard=find(render(),node=>node.type==='button'&&node.props.children==='Discard saved trip location change');
+ discard.props.onClick();
+ await render().props.onSubmit({preventDefault(){}});
+ assert.equal(received.length,2);
+ assert.equal(Object.hasOwn(received[1],'tripWaterwayId'),false);
+ assert.equal(received[1].quality,4);
+});
+
+test('observed methods, gear and month share one angler feature patch and keep a legacy date editable',async()=>{
+ const options={instantPublication:true,allowTripFeatures:true,allowNamedWater:true};
+ const observed={methodIds:['trolling'],gearIds:['forward-facing-sonar'],fishedMonth:6};
+ let sent;
+ const accept=async draft=>{sent=draft;return {id:receiptId,status:'published'}};
+ const date=render=>find(render(),node=>node.type==='input'&&node.props.type==='month');
+ const {render}=setup(accept,true,options);
+ find(render(),node=>node.type===OverallRating).props.onChange('5');
+ assert.equal(openEquipmentEditor(render).props.allowObservedFishing,true);
+ assert.equal(openEquipmentEditor(render).props.allowObservedMonth,true);assert.equal(date(render),undefined);
+ openEquipmentEditor(render).props.onChange(observed);
+ find(render(),node=>node.type===FishingPlacePicker).props.onChange('wa-quinault-river');
+ find(render(),node=>node.type===details.TripDetails).props.onChange({target_species:['Halibut']});
+ await render().props.onSubmit({preventDefault(){}});
+ assert.deepEqual(sent.tripFeatures,observed);assert.equal(sent.tripWaterwayId,'wa-quinault-river');assert.equal(sent.tripMonth,null);
+ assert.deepEqual(Array.from(sent.tripResponses.answers.target_species.value),['Halibut']);assert.equal(sent.quality,5);
+ const initial={quality:4,intensity:null,wouldBookAgain:null,body:'',firsthand:false,relationship:'none',tripMonth:'2024-05'};
+ const edit=setup(async draft=>{sent=draft;return {id:receiptId,status:'approved'}},true,{...options,initial,mode:'revision'});
+ assert.equal(openEquipmentEditor(edit.render).props.allowObservedMonth,false);assert.equal(date(edit.render).props.value,'2024-05');
+ date(edit.render).props.onChange({target:{value:'2025-06'}});
+ await edit.render().props.onSubmit({preventDefault(){}});
+ assert.equal(sent.tripMonth,'2025-06');assert.equal(Object.hasOwn(sent,'tripFeatures'),false);
+ const both=setup(async draft=>{sent=draft;return {id:receiptId,status:'approved'}},true,
+  {...options,initial:{...initial,tripFeatures:observed},mode:'revision'});
+ assert.equal(date(both.render),undefined);assert.equal(openEquipmentEditor(both.render).props.value.fishedMonth,6);
+ openEquipmentEditor(both.render).props.onChange({methodIds:['trolling'],gearIds:['forward-facing-sonar']});
+ assert.equal(date(both.render),undefined);
+ await both.render().props.onSubmit({preventDefault(){}});
+ assert.equal(sent.tripMonth,null);assert.equal(Object.hasOwn(sent.tripFeatures,'fishedMonth'),false);
+ const booking=setup(accept,true,{...options,allowNamedWater:false});
+ assert.equal(openEquipmentEditor(booking.render).props.allowObservedFishing,false);assert.ok(date(booking.render));
+ const paused=setup(accept,true,{...options,allowNamedWater:false,initial:{...initial,tripFeatures:observed},mode:'revision'});
+ assert.equal(date(paused.render),undefined);
+ assert.ok(find(paused.render(),node=>node.type==='p'&&Array.isArray(node.props.children)&&node.props.children.includes('June')));
+});
+
+test('discarding a paused observation keeps the angler’s booking details and previous observations',async()=>{
+ const booking={price:{cents:25000,basis:'per_person'}};
+ const {anglerEquipmentFeatures}=await import('./angler-trip-features-fixture.mjs');
+ const original={methodIds:['bottom-fishing'],boatLengthFt:22.4,beginnerFriendly:false,electronicsIds:anglerEquipmentFeatures.electronicsIds};
+ const initial={quality:4,intensity:null,wouldBookAgain:null,body:'',firsthand:false,relationship:'none',tripMonth:null,tripFeatures:original};
+ const received=[];
+ const {render}=setup(async draft=>{
+  received.push(draft);
+  if(received.length===1)throw Object.assign(Error('paused'),{code:'trip_discovery_unavailable'});
+  return {id:receiptId,status:'approved'};
+ },true,{initial,mode:'revision',instantPublication:true,allowNamedWater:true,allowTripFeatures:true});
+ openEquipmentEditor(render).props.onChange({...booking,gearIds:['gps-anchor'],fishedMonth:6,boatLengthFt:25,beginnerFriendly:true});
+ find(render(),node=>node.type===FishingPlacePicker).props.onChange('wa-quinault-river');
+ await render().props.onSubmit({preventDefault(){}});
+ find(render(),node=>node.type==='button'&&node.props.children==='Discard saved fishing observation changes').props.onClick();
+ find(render(),node=>node.type==='button'&&node.props.children==='Discard saved trip location change').props.onClick();
+ await render().props.onSubmit({preventDefault(){}});
+ assert.deepEqual(JSON.parse(JSON.stringify(received[1].tripFeatures)),{...booking,...original});
+});
+
+test('boat amenities have one optional survey input and stay independent of stored gear',async()=>{
+ const flags={instantPublication:true,allowTripFeatures:true,allowNamedWater:true};
+ const base={quality:5,intensity:null,wouldBookAgain:null,body:'',firsthand:false,relationship:'none',tripMonth:null};
+ const amenities=render=>openEquipmentEditor(render).props.boatAmenities.props;
+ let sent;
+ const capture=async draft=>{sent=draft;return {id:receiptId,status:'approved'}};
+ const initial={...base,tripFeatures:{gearIds:['clam-guns','marine-radar']},
+  tripResponses:{version:2,answers:{boat_heat:{state:'answered',value:false}}}};
+ const edit=setup(capture,true,{...flags,initial,mode:'revision'});
+ assert.equal(find(edit.render(),node=>node.type===details.TripDetails).props.showBoatAmenities,false);
+ assert.deepEqual(Array.from(amenities(edit.render).fields,field=>field.key),['boat_cover','boat_heat']);
+ assert.equal(amenities(edit.render).draft.boat_cover,undefined);
+ assert.equal(amenities(edit.render).draft.boat_heat,'value:no');
+ await edit.render().props.onSubmit({preventDefault(){}});
+ assert.equal(Object.hasOwn(sent,'tripFeatures'),false);
+ assert.equal(Object.hasOwn(sent.tripResponses.answers,'boat_cover'),false);
+ assert.equal(sent.tripResponses.answers.boat_heat.value,false);
+
+ const changed=setup(capture,true,{...flags,initial,mode:'revision'});
+ amenities(changed.render).onChange({boat_heat:'value:yes'});
+ assert.deepEqual(Array.from(openEquipmentEditor(changed.render).props.value.gearIds),['clam-guns','marine-radar']);
+ await changed.render().props.onSubmit({preventDefault(){}});
+ assert.equal(Object.hasOwn(sent,'tripFeatures'),false);
+ assert.equal(Object.hasOwn(sent.tripResponses.answers,'boat_cover'),false);
+ assert.equal(sent.tripResponses.answers.boat_heat.value,true);
+
+ const priorCover={...initial,tripResponses:{version:2,answers:{
+  ...initial.tripResponses.answers,boat_cover:{state:'answered',value:true},
+ }}};
+ const cleared=setup(capture,true,{...flags,initial:priorCover,mode:'revision'});
+ assert.equal(amenities(cleared.render).draft.boat_cover,'value:yes');
+ amenities(cleared.render).onChange({boat_heat:'value:no'});
+ await cleared.render().props.onSubmit({preventDefault(){}});
+ assert.equal(Object.hasOwn(sent,'tripFeatures'),false);
+ assert.equal(Object.hasOwn(sent.tripResponses.answers,'boat_cover'),false);
+ assert.equal(sent.tripResponses.answers.boat_heat.value,false);
+
+ const legacy=setup(capture,true,{...flags,initial,mode:'revision',allowNamedWater:false});
+ assert.equal(find(legacy.render(),node=>node.type===details.TripDetails).props.showBoatAmenities,true);
+ assert.equal(openEquipmentEditor(legacy.render).props.boatAmenities,false);
+});
+
+test('stars alone and a single boat observation need no other optional answers',async()=>{
+ const flags={instantPublication:true,allowTripFeatures:true,allowNamedWater:true};
+ let sent;
+ const capture=async draft=>{sent=draft;return {id:receiptId,status:'published'}};
+ const stars=setup(capture,true,flags);
+ assert.ok(equipmentSection(stars.render()));
+ assert.equal(find(stars.render(),node=>node.type===TripFeaturesEditor),undefined);
+ find(stars.render(),node=>node.type===OverallRating).props.onChange('5');
+ await stars.render().props.onSubmit({preventDefault(){}});
+ assert.equal(sent.quality,5);
+ for(const key of ['tripFeatures','tripResponses','tripWaterwayId'])assert.equal(Object.hasOwn(sent,key),false);
+
+ const observed=setup(capture,true,flags);
+ find(observed.render(),node=>node.type===OverallRating).props.onChange('5');
+ const editor=openEquipmentEditor(observed.render);
+ editor.props.boatAmenities.props.onChange({boat_cover:'value:yes',boat_heat:'na'});
+ await observed.render().props.onSubmit({preventDefault(){}});
+ assert.equal(Object.hasOwn(sent,'tripFeatures'),false);
+ assert.equal(sent.tripResponses.answers.boat_cover.value,true);
+ assert.equal(sent.tripResponses.answers.boat_heat.state,'not_applicable');
+});
+
+test('a booking retry while discovery is closed discards each new observation edit independently',async()=>{
+ const {anglerEquipmentFeatures}=await import('./angler-trip-features-fixture.mjs');
+ const previous={boatLengthFt:22.4,electronicsIds:anglerEquipmentFeatures.electronicsIds};
+ const booking={price:{cents:25000,basis:'per_person'}};
+ const cases=[
+  {...booking,electronicsIds:previous.electronicsIds},
+  {...booking,...previous,beginnerFriendly:false},
+  {...booking,boatLengthFt:previous.boatLengthFt},
+ ];
+ for(const tripFeatures of cases){
+  const received=[];
+  const initial={quality:4,intensity:null,wouldBookAgain:null,body:'',firsthand:false,relationship:'none',
+   tripMonth:null,tripFeatures:previous};
+  const {render}=setup(async draft=>{received.push(draft);return {id:receiptId,status:'approved'}},true,{
+   initial,mode:'revision',instantPublication:true,allowNamedWater:false,allowTripFeatures:true,
+  });
+  openEquipmentEditor(render).props.onChange(tripFeatures);
+  await render().props.onSubmit({preventDefault(){}});
+  assert.equal(received.length,0);
+  find(render(),node=>node.type==='button'&&node.props.children==='Discard saved fishing observation changes').props.onClick();
+  await render().props.onSubmit({preventDefault(){}});
+  assert.equal(received.length,1);
+  assert.deepEqual(JSON.parse(JSON.stringify(received[0].tripFeatures)),{...booking,...previous});
+ }
 });

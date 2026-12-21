@@ -24,8 +24,137 @@ test('submission uses verified token and returns actual persisted response',asyn
 });
 test('forged role/status, oversized bodies, private DB errors fail safely',async()=>{
  const b=backend(),a=await handleLaunch(req({...review,status:'published'},'token'),b.factory,env);assert.equal(a.status,400);assert.equal(b.calls.length,0);
- const big=new Request('https://example.invalid/api/launch',{method:'POST',headers:{'content-type':'application/json'},body:'x'.repeat(17000)});assert.equal((await handleLaunch(big,b.factory,env)).status,400);
+ const big=new Request('https://example.invalid/api/launch',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(review).padEnd(32769,' ')});assert.equal((await handleLaunch(big,b.factory,env)).status,400);
  const c=backend({rpcError:{code:'XX000',message:'sensitive database detail'}});const r=await handleLaunch(req(review,'token'),c.factory,env);assert.equal(r.status,503);assert.deepEqual(await r.json(),{error:'service_unavailable'});
+});
+test('marked reviews allow bounded booking features with a 3000-character narrative',async()=>{
+ const id='00000000-0000-0000-0000-000000000896';
+ const name=prefix=>prefix+'🎣'.repeat(71-prefix.length);
+ const equipment=prefix=>Array.from({length:8},(_,i)=>({brand:name(prefix+i),model:name('Model '+i)}));
+ const tripFeatures={rods:equipment('Rod '),reels:equipment('Reel '),
+  ports:Array.from({length:16},(_,i)=>({state:i<8?'OR':'WA',name:name('Fixture '+i)}))};
+ const input={...review,body:'🎣'.repeat(3000),publish:true,requestId:id,tripFeatures};
+ const bytes=Buffer.byteLength(JSON.stringify(input));
+ assert.ok(bytes>16384&&bytes<32768);
+ const b=backend({rpcResult:{id,status:'published'}});
+ const r=await handleLaunch(req(input,'token'),b.factory,{...env,
+  RMG_INSTANT_REVIEWS_ENABLED:'true',RMG_TRIP_FEATURES_ENABLED:'true'});
+ assert.equal(r.status,200);
+ assert.deepEqual(b.calls.at(-1)[1].p_input.p_trip_features,tripFeatures);
+});
+test('marked angler trip features validate before auth and preserve revision omission and clear',async()=>{
+ const id='00000000-0000-0000-0000-000000000896';
+ const flags={...env,RMG_INSTANT_REVIEWS_ENABLED:'true',RMG_TRIP_FEATURES_ENABLED:'true'};
+ const input={...review,publish:true,requestId:id};
+ for(const tripFeatures of [
+  null,[],{limitReached:'yes',unexpected:true},
+  {ports:[{state:'WA',name:'Fixture Bay'},{state:'WA',name:'fixture bay'}]},
+  {filleting:{status:'included',fee:{cents:0,basis:'per_fish'}}},
+  {price:{cents:1.5,basis:'per_person'}},
+ ]){
+  const b=backend();
+  const r=await handleLaunch(req({...input,tripFeatures},'token'),b.factory,flags);
+  assert.equal(r.status,400);
+  assert.deepEqual(await r.json(),{error:'invalid_input'});
+  assert.deepEqual(b.calls,[]);
+ }
+ const tripFeatures={limitReached:'no',price:{cents:0,basis:'per_boat'}};
+ const old=backend();
+ assert.equal((await handleLaunch(req({...review,tripFeatures},'token'),old.factory,flags)).status,400);
+ assert.deepEqual(old.calls,[]);
+ const {jurisdiction,sourceId,...revision}={...input,operation:'submit_revision',reviewId:id};
+ const revisionId='00000000-0000-0000-0000-000000000897';
+ for(const fields of [{},{tripFeatures:null},{tripFeatures}]){
+  const b=backend({rpcResult:{id,status:'published',revisionId}});
+  const r=await handleLaunch(req({...revision,...fields},'token'),b.factory,flags);
+  assert.equal(r.status,200);
+  const forwarded=b.calls.at(-1)[1].p_input;
+  assert.equal(Object.hasOwn(forwarded,'p_trip_features'),Object.hasOwn(fields,'tripFeatures'));
+  assert.deepEqual(forwarded.p_trip_features,fields.tripFeatures);
+ }
+});
+test('structured discovery uses only server Washington versions and strips unrelated fields',async()=>{
+ const b=backend({rpcResult:{items:[{sourceId:'wa-081',sourceJurisdiction:'WA',reviewId:'private',trip:{
+  jurisdiction:'WA',species:['Halibut'],waterwayId:'wa-quinault-river',waters:['Quinault River'],
+  areas:[],methodIds:[],gearIds:[],months:[5],ports:[],body:'private',
+  boat:{brand:'ARIMA BOATS',model:'19-Sea-Ranger',label:'private',id:'vessel-id'},
+  boatLengthFt:31.7,beginnerFriendly:false,electronicsIds:['garmin-livescope-plus'],
+ }},{sourceId:'wa-081',sourceJurisdiction:'WA',trip:{
+  jurisdiction:'WA',species:[],waterwayId:null,waters:[],areas:[],methodIds:[],gearIds:[],months:[],ports:[],
+  boat:{brand:'Arima',model:'Foreign model'},
+  boatLengthFt:'31.7',beginnerFriendly:'true',electronicsIds:['not-a-catalog-product'],
+ }},{sourceId:'wa-081',sourceJurisdiction:'WA',trip:{
+  jurisdiction:'WA',species:[],waterwayId:null,waters:[],areas:[],methodIds:[],gearIds:[],months:[],ports:[],
+  boat:{brand:'Private custom boat',model:'19 Sea Ranger'},
+ }}],nextCursor:null}});
+ const flags={...env,RMG_TRIP_DISCOVERY_ENABLED:'true',RMG_WA_CATALOG_REVIEWS_ENABLED:'true'};
+ const page={operation:'public_trip_evidence',jurisdiction:'WA',afterCursor:null,limit:3};
+ const r=await handleLaunch(req(page,'untrusted-auth-header'),b.factory,flags,
+  id=>id==='wa-081'?'a'.repeat(64):undefined,undefined,['wa-081','wa-082']);
+ assert.equal(r.status,200);
+ assert.deepEqual(b.calls[0],['headers',{}]);
+ assert.deepEqual(b.calls[1],['rmg_public_trip_evidence_v1',{p_jurisdiction:'WA',p_after_cursor:null,
+  p_limit:3,p_wa_sources:['wa-081@catalog:'+'a'.repeat(64)]}]);
+ const {items}=await r.json();
+ assert.deepEqual(Object.keys(items[0]),['sourceJurisdiction','sourceId','trip']);
+ assert.equal(items[0].trip.body,undefined);
+ assert.equal(items[0].trip.waterwayId,'wa-quinault-river');
+ assert.deepEqual(items[0].trip.boat,{brand:'Arima',model:'19 Sea Ranger'});
+ assert.equal(items[0].trip.boatLengthFt,31.7);
+ assert.equal(items[0].trip.beginnerFriendly,false);
+ assert.deepEqual(items[0].trip.electronicsIds,['garmin-livescope-plus']);
+ assert.deepEqual(items[1].trip.boat,{brand:'Arima'});
+ for(const key of ['boatLengthFt','beginnerFriendly','electronicsIds'])assert.equal(Object.hasOwn(items[1].trip,key),false);
+ assert.equal(Object.hasOwn(items[2].trip,'boat'),false);
+ const malformed=await handleLaunch(req({...page,afterCursor:'OG.0000001~'+'a'.repeat(64)}),b.factory,flags);
+ assert.equal(malformed.status,400);
+});
+test('a broad trip area cannot appear as a named water from the database adapter',async()=>{
+ const b=backend({rpcResult:{items:[{sourceId:'OG.0000001',sourceJurisdiction:'OR',trip:{
+  jurisdiction:'WA',species:['Halibut'],waterwayId:'wa-olympic-peninsula',waters:['Olympic Peninsula'],
+  areas:[],methodIds:[],gearIds:[],months:[],ports:[],
+ }}],nextCursor:null}});
+ const r=await handleLaunch(req({operation:'public_trip_evidence',jurisdiction:'OR',afterCursor:null,limit:20}),
+  b.factory,{...env,RMG_TRIP_DISCOVERY_ENABLED:'true'});
+ assert.equal(r.status,503);
+});
+test('captain discovery projects approved facts with the independent Washington claim versions',async()=>{
+ const options={...env,RMG_LAUNCH_ENABLED:'false',RMG_TRIP_DISCOVERY_ENABLED:'true',
+  RMG_GUIDE_OFFERINGS_ENABLED:'true',RMG_CLAIMS_ENABLED:'true',RMG_WA_CLAIMS_ENABLED:'true'};
+ const trip={jurisdiction:'WA',species:['Halibut'],waterwayId:'wa-quinault-river',
+  waters:['Quinault River'],areas:[],methodIds:['trolling'],gearIds:['fishfinders'],months:[5,8],
+  ports:[{state:'WA',name:'Westport Marina'}]};
+ const b=backend({rpcResult:{items:[{sourceJurisdiction:'WA',sourceId:'wa-081',claimId:'private',
+  trip:{...trip,title:'excluded',price:{cents:1},id:'p1'}}],nextCursor:'wa-081'}});
+ const r=await handleLaunch(req({operation:'public_captain_trip_evidence',jurisdiction:'WA',afterSourceId:null,limit:1},
+  'ignored-header'),b.factory,options,()=> 'a'.repeat(64),undefined,['wa-081']);
+ assert.equal(r.status,200);
+ assert.deepEqual(b.calls,[['headers',{}],['rmg_public_captain_trip_evidence_v1',{p_jurisdiction:'WA',
+  p_after_source_id:null,p_limit:1,p_wa_listings:[{sourceId:'wa-081',listingSha256:'a'.repeat(64)}]}]]);
+ assert.deepEqual(await r.json(),{items:[{sourceJurisdiction:'WA',sourceId:'wa-081',trip}],nextCursor:'wa-081'});
+});
+test('captain discovery returns a real empty page when the Washington claim lane is disabled',async()=>{
+ const options={...env,RMG_TRIP_DISCOVERY_ENABLED:'true',RMG_GUIDE_OFFERINGS_ENABLED:'true'};
+ const b=backend();
+ const r=await handleLaunch(req({operation:'public_captain_trip_evidence',jurisdiction:'WA',afterSourceId:null,limit:1}),
+  b.factory,options,()=> 'a'.repeat(64),undefined,['wa-081']);
+ assert.equal(r.status,200);
+ assert.deepEqual(await r.json(),{items:[],nextCursor:null});
+ assert.equal(b.calls.some(([name])=>name.startsWith('rmg_')),false);
+});
+test('launch marks booking-only feature writes without accepting a caller override',async()=>{
+ const id='00000000-0000-0000-0000-000000000896';
+ const input={...review,publish:true,requestId:id,tripFeatures:{boat:{brand:'Synthetic Fixture'}}};
+ const flags={...env,RMG_INSTANT_REVIEWS_ENABLED:'true',RMG_TRIP_FEATURES_ENABLED:'true'};
+ const paused=backend({rpcResult:{id,status:'published'}});
+ assert.equal((await handleLaunch(req(input,'token'),paused.factory,flags)).status,200);
+ assert.equal(paused.calls.at(-1)[1].p_input.p_booking_only,true);
+ const active=backend({rpcResult:{id,status:'published'}});
+ assert.equal((await handleLaunch(req(input,'token'),active.factory,{...flags,RMG_TRIP_DISCOVERY_ENABLED:'true'})).status,200);
+ assert.equal(Object.hasOwn(active.calls.at(-1)[1].p_input,'p_booking_only'),false);
+ const bypass=backend();
+ assert.equal((await handleLaunch(req({...input,p_booking_only:false},'token'),bypass.factory,flags)).status,400);
+ assert.deepEqual(bypass.calls,[]);
 });
 test('moderation uses server-side membership and never invokes action for nonadmin',async()=>{
  const b=backend(),action={operation:'operator_decide',kind:'claim',id:'00000000-0000-0000-0000-000000000001',approve:true,reason:'Manual evidence was reviewed'};
@@ -516,7 +645,7 @@ test('versioned richer review submits explicit No and distinct typed ratings on 
  }
  const {wouldBookAgain, ...basic}=review;
  for(const input of [
-  {...basic,ratingVersion:1},{...basic,ratingVersion:1,wouldBookAgain:null},
+  {...basic,ratingVersion:1,wouldBookAgain:'no'},
   {...review,ratingVersion:1,quality:0},{...review,ratingVersion:2},
   {...review,ratings},{...review,ratingVersion:1,ratings:{communication:null}},
   {...review,ratingVersion:1,ratings:{communication:'5'}},{...review,ratingVersion:1,ratings:{communication:2.5}},
@@ -538,4 +667,60 @@ test('versioned edits pass missing booking and the sparse patch to the existing 
  assert.equal(name,'rmg_submit_revision_v3');
  assert.deepEqual(params.p_ratings,{safety:null,value:4});
  assert.equal(params.p_rebook,null);
+});
+
+test('narrative input distinguishes omitted revision from explicit no text for v2 and v3',async()=>{
+ const {body,jurisdiction,sourceId,...form}=review;
+ for(const version of [{},{ratingVersion:1}]){
+  const omitted=backend();
+  assert.equal((await handleLaunch(req({...form,operation:'submit_review',jurisdiction,sourceId,...version},'token'),omitted.factory,env)).status,200);
+  assert.equal(omitted.calls.at(-1)[1].p_body,null);
+  for(const input of [{},{body:null},{body:''},{body:' \t\n'},{body:'  Actual review  '}]){
+   const b=backend();
+   const response=await handleLaunch(req({...form,...version,...input,operation:'submit_revision',
+    reviewId:'00000000-0000-0000-0000-000000000001'},'token'),b.factory,env);
+   assert.equal(response.status,200);
+   assert.equal(b.calls.at(-1)[1].p_body,Object.hasOwn(input,'body')?(input.body??''):null);
+  }
+ }
+});
+
+test('stars-only versioned create sends an SQL null booking vote and preserves revision behavior',async()=>{
+ const {body,wouldBookAgain,intensity,...base}=review;
+ for(const selection of [{},{wouldBookAgain:null}]){
+  const b=backend();
+  const response=await handleLaunch(req({...base,...selection,ratingVersion:1},'token'),b.factory,env);
+  assert.equal(response.status,200);
+  const [name,params]=b.calls.at(-1);
+  assert.equal(name,'rmg_submit_review_v3');
+  assert.equal(params.p_rebook,null);
+  assert.equal(params.p_body,null);
+  assert.equal(params.p_trip_responses,null);
+  assert.deepEqual(params.p_ratings,{});
+ }
+ const b=backend();
+ const response=await handleLaunch(req({operation:'submit_revision',
+  reviewId:'00000000-0000-0000-0000-000000000001',quality:4,
+  firsthandAttested:true,relationship:'none',ratingVersion:1,wouldBookAgain:null},'token'),b.factory,env);
+ assert.equal(response.status,400);
+ assert.deepEqual(b.calls,[]);
+});
+
+test('helpful reads expose counts; only verified sessions can set a vote for an admitted listing',async()=>{
+ const id='a0000000-0000-4000-8000-000000000001';
+ const row={id,count:2,voted:false,own:false};
+ const read={operation:'review_helpful_read',jurisdiction:'OR',sourceId:'OG.0000091',reviewIds:[id]};
+ const set={operation:'review_helpful_set',jurisdiction:'WA',sourceId:'wa-089',reviewId:id,helpful:true};
+ const b=backend({rpcResult:[{...row,ignored:'private'}]});
+ const publicRead=await handleLaunch(req(read),b.factory,env);
+ assert.equal(publicRead.status,200);assert.deepEqual(await publicRead.json(),{items:[row]});
+ assert.equal((await handleLaunch(req({...read,reviewIds:[id,id]}),b.factory,env)).status,400);
+ assert.equal((await handleLaunch(req(set,'ok'),b.factory,env)).status,403);
+ const wa={...env,RMG_WA_CATALOG_REVIEWS_ENABLED:'true'};
+ assert.equal((await handleLaunch(req(set),b.factory,wa,()=>'d'.repeat(64))).status,401);
+ const writer=backend({rpcResult:{...row,voted:true}});
+ const factory=(...args)=>{const client=writer.factory(...args);return {...client,rpc:(name,params)=>name==='rmg_review_write_availability'?Promise.resolve({data:{available:true}}):client.rpc(name,params)}};
+ const result=await handleLaunch(req(set,'ok'),factory,wa,()=>'d'.repeat(64));
+ assert.equal(result.status,200);assert.equal(result.headers.get('cache-control'),'no-store');
+ assert.deepEqual(writer.calls.at(-1),['rmg_review_helpful_set_v1',{p_jurisdiction:'WA',p_source_id:'wa-089@catalog:'+'d'.repeat(64),p_id:id,p_helpful:true}]);
 });

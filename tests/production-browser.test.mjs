@@ -19,21 +19,18 @@ test('ordinary production data contains no synthetic discovery or unapproved con
  const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
  try{
   await page.goto(origin,{waitUntil:'domcontentloaded'});
-  await page.getByRole('heading',{name:'Rate your guide.'}).waitFor();
-  const ratingLinks=page.getByRole('link',{name:'Rate your guide',exact:true});
-  assert.equal(await ratingLinks.count(),2);
-  for(const link of await ratingLinks.all())assert.equal(await link.getAttribute('href'),'/write-review');
-  await page.locator('main > p').getByRole('link',{name:'Rate your guide',exact:true}).click();
-  await page.waitForURL(`${origin}/write-review`);
-  await page.getByText('Review submissions are currently unavailable.',{exact:false}).waitFor();
+  await page.getByRole('heading',{name:'Rate your fishing guide.'}).waitFor();
+  await page.getByRole('searchbox',{name:'Guide name, river, town or fish'}).fill('Wolfe');
+  await page.getByRole('button',{name:'Search',exact:true}).click();
+  await page.waitForURL(`${origin}/search?q=Wolfe`);
   await page.getByRole('link',{name:'About',exact:true}).click();
   await page.getByText('Rate Your Guide helps anglers find fishing guides, read reviews, and share their experiences. Our goal is to make choosing a fishing guide easier and more transparent.').waitFor();
   await page.setViewportSize({width:375,height:812});await page.goto(origin,{waitUntil:'domcontentloaded'});
-  assert.equal(await page.getByRole('link',{name:'Write a Review',exact:true}).count(),1);
+  assert.equal(await page.getByRole('link',{name:'Write a Review',exact:true}).count(),0); // patch 52
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'home does not overflow');
   await page.setViewportSize({width:1280,height:800});
   await page.goto(`${origin}/guides`,{waitUntil:'networkidle'});
-  await page.getByRole('heading',{name:'Find a captain'}).waitFor();
+  await page.getByRole('heading',{name:'Find a fishing guide',exact:true}).waitFor();
   const introduction=await page.locator('main > p.lead').innerText();
   assert.match(introduction,/Browse [\d,]+ Oregon and Washington guide listings\./);
   assert.doesNotMatch(introduction,/shared captains appear once/i);
@@ -42,21 +39,22 @@ test('ordinary production data contains no synthetic discovery or unapproved con
   assert.equal(await page.getByRole('link',{name:/Walter Rowe/}).count(),1);
   assert.equal(await page.getByRole('link',{name:/Toby Wyatt/}).count(),0);
   await species.selectOption({label:'All species'});
+  await page.getByText('More filters and gear',{exact:true}).click();
   const method=page.getByRole('combobox',{name:/^Fishing methods\b/});
   await method.selectOption({label:'Bottom fishing'});
   assert.equal(await page.getByRole('link',{name:/Russell Pearson/}).count(),1);
   const walter=page.getByRole('link',{name:/Walter Rowe/});
   assert.equal(await walter.count(),1);
-  assert.match(await walter.innerText(),/Fishing targets and trips: .*Bottom fishing/);
+  assert.match(await walter.innerText(),/Fishing [^\n]*Bottom fishing/);
   assert.doesNotMatch(await page.content(),/editorial fishing note|attributed_to|attributedTo|supplied by|guide-fishery-editorial/i);
   assert.equal(await page.getByRole('link',{name:/Toby Wyatt/}).count(),0);
   await method.selectOption({label:'All methods'});
   assert.doesNotMatch(await page.content(),/Pending Secret Species|Rejected Secret Method|Synthetic test fixture|Fixture Source Outfit|Synthetic Captain Alias|Unapproved editorial preview|__editorial_visual__/);
   for(const marker of pendingMarkers)assert.ok(!(await page.content()).includes(marker),'pending research leaked into directory HTML');
-  await page.goto(`${origin}/write-review`,{waitUntil:'domcontentloaded'});
-  await page.getByText('Review submissions are currently unavailable.',{exact:false}).waitFor();
-  await page.getByRole('searchbox',{name:'Captain, business, operating name, or registration'}).fill('OG.0002254');
-  assert.doesNotMatch(await page.locator('.guide-result').first().getAttribute('href'),/intent=review/);
+  // Patch 52: the retired rating finder goes directly to the directory for a search query.
+  const retired=await page.request.get(`${origin}/write-review?q=OG.0002254`,{maxRedirects:0});
+  assert.equal(retired.status(),308);
+  assert.equal(new URL(retired.headers().location,origin).href,`${origin}/guides?q=OG.0002254`);
   await page.goto(`${origin}/guides`,{waitUntil:'domcontentloaded'});
   function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)])}
   for(const file of [...files('.next/static'),...files('.next/server')])if(/\.(js|json|html|rsc|body)$/.test(file)){
@@ -83,23 +81,30 @@ test('ordinary production data contains no synthetic discovery or unapproved con
    assert.equal(await page.getByRole('heading',{name:'Also listed in Washington'}).count(),0,id);
    assert.doesNotMatch(await page.locator('main').innerText(),/This captain has a matching listing|We maintain a single captain profile/,id);
   }
-  // Exercise a reviewed operator-site link without contacting the third party.
-  await page.goto(`${origin}/guides/og-0002254`,{waitUntil:'domcontentloaded'});
-  const operator=page.getByRole('link',{name:'Visit listed operator page ↗'});
-  assert.equal(await operator.getAttribute('href'),'https://fishingwithbeck.com/salmon-fishing/');
-  assert.equal(await operator.getAttribute('target'),'_blank');
-  assert.match(await operator.getAttribute('rel'),/noopener/);
-  await context.route('https://fishingwithbeck.com/salmon-fishing/',route=>route.fulfill({status:200,contentType:'text/html',body:'<title>Intercepted operator link</title>'}));
-  const [operatorTab]=await Promise.all([context.waitForEvent('page'),operator.click()]);
-  await operatorTab.waitForLoadState('domcontentloaded');
-  assert.equal(await operatorTab.title(),'Intercepted operator link');
-  await operatorTab.close();
+  // Commercial evidence stays in the catalog. Public guide pages never turn it into a referral.
+  for (const [path, domain] of [
+    ['/guides/og-0002254', 'fishingwithbeck.com'],
+    ['/guides/og-0002193', 'captainexperiences.com'],
+    ['/washington/wa-004', ''],
+  ]) {
+    await page.goto(origin+path,{waitUntil:'domcontentloaded'});
+    const profile=page.locator('main');
+    assert.ok(await profile.isVisible(),path);
+    assert.equal(await profile.getByRole('link',{name:/visit listed operator|book a trip|trip listing ↗/i}).count(),0,path);
+    const allowedDestinations=await profile.locator('a[href]').evaluateAll(links=>links.every(link=>
+      link.origin===location.origin || (link.textContent.includes('Participant video') && link.hostname==='www.youtube.com')));
+    assert.ok(allowedDestinations,path);
+    if(domain)assert.ok(!(await profile.innerHTML()).includes(domain),path);
+  }
   await page.goto(`${origin}/washington`,{waitUntil:'domcontentloaded'});
   assert.equal(await page.getByRole('heading',{name:'Reviewed cross-state links'}).count(),0);
   assert.doesNotMatch(await page.locator('main').innerText(),/linked Oregon–Washington captain profiles|Shared profiles prevent reviews/);
   await page.goto(`${origin}/guides?state=Washington&q=Daniel+Richman-Benowitz`,{waitUntil:'domcontentloaded'});
-  await page.getByText('No matching guides.',{exact:false}).waitFor();
-  assert.equal(await page.getByRole('link',{name:/Daniel Richman-Benowitz/}).count(),0);
+  const washingtonTrip=page.locator('.guide-result').filter({has:page.getByRole('heading',{name:'Daniel Richman-Benowitz',exact:true})});
+  await washingtonTrip.waitFor();
+  assert.equal(await washingtonTrip.count(),1);
+  assert.equal(new URL(await washingtonTrip.getAttribute('href'),origin).pathname,'/guides/og-0003982');
+  assert.equal(await washingtonTrip.locator('.listing-chip').innerText(),'Washington trips');
   await page.goto(`${origin}/guides?q=Daniel+Richman-Benowitz`,{waitUntil:'domcontentloaded'});
   const result=page.getByRole('link',{name:/Daniel Richman-Benowitz/}).first();await result.waitFor();
   assert.equal(await result.locator('.listing-chip').innerText(),'Oregon');
@@ -134,7 +139,7 @@ test('ordinary production data contains no synthetic discovery or unapproved con
    assert.equal(await page.getByRole('button',{name:'Copy review request link'}).count(),0);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'profile does not overflow');
    await page.getByRole('link',{name:'← Search guides'}).click();await page.waitForURL(saved);await page.goBack();await page.getByRole('heading',{name:'John Hanson',exact:true}).waitFor();await page.goForward();await page.waitForURL(saved);
-   await page.getByRole('searchbox',{name:'Captain, business, operating name, or registration'}).fill('zzzxqv nonexistent');await page.getByText('No matching guides.',{exact:false}).waitFor();await page.getByRole('list',{name:'Ways to adjust your search'}).getByRole('button',{name:/Clear search text/}).click();assert.ok(await page.locator('.guide-result').count()>0);
+   await page.getByRole('searchbox',{name:'Search by guide, business, or keyword'}).fill('zzzxqv nonexistent');await page.getByText('No matching guides.',{exact:false}).waitFor();await page.getByRole('list',{name:'Ways to adjust your search'}).getByRole('button',{name:/Clear search text/}).click();assert.ok(await page.locator('.guide-result').count()>0);
   }
   assert.deepEqual(backendRequests,[]);assert.deepEqual(blocked,[]);assert.deepEqual(writes,[]);assert.deepEqual(errors,[]);
  }finally{await context.close();await browser.close()}

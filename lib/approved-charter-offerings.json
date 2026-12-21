@@ -192,10 +192,10 @@
     "kind": "species",
     "value": "Albacore tuna",
     "source": {
-      "url": "https://washingtoncoastfishing.com/",
-      "reviewed_on": "2026-11-19",
-      "locator": "Albacore Tuna Trips section advertises dedicated 12-hour trips.",
-      "source_type": "operator_site"
+      "url": "https://washingtoncoastfishing.com/pages/tuna",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "Albacore trips list live bait among the supplies when available. The supplies list does not identify how it is fished."
     },
     "editorial_status": "approved",
     "publication_approved": true,
@@ -778,5 +778,59 @@
     },
     "editorial_status": "approved",
     "publication_approved": true
+  },
+  {
+    "operator": "Shake N’ Bake Sportfishing",
+    "business_id": "shake-n-bake-sportfishing-ilwaco",
+    "city": "Ilwaco",
+    "state": "WA",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://www.shakenbakesportfishing.com/rates--trips.html",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "Private trips, Albacore Tuna describes offshore albacore fishing with live bait."
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://www.shakenbakesportfishing.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "The operator describes its tuna trip departures aboard its charter boat in Ilwaco."
+    },
+    "relationship": {
+      "species": "Albacore tuna",
+      "method": "Live-bait fishing"
+    }
+  },
+  {
+    "operator": "Sudsy Sportfishing Charters",
+    "business_id": "sudsy-sportfishing-westport",
+    "city": "Westport",
+    "state": "WA",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://sudsywestport.com/albacore-tuna-fishing/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "Albacore Tuna Fishing describes a one-day live-bait charter and identifies the departure at Float 6 in Westport."
+    },
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "scope": "operator_team",
+    "departure_source": {
+      "url": "https://sudsywestport.com/",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "The charter describes live-bait albacore trips and lists Float 6 in Westport, Washington."
+    },
+    "relationship": {
+      "species": "Albacore tuna",
+      "method": "Live-bait fishing"
+    }
   }
 ]

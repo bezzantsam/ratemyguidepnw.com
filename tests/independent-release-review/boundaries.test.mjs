@@ -1,3 +1,7 @@
+import * as marineElectronics from '../../lib/trip-features/marine-electronics.mjs';
+import * as boatCatalog from '../../lib/trip-features/catalog.mjs';
+import * as portCatalog from '../../lib/trip-features/ports.mjs';
+import * as waterCatalog from '../../lib/trip-features/waters.mjs';
 import * as fishingCatalog from '../../lib/captain-fishing/catalog.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,8 +21,8 @@ function load(path, dependencies = {}) {
   return exports;
 }
 const attributes = load('lib/guide-attributes.ts', {'./guide-evidence-holds.json': json('lib/guide-evidence-holds.json')});
-const query = load('lib/directory-query.ts',{'./captain-fishing/catalog.mjs':fishingCatalog});
-const url = load('lib/directory-url.ts', {'./directory-query': query});
+const query = load('lib/directory-query.ts',{'./trip-features/marine-electronics.mjs':marineElectronics,'./trip-features/catalog.mjs':boatCatalog,'./trip-features/ports.mjs':portCatalog,'./trip-features/waters.mjs':waterCatalog,'./captain-fishing/catalog.mjs':fishingCatalog});
+const url = load('lib/directory-url.ts', {'./directory-query': query,'./trip-features/ports.mjs':portCatalog,'./trip-features/waters.mjs':waterCatalog});
 const fixture = json('tests/fixtures/discovery-attributes.json');
 const clone = value => JSON.parse(JSON.stringify(value));
 const known = new Set(['OG.0000047', 'OG.0000050', 'OG.0000782']);

@@ -6,12 +6,14 @@ import type {DirectoryState} from '@/lib/directory-url';
 import {directoryRecoveryOptions} from '@/lib/directory-recovery';
 import styles from './DirectoryEmptyState.module.css';
 
-export default function DirectoryEmptyState({entries, selection, onChoose}: {
+export default function DirectoryEmptyState({entries, selection, tackleDiscovery=false, strictWater=false, onChoose}: {
   entries: DirectoryEntry[];
   selection: DirectoryState;
+  tackleDiscovery?: boolean;
+  strictWater?: boolean;
   onChoose: (selection: DirectoryState) => void;
 }) {
-  const options = useMemo(() => directoryRecoveryOptions(entries, selection), [entries, selection]);
+  const options = useMemo(() => directoryRecoveryOptions(entries, selection, tackleDiscovery, strictWater), [entries, selection, tackleDiscovery, strictWater]);
   return <div className={styles.panel}>
     <h3>No matching guides.</h3>
     <p>Your search and filters are still applied. Our source-linked fishing information is incomplete, so missing results do not mean no guide offers that trip.</p>

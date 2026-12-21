@@ -15,8 +15,8 @@ const exports=load();
 
 test('profile and review links use the public origin and preserve a stable guide identity',()=>{
   for(const path of ['/guides/og-0002254','/guides/og-0001225-f-f','/washington/wa-000']) {
-    assert.equal(exports.canonicalProfileUrl(path),'https://ratemyguidepnw.vercel.app'+path);
-    assert.equal(exports.canonicalReviewRequestUrl(path),'https://ratemyguidepnw.vercel.app'+path+'?intent=review#write-review');
+    assert.equal(exports.canonicalProfileUrl(path),'https://rateyourguide.com'+path);
+    assert.equal(exports.canonicalReviewRequestUrl(path),'https://rateyourguide.com'+path+'?intent=review#write-review');
   }
 });
 
@@ -25,9 +25,9 @@ test('every current source-backed profile path can be represented canonically',(
   const washington=JSON.parse(readFileSync('lib/washington-stable-ids.json','utf8'));
   for(const record of oregon) {
     const slug=record.registration.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'');
-    assert.equal(exports.canonicalProfileUrl(`/guides/${slug}`),`https://ratemyguidepnw.vercel.app/guides/${slug}`);
+    assert.equal(exports.canonicalProfileUrl(`/guides/${slug}`),`https://rateyourguide.com/guides/${slug}`);
   }
-  for(const id of Object.values(washington)) assert.equal(exports.canonicalProfileUrl(`/washington/${id}`),`https://ratemyguidepnw.vercel.app/washington/${id}`);
+  for(const id of Object.values(washington)) assert.equal(exports.canonicalProfileUrl(`/washington/${id}`),`https://rateyourguide.com/washington/${id}`);
 });
 
 test('reject external, noncanonical, malformed, or query-bearing paths',()=>{
@@ -63,7 +63,7 @@ test('auth round trip preserves only the selected guide and review intent',()=>{
 
 test('published review links preserve a validated ID and cannot cross guide or auth boundaries',()=>{
   const profile='/guides/og-0002254',id='10000000-0000-4000-8000-000000000001',other='20000000-0000-4000-8000-000000000002';
-  assert.equal(exports.canonicalPublishedReviewUrl(profile,id),`https://ratemyguidepnw.vercel.app${profile}#review-${id}`);
+  assert.equal(exports.canonicalPublishedReviewUrl(profile,id),`https://rateyourguide.com${profile}#review-${id}`);
   assert.equal(exports.guideAuthRedirectPath(`${profile}#review-${id}`,profile),`${profile}?review=${id}`);
   assert.equal(exports.guideAuthRestoredPath(profile,`?review=${id}`,'',profile),`${profile}#review-${id}`);
   assert.equal(exports.guideAuthRestoredPath(profile,`?review=${id}`,'#access_token=secret',profile),null);
@@ -74,41 +74,34 @@ test('published review links preserve a validated ID and cannot cross guide or a
 
 test('social metadata points to the canonical guide and makes no verification or rating claim',()=>{
   const metadata=exports.profileShareMetadata('/washington/wa-000','Example Guide','Example Fishing');
-  assert.equal(metadata.alternates.canonical,'https://ratemyguidepnw.vercel.app/washington/wa-000');
+  assert.equal(metadata.alternates.canonical,'https://rateyourguide.com/washington/wa-000');
   assert.equal(metadata.openGraph.url,metadata.alternates.canonical);
-  assert.equal(metadata.openGraph.images[0].url,'https://ratemyguidepnw.vercel.app/share-card.png');
+  assert.equal(metadata.openGraph.images[0].url,'https://rateyourguide.com/share-card.png');
   assert.match(metadata.title,/Example Guide/);
   assert.match(metadata.description,/Example Fishing/);
   assert.doesNotMatch(metadata.description,/verified|licensed|five.star/i);
 });
 
-test('only a production deployment with explicit cutover uses the new public origin',()=>{
+test('all environments share apex URLs, while only the production apex permits indexing',()=>{
   const profile='/guides/og-0002254';
-  const cutover={NEXT_PUBLIC_RMG_CANONICAL_CUTOVER_ENABLED:'true'};
-  for (const env of [
-    {},
-    cutover,
-    {...cutover,NEXT_PUBLIC_VERCEL_ENV:'preview'},
-    {...cutover,NEXT_PUBLIC_VERCEL_ENV:'development'},
-    {NEXT_PUBLIC_VERCEL_ENV:'production'},
-    {NEXT_PUBLIC_VERCEL_ENV:'production',NEXT_PUBLIC_RMG_CANONICAL_CUTOVER_ENABLED:'false'},
-  ]) {
-    const share=load(env);
-    assert.equal(share.canonicalProfileUrl(profile),'https://ratemyguidepnw.vercel.app'+profile);
-    assert.equal(share.profileShareMetadata(profile,'Guide',null).openGraph.siteName,'Rate Your Guide');
+  for (const VERCEL_ENV of [undefined, 'development', 'preview', 'production']) {
+    const share=load({VERCEL_ENV});
+    const metadata=share.profileShareMetadata(profile,'Guide',null);
+    assert.equal(metadata.alternates.canonical,'https://rateyourguide.com'+profile);
+    assert.equal(metadata.openGraph.url,metadata.alternates.canonical);
+    assert.equal(share.isProductionApex('rateyourguide.com'),VERCEL_ENV==='production');
+    assert.equal(metadata.robots===null,VERCEL_ENV==='production');
+    for (const host of [null, 'www.rateyourguide.com', 'ratemyguidepnw.vercel.app', 'rateyourguide.com.example.org']) {
+      assert.equal(share.isProductionApex(host),false);
+    }
   }
-  const share=load({...cutover,NEXT_PUBLIC_VERCEL_ENV:'production'});
-  assert.equal(share.canonicalReviewRequestUrl(profile),'https://rateyourguide.com'+profile+'?intent=review#write-review');
-  const metadata=share.profileShareMetadata(profile,'Guide',null);
-  assert.equal(metadata.alternates.canonical,'https://rateyourguide.com'+profile);
-  assert.equal(metadata.openGraph.images[0].url,'https://rateyourguide.com/share-card.png');
-  assert.equal(share.guideAuthRedirectPath(profile+'?intent=review#write-review',profile),profile+'?intent=review');
 });
 
-test('WA in-page review action keeps the exact listing on email return',()=>{
-  const profile='/washington/wa-021';
-  assert.equal(exports.guideAuthRedirectPath(profile+'#write-review',profile),profile+'?intent=review');
-  assert.equal(exports.guideAuthRedirectPath('/washington/wa-022#write-review',profile),profile);
+test('both in-page review actions keep the exact listing on auth return',()=>{
+  for(const profile of ['/washington/wa-021','/guides/og-0002254']) {
+    assert.equal(exports.guideAuthRedirectPath(profile+'#write-review',profile),profile+'?intent=review');
+    assert.equal(exports.guideAuthRedirectPath('/washington/wa-022#write-review',profile),profile);
+  }
 });
 
 test('claim email preserves the exact suffixed Oregon listing and never returns to rating',()=>{
@@ -120,5 +113,7 @@ test('claim email preserves the exact suffixed Oregon listing and never returns 
   assert.equal(exports.safeGuideReturnTo(landing,profile),landing);
   assert.equal(exports.guideAuthRestoredPath(profile,'?intent=claim','#write-review',profile),null);
   assert.equal(exports.guideAuthRestoredPath('/guides/og-0001225','?intent=claim','',profile),null);
+  assert.equal(exports.guideAuthRestoredPath('/washington/wa-001','?intent=claim','','/washington/wa-001',true),'/washington/wa-001?intent=claim#claim-profile');
   assert.equal(exports.guideAuthRestoredPath('/washington/wa-001','?intent=claim','','/washington/wa-001'),null);
+  assert.equal(exports.guideAuthRedirectPath('/washington/wa-002?intent=claim','/washington/wa-001'),'/washington/wa-001');
 });

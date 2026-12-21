@@ -15,10 +15,12 @@
     "check": "npm run test:dependencies && npm run test:intel && npm run test:mvp && npm run test:launch && npm run typecheck && npm run build",
     "test:browser": "node --test tests/mvp-browser.test.mjs",
     "test:isolation": "node --test tests/browser-isolation.test.mjs",
-    "test:launch": "node --test tests/read-only-launch-smoke.test.mjs tests/read-only-launch-boundaries.test.mjs",
+    "test:launch": "node --test tests/public-indexing.test.mjs tests/read-only-launch-smoke.test.mjs tests/read-only-launch-boundaries.test.mjs tests/backend-launch/catch-photo.test.mjs tests/backend-launch/guide-photos.test.mjs",
     "smoke:launch": "node scripts/read-only-launch-smoke.mjs",
     "prebuild": "node scripts/check-release-dependencies.mjs",
     "verify:dependencies": "node scripts/check-release-dependencies.mjs",
+    "test:guide-finder": "sh scripts/test-guide-finder.sh",
+    "test:trip-requests": "node --test tests/trip-requests.test.mjs",
     "test:dependencies": "node --test tests/release-dependencies.test.mjs"
   },
   "dependencies": {
@@ -26,7 +28,8 @@
     "lucide-react": "^0.468.0",
     "next": "^15.5.0",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "sharp": "0.35.5"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

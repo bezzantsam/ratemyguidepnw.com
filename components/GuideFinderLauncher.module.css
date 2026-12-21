@@ -1,0 +1,20 @@
+/* Patch 53: the floating "Ask" button. Theme tokens from app/theme.css only. Clear of the iPhone home indicator and notch. */
+.launcher {
+  position: fixed; z-index: 40;
+  right: max(16px, calc(env(safe-area-inset-right) + 12px));
+  bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+  inline-size: 56px; block-size: 56px; padding: 0;
+  display: grid; place-content: center; justify-items: center; gap: 2px;
+  border: 1px solid var(--line-2); border-radius: 50%;
+  background: var(--accent); color: var(--on-accent);
+  font: inherit; font-size: 12px; font-weight: 800; line-height: 1;
+  box-shadow: 0 0 0 3px var(--bg), 0 8px 22px var(--bg);
+  cursor: pointer;
+}
+.launcher[hidden] { display: none; }
+.launcher[data-covered] { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .launcher { transition: transform .15s ease; }
+  .launcher:hover { transform: translateY(-2px); }
+}
+@media print { .launcher { display: none; } }

@@ -13,6 +13,6 @@ export function WashingtonReviewStatus({status='held',onRetry}:{
     <h2 id="wa-review-heading">Reviews</h2>
     <p role="status">{messages[status]}</p>
     {status==='error'&&onRetry&&<button type="button" className="guide-retry" onClick={onRetry}>Retry review availability</button>}
-    <ReturnToResults fallback="/write-review"/>
+    <ReturnToResults fallback="/"/>
   </section>;
 }

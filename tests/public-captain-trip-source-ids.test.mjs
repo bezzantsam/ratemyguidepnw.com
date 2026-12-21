@@ -4,6 +4,7 @@ import test from 'node:test';
 import {runInNewContext} from 'node:vm';
 import ts from 'typescript';
 import * as catalog from '../lib/captain-fishing/catalog.mjs';
+import * as tripFeatures from '../lib/trip-features/model.mjs';
 
 const code = ts.transpileModule(
   readFileSync(new URL('../lib/public-captain-trips.ts', import.meta.url), 'utf8'),
@@ -15,6 +16,7 @@ function loadClient(responses, requests) {
   runInNewContext(code, {
     exports,
     require(name) {
+      if (name === './trip-features/model.mjs') return tripFeatures;
       assert.equal(name, './captain-fishing/catalog.mjs');
       return catalog;
     },

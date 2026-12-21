@@ -1,0 +1,51 @@
+.breakdown {
+  max-width: 32rem;
+  margin-block: .25rem .75rem;
+}
+
+.breakdown summary {
+  min-height: 44px;
+  padding-block: .6rem;
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.breakdown summary:focus-visible,
+.breakdown button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.breakdown dl,
+.breakdown dd,
+.breakdown p {
+  margin: 0;
+}
+
+.breakdown dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .75rem;
+  padding-block: .45rem;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.breakdown dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown dd span,
+.breakdown dt small {
+  display: block;
+  color: var(--ink-2);
+  font-size: .85rem;
+}
+
+.breakdown button {
+  min-height: 44px;
+  padding-inline: .75rem;
+  cursor: pointer;
+}

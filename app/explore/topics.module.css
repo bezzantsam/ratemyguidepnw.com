@@ -1,0 +1,12 @@
+.main { max-width: 900px; }
+.main h1 { margin-bottom: .3em; line-height: 1.1; }
+.back { display: inline-block; padding: 12px 0; text-decoration: underline; text-underline-offset: .18em; }
+.heading, .topics { margin-top: 2rem; }
+.guides { list-style: none; padding: 0; }
+.guides > li { padding: 1rem 0; border-top: 1px solid var(--line-2); }
+.guides h3, .business { margin: 0 0 .35rem; }
+.guides h3 a, .topics a { text-decoration: underline; text-underline-offset: .2em; }
+.facts { padding-left: 1.25rem; }
+.facts li + li { margin-top: .3rem; }
+.topics ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: 8px 20px; }
+.topics a { display: inline-block; padding: .5rem 0; }

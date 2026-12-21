@@ -1,3 +1,7 @@
+import * as marineElectronics from '../lib/trip-features/marine-electronics.mjs';
+import * as boatCatalog from '../lib/trip-features/catalog.mjs';
+import * as portCatalog from '../lib/trip-features/ports.mjs';
+import * as waterCatalog from '../lib/trip-features/waters.mjs';
 import * as fishingCatalog from '../lib/captain-fishing/catalog.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,6 +11,9 @@ import ts from 'typescript';
 const read=p=>readFileSync(p,'utf8');
 const exports={};
 const catalogDependency = name => {
+ if(name==='./trip-features/catalog.mjs')return boatCatalog;
+ if(name==='./trip-features/marine-electronics.mjs')return marineElectronics;
+ if(name==='./trip-features/ports.mjs')return portCatalog; if(name==='./trip-features/waters.mjs')return waterCatalog;
  if(name==='./captain-fishing/catalog.mjs')return fishingCatalog;
  throw Error(name);
 };
@@ -61,14 +68,14 @@ test('public water claims have dated HTTPS provenance and resolve to directory r
 test('the public data loader does not import research queues',()=>{
  const source=read('lib/guide-enrichment.ts');
  assert.doesNotMatch(source,/research|batch13|pendingEntities/i);
- assert.match(read('components/GuideEnrichmentPanel.tsx'),/sourceUrl/);
+ assert.doesNotMatch(read('components/GuideEnrichmentPanel.tsx'),/href=\{(?:water\.sourceUrl|source\.url|operatorLink)\}/);
 });
 
 function loadUrl(){
  const exports={};
  const query={};
  vm.runInNewContext(ts.transpileModule(read('lib/directory-query.ts'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText,{exports:query,require:catalogDependency});
- vm.runInNewContext(ts.transpileModule(read('lib/directory-url.ts'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText,{exports,URL,URLSearchParams,require:name=>{if(name==='./directory-query')return query;throw new Error(name)}});
+ vm.runInNewContext(ts.transpileModule(read('lib/directory-url.ts'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020}}).outputText,{exports,URL,URLSearchParams,require:name=>{if(name==='./directory-query')return query;if(name==='./trip-features/ports.mjs')return portCatalog; if(name==='./trip-features/waters.mjs')return waterCatalog;throw new Error(name)}});
  return exports;
 }
 test('directory URL state handles duplicates, obsolete filters and out of range pages',()=>{
@@ -86,7 +93,7 @@ test('return paths reject external, ambiguous and malformed URLs',()=>{
  const {safeDirectoryReturn}=loadUrl();
  assert.equal(safeDirectoryReturn('/guides?state=Oregon&page=2'),'/guides?state=Oregon&page=2');
  assert.equal(safeDirectoryReturn('/?q=Scott'), '/?q=Scott');
- assert.equal(safeDirectoryReturn('/write-review?species=Halibut'), '/write-review?species=Halibut');
+ assert.equal(safeDirectoryReturn('/write-review?species=Halibut'), '/guides', 'patch 52: the retired finder page is not a return target');
  for(const value of ['//evil.test/guides','https://evil.test/guides','/guides/../admin','/guides?state=Oregon&state=Washington','/guides?next=https://evil.test','/guides#x','/guides\\evil','/write-review/../','/?returnTo=/admin','/?q=Scott#write-review'])assert.equal(safeDirectoryReturn(value),'/guides');
 });
 
@@ -101,7 +108,10 @@ function actualDirectory(withCorrections=true){
   const module={exports:{}};modules.set(path,module);
   const js=ts.transpileModule(read(path),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2020,esModuleInterop:true}}).outputText;
   vm.runInNewContext(js,{module,exports:module.exports,URL,URLSearchParams,Date,Set,Map,require:name=>{
+   if(name==='./trip-features/ports.mjs')return portCatalog; if(name==='./trip-features/waters.mjs')return waterCatalog;
    if(name==='./captain-fishing/catalog.mjs')return fishingCatalog;
+   if(name==='./trip-features/catalog.mjs')return boatCatalog;
+ if(name==='./trip-features/marine-electronics.mjs')return marineElectronics;
    if(!name.startsWith('./'))throw new Error('unexpected dependency '+name);
    let next='lib/'+name.slice(2);
    if(!next.endsWith('.json'))next+='.ts';
@@ -217,12 +227,14 @@ test('editorial corrections preserve all original profiles, IDs, fields and unre
 });
 
 test('public tags exclude private provenance and require the exact registry record',()=>{
- const {editorial,directory}=actualDirectory();
+ const {editorial}=actualDirectory();
+ const registry=JSON.parse(read('lib/oregon-guides.json'));
  const facts=JSON.parse(read('lib/directory-guide-tags.json'));
  assert.equal(facts.length,9);
  for(const fact of facts){
   assert.ok(Object.keys(fact).every(key=>['guide_id','expected_name','expected_business','kind','value','status','search_variants'].includes(key)));
-  const guide=directory.getDirectoryEntry(fact.guide_id);
+  const registered=registry.find(row=>row.registration===fact.guide_id);
+  const guide={id:registered.registration,name:registered.name,business:registered.business};
   assert.equal(editorial.guideTagsFor(guide,[fact]).length,1);
   for(const changed of [
    {...fact,guide_id:'OG.9999999'}, {...fact,expected_name:'Another Person'},
@@ -234,7 +246,7 @@ test('public tags exclude private provenance and require the exact registry reco
  assert.equal(editorial.guideTagsFor({id:'OG.0001200',name:'Toby Wyatt',business:'Reel Time Fishing LLC'},facts).length,0);
 });
 
-test('Big Energy business keywords and the Rod alias bind only to their intended legal-name profiles',()=>{
+test('Big Energy business keywords and the Rod alias bind only to their intended public profiles',()=>{
  const {directory}=actualDirectory();
  const original=actualDirectory(false).directory.directoryEntries;
  const bigEnergy=directory.getDirectoryEntry('OG.0004049');
@@ -250,7 +262,7 @@ test('Big Energy business keywords and the Rod alias bind only to their intended
   assert.equal(matches.includes(bigEnergy.id),false,query);
  }
  for(const [id,name,queries] of [
-  ['OG.0004049','Edwin Snyder',['TJ','T.J. Big Energy','TJ Big Energy Guide Service','Big Energy T.J.']],
+  ['OG.0004049','EJ Snyder',['TJ','T.J. Big Energy','TJ Big Energy Guide Service','Big Energy T.J.']],
   ['OG.0002193','Roderick Shulley',['Rod','Rod Shulley','Rod Reel Em Up']],
  ]){
   const entry=directory.getDirectoryEntry(id);

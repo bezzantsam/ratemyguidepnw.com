@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
+import {publicPageMetadata} from '@/lib/canonical-share';
 import Link from 'next/link';
 import { ArrowLeft, ClipboardList, KeyRound, ShieldAlert, UserRoundCheck } from 'lucide-react';
 
-export const metadata: Metadata = {
-  title: 'What Guide Verification Means | Rate Your Guide',
-  description: 'Learn what a source listing establishes, what licenses and claimed pages do not prove, and how guide trip reviews are moderated.',
-};
+export const metadata = publicPageMetadata(
+  '/guides/verification', 'What Guide Verification Means | Rate Your Guide',
+  'Learn what a source listing establishes, what licenses and claimed pages do not prove, and how anglers post and report reviews.',
+);
 
 const terms = [
   {
@@ -20,13 +20,13 @@ const terms = [
   },
   {
     heading: 'Claimed guide profile',
-    description: 'Claim requests and owner editing are unavailable. A future claim process must check who controls an account before owner editing is authorized. It does not establish fishing ability, safety, a current guide license, or any USCG credential.',
+    description: 'Where claiming is available, a guide or business representative can request access to a listing. A moderator checks their authority to manage it.',
     warning: 'Without a publicly verified claim-state lookup, we do not label imported directory results as “Unclaimed.”',
   },
   {
     heading: 'Published angler review',
-    description: 'Review data and submissions are currently unavailable. A future review process requires authenticated submissions and moderation before publication.',
-    warning: 'Authentication and moderation do not, by themselves, mean the reviewer supplied independently confirmed booking or completed-trip evidence.',
+    description: 'Sign in to rate a guide you fished with. On a published review, visitors see your rating and the details you choose to share. Your account name and email stay private.',
+    warning: 'Use Report review for spam, harassment, private information or a review that is not firsthand. A moderator can keep or remove a reported review. A report alone leaves the review visible.',
   },
   {
     heading: 'Independently verified trip — future standard',

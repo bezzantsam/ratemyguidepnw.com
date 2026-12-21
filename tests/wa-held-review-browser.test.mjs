@@ -50,20 +50,18 @@ test('held Washington review entry and exact pilot readiness on phone and deskto
       });
 
       const section=page.locator('#write-review');
-      const back=section.getByRole('link',{name:'← Back to rating search'});
+      const back=section.getByRole('link',{name:/^← (?:Back to rating search|Search guides)$/});
       async function expectHeld(message=heldMessage){
         await section.getByText(message,{exact:true}).waitFor();
         assert.equal(await page.getByText(message,{exact:true}).count(),1);
         assert.equal(await page.locator('#write-review').count(),1);
         assert.equal(await page.locator('input[type=email], a[href="#your-submissions"], button.guide-rate, #reviews').count(),0);
       }
-      const finder='/write-review?q=Charles+Stahley&state=Washington';
+      // Patch 52: the rating finder page is gone; a rating visit carries the search it came from in returnTo.
+      const finder='/guides?q=Charles+Stahley&state=Washington';
       const search=page.getByRole('searchbox');
       const charles=page.locator('.guide-result[href^="/washington/wa-021?"]');
-      await page.goto(origin+finder);
-      await charles.waitFor();
-      assert.equal(await search.inputValue(),'Charles Stahley');
-      await charles.click();
+      await page.goto(origin+'/washington/wa-021?intent=review&returnTo='+encodeURIComponent(finder)+'#write-review');
       await page.waitForURL(url=>url.pathname==='/washington/wa-021' && url.hash==='#write-review');
       await expectHeld();
       await page.waitForFunction(()=>{
@@ -72,15 +70,13 @@ test('held Washington review entry and exact pilot readiness on phone and deskto
       });
       await back.waitFor();
       await page.waitForFunction(expected=>document.querySelector('#write-review a')?.getAttribute('href')===expected,finder);
-      const save=page.getByRole('button',{name:'Sign in to save Charles Stahley'});
-      await save.click();
-      await page.locator('.save-guide-control .auth-panel input[type=email]').waitFor();
+      assert.equal(await page.locator('.save-guide-control').count(),0);
       assert.equal(await page.evaluate(()=>localStorage.getItem('rmgpnw:saved-guides:v1')),null);
       await back.click();
       await page.waitForURL(origin+finder);
       await charles.waitFor();
       assert.equal(await search.inputValue(),'Charles Stahley');
-      await page.getByRole('link',{name:'Saved guides',exact:true}).click();
+      await page.goto(origin+'/saved');
       await page.getByText('Sign in to see your shortlist.',{exact:true}).waitFor();
       assert.equal(await page.locator('a[href="/washington/wa-021"]').count(),0);
       assert.deepEqual(calls.filter(([id])=>id==='wa-021'),[]);
@@ -88,7 +84,8 @@ test('held Washington review entry and exact pilot readiness on phone and deskto
       await page.goto(origin+'/washington/wa-021?intent=review&returnTo=https%3A%2F%2Fexample.invalid#write-review');
       await expectHeld();
       assert.equal(await section.evaluate(el=>el.matches(':target')),true);
-      assert.equal(await back.getAttribute('href'),'/write-review');
+      assert.equal(await back.getAttribute('href'),'/');
+      assert.equal(await back.innerText(),'← Back to rating search');
 
       const pilotPath='/washington/wa-002?intent=review&returnTo='+encodeURIComponent(finder)+'#write-review';
       for(pilotMode of ['paused','availability error','reviews error']){
@@ -108,6 +105,23 @@ test('held Washington review entry and exact pilot readiness on phone and deskto
 
       await page.goto(origin+'/guides/og-0002193?intent=review#write-review');
       await section.getByText('Sign in to share a firsthand experience with this guide.').waitFor();
+      await section.getByRole('heading',{name:'Rate Rod',exact:true}).waitFor();
+      const actions=page.getByRole('region',{name:'Profile actions'});
+      const rate=actions.getByRole('link',{name:'Rate Rod',exact:true});
+      const share=actions.getByRole('button',{name:'Share profile',exact:true});
+      const saveRod=actions.getByRole('button',{name:'Sign in to save Roderick Shulley',exact:true});
+      assert.equal(await rate.getAttribute('href'),'#write-review');
+      assert.equal(await actions.locator('a, button').first().innerText(),'Rate Rod');
+      assert.equal(await actions.locator('a, button').nth(1).innerText(),'Share profile');
+      assert.equal(await saveRod.count(),0);
+      const [rateBox,shareBox]=await Promise.all([rate.boundingBox(),share.boundingBox()]);
+      assert.ok(rateBox && shareBox);
+      assert.ok(rateBox.y+rateBox.height<=shareBox.y);
+      assert.ok(rateBox.width>shareBox.width && rateBox.height>shareBox.height);
+      await rate.click();
+      assert.equal(await section.evaluate(el=>el.matches(':target')),true);
+      await section.getByRole('heading',{name:'Rate Rod',exact:true}).waitFor();
+
       assert.deepEqual(unexpected,[]);
       await context.close();
     });

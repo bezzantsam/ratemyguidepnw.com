@@ -4,6 +4,9 @@ import {createRequire} from 'node:module';
 import test from 'node:test';
 import vm from 'node:vm';
 import ts from 'typescript';
+import * as ratingBreakdown from '../../lib/backend-launch/rating-breakdown.mjs';
+import * as waterCatalog from '../../lib/trip-features/waters.mjs';
+import * as tripFeatures from '../../lib/trip-features/model.mjs';
 
 const pgLog=process.env.RMG_WA_LISTED_PG_LOG;
 const requireNode=createRequire(import.meta.url);
@@ -36,6 +39,8 @@ test('actual PG pending revision survives WA profile mount and reload', {skip:!p
  assert.equal(review?.status,'published');
  const source={jurisdiction:'WA',sourceId:'wa-001'};
  const clientModule=compile(readFileSync('lib/launch-client.ts','utf8'),{
+  './backend-launch/rating-breakdown.mjs':ratingBreakdown,
+  './trip-features/waters.mjs':waterCatalog,'./trip-features/model.mjs':tripFeatures,
   '@/components/launch/submission-model':{},'@/components/launch/trip-responses':{},
  });
  const client=clientModule.createLaunchClient({enabled:true,getAccessToken:async()=> 'synthetic',
@@ -81,8 +86,13 @@ test('actual PG pending revision survives WA profile mount and reload', {skip:!p
   const view=compile(ui,{
    react,'@/components/AuthPanel':{__esModule:true,default:AuthPanel,client:auth},
    '@/lib/launch-client':{createLaunchClient:()=>api,LaunchClientError:clientModule.LaunchClientError},
-   '@/lib/canonical-share':{publishedReviewIdFromHash:()=>null},'./ProfileSharing':{ProfileSharing},
-   './PublishedReviews':{PublishedReviews,ReviewCard,validReviewPage:()=>true},
+   '@/components/ReturnToResults':{__esModule:true,default:()=>null},
+   '@/lib/public-guide-ratings':{notifyGuideRatingChange(){}},
+   './OverallRating':{default:()=>null},'./RatingBreakdown':{default:()=>null},
+   './review-draft-storage':{readStarterRating:()=>'',clearStarterRating(){},rememberStarterRating(){},clearReviewDraft(){},clearReviewDraftsForAccount(){}},
+   './WashingtonReviewStatus':{WashingtonReviewStatus:()=>null},
+   '@/lib/canonical-share':{publishedReviewIdFromHash:()=>null},'./CatchPhoto':{},'./ProfileSharing':{ProfileSharing},
+   './HelpfulVotes':{useHelpfulVotes:()=>({})},'./GuideReviewReply':{GuideReviewReplies:({children})=>children},'./PublishedReviews':{PublishedReviews,ReviewCard,validReviewPage:()=>true},
    './SubmissionViews':{ReviewSubmission,ClaimSubmission},
   },{window:{location:{hash:''},addEventListener(){},removeEventListener(){}}});
   let result;
@@ -97,7 +107,7 @@ test('actual PG pending revision survives WA profile mount and reload', {skip:!p
  }
  for(let load=0;load<2;load++){
   const tree=await freshMount();
-  assert.equal(hasText(tree,'Your changes are awaiting review.'),true);
+  assert.equal(hasText(tree,'This older edit is private. The published review is unchanged.'),true);
   assert.equal(hasText(tree,'Edit your review'),false);
  }
 });

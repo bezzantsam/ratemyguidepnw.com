@@ -74,3 +74,18 @@ test('empty and oversized pages make no calls, and failures surface without per-
  await assert.rejects(client.fetchPublicGuideRatings([or,wa],signal),/Ratings unavailable/);
  assert.equal(client.calls.length,1);
 });
+
+test('public source changes and identity-free moderation reach independent subscribers',{timeout:3000},async()=>{
+ const exports={};
+ runInNewContext(code,{exports,BroadcastChannel});
+ async function nextChange(source){
+  let stop;
+  try{
+   const message=new Promise(resolve=>{stop=exports.subscribeToGuideRatingChanges(resolve)});
+   exports.notifyGuideRatingChange(source);
+   return await message;
+  }finally{stop?.()}
+ }
+ assert.equal(await nextChange(wa),'WA:wa-999');
+ assert.equal(await nextChange(),'*');
+});

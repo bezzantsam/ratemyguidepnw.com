@@ -3,10 +3,12 @@
 import {useEffect, useRef, useState} from 'react';
 import {client as auth} from '@/components/AuthPanel';
 import {TripPreview} from './CaptainTripFields';
-import {parseSubmittedTrips} from '@/lib/public-captain-trips';
+import {isCaptainTripSource,parseSubmittedTrips,type CaptainTripSource} from '@/lib/public-captain-trips';
+import {notifyGuideRatingChange} from '@/lib/public-guide-ratings';
+import {TRIP_NOTE_STARTERS,TRIP_REJECTION_REASONS,decisionProblem,decisionReason} from '@/lib/admin-attention';
 
-type Proposal = {
-  id: string; jurisdiction: 'OR'; sourceId: string; revision: number;
+type Proposal = CaptainTripSource & {
+  id: string; revision: number; profilePath?: string;
   draft: ReturnType<typeof parseSubmittedTrips>;
 };
 const pageSize = 10;
@@ -14,11 +16,14 @@ function readProposal(value: unknown): Proposal {
   if (!value || typeof value !== 'object') throw new Error('Incomplete trip submission.');
   const row = value as Record<string,unknown>;
   if (typeof row.id !== 'string' || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(row.id) ||
-      row.jurisdiction !== 'OR' || typeof row.sourceId !== 'string' || !/^OG\.\d{7}(?:\.[A-Za-z0-9&]+)*$/.test(row.sourceId) ||
+      (row.jurisdiction !== 'OR' && row.jurisdiction !== 'WA' && row.jurisdiction !== 'US') || typeof row.sourceId !== 'string' || !isCaptainTripSource(row.jurisdiction,row.sourceId) ||
       typeof row.revision !== 'number' || !Number.isSafeInteger(row.revision) || row.revision < 1) {
     throw new Error('The listing or version could not be confirmed. Refresh the queue.');
   }
-  return {id:row.id, jurisdiction:row.jurisdiction, sourceId:row.sourceId, revision:row.revision, draft:parseSubmittedTrips(row.draft)};
+  // A national card's page comes from the server's card registry and must end in this card id.
+  const profilePath = row.jurisdiction === 'US' && typeof row.profilePath === 'string' &&
+    /^\/[a-z]+(?:-[a-z]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.profilePath) && row.profilePath.endsWith('/' + row.sourceId) ? row.profilePath : undefined;
+  return {id:row.id, jurisdiction:row.jurisdiction, sourceId:row.sourceId, revision:row.revision, profilePath, draft:parseSubmittedTrips(row.draft)};
 }
 
 async function request(body: object, signal: AbortSignal) {
@@ -73,9 +78,12 @@ export default function TripProposalQueue() {
     return () => controller.abort();
   }, [page]);
 
-  async function decide(item: Proposal, approve: boolean) {
-    const reason = (notes[item.id] ?? '').trim();
-    if (action.current || reason.length < (approve ? 20 : 1) || reason.length > 500) return;
+  // Patch 36: approve in one click (the note is optional); return to the guide with a one-click reason,
+  // the typed note, or both. The guide sees the reason when changes are returned.
+  async function decide(item: Proposal, approve: boolean, preset?: string) {
+    if (action.current) return;
+    const reason = decisionReason(preset, notes[item.id] ?? ''), problem = decisionProblem(approve, reason);
+    if (problem) { setMessage(''); setError(problem); return; }
     const controller = new AbortController();
     action.current = controller;
     setBusy(item.id); setMessage(''); setError('');
@@ -83,6 +91,7 @@ export default function TripProposalQueue() {
       const result = await request({operation:'moderator_decide',proposalId:item.id,approve,reason},controller.signal);
       const expected = approve ? 'approved' : 'rejected';
       if (result?.proposalId !== item.id || result.status !== expected || (approve && (!Number.isSafeInteger(result.publishedVersion) || result.publishedVersion < 1))) throw new Error('The decision could not be confirmed. Refresh the queue.');
+      if (approve) notifyGuideRatingChange({jurisdiction:item.jurisdiction,sourceId:item.sourceId});
       if (controller.signal.aborted) return;
       setMessage(`Trip changes ${expected} for ${item.sourceId}.`);
       setPage({offset:0});
@@ -104,17 +113,30 @@ export default function TripProposalQueue() {
     {items === null && !error && <p role="status">Loading trip changes…</p>}
     {items?.length === 0 && <p>No pending trip changes on this page.</p>}
     {items?.map(item => <article className="card" key={item.id}>
-      <h3>Trips for <a href={'/guides/'+item.sourceId.toLowerCase().replace(/[^a-z0-9]+/g,'-')}>{item.sourceId}</a></h3>
+      <h3>Trips for {item.jurisdiction==='US'
+        ? (item.profilePath ? <a href={item.profilePath}>{item.sourceId}</a> : item.sourceId)
+        : <a href={item.jurisdiction==='WA'?'/washington/'+item.sourceId:'/guides/'+item.sourceId.toLowerCase().replace(/[^a-z0-9]+/g,'-')}>{item.sourceId}</a>}</h3>
       <p>Submitted version {item.revision}</p>
       <ProposedTrips draft={item.draft}/>
-      <label>Decision note for {item.sourceId}
-        <textarea maxLength={500} disabled={!!busy} value={notes[item.id] ?? ''} onChange={event => setNotes({...notes,[item.id]:event.target.value})}/>
-      </label>
-      <p>For approval, record at least 20 characters explaining what you checked.</p>
       <div className="launch-actions">
-        <button type="button" disabled={!!busy || (notes[item.id] ?? '').trim().length < 20} onClick={() => void decide(item,true)}>Approve trip changes</button>
-        <button type="button" disabled={!!busy || !(notes[item.id] ?? '').trim()} onClick={() => void decide(item,false)}>Return to guide</button>
+        <button type="button" disabled={!!busy} onClick={() => void decide(item,true)}>Approve trip changes</button>
       </div>
+      <label>Note for {item.sourceId} (optional)
+        <textarea maxLength={500} disabled={!!busy} aria-describedby={`trip-note-help-${item.id}`} value={notes[item.id] ?? ''} onChange={event => setNotes({...notes,[item.id]:event.target.value})}/>
+      </label>
+      <p id={`trip-note-help-${item.id}`}>Approving needs no note. When you return the changes, the reason and any note you add are shown to the guide. Maximum 500 characters.</p>
+      <div className="admin-note-starters" role="group" aria-label={`Note starters for ${item.sourceId}`}>
+        {TRIP_NOTE_STARTERS.map(starter => <button type="button" key={starter} className="admin-quiet" disabled={!!busy}
+          onClick={() => setNotes({...notes,[item.id]:starter})}>{starter}</button>)}
+      </div>
+      <fieldset className="admin-reject" disabled={!!busy}>
+        <legend>Return to the guide in one click</legend>
+        <div className="launch-actions">
+          {TRIP_REJECTION_REASONS.map(reason => <button type="button" key={reason} className="admin-secondary"
+            onClick={() => void decide(item,false,reason)}>{reason}</button>)}
+          <button type="button" className="admin-secondary" onClick={() => void decide(item,false)}>Return to guide with my note</button>
+        </div>
+      </fieldset>
     </article>)}
     <div className="launch-actions">
       {page.offset > 0 && <button type="button" disabled={!!busy} onClick={() => setPage({offset:Math.max(0,page.offset-pageSize)})}>Previous trip changes</button>}

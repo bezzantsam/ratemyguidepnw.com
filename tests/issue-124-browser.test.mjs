@@ -40,10 +40,11 @@ test(`rating-first discovery and profile availability (${mode})`,{timeout:120000
    });
    const page=await context.newPage();
    await page.goto(origin,{waitUntil:'networkidle'});
-   await page.getByRole('heading',{name:'Rate your guide.'}).waitFor();
+   await page.getByRole('heading',{name:'Find a fishing guide.'}).waitFor();
    assert.ok(await page.getByRole('heading',{name:'How was your trip?'}).count());
-   assert.ok(await page.getByRole('heading',{name:'Captain or guide?'}).count());
-   assert.ok(await page.getByRole('heading',{name:'How was your trip?'}).evaluate((e)=>!!(e.compareDocumentPosition(document.querySelector('#captain-listing-heading'))&Node.DOCUMENT_POSITION_FOLLOWING)));
+   const entry=page.locator('main a[href="/for-guides"]');
+   assert.ok(await entry.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.directory-panel')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+   assert.equal(await page.getByRole('navigation',{name:'Main navigation'}).locator('a[href="/for-guides"]').count(),1);
    if(mode==='disabled')assert.ok(await page.getByText('Review submissions are not open yet.').count());
    const q=page.getByRole('searchbox');
    for(const [query, name, slug] of [['Douglas Wolfe','Douglas Wolfe','og-0000359'],['Dre Menefee','Keondre Menefee','og-0003348']]){
@@ -52,7 +53,7 @@ test(`rating-first discovery and profile availability (${mode})`,{timeout:120000
     await result.click();
     await page.waitForURL(url=>url.pathname===`/guides/${slug}`);
     await page.getByRole('heading',{name,exact:true}).waitFor();
-    await page.getByRole('link',{name:'← Back to rating search'}).click();
+    await page.getByRole('link',{name:'← Search guides'}).click();
     await page.waitForURL(url=>url.pathname==='/'&&url.searchParams.get('q')===query);
    }
    await q.fill('');
@@ -60,7 +61,7 @@ test(`rating-first discovery and profile availability (${mode})`,{timeout:120000
    await page.locator('.guide-result').filter({hasText:'Walter Rowe'}).click();
    await page.waitForURL(url=>url.pathname==='/guides/og-0003297');
    await page.getByRole('heading',{name:'Walter Rowe',exact:true}).waitFor();
-   await page.getByRole('link',{name:'← Back to rating search'}).click();
+   await page.getByRole('link',{name:'← Search guides'}).click();
    await page.waitForURL(url=>url.pathname==='/'&&url.searchParams.get('species')==='Halibut');
    await page.getByLabel('Species').selectOption({label:'All species'});
    await q.fill('Scott Wolfe');
@@ -70,10 +71,11 @@ test(`rating-first discovery and profile availability (${mode})`,{timeout:120000
    for(const area of ['Coos','Coquille','Umpqua']){await q.fill(`Scott ${area}`);await match.waitFor()}
    await q.fill('Scott Wolfe');await match.waitFor();
    const href=await match.getAttribute('href');assert.ok(href.startsWith('/guides/og-0000359'));
-   if(mode==='enabled')assert.match(href,/intent=review#write-review$/);else assert.doesNotMatch(href,/intent=review/);
+   assert.doesNotMatch(href,/intent=review/);
    await match.click();await page.waitForURL(/\/guides\/og-0000359/);
    if(mode==='enabled'){
     const action=page.getByRole('link',{name:'Rate Douglas Wolfe'});await action.waitFor();assert.equal(await action.getAttribute('href'),'#write-review');
+    await action.click();
     assert.ok(await action.evaluate(e=>!!(e.compareDocumentPosition(document.querySelector('#reviews'))&Node.DOCUMENT_POSITION_FOLLOWING)));
     await page.getByText('Sign in to share a firsthand experience with this guide.').waitFor();
    }else{
@@ -81,7 +83,7 @@ test(`rating-first discovery and profile availability (${mode})`,{timeout:120000
     assert.equal(await page.getByRole('link',{name:'Rate Douglas Wolfe'}).count(),0);
     assert.ok(await page.getByText('Review submissions are closed.').count());
    }
-   await page.getByRole('link',{name:'← Back to rating search'}).click();
+   await page.getByRole('link',{name:'← Search guides'}).click();
    await page.waitForURL(url=>url.pathname==='/'&&url.searchParams.get('q')==='Scott Wolfe');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    await page.goto(`${origin}/washington`,{waitUntil:'domcontentloaded'});
@@ -119,7 +121,7 @@ test(`rating-first discovery and profile availability (${mode})`,{timeout:120000
    await moderatorPage.getByRole('textbox',{name:'Email',exact:true}).fill('moderator@example.invalid');
    const send=moderatorPage.getByRole('button',{name:'Email me a sign-in link'});
    await send.click();
-   await moderatorPage.getByText('Couldn’t send a sign-in link. Check your email address and try again.').waitFor();
+   await moderatorPage.getByText('Couldn’t request a sign-in link. Check the mailbox address and try again.').waitFor();
    await send.click();
    await moderatorPage.getByText('Check your email for your Rate Your Guide sign-in link.').waitFor();
    assert.equal(attempts,2);

@@ -4,6 +4,25 @@ export const MAX_SAVED_GUIDES = 50;
 const SAVED_GUIDES_CHANGED = 'rmgpnw:saved-guides-changed';
 const ALLOWED_PATH = /^\/(?:guides\/[a-zA-Z0-9_-]+|washington\/[a-zA-Z0-9_-]+)$/;
 
+/** The national cards' names and pages stay on the server (5,660 cards); the shortlist asks for its own few by id. */
+export type NationalSavedCard = Readonly<{id: string; name: string; state: string; path: string}>;
+export async function fetchNationalSavedCards(ids: readonly string[], signal: AbortSignal): Promise<Map<string, NationalSavedCard>> {
+  const cards = new Map<string, NationalSavedCard>();
+  const wanted = [...new Set(ids)].slice(0, MAX_SAVED_GUIDES);
+  if (!wanted.length) return cards;
+  const response = await fetch('/api/national-search?' + new URLSearchParams({ids: wanted.join(',')}), {signal, credentials: 'omit'});
+  if (!response.ok) throw new Error('National cards unavailable');
+  const data = await response.json() as {items?: unknown};
+  if (!Array.isArray(data.items)) throw new Error('Invalid national cards');
+  for (const item of data.items as Record<string, unknown>[]) {
+    if (!item || typeof item.id !== 'string' || !wanted.includes(item.id) || typeof item.name !== 'string' ||
+      typeof item.state !== 'string' || typeof item.path !== 'string' || !/^\/[a-z]+(?:-[a-z]+)*\/[a-z0-9-]+$/.test(item.path) ||
+      !item.path.endsWith('/' + item.id)) continue;
+    cards.set(item.id, {id: item.id, name: item.name, state: item.state, path: item.path});
+  }
+  return cards;
+}
+
 export function normalizeSavedGuides(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   const seen = new Set<string>();
@@ -58,7 +77,8 @@ export function toggleSavedGuide(href: string): 'saved' | 'removed' | 'full' | '
   return has ? 'removed' : 'saved';
 }
 
-export type SavedGuideIdentity = Readonly<{jurisdiction: 'OR' | 'WA'; sourceId: string}>;
+/** US = a national profile card; sourceId is its permanent card id. */
+export type SavedGuideIdentity = Readonly<{jurisdiction: 'OR' | 'WA' | 'US'; sourceId: string}>;
 export type SavedGuideEntry = Readonly<{guide: SavedGuideIdentity; href: string; name: string}>;
 export type SavedGuideAction = 'list' | 'save' | 'remove' | 'import';
 export type SavedGuideStatus = 'listed' | 'saved' | 'removed' | 'imported' | 'full';
@@ -81,7 +101,8 @@ function isSavedGuide(value: unknown): value is SavedGuideIdentity {
   const {jurisdiction, sourceId} = value as Partial<SavedGuideIdentity>;
   return typeof sourceId === 'string' &&
     (jurisdiction === 'OR' ? /^OG\.[0-9]{7}(\.[A-Z0-9&]+)?$/.test(sourceId)
-      : jurisdiction === 'WA' && /^wa-[0-9]{3,9}$/.test(sourceId));
+      : jurisdiction === 'WA' ? /^wa-[0-9]{3,9}$/.test(sourceId)
+      : jurisdiction === 'US' && sourceId.length <= 100 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(sourceId));
 }
 
 const resultStatuses: Record<SavedGuideAction, readonly SavedGuideStatus[]> = {

@@ -1,4 +1,22 @@
 {
+  "OG.0002193": {
+    "searchAliases": [],
+    "advertisedWaters": [],
+    "listingDetails": {
+      "name": "Roderick Shulley",
+      "business": "Reel  Em Up Fishing Adventures",
+      "trips": [
+        {
+          "facts": {"jurisdiction":"OR", "waters":["or-buoy-10"], "beginnerFriendly":true, "boatGearIds":["heated-boat","covered-boat"]},
+          "source": {"label":"Buoy 10 fishing trip", "url":"https://captainexperiences.com/trip/3974/salmon-fishing-trip"}
+        },
+        {
+          "facts": {"jurisdiction":"OR", "departurePorts":["Garibaldi"], "beginnerFriendly":true, "boatGearIds":["heated-boat","covered-boat"]},
+          "source": {"label":"Garibaldi fishing trip", "url":"https://captainexperiences.com/trip/3976/salmon-fishing-and-crabbing-combo"}
+        }
+      ]
+    }
+  },
   "OG.0002254": {
     "searchAliases": [],
     "advertisedWaters": [

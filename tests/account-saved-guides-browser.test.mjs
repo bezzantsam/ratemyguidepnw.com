@@ -88,7 +88,7 @@ test('account shortlist and shared-device opt-in across refresh, logout and acco
    }
    const context=await setup();
    const page=await context.newPage();
-   const heldPaths=[waPath,'/guides/old-listing'];
+   const heldPaths=[waPath,orPath,'/guides/old-listing'];
    await page.goto(origin+'/saved');
    await page.getByText('Sign in to see your shortlist.').waitFor();
    await page.evaluate(({deviceKey,heldPaths})=>localStorage.setItem(deviceKey,JSON.stringify(heldPaths)),{deviceKey,heldPaths});
@@ -104,24 +104,18 @@ test('account shortlist and shared-device opt-in across refresh, logout and acco
    await page.getByText('No saved guides yet.',{exact:false}).waitFor();
    await page.getByRole('button',{name:'Review device saves'}).click();
    assert.equal(actions.filter(action=>action.action!=='list').length,0);
-   await page.getByRole('button',{name:'Copy to this account'}).click();
-   await page.locator('a[href="'+waPath+'"]').waitFor();
-   assert.deepEqual(actions.find(action=>action.action==='import').guides,[waGuide]);
-   assert.equal(await page.evaluate(key=>localStorage.getItem(key),deviceKey),JSON.stringify(heldPaths));
-
-   await page.goto(origin+orPath);
-   const save=page.getByRole('button',{name:/^Save guide:/});
-   await save.waitFor();
    paused=defer();reached=defer();
-   await save.click();
+   await page.getByRole('button',{name:'Copy to this account'}).click();
    await reached.promise;
    await broadcast(page,refreshA,'TOKEN_REFRESHED');
    paused.resolve();paused=null;
-   await page.getByText('Guide saved to your account.',{exact:true}).waitFor();
-   assert.equal(await save.getAttribute('aria-pressed'),'true');
-   assert.deepEqual(actions.find(action=>action.action==='save'),{token:userA.access_token,action:'save',guides:[orGuide]});
-   await page.reload();
-   await page.waitForFunction(()=>document.querySelector('.save-guide-button')?.getAttribute('aria-pressed')==='true');
+   await page.locator('a[href="'+waPath+'"]').waitFor();
+   assert.deepEqual(actions.find(action=>action.action==='import').guides,[waGuide,orGuide]);
+   assert.equal(await page.evaluate(key=>localStorage.getItem(key),deviceKey),JSON.stringify(heldPaths));
+
+   await page.goto(origin+orPath);
+   assert.equal(await page.locator('.save-guide-control').count(),0);
+   assert.ok(actions.every(action=>action.action!=='save'));
 
    const secondDevice=await setup();
    const secondPage=await secondDevice.newPage();
@@ -147,11 +141,8 @@ test('account shortlist and shared-device opt-in across refresh, logout and acco
    assert.equal(await page.getByRole('button',{name:'Review device saves'}).count(),0);
    assert.equal(await page.locator('a[href="'+waPath+'"]').count(),0);
    await page.goto(origin+orPath);
-   await page.getByRole('button',{name:/^Sign in to save/}).click();
-   await page.locator('.save-guide-control').getByRole('textbox',{name:'Email'}).fill(users[0].email);
-   await page.locator('.save-guide-control').getByRole('button',{name:'Email me a sign-in link'}).click();
-   await page.locator('.save-guide-control').getByText(/Check your email/).waitFor();
-   assert.equal(otp.at(-1),origin+orPath,'profile sign-in returns to the same exact guide');
+   assert.equal(await page.locator('.save-guide-control').count(),0);
+   assert.equal(otp.length,1);
    await context.close();
   });
  }finally{await browser.close();}

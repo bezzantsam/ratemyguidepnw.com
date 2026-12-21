@@ -2,17 +2,18 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=p=>readFileSync(p,'utf8');
-test('RMG homepage keeps directory search and does not promote the separate research product',()=>{
+test('RMG homepage (patch 14, 46): default rating headline and search to /search, no promotion of the separate research product',()=>{
   const source=read('app/page.tsx');
-  assert.match(source,/<h1>Rate your guide\.<\/h1>/);
-  assert.match(source,/href="\/write-review">Rate your guide/);
-  assert.match(source,/<UnifiedSearch entries=\{directoryEntries\} reviewMode/);
+  assert.match(source,/<h1>Rate your fishing guide\.<\/h1>/);
+  assert.match(source,/action="\/search"/);
+  assert.match(source,/>Search<\/button>/);
+  assert.doesNotMatch(source,/>Find a guide<|action="\/write-review"/);
+  assert.match(source,/placeholder="Guide name, river, town or fish"/);
+  assert.match(source,/className=\{styles\.hidden\}>Guide name, river, town or fish<\/label>/);
+  assert.doesNotMatch(source,/UnifiedSearch|next\/image|columbia-gorge|Find your guide|Claim your guide listing|href=\{?["']\/for-guides|How was your trip/);
   assert.doesNotMatch(source,/href=["']\/intel|home-intel-feature|Buoy 10 Chinook Intel/);
-  assert.match(source,/Review submissions are unavailable/);
-  assert.match(source,/Review submissions are not open yet/);
-  assert.match(source,/Captain or guide\?/);
-  assert.match(source,/How was your trip\?/);
-  assert.ok(source.indexOf('How was your trip?')<source.indexOf('Captain or guide?'));
+  assert.doesNotMatch(source,/Review submissions are not open yet|reviewsOpen|closed &&/);
+  assert.match(source,/homeConciergeAvailable\(process\.env\) \? \(/);
 });
 test('About uses the approved review-first copy without research promotion',()=>{
   const source=read('app/about/page.tsx');
@@ -21,19 +22,26 @@ test('About uses the approved review-first copy without research promotion',()=>
 });
 test('main navigation prioritizes reviews and keeps research out of the directory',()=>{
   const source=read('app/layout.tsx');
-  assert.match(source,/href="\/write-review"/);
-  assert.match(source,/href="\/guides"/);
+  // Patch 52: no separate "Write a Review" page or link; rating starts from the home search or a profile.
+  assert.doesNotMatch(source,/write-review|Write a Review/i);
+  assert.doesNotMatch(source,/Find your guide|>Oregon and Washington</);
+  assert.match(source,/href="\/states">Browse by state/);
+  assert.doesNotMatch(source,/footer-finder|Oregon and Washington guide directory/);
+  assert.doesNotMatch(source,/href="\/(?:explore|saved)"/);
   assert.match(source,/href="\/about"/);
   assert.doesNotMatch(source,/Dock Talk|About the Listings|Real Trips\. Real Talk/);
   assert.doesNotMatch(source,/href=["']\/intel|Chinook fishing intel/);
   assert.match(source,/Reviews and profile claims are currently unavailable/);
 });
-test('pre-launch indexing stays disabled until an explicitly approved release',()=>{
+test('the shared layout keeps private and unlisted pages out of the index by default',()=>{
   assert.match(read('app/layout.tsx'),/robots: \{ index: false, follow: false \}/);
 });
-test('automatic deployments are disabled for this work branch, not silently changed globally',()=>{
+// 2026-12-20: main is listed too. Production is released from a reviewed package (package_release.py), which bakes
+// in the launch flags; a build Vercel starts by itself from a push to main has none of them and must never go live.
+test('automatic deployments are disabled for main and the listed work branches, and nothing else',()=>{
   const config=JSON.parse(read('vercel.json'));
   assert.deepEqual(config.git.deploymentEnabled,{
+    main:false,
     'codex/directory-identity-copy-fix':false,
     'coordinator/rmg-launch-prep':false,
     'codex/beta-completion':false,

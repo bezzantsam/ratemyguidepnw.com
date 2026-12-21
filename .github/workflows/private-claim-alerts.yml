@@ -1,0 +1,25 @@
+name: Deliver private claim alerts
+# Backup for patch 31. Claim alerts are normally emailed by the claim submit request itself;
+# this retries any alert that request could not confirm (provider outage, timeout, cold start).
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: private-claim-alerts
+  cancel-in-progress: false
+jobs:
+  deliver:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch) && vars.RMG_CLAIM_ALERT_SCHEDULE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Dispatch pending claim alerts
+        env:
+          JOB_SECRET: ${{ secrets.RMG_REVIEW_ALERT_JOB_SECRET }}
+        run: |
+          status=$(curl --silent --show-error --fail --max-time 55 --output /dev/null --write-out '%{http_code}' \
+            --request POST --header "Authorization: Bearer $JOB_SECRET" \
+            https://rateyourguide.com/api/private/claim-alerts)
+          test "$status" = 204

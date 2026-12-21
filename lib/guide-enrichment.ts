@@ -13,7 +13,20 @@ export type GuideSourceLink = {
   sourceType: GuideEvidenceType;
   observedOn: string;
 };
+export type EditorialListingFacts = {
+  jurisdiction: 'OR' | 'WA';
+  beginnerFriendly?: true;
+  boatGearIds?: readonly ('heated-boat' | 'covered-boat')[];
+  waters?: readonly string[];
+  departurePorts?: readonly string[];
+};
+type ListingDetails = {
+  name: string;
+  business: string;
+  trips: {facts: EditorialListingFacts; source: {label:string; url:string}}[];
+};
 export type GuideEnrichment = {
+  listingDetails?: ListingDetails;
   sourceLinks?: GuideSourceLink[];
   searchAliases: string[];
   advertisedWaters: AdvertisedWaterway[];
@@ -36,24 +49,11 @@ export function advertisedWaterwayNames(registration: string): string[] {
   return guideEnrichmentFor(registration)?.advertisedWaters.map(w => w.name) ?? [];
 }
 
-export function guideSearchTerms(registration: string): string[] {
-  return guideEnrichmentFor(registration)?.searchAliases ?? [];
+export function listingDetailsFor(guide: {registration:string; name:string; business:string|null}): ListingDetails | undefined {
+  const details = guideEnrichmentFor(guide.registration)?.listingDetails;
+  return details && details.name === guide.name && details.business === guide.business ? details : undefined;
 }
 
-/** Use only an attributed operator URL; never turn a third-party listing into a booking link. */
-export function operatorSourceUrl(enrichment: GuideEnrichment | null): string | null {
-  if (!enrichment) return null;
-  const candidates = [
-    ...(enrichment.sourceLinks ?? []).filter(link => link.sourceType === 'operator_site').map(link => link.url),
-    ...enrichment.advertisedWaters.filter(water => water.sourceType === 'operator_site').map(water => water.sourceUrl),
-  ];
-  for (const candidate of candidates) {
-    try {
-      const parsed = new URL(candidate);
-      const host = parsed.hostname.toLowerCase();
-      if (parsed.protocol === 'https:' && host.includes('.') && !host.endsWith('.localhost') &&
-          !host.endsWith('.local') && !/^\d+(?:\.\d+){3}$/.test(host) && !parsed.username && !parsed.password) return candidate;
-    } catch { /* Preserve the source record but never make an invalid URL a button. */ }
-  }
-  return null;
+export function guideSearchTerms(registration: string): string[] {
+  return guideEnrichmentFor(registration)?.searchAliases ?? [];
 }

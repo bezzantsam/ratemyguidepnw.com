@@ -1,0 +1,19 @@
+/* Patch 55: the "Conditions now" card. Theme tokens only (app/theme.css); the surface comes from the shared surface-glow-subtle class
+   (border colour, radius, background), so this file sets only the box and the type. */
+.card { margin: 22px 0; padding: 14px 16px; border-width: 1px; border-style: solid; color: var(--ink); }
+.head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 16px; margin: 0 0 8px; }
+.head h2 { margin: 0; font-size: 1.15rem; letter-spacing: -.01em; line-height: 1.2; color: var(--ink); }
+.head p { margin: 0; font-size: .85rem; line-height: 1.35; color: var(--ink-2); }
+.group { margin: 10px 0 0; }
+.group h3 { margin: 0 0 4px; font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.group ul { list-style: none; margin: 0; padding: 0; }
+.group li { margin: 0; padding: 3px 0; font-size: .92rem; line-height: 1.4; overflow-wrap: anywhere; }
+.group li span { color: var(--ink); font-variant-numeric: tabular-nums; }
+.card a { color: var(--accent); }
+.card a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.source, .regs { margin: 4px 0 0; font-size: .8rem; line-height: 1.35; color: var(--ink-2); }
+.regs { margin-top: 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+@media (min-width: 900px) {
+  .card { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 22px; }
+  .head, .regs { grid-column: 1 / -1; }
+}

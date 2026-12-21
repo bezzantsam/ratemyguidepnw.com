@@ -2,6 +2,10 @@ import approved from './approved-charter-offerings.json';
 import { approvedSource } from './guide-attributes';
 import type { CharterOffering } from './charter-offerings';
 
+// Commercial sources substantiate the private evidence record. Only reviewed
+// public port-authority destinations are projected into the directory.
+const publicPortOrigins = new Set(['https://www.portofbandon.com']);
+
 export function approvedCharterOfferings(input: unknown): CharterOffering[] {
   if (!Array.isArray(input)) return [];
   const offerings = new Map<string, CharterOffering>();
@@ -44,8 +48,8 @@ export function approvedCharterOfferings(input: unknown): CharterOffering[] {
     }
     const offering: CharterOffering = {
       operator, city, state: state === 'OR' ? 'Oregon' : 'Washington',
-      ...details, sourceUrl: source.url,
-      ...(portAuthority ? { sourceLabel: 'Port authority listing' as const } : {}),
+      ...details,
+      ...(portAuthority && publicPortOrigins.has(new URL(source.url).origin) ? {portAuthorityUrl: source.url} : {}),
       ...(typeof boat === 'string' ? { boat } : {}),
       ...(scope==='operator_team'&&typeof business_id==='string'?{businessId:business_id}:{}),
       ...(Array.isArray(port_aliases)?{portAliases:port_aliases}:{}),
@@ -53,7 +57,7 @@ export function approvedCharterOfferings(input: unknown): CharterOffering[] {
       ...(operator_base_only?{operatorBaseOnly:true}:{}),
       ...(typeof named_guide==='string'?{namedGuide:named_guide}:{}),
     };
-    offerings.set(JSON.stringify([offering.businessId??operator, city, state, kind, value, boat, source.url]), offering);
+    offerings.set(JSON.stringify(offering), offering);
   }
   return [...offerings.values()];
 }

@@ -31,7 +31,7 @@ const session={
     app_metadata:{},user_metadata:{}},
 };
 const score=(sourceId)=>sourceId===andy.sourceId?{count:1,averageQuality:4}:{count:0,averageQuality:null};
-const finder=name=>'/write-review?'+new URLSearchParams({q:name,state:'Washington'}).toString();
+const finder=name=>'/guides?'+new URLSearchParams({q:name,state:'Washington'}).toString();
 const profile=source=>'/washington/'+source.sourceId;
 const known=new Set([charles.sourceId,andy.sourceId,held.sourceId,rod.sourceId]);
 const publicOps=new Set(['public_review_summaries','review_write_availability','public_reviews','review_detail','claim_availability','profile_details']);
@@ -112,18 +112,16 @@ test('two separate unclaimed WA guides can be reviewed, with pending privacy and
         return route.abort();
       });
     }
-    async function openFinder(page,guide,tile){
-      await page.goto(origin+finder(guide.name));
-      const result=page.locator(`.guide-result[href^="${profile(guide)}?"]`);
-      await result.getByText(tile,{exact:true}).waitFor();
-      await result.click();
+    async function openFinder(page,guide){
+      // Patch 52: the rating finder page is gone; a rating visit carries the search it came from in returnTo.
+      await page.goto(origin+profile(guide)+'?intent=review&returnTo='+encodeURIComponent(finder(guide.name))+'#write-review');
       await page.waitForURL(url=>url.pathname===profile(guide)&&url.hash==='#write-review');
       assert.equal(new URL(page.url()).searchParams.get('returnTo'),finder(guide.name));
     }
     const phone=await authorContext.newPage(),desktop=await anonymous.newPage();
     for(const page of [phone,desktop])page.on('pageerror',error=>unexpected.push(error.message));
 
-    await openFinder(phone,charles,'No reviews yet');
+    await openFinder(phone,charles);
     await phone.getByRole('button',{name:'Submit review'}).waitFor();
     const booking=phone.getByRole('group',{name:'Would you book again?'});
     const optional=phone.getByRole('group',{name:'Rate individual aspects (optional)'});
@@ -144,7 +142,7 @@ test('two separate unclaimed WA guides can be reviewed, with pending privacy and
     await optional.getByText('More ratings (optional)',{exact:true}).click();
     await optional.getByLabel('Professionalism').selectOption('4');
     await optional.getByLabel('Safety').selectOption('2');
-    await phone.getByLabel('Your relationship to this guide or business').selectOption('none');
+    assert.equal(await phone.getByLabel('Your relationship to this guide or business').count(),0);
     await phone.getByLabel('Your experience').fill('Private firsthand fixture trip.');
     await phone.getByLabel('I personally took this trip.').check();
     await phone.getByRole('button',{name:'Submit review'}).click();
@@ -160,12 +158,12 @@ test('two separate unclaimed WA guides can be reviewed, with pending privacy and
     await privateReceipt.waitFor();
     assert.equal(calls.filter(call=>call.operation==='submit_review').length,2);
 
-    await openFinder(desktop,charles,'No reviews yet');
+    await openFinder(desktop,charles);
     await desktop.getByRole('button',{name:'Email me a sign-in link'}).waitFor();
     await desktop.getByText('No published reviews yet.',{exact:true}).waitFor();
     assert.equal(await desktop.getByText(/Private firsthand fixture trip|Your submissions/).count(),0);
 
-    await openFinder(phone,andy,'4.0');
+    await openFinder(phone,andy);
     await phone.getByText('An independently moderated fixture review.').waitFor();
     const details=phone.locator(`#review-${publishedId}`);
     await details.getByText('Would book again: No').waitFor();
@@ -174,7 +172,7 @@ test('two separate unclaimed WA guides can be reviewed, with pending privacy and
     assert.match(await details.locator('.published-review-dimensions').innerText(),/Communication\s+2 \/ 5[\s\S]+Value\s+5 \/ 5/);
     assert.equal(await details.getByText('Safety',{exact:true}).count(),0);
     await desktop.goto(origin+profile(andy)+'#review-'+publishedId);
-    await desktop.getByRole('heading',{name:'Linked angler review'}).waitFor();
+    await desktop.getByRole('heading',{name:'Angler reviews (1)',exact:true}).waitFor();
     const linked=desktop.locator(`#review-${publishedId}`);
     await linked.getByText('Fish landed by the group, including releases: 0').waitFor();
     await linked.getByText('Overall quality: 4 / 5').waitFor();
@@ -184,15 +182,15 @@ test('two separate unclaimed WA guides can be reviewed, with pending privacy and
     await phone.getByRole('link',{name:'4.0 / 5 · 1 review'}).waitFor();
     await phone.getByRole('button',{name:'Submit review'}).waitFor();
     assert.equal(await privateReceipt.count(),0);
-    const back=phone.locator('#write-review').getByRole('link',{name:'← Back to rating search'});
+    const back=phone.locator('#write-review').getByRole('link',{name:'← Search guides'});
     await back.click();
     await phone.waitForURL(origin+finder(andy.name));
-    await phone.locator(`.guide-result[href^="${profile(andy)}?"]`).getByText('4.0',{exact:true}).waitFor();
+    await phone.locator(`.guide-result[href^="${profile(andy)}?"]`).getByRole('heading',{name:andy.name,exact:true}).waitFor();
     assert.equal(await phone.getByRole('searchbox').inputValue(),andy.name);
 
     for(const failed of [true,false]){
       readinessError=failed;
-      await openFinder(phone,held,'Rating unavailable');
+      await openFinder(phone,held);
       const section=phone.locator('#write-review');
       await section.getByText(failed?'Couldn’t load review information. Try again shortly.':
         'Reviews are unavailable for this guide right now.',{exact:true}).waitFor();

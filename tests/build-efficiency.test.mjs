@@ -16,21 +16,20 @@ test('all three large guide and claim directories are built on demand', () => {
   }
 });
 
-test('only cached, published public reviews can enter shared layout', () => {
+test('public review pages use one fresh anonymous feed read outside the shared layout', () => {
   const code = readFileSync('lib/dock-talk.ts','utf8');
-  assert.match(code,/status', 'published'/);
+  assert.match(code,/rpc\('rmg_dock_talk_reviews_v1'/);
   assert.match(code,/persistSession: false/);
-  assert.match(code,/cache: 'force-cache'/);
-  assert.match(code,/next: \{ revalidate: 600 \}/);
-  assert.doesNotMatch(code,/cache: 'no-store'/);
+  assert.match(code,/cache: 'no-store'/);
   assert.doesNotMatch(code,/service_role|CHROME_AI_FORECAST_DATABASE_URL/);
+  assert.doesNotMatch(readFileSync('app/layout.tsx','utf8'),/getPublishedDockReviews/);
 });
 
-test('website remains prelaunch and does not expose private Chrome-AI data', () => {
+test('the layout defaults to noindex and does not expose private Chrome-AI data', () => {
   const code=readFileSync('app/layout.tsx','utf8');
   assert.match(code,/robots: \{ index: false, follow: false \}/);
   assert.doesNotMatch(code,/DockTalkTicker/);
-  assert.match(code,/href="\/write-review"/);
+  assert.doesNotMatch(code,/href="\/write-review"|Write a Review/); // patch 52
   assert.doesNotMatch(code,/Chinook Intel|href=["']\/intel/);
   assert.doesNotMatch(code,/service_role|CHROME_AI_FORECAST_DATABASE_URL/);
 });

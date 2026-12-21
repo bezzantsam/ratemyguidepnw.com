@@ -5,13 +5,15 @@ import {createRequire} from 'node:module';
 import vm from 'node:vm';
 const require=createRequire(import.meta.url),ts=require('typescript');
 function compile(path,imports,globals={}){const code=ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;const exports={};vm.runInNewContext(code,{exports,process:{env:{}},require:name=>imports[name]??require(name),...globals});return exports}
+// Patch 54: "What anglers say" (its own behaviour is tested in tests/guide-finder/ask-anything.test.tsx) renders nothing here.
+const ANGLERS_SAY_STUBS={'../../lib/review-search/quotes':{representativeQuotes:()=>[]},'../ReviewQuotes':{__esModule:true,default:()=>null}};
 function find(node,predicate){if(!node||typeof node!=='object')return;if(predicate(node))return node;for(const child of [node.props?.children].flat(Infinity)){const found=find(child,predicate);if(found)return found}}
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const id='10000000-0000-4000-8000-000000000001',claim='20000000-0000-4000-8000-000000000002';
 
 test('revision saves block editor reopening and stale account receipts cannot clear or unlock a newer draft',async()=>{
   let cursor=0,effects=[],listener,detailReads=0,currentSession={access_token:'token',user:{id}};
-  const cells=[],requests=[],cleared=[];
+  const cells=[],requests=[],cleared=[],publicChanges=[];
   const sameDeps=(a,b)=>a&&b&&a.length===b.length&&a.every((value,index)=>Object.is(value,b[index]));
   const react={
     useState(initial){const i=cursor++;if(!(i in cells))cells[i]=typeof initial==='function'?initial():initial;return[cells[i],value=>{cells[i]=typeof value==='function'?value(cells[i]):value}]},
@@ -36,11 +38,11 @@ test('revision saves block editor reopening and stale account receipts cannot cl
     react,'@/components/AuthPanel':{__esModule:true,default:AuthPanel,client:auth},
     '@/components/ReturnToResults':{__esModule:true,default:()=>null},
     '@/lib/launch-client':{createLaunchClient:()=>api,LaunchClientError},
-    '@/lib/canonical-share':{publishedReviewIdFromHash:()=>null},
-    './ProfileSharing':{ProfileSharing},'./WashingtonReviewStatus':{WashingtonReviewStatus:()=>null},
-    './PublishedReviews':{PublishedReviews,ReviewCard:()=>null,validReviewPage:()=>true},
-    './SubmissionViews':{ReviewSubmission},
-    './review-draft-storage':{clearReviewDraft:(scope,mode)=>cleared.push({scope,mode}),clearReviewDraftsForAccount(){}},
+    '@/lib/public-guide-ratings':{notifyGuideRatingChange:guide=>publicChanges.push(guide)},'@/lib/canonical-share':{publishedReviewIdFromHash:()=>null},
+    './CatchPhoto':{},'./ProfileSharing':{ProfileSharing},'./WashingtonReviewStatus':{WashingtonReviewStatus:()=>null},
+    './HelpfulVotes':{useHelpfulVotes:()=>({})},'./GuideReviewReply':{GuideReviewReplies:({children})=>children},'./PublishedReviews':{PublishedReviews,ReviewCard:()=>null,validReviewPage:()=>true},
+    './RatingBreakdown':{default:()=>null},'./OverallRating':{default:()=>null},'./SubmissionViews':{ReviewSubmission},
+    './review-draft-storage':{readStarterRating:()=>'',clearStarterRating(){},clearReviewDraft:(scope,mode)=>cleared.push({scope,mode}),clearReviewDraftsForAccount(){}},
   },{window:{location:{hash:''},setTimeout:()=>0,clearTimeout(){},addEventListener(){},removeEventListener(){}}});
   function render(){cursor=0;effects=[];return views.GuideEngagement({source,profilePath:'/guides/example',guideName:'Example'})}
   async function settle(){for(let pass=0;pass<8;pass++){const tree=render(),pending=[...effects];for(const effect of pending)effect();await tick();if(!pending.length)return render()}throw Error('Hook effects did not settle')}
@@ -57,6 +59,7 @@ test('revision saves block editor reopening and stale account receipts cannot cl
   await assert.rejects(firstEditor.props.onSubmit(initial),/already being saved/);
   assert.equal(requests.length,1,'only one revision write starts');
   const failedCheck=assert.rejects(failedSave,/offline/);requests[0].reject(new Error('offline'));await failedCheck;
+  assert.deepEqual(publicChanges,[]);
   tree=render();assert.equal(editButton(tree).props.disabled,false,'failure releases the editor guard');
   editButton(tree).props.onClick();await tick();tree=render();
   const oldEditor=editor(tree),oldSave=oldEditor.props.onSubmit(initial);
@@ -71,6 +74,7 @@ test('revision saves block editor reopening and stale account receipts cannot cl
   const clearsBefore=revisionClears(),staleCheck=assert.rejects(oldSave,/Review account changed/);
   requests[1].resolve({id:claim,status:'approved'});await staleCheck;
   tree=render();
+  assert.deepEqual(JSON.parse(JSON.stringify(publicChanges)),[source],'a confirmed change still invalidates public data after sign-out');
   assert.equal(revisionClears(),clearsBefore,'an earlier session receipt does not clear the newer scoped draft');
   assert.equal(editButton(tree).props.disabled,true,'the earlier request finally cannot unlock the newer in-flight save');
   await assert.rejects(oldEditor.props.onSubmit(initial),/Review editor is unavailable/);
@@ -99,12 +103,16 @@ test('Oregon profile connects ratings and review callbacks while held Washington
   const api={reviewWriteAvailability:async()=>true,ownReviewForGuide:async()=>{ownLookups++;return {id,status:'published'}},publicReviews:async()=>{publicReads++;return {count:1,averageQuality:visible.quality,reviews:[{id,quality:visible.quality,body:visible.body,publishedAt:'2026-11-17T00:00:00Z',tripDetails:[]}]}},publicReview:async(_s,requested)=>{if(requested!==id)throw Error('unavailable');return {id,quality:4,body:initial.body,publishedAt:'2026-11-17T00:00:00Z',tripDetails:[]}},profileDetails:async()=>null,session:async()=>{sessionChecks++;return {authenticated:true,operator:false}},mySubmissions:async()=>[{id,kind:'review',status:'published',jurisdiction:'OR',sourceId:source.sourceId,identities:[source]},{id:claim,kind:'claim',status:'approved',jurisdiction:'WA',sourceId:'wa-123',identities:[{jurisdiction:'WA',sourceId:'wa-123'},source]}],submitReview:async(s,d)=>{submitted={s,d};visible={quality:d.quality,body:d.body};return {id,status:'published'}},reviewDetail:async()=>initial,submitRevision:async(i,d)=>{edited={i,d};visible={quality:d.quality,body:d.body};return {id,status:'approved'}}};
   function PublishedReviews(){}function ReviewCard(){}function ReviewSubmission(){}function ClaimSubmission(){}function ProfileSharing(){}function AuthPanel(){}
   const browser={location:{hash:''},setTimeout:()=>0,clearTimeout(){},addEventListener(_name,fn){hashListener=fn},removeEventListener(){}};
+  const moved=[];
+  const testDocument={body:{},getElementById:anchor=>({scrollIntoView:options=>moved.push([anchor,options.block])})};
+  testDocument.activeElement=testDocument.body;
   const canonical=compile('lib/canonical-share.ts',{});
-  const {validReviewPage}=compile('components/launch/PublishedReviews.tsx',{'./submission-model':compile('components/launch/submission-model.ts'),'./ReviewShare':{},'./ReportReview':{}});
+  const {validReviewPage}=compile('components/launch/PublishedReviews.tsx',{...ANGLERS_SAY_STUBS,'./submission-model':compile('components/launch/submission-model.ts'),'./TripFeaturesEditor':{},'./CatchPhoto':{},'./HelpfulVotes':{useHelpfulVotes:()=>({})},'./GuideReviewReply':{},'./ReviewShare':{},'./ReportReview':{}});
   function ReturnToResults(){}
   const returnToResults={'@/components/ReturnToResults':{__esModule:true,default:ReturnToResults}};
   const washingtonStatus=compile('components/launch/WashingtonReviewStatus.tsx',returnToResults);
-  const views=compile('components/launch/GuideEngagement.tsx',{...returnToResults,react,'@/components/AuthPanel':{__esModule:true,default:AuthPanel,client:auth},'@/lib/launch-client':{createLaunchClient:()=>api},'@/lib/canonical-share':canonical,'./ProfileSharing':{ProfileSharing},'./WashingtonReviewStatus':washingtonStatus,'./PublishedReviews':{PublishedReviews,ReviewCard,validReviewPage},'./SubmissionViews':{ReviewSubmission,ClaimSubmission},'./review-draft-storage':{clearReviewDraft:(scope,mode)=>clearedDrafts.push({scope,mode}),clearReviewDraftsForAccount:account=>clearedAccounts.push(account)}},{window:browser});
+  const publicChanges=[];
+  const views=compile('components/launch/GuideEngagement.tsx',{...returnToResults,react,'@/components/AuthPanel':{__esModule:true,default:AuthPanel,client:auth},'@/lib/launch-client':{createLaunchClient:()=>api},'@/lib/public-guide-ratings':{notifyGuideRatingChange:guide=>publicChanges.push(guide)},'@/lib/canonical-share':canonical,'./CatchPhoto':{},'./ProfileSharing':{ProfileSharing},'./WashingtonReviewStatus':washingtonStatus,'./HelpfulVotes':{useHelpfulVotes:()=>({})},'./GuideReviewReply':{GuideReviewReplies:({children})=>children},'./PublishedReviews':{PublishedReviews,ReviewCard,validReviewPage},'./RatingBreakdown':{default:()=>null},'./OverallRating':{default:()=>null},'./SubmissionViews':{ReviewSubmission,ClaimSubmission},'./review-draft-storage':{readStarterRating:()=>'',clearStarterRating(){},clearReviewDraft:(scope,mode)=>clearedDrafts.push({scope,mode}),clearReviewDraftsForAccount:account=>clearedAccounts.push(account)}},{window:browser,document:testDocument});
   function render(compactProfile=false){cursor=0;effects=[];return views.GuideEngagement({source,profilePath,guideName:'Example',compactProfile})}
   async function settle(compactProfile=false){
     for(let pass=0;pass<8;pass++){
@@ -154,11 +162,13 @@ test('Oregon profile connects ratings and review callbacks while held Washington
   tree=await settle();
   const changedPage=find(tree,n=>n.type===PublishedReviews).props.state.page;
   assert.equal(changedPage.average,2);assert.equal(changedPage.reviews[0].body,changed.body);
+  assert.deepEqual(JSON.parse(JSON.stringify(publicChanges)),[source]);
   assert.ok(publicReads>readsBeforeEdit,'approved edits refresh the public review and aggregate without reloading');
   assert.ok(clearedDrafts.some(item=>item.mode==='revision'&&item.scope.reviewId===id),'confirmed revision clears only its scoped draft');
   api.mySubmissions=async()=>[];api.ownReviewForGuide=async()=>null;await reauthenticate();tree=render();
   const review=find(tree,n=>n.type===ReviewSubmission&&n.props.mode!=='revision');assert.ok(review);assert.equal(review.props.allowTripResponses,true);assert.equal(review.props.draftScope.accountId,id);assert.equal(review.props.draftScope.sourceId,source.sourceId);const readsBeforeSubmit=publicReads;await review.props.onSubmit(initial);await tick();await tick();assert.equal(submitted.s.sourceId,source.sourceId);
   tree=await settle();
+  assert.deepEqual(JSON.parse(JSON.stringify(publicChanges)),[source,source]);
   assert.ok(publicReads>readsBeforeSubmit,'published submissions refresh public reviews without manual approval');
   assert.equal(find(tree,n=>n.type===PublishedReviews).props.state.page.average,initial.quality);
   assert.equal(find(tree,n=>n.type===PublishedReviews).props.state.page.reviews[0].body,initial.body);
@@ -166,8 +176,11 @@ test('Oregon profile connects ratings and review callbacks while held Washington
   assert.equal(find(tree,n=>n.type===ReviewSubmission&&n.props.mode!=='revision'),undefined,'unknown status cannot imply no prior review');
   api.ownReviewForGuide=async()=>null;api.mySubmissions=async()=>Array.from({length:50},(_,i)=>({id:String(i),kind:'claim',status:'pending',identities:[{jurisdiction:'WA',sourceId:'wa-other'}]}));await reauthenticate();tree=render();
   assert.ok(find(tree,n=>n.type===ReviewSubmission&&n.props.mode!=='revision'),'guide-specific lookup establishes no prior review despite pagination');assert.ok(find(tree,n=>n.type==='button'&&n.props.children==='Load more submissions'));
-  browser.location.hash=`#review-${id}`;hashListener();await tick();tree=render();assert.equal(find(tree,n=>n.type===ReviewCard).props.review.id,id);
-  browser.location.hash=`#review-${claim}`;hashListener();await tick();tree=render();assert.equal(find(tree,n=>n.type===ReviewCard),undefined);assert.ok(find(tree,n=>n.props?.children==='The linked review is unavailable.'));
+  browser.location.hash=`#review-${id}`;hashListener();await tick();tree=render();assert.equal(find(tree,n=>n.type===PublishedReviews).props.linkedReview.id,id);
+  for(const effect of effects)effect();
+  assert.deepEqual(moved,[[`review-${id}`,'start']],'align once after the linked review is present');
+  await settle();assert.equal(moved.length,1);
+  browser.location.hash=`#review-${claim}`;hashListener();await tick();tree=render();assert.equal(find(tree,n=>n.type===PublishedReviews).props.linkedReview,undefined);assert.ok(find(tree,n=>n.props?.children==='The linked review is unavailable.'));
   currentSession=null;listener('SIGNED_OUT',null);tree=render();assert.ok(clearedAccounts.includes(id),'explicit sign-out clears account drafts');assert.equal(find(tree,n=>n.type===ReviewSubmission),undefined);assert.equal(find(tree,n=>n.type===ClaimSubmission),undefined);
   api.publicReviews=async()=>{throw Error('unmapped')};cells.length=0;listener=undefined;hashListener=undefined;
   const failed=await settle(true);
@@ -194,7 +207,7 @@ test('Oregon profile connects ratings and review callbacks while held Washington
   assert.equal(status.props.status,'held');
   const statusSection=status.type(status.props);
   assert.equal(statusSection.props.id,'write-review');
-  assert.equal(find(statusSection,n=>n.type===ReturnToResults).props.fallback,'/write-review');
+  assert.equal(find(statusSection,n=>n.type===ReturnToResults).props.fallback,'/'); // patch 52: the home search, not the retired finder page
   assert.equal(find(statusSection,n=>n.props?.role==='status').props.children,'Reviews are unavailable for this guide right now.');
   assert.equal(find(held,n=>[AuthPanel,ReviewSubmission,PublishedReviews].includes(n.type)),undefined);
   assert.equal(listener,undefined);

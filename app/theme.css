@@ -1,0 +1,157 @@
+/* Patch 16 + 19: the site's colours live here and nowhere else. app/globals.css and the component styles use var(--token) only
+   (scripts/theme-convert.mjs did the move). Patch 19: the site is dark only. The dark tokens are the only theme on :root; there is no light
+   palette, no system-setting switch, no theme attribute and no toggle.
+   Contrast pairs (WCAG AA 4.5:1 text, 3:1 borders) are checked by tests/theme-photos.test.mjs. */
+:root {
+  color-scheme: dark;
+  --bg: #0c2124;
+  --s1: #142e31;
+  --s2: #1b3b3e;
+  --s3: #26494b;
+  --field: #0f282b;
+  --ink: #ecf1ec;
+  --ink-2: #b2c6bf;
+  --line: #264648;
+  --line-2: #5a8183;
+  --accent: #6fd6cb;
+  --on-accent: #062321;
+  --focus: #f2c96b;
+  --danger: #ff9f94;
+  --danger-bg: #4a2323;
+  --hero-ink: #f6f8f3;
+  --hero-ink-2: #d5e3de;
+  --hero-accent: #8fe3d9;
+  /* Patch 50: the state hero's card surface, as variables (exact patch-18 values: the ::before glow layer over the 135deg band,
+     a 1px --line border, 14px corners, no shadow). The subtle variant halves the same colours: half the s1->s2 step, half the glow. */
+  --gradient-card: radial-gradient(60% 120% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%), linear-gradient(135deg, var(--s1) 0%, var(--s2) 100%);
+  --gradient-card-subtle: radial-gradient(60% 120% at 100% 0%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%), linear-gradient(135deg, var(--s1) 0%, color-mix(in srgb, var(--s2) 50%, var(--s1)) 100%);
+  --surface-glow-border: var(--line);
+  --surface-glow-radius: 14px;
+  --surface-glow-shadow: none;
+}
+
+html { background: var(--bg); }
+body { background: var(--bg); color: var(--ink); }
+a { color: var(--accent); }
+header, footer { background: var(--bg); }
+.brand, .site-navigation-links a, footer a { color: inherit; }
+.brand span { color: var(--accent); }
+.site-navigation .site-claim, .site-navigation .site-claim:hover { color: var(--on-accent); }
+::selection { background: var(--accent); color: var(--on-accent); }
+img { max-width: 100%; }
+
+/* Cards: one step off the page with a quiet border, never bright white. */
+.directory-panel, .profile-summary, .auth-panel, .trust-panel, .scoped-card, .card { border-color: var(--line-2); }
+.directory-panel { border: 1px solid var(--line); }
+.guide-result:hover { background: var(--s2); }
+input, select, textarea { color: var(--ink); }
+input::placeholder, textarea::placeholder { color: var(--ink-2); opacity: 1; }
+:is(a, button, input, select, textarea, summary):focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+table { border-collapse: collapse; }
+th, td { border-color: var(--line); }
+
+/* Header spacing (patch 16 gave the nav a toggle column; patch 19 removed the toggle, the base grid from globals.css applies). */
+.site-navigation { gap: 0 12px; }
+
+/* Home hero band: the owner's photograph under a dark overlay; text on it always uses the light hero colours. */
+.hero { position: relative; isolation: isolate; overflow: hidden; border-radius: 14px; margin: 8px 0 0; color: var(--hero-ink);
+  --ink: var(--hero-ink); --ink-2: var(--hero-ink-2); --accent: var(--hero-accent); --on-accent: #062321; --field: #0f282b; --line-2: #8bb3b1; --focus: #f2c96b; }
+.hero-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(5, 18, 20, .66), rgba(5, 18, 20, .72) 70%, rgba(5, 18, 20, .42)); }
+.hero a { color: var(--hero-accent); }
+
+/* State pages and /states: a banner heading, tiles for places, cards in a grid, species as chips. Pure CSS over the existing markup. */
+main > .eyebrow { margin: 0 0 2px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .14em; }
+main > .eyebrow + h1 { margin: 0 0 .25em; font-size: clamp(2rem, 5.4vw, 3.2rem); letter-spacing: -.04em; line-height: 1.05; }
+main > .eyebrow + h1 + .lead { max-width: 62ch; font-size: 1.06rem; line-height: 1.5; color: var(--ink-2); }
+main > section:not(.directory-panel) > h2 { font-size: clamp(1.45rem, 3.4vw, 2rem); letter-spacing: -.03em; margin: 1.6em 0 .5em; }
+.state-regions ul, .state-jump:not(.state-list .state-jump) ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: 10px; }
+.state-regions a { width: 100%; min-height: 56px; padding: 8px 14px; border-radius: 12px; background: var(--s1); font-weight: 700; color: var(--ink); }
+.state-regions a:hover { background: var(--s2); text-decoration: none; }
+.state-list ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 10px; }
+.state-list > ul > li, .state-list [role="group"] > ul > li { display: block; min-height: 64px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--s2); color: var(--ink-2); font-size: 14px; }
+.state-list li a { display: flex; font-size: 17px; color: var(--accent); }
+.market-filter { padding: 14px 18px; }
+.market-filter label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin: 0 8px 8px 0; padding: 0 14px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--s2); cursor: pointer; }
+.market-filter label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.market-filter input[type="radio"] { accent-color: var(--accent); }
+section:has(> article.directory-panel) { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 14px; align-items: stretch; }
+section:has(> article.directory-panel) > :not(article) { grid-column: 1 / -1; }
+article.directory-panel { display: flex; flex-direction: column; margin: 0; padding: 18px 20px; background: var(--s1); }
+article.directory-panel h3 { margin: 0 0 8px; font-size: 1.25rem; font-weight: 800; letter-spacing: -.02em; }
+article.directory-panel h3 a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .18em; }
+article.directory-panel p { margin: 4px 0; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+article.directory-panel .catalog-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin-top: auto; padding-top: 12px; }
+article.directory-panel .catalog-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-size: 14px; font-weight: 800; }
+@media (max-width: 680px) { section:has(> article.directory-panel) { grid-template-columns: 1fr; } }
+
+/* Patch 18: state pages. A themed band (no photo), a search box scoped to the state, a results header with popular-species chips,
+   a Places grid, and compact cards. Tokens only; every text pair is one of the pairs tests/theme-photos.test.mjs checks. */
+.state-hero { position: relative; isolation: isolate; overflow: hidden; margin: 6px 0 0; padding: 22px clamp(16px, 4vw, 32px) 24px; border-width: 1px; border-style: solid; }
+.state-hero .eyebrow { margin: 0 0 4px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .14em; }
+.state-hero h1 { margin: 0 0 .2em; font-size: clamp(2rem, 5.6vw, 3.4rem); letter-spacing: -.04em; line-height: 1.04; color: var(--ink); }
+.state-hero .lead { margin: 0 0 16px; max-width: 62ch; font-size: 1.1rem; line-height: 1.45; color: var(--ink-2); }
+.state-search { display: flex; flex-wrap: wrap; gap: 8px; max-width: 46rem; }
+.state-search input[type="search"] { flex: 1 1 14rem; min-width: 0; min-height: 52px; padding: 10px 14px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--field); color: var(--ink); font: inherit; font-size: 16px; }
+.state-search button { min-height: 52px; padding: 0 22px; border: 0; border-radius: 10px; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 800; cursor: pointer; }
+.state-search .state-ask { background: var(--s3); color: var(--ink); border: 1px solid var(--line-2); }
+.state-results { margin: 26px 0 6px; }
+.state-results h2, .places h2 { margin: 0 0 6px; font-size: clamp(1.5rem, 3.6vw, 2.1rem); letter-spacing: -.03em; color: var(--ink); }
+.state-results .muted { margin: 0 0 10px; }
+.popular { margin: 10px 0 14px; }
+.popular ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.popular a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 999px; background: var(--s2); color: var(--ink); font-weight: 700; }
+.popular a:hover { background: var(--s3); text-decoration: none; }
+.places { margin: 26px 0 8px; }
+.places a { flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px; min-height: 64px; padding: 10px 16px; }
+.places a span { font-size: 14px; font-weight: 400; color: var(--ink-2); }
+article.directory-panel .loc { margin: 0 0 6px; color: var(--ink); font-size: 15px; font-weight: 600; }
+article.directory-panel .spec { margin: 0 0 8px; color: var(--ink-2); font-size: 14px; }
+article.directory-panel .chips { list-style: none; margin: 0 0 6px; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+article.directory-panel .chips li { padding: 3px 10px; border-radius: 999px; background: var(--s2); border: 1px solid var(--line); color: var(--ink); font-size: 13px; }
+/* Patch 25b: a card's rating tile (components/StateCardRatings.tsx), the search card's tile at the card's top right. */
+article.directory-panel .state-card-rating { float: right; margin: 0 0 8px 12px; }
+@media (max-width: 680px) { .state-search button { flex: 1 1 8rem; } .state-hero { padding: 18px 16px 20px; } }
+.places ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); }
+@media (min-width: 681px) { .places ul { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); } }
+/* Patch 43: the guide website preview (/site-preview, app/site-preview/site-preview.module.css). Not a site theme: these are
+   the three looks of the guide's own sample website (River, Coast, Classic), set by a class on the preview only. */
+.sp-look-river, .sp-look-coast, .sp-look-classic {
+  --sp-body: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --sp-accent-ink: #ffffff;
+}
+.sp-look-river {
+  --sp-paper: #f5f2ea; --sp-surface: #fffdf8; --sp-ink: #1c2823; --sp-muted: #4f5d56; --sp-line: #d9d3c5;
+  --sp-accent: #2f6b4f; --sp-accent-2: #b9772f; --sp-star: #b07512; --sp-hero-a: #16302a; --sp-hero-b: #2f6b4f; --sp-hero-ink: #f7f3ea;
+  --sp-head: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; --sp-radius: 14px;
+}
+.sp-look-coast {
+  --sp-paper: #f2f5f7; --sp-surface: #ffffff; --sp-ink: #0e2238; --sp-muted: #4a5b6c; --sp-line: #d3dde6;
+  --sp-accent: #0d6a80; --sp-accent-2: #e2674a; --sp-star: #b87f0d; --sp-hero-a: #0b2440; --sp-hero-b: #13708a; --sp-hero-ink: #f3f8fb;
+  --sp-head: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; --sp-radius: 10px;
+}
+.sp-look-classic {
+  --sp-paper: #faf7f1; --sp-surface: #ffffff; --sp-ink: #211d1a; --sp-muted: #5d554e; --sp-line: #e2dbd0;
+  --sp-accent: #7d2a26; --sp-accent-2: #3a4b5c; --sp-star: #a87a14; --sp-hero-a: #2a2420; --sp-hero-b: #5a3a2c; --sp-hero-ink: #fbf6ee;
+  --sp-head: Georgia, "Times New Roman", serif; --sp-radius: 4px;
+}
+/* Patch 50: card surfaces. One glow, from the variables on :root: `.surface-glow` on hero and pitch surfaces (state hero, profile
+   header, claim pitch, Guide Finder), `.surface-glow-subtle` on review and result cards. The classes set only paint (background,
+   border colour, corners, shadow), never padding, margins or border widths, so an element keeps its box. ":root" puts them above the
+   single-class component and module rules they replace. Navigation, inputs, buttons and chips stay flat. */
+:root .surface-glow { background: var(--gradient-card); border-color: var(--surface-glow-border); border-radius: var(--surface-glow-radius); box-shadow: var(--surface-glow-shadow); }
+:root .surface-glow-subtle { background: var(--gradient-card-subtle); border-color: var(--surface-glow-border); border-radius: var(--surface-glow-radius); box-shadow: var(--surface-glow-shadow); }
+/* Result rows in a directory panel stay square (the panel has the corners) and keep their hover fill. */
+:root .guide-result.surface-glow-subtle { border-radius: 0; }
+:root .guide-result.surface-glow-subtle:hover { background: var(--s2); }
+/* The /for-guides pitch card keeps its accent top rule. */
+:root .captain-entry-premium.surface-glow { border-top-color: var(--accent); }
+/* Profile headers (Oregon, Washington, national) and the open claim pitch on a profile become cards with the state hero's padding. */
+.profile-hero { padding: 22px clamp(16px, 4vw, 32px) 24px; border-width: 1px; border-style: solid; }
+.profile-hero-flow { margin: 6px 0 0; }
+.profile-hero-flow > .eyebrow { margin: 0 0 2px; color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .14em; }
+.profile-hero-flow > .eyebrow + h1 { margin: 0 0 .25em; font-size: clamp(2rem, 5.4vw, 3.2rem); letter-spacing: -.04em; line-height: 1.05; }
+.profile-hero-flow > .eyebrow + h1 + .lead { max-width: 62ch; font-size: 1.06rem; line-height: 1.5; color: var(--ink-2); }
+.profile-hero > :last-child { margin-bottom: 0; }
+.claim-pitch { padding: 20px clamp(16px, 4vw, 28px) 22px; border-width: 1px; border-style: solid; }
+main > section.claim-pitch > h2, .claim-pitch > h2 { margin-top: 0; }
+@media (max-width: 680px) { .profile-hero { padding: 18px 16px 20px; } }

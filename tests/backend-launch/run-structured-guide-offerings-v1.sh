@@ -43,7 +43,9 @@ shasum -a 256 "$foundation" | awk '{print $1}'
 "${ps[@]}" -1 -f "$candidate/structured-guide-offerings-v1.sql"
 "${ps[@]}" -v "disable_sql=$candidate/structured-guide-offerings-disable-v1.sql"  -f "$root/tests/backend-launch/structured-guide-offerings-v1.sql"
 run python3 "$root/tests/backend-launch/structured-guide-offerings-race.py" "$work"
-run node "$root/tests/backend-launch/structured-guide-offerings-http.mjs" "$work"
+if [[ ${2:-} != --wa-catalog-review ]]; then
+  run node "$root/tests/backend-launch/structured-guide-offerings-http.mjs" "$work"
+fi
 
 if [[ ${2:-} == --review-summaries || ${2:-} == --wa-review-summaries || ${2:-} == --wa-catalog-review ]]; then
   "${ps[@]}" -1 -f "$candidate/public-review-summaries-v1.sql"
@@ -87,4 +89,44 @@ SELECT public.fixture_assert((SELECT count(*) FROM rmg_private.account_saved_gui
  AND NOT has_column_privilege('authenticated','rmg_private.account_saved_guides','source_id','SELECT'),
  'rollback revokes account API access and preserves saved rows');
 SQL
+fi
+
+if [[ ${2:-} == --wa-catalog-review ]]; then
+  "${ps[@]}" -1 \
+    -f "$candidate/automatic-review-publication-v1.sql" -f "$candidate/optional-review-narrative-v1.sql" \
+    -f "$candidate/stars-only-review-booking-v1.sql" -f "$candidate/instant-author-reviews-v1.sql" \
+    -f "$candidate/instant-author-reviews-pr130-bridge-v1.sql" -f "$candidate/structured-guide-offerings-launch-gear-v1.sql" \
+    -f "$candidate/review-trip-details-v2.sql" -f "$candidate/booking-trip-features-v1.sql" \
+    -f "$candidate/review-booking-features-v1.sql" -f "$candidate/offerings-booking-features-v1.sql" \
+    -f "$candidate/review-trip-discovery-v1.sql" -f "$candidate/captain-trip-discovery-v1.sql" \
+    -f "$candidate/trip-discovery-shrimping-dory-v1.sql" -f "$candidate/review-trip-discovery-booking-isolation-v1.sql"
+  if [[ ${4:-} != --captain-review-alerts ]]; then
+    "${ps[@]}" -1 -f "$candidate/wa-listed-claims-v1.sql" -f "$candidate/wa-approved-offerings-batch-v1.sql"
+  fi
+  "${ps[@]}" -1 \
+    -f "$candidate/trip-discovery-boat-electronics-v1.sql" -f "$candidate/trip-discovery-equipment-first-timers-v1.sql" \
+    -f "$candidate/trip-discovery-captain-unavailable-gear-v1.sql" -f "$candidate/current-angler-gear-rule-v1.sql" \
+    -f "$candidate/trip-equipment-freshness-v1.sql" -f "$candidate/captain-equipment-projection-v1.sql" \
+    -f "$candidate/guide-offerings-owner-equipment-v1.sql" -f "$candidate/trip-discovery-captain-product-category-guard-v1.sql" \
+    -f "$candidate/trip-discovery-captain-capability-overlap-v1.sql" -f "$candidate/captain-draft-equipment-omission-v1.sql" \
+    -f "$candidate/captain-draft-beginner-omission-v1.sql" -f "$candidate/review-equipment-source-integrity-v1.sql"
+  if [[ ${4:-} == --dock-talk ]]; then
+    "${ps[@]}" -1 -f "$candidate/dock-talk-reviews-v1.sql"
+    "${ps[@]}" -f "$root/tests/backend-launch/dock-talk-reviews-v1.sql"
+    exit 0
+  fi
+  if [[ ${4:-} == --captain-review-alerts ]]; then
+    # Rehearse the current Oregon installation and its later WA bridge in a clone of this database.
+    "${ps[@]}" -c 'CREATE DATABASE alert_install_rehearsal TEMPLATE postgres'
+    "${ps[@]}" -d alert_install_rehearsal -f "$root/tests/backend-launch/captain-review-alerts-install-v1.sql" \
+      -v "alerts_sql=$candidate/captain-review-alerts-v1.sql" -v "claims_wa=$candidate/wa-listed-claims-v1.sql" \
+      -v "alerts_wa=$candidate/captain-review-alerts-wa-claims-v1.sql"
+    "${ps[@]}" -1 -f "$candidate/wa-listed-claims-v1.sql" -f "$candidate/wa-approved-offerings-batch-v1.sql"
+  fi
+  run node "$root/tests/backend-launch/structured-guide-offerings-http.mjs" "$work" "$2" "$candidate/wa-listed-claims-disable-v1.sql"
+  if [[ ${4:-} == --captain-review-alerts ]]; then
+    "${ps[@]}" -f "$root/tests/backend-launch/captain-review-alerts-v1.sql" \
+      -v "alerts_sql=$candidate/captain-review-alerts-v1.sql"
+    run node "$root/tests/backend-launch/review-alert-delivery-fixture.mjs" "$work"
+  fi
 fi

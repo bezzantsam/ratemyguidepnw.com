@@ -2,8 +2,11 @@
 
 import {useCallback,useEffect,useMemo,useRef,useState} from 'react';
 import {client as authClient} from '@/components/AuthPanel';
-import {BoatFields,newBoat,newTrip,TripFields,tripLocation,TripPreview,type Boat,type Trip,type TripPayload} from './CaptainTripFields';
+import {validBoatLengthFt,validGuideTripFeaturesDraft} from '@/lib/trip-features/model.mjs';
+import {BoatFields,captainGearPrompts,newBoat,newTrip,TripFields,tripLocation,TripPreview,withoutDraftClearMarkers,type Boat,type Trip,type TripPayload} from './CaptainTripFields';
+import type {CaptainTripSource} from '@/lib/public-captain-trips';
 import {createCaptainTripsClient,TripsError,type OwnerTrips} from './captain-trips-client';
+import {CurrentGearEditor} from './CurrentGearEditor';
 import styles from './captain-trips.module.css';
 
 const empty:TripPayload={vessels:[],offerings:[]};
@@ -25,20 +28,30 @@ function problems(draft:TripPayload,complete:boolean):string[]{
     field(`${label} launch town or port`,trip.launchArea);
     if(complete&&!trip.species.length&&!trip.methodIds.includes('bottom-fishing'))
       errors.push(`${label} needs a target species or the Bottom fishing method.`);
+    if(trip.tripFeatures!=null&&!validGuideTripFeaturesDraft(trip.tripFeatures,trip.gearIds,trip.jurisdiction))
+      errors.push(`${label} has incomplete or invalid equipment, departure ports, services or rates.`);
   });
   draft.vessels.forEach((boat,index)=>{
     field(`Boat ${index+1} name`,boat.label);
+    if(boat.lengthFt!=null&&!validBoatLengthFt(boat.lengthFt))
+      errors.push(`Boat ${index+1} length must be 4–200 ft with up to one decimal place.`);
     if(boat.maxAnglers!==null&&(!Number.isInteger(boat.maxAnglers)||boat.maxAnglers<1||boat.maxAnglers>30))
       errors.push(`Boat ${index+1} capacity must be a whole number from 1 to 30.`);
   });
   return errors;
 }
 
-export function CaptainTripsEditor({sourceId}:{sourceId:string}){
+export function CaptainTripsEditor({sourceId,jurisdiction='OR',tripFeaturesEnabled=false,equipmentUpdatesEnabled=false}:{
+  sourceId:string;jurisdiction?:CaptainTripSource['jurisdiction'];tripFeaturesEnabled?:boolean;equipmentUpdatesEnabled?:boolean;
+}){
+  const owner=useRef<string|null>(null);
   const api=useMemo(()=>createCaptainTripsClient(sourceId,async()=>{
     const session=await authClient?.auth.getSession();
-    return session?.data.session?.access_token??null;
-  }),[sourceId]);
+    const current=session?.data.session;
+    if(!current||(owner.current!==null&&owner.current!==current.user.id))return null;
+    owner.current=current.user.id;
+    return current.access_token;
+  },jurisdiction),[sourceId,jurisdiction]);
   const [saved,setSaved]=useState<OwnerTrips|null>(null);
   const [draft,setDraft]=useState<TripPayload>(empty);
   const [editing,setEditing]=useState<string|null>(null);
@@ -52,6 +65,7 @@ export function CaptainTripsEditor({sourceId}:{sourceId:string}){
   const sequence=useRef(0);
   const ids=useRef({p:0,v:0});
   const activeTrip=editing?draft.offerings.find(trip=>trip.id===editing):undefined;
+  const prompts=activeTrip?captainGearPrompts(activeTrip,draft.vessels):[];
   const dirty=!!saved&&JSON.stringify(draft)!==JSON.stringify(draftData(saved.draft));
   const pending=saved?.proposal?.status==='pending';
   const sent=saved?.proposal?.revision===saved?.draft.revision;
@@ -75,7 +89,7 @@ export function CaptainTripsEditor({sourceId}:{sourceId:string}){
       accept(state);setEditing(null);setRemoving(null);setPreview(false);
     }catch(error){
       if(current!==sequence.current)return;
-      if(['forbidden','sign_in_required','launch_unavailable'].includes(code(error))){
+      if(['forbidden','sign_in_required'].includes(code(error))){
         setClosed(true);setSaved(null);setDraft(empty);
       }else setMessage('Couldn’t load your saved trips. Try again.');
     }finally{if(current===sequence.current)setBusy(null);}
@@ -112,6 +126,8 @@ export function CaptainTripsEditor({sourceId}:{sourceId:string}){
         setClosed(true);setSaved(null);setDraft(empty);
       }else if(failure==='invalid_input'){
         setMessage('The server couldn’t validate these trips. Check the fields and try again.');
+      }else if(failure==='trip_features_unavailable'){
+        setMessage('Saving equipment, departure port, service and rate changes is temporarily paused. Your edits are still here.');
       }else{
         setMessage(kind==='save'?'Couldn’t confirm the save. Your edits are still here.':'Couldn’t confirm submission. Check the saved status before retrying.');
         if(kind==='submit')setConflict(true);
@@ -130,7 +146,12 @@ export function CaptainTripsEditor({sourceId}:{sourceId:string}){
       id = 'p' + ids.current.p;
     } while (draft.offerings.some(trip => trip.id === id));
 
-    const trip = template ? {...structuredClone(template), id, title: ''} : newTrip(id);
+    const trip = template ? {...structuredClone(template), id, title: ''} : newTrip(id,jurisdiction);
+    if(!tripFeaturesEnabled)delete trip.tripFeatures;
+    if(trip.tripFeatures&&(trip.tripFeatures.unavailableGearIds||trip.tripFeatures.electronicsIds?.length===0||trip.tripFeatures.beginnerFriendly===null||trip.tripFeatures.onboardRestroom===null)){
+      const {unavailableGearIds,...features}=withoutDraftClearMarkers(trip.tripFeatures);
+      trip.tripFeatures=Object.keys(features).length?features:null;
+    }
     edit({...draft, offerings: [...draft.offerings, trip]});
     setRemoving(null);
     setEditing(id);
@@ -162,6 +183,7 @@ export function CaptainTripsEditor({sourceId}:{sourceId:string}){
     <h3 id="my-trips-title">My trips</h3>
     {busy==='load'&&<p role="status">Loading your trips…</p>}
     {saved&&<>
+      {equipmentUpdatesEnabled&&saved.publishedVersion!==null&&<CurrentGearEditor api={api} sourceId={sourceId} jurisdiction={jurisdiction}/>}
       <p>{saved.publishedVersion===null?'No captain-supplied trips are published.':'Approved trips stay public until a new proposal is approved.'} Drafts are private.</p>
       {pending&&<p className={styles.notice} role="status">Your trips are awaiting review.</p>}
       {saved.proposal?.status==='approved'&&<p role="status">Your last proposal was approved.</p>}
@@ -187,12 +209,12 @@ export function CaptainTripsEditor({sourceId}:{sourceId:string}){
         </ul>}
         <div className={styles.actions}><button type="button" onClick={() => addTrip()} disabled={draft.offerings.length >= maxTrips}>Add trip</button></div>
         {draft.offerings.length >= maxTrips && <p>Your draft has all eight trips. Remove one to add another.</p>}
-        {activeTrip&&<TripFields key={activeTrip.id} trip={activeTrip} boats={draft.vessels}
+        {activeTrip&&<TripFields key={activeTrip.id} trip={activeTrip} boats={draft.vessels} prompts={prompts} onBoatChange={changeBoat} tripFeaturesEnabled={tripFeaturesEnabled}
           onChange={patch=>changeTrip(activeTrip.id,patch)} onDone={()=>setEditing(null)}/>}
         <details>
           <summary>Manage boats (optional)</summary>
           <div>
-            {draft.vessels.map(boat=><BoatFields key={boat.id} boat={boat}
+            {draft.vessels.map(boat=><BoatFields key={boat.id} boat={boat} inlineComfort={activeTrip?.vesselId===boat.id?prompts:undefined}
               used={draft.offerings.some(trip=>trip.vesselId===boat.id)}
               onChange={patch=>changeBoat(boat.id,patch)}
               onRemove={()=>edit({...draft,vessels:draft.vessels.filter(item=>item.id!==boat.id)})}/>)}

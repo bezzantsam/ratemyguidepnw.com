@@ -25,26 +25,32 @@ test('no unsupported license, USCG or verified-trip icon is published', () => {
   assert.doesNotMatch(component, /credential verified|license verified|verified trip badge/i);
   assert.match(component, /We have not established/);
   assert.match(component, /USCG credential/);
-  assert.match(component, /review publication/);
+  assert.match(component, /Trip proof not certified/);
+  assert.match(component, /account name and email stay private/);
+  assert.match(policy, /A moderator can keep or remove a reported review/);
   assert.match(policy, /We do not currently display a live-verified license/);
-  assert.match(policy, /independently confirmed booking/);
+  assert.match(policy, /private confirmation of a completed trip/);
   assert.match(policy, /A .*Verified trip.* badge must not appear/);
 });
 
 test('search list labels do not imply account claiming or review counts', () => {
   const paths=[
     'components/UnifiedSearch.tsx',
-    'components/WashingtonSearch.tsx',
     'components/RegistryGuideCard.tsx',
   ];
   for (const path of paths) {
     const code = read(path);
     assert.doesNotMatch(code, />Unclaimed</);
     assert.doesNotMatch(code, /No reviews yet/);
-    assert.match(code, /Source listing|Imported source listing/);
-    assert.match(code, /Review data unavailable/);
     assert.match(code, /Reviews unavailable/);
   }
+  const results=read('components/UnifiedSearch.tsx');
+  assert.doesNotMatch(results,/Imported source listing|Review data unavailable|Imported registration zones|Imported directory areas|Advertised waters \(source-linked\)/);
+  assert.doesNotMatch(results,/Areas in the Oregon registry|Listed areas|Current credentials not independently checked| \(method\)| \(operator team\)/);
+  assert.match(read('app/guides/page.tsx'),/href="\/guides\/verification"/);
+  const washington=read('components/WashingtonSearch.tsx');
+  assert.match(washington,/href=\{guide.href\}/);
+  assert.doesNotMatch(washington,/Reviews unavailable|Review data unavailable|No reviews yet|>Unclaimed</);
 });
 
 test('guide profiles preserve trust panels and guard review access', () => {

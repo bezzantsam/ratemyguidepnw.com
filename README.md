@@ -54,32 +54,15 @@ For deliberately staged changes, `git write-tree` supplies the test tree; unstag
 
 See `docs/qa/read-only-launch-handoff.md` and `docs/qa/dependency-reproducibility.md`. Vercel's repository engine override selects Node 22.x for a future authorized deployment, with a frozen install command. Its minor/patch versions remain platform-managed; no existing hosted deployment or setting is changed by these files.
 
-Before release, review the exact candidate and CI evidence, confirm the intended hosting project/domain and rollback target, and obtain explicit merge/deployment/indexing approval. The candidate remains pre-launch/noindex. Backend migrations and local authorization/storage proposals are separate work: do not apply them or enable writes as part of the directory release.
+Before release, review the exact candidate and CI evidence, confirm the intended hosting project/domain and rollback target, and obtain the applicable release approval. Backend migrations and local authorization/storage proposals are separate work: do not apply them or enable writes as part of the directory release.
 
-## Public domain cutover
+## Public search indexing
 
-Profile metadata, shared profile and review links, QR destinations, and copied search
-links use the same public origin. A Vercel Production build with
-`NEXT_PUBLIC_RMG_CANONICAL_CUTOVER_ENABLED=true` emits `https://rateyourguide.com`.
-Other builds emit the existing `https://ratemyguidepnw.vercel.app` origin. The
-cutover variable is public build configuration and takes effect in a fresh build.
-Use Vercel's automatically exposed `NEXT_PUBLIC_VERCEL_ENV` for the environment
-check. An absent environment marker keeps the fallback.
-
-Keep the cutover variable unset until the public domain and sign-in have been
-verified. Keep the Vercel fallback available for previously shared URLs. Existing
-guide paths, rate intent, published-review fragments and search queries resolve
-on either app host. Application sign-in returns to the requesting app host,
+The Production deployment serves the public sitemap at `https://rateyourguide.com/sitemap.xml`.
+It contains directory and information pages, Oregon registry listings and accepted Washington directory listings.
+The site publishes apex canonical and social links. Query URLs and private workflows return a noindex
+directive. Alternate hosts and Preview deployments block indexing and omit the sitemap.
+Previously shared Vercel links still resolve. Application sign-in returns to the requesting app host,
 including protected QA when authorized. `auth.rateyourguide.com` is the chosen
 sender domain. SMTP, Auth delivery templates, and provider return URL approval
 are configured outside this repository.
-
-## Open items for the CLI team (added 2026-12-17)
-
-Found during a read-only check of production (`rateyourguide.com`). None of these are fixed yet.
-
-- **Guide Finder AI mode:** production runs in search-only mode. The `GUIDE_FINDER_*` settings exist for Preview only and no AI provider key is set for Production. Needs a provider key added to Production (with a spend limit), the settings copied to Production, and a redeploy.
-- **Premium checkout:** has never been run end to end. There are no subscribers and no Stripe events. Needs one real run-through from an approved claim to checkout to the webhook granting Premium.
-- **Trip lengths:** requested options are 4 hours, 8 hours, 8+ hours and half-day. Needs the site source.
-- **Smoking field:** requested as part of structured amenities on guide profiles. Needs the site source.
-- **Vercel analytics:** Web Analytics is enabled on the Vercel project but records zero pageviews, so the analytics component still has to be added in the site source.

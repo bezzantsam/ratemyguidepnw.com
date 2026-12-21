@@ -1,0 +1,85 @@
+.group {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.group legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-block-start: 6px;
+}
+
+.choice {
+  position: relative;
+  inline-size: 44px;
+  block-size: 44px;
+  flex: 0 0 auto;
+}
+
+.radio {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.target {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.star {
+  inline-size: 26px;
+  block-size: 26px;
+}
+
+.target[data-filled] .star {
+  fill: currentColor;
+}
+
+.radio:checked + .target {
+  border-color: currentColor;
+}
+
+.radio:focus-visible + .target {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.radio:disabled {
+  cursor: not-allowed;
+}
+
+.radio:disabled + .target {
+  opacity: 0.55;
+}
+
+@media (forced-colors: active) {
+  .target {
+    color: CanvasText;
+    border-color: transparent;
+    forced-color-adjust: none;
+  }
+
+  .radio:checked + .target,
+  .radio:focus-visible + .target {
+    color: Highlight;
+  }
+}

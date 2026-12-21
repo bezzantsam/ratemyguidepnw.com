@@ -720,8 +720,8 @@
     "source": {
       "url": "https://allriversguideservice.com/westport-albacore-fishing/",
       "source_type": "operator_site",
-      "reviewed_on": "2026-11-19",
-      "locator": "Westport Albacore Tuna Fishing Trips"
+      "reviewed_on": "2026-11-21",
+      "locator": "Westport Albacore describes trolling to locate fish, then switching to live bait. The crew carries live anchovies when available."
     },
     "evidence_scope": "operator_advertises",
     "editorial_status": "approved",
@@ -738,7 +738,12 @@
         "reviewed_on": "2026-11-19",
         "locator": "Ocean Charters has a dedicated Westport trip. The home page names Mark Coleman as team lead. The published offering is made by his company."
       }
-    ]
+    ],
+    "relationship": {
+      "species": "Albacore tuna",
+      "method": "Live-bait fishing"
+    },
+    "trip_note": "The crew trolls to find albacore, then switches to live bait when available."
   },
   {
     "guide_id": "wa-050",
@@ -3347,5 +3352,64 @@
       "waterway": "Pacific Ocean"
     },
     "trip_note": "The booking page lists ocean and Columbia River options separately. Confirm the ocean option and dates when booking."
+  },
+  {
+    "guide_id": "OG.0004087",
+    "kind": "species",
+    "value": "Chinook Salmon",
+    "source": {
+      "url": "https://www.uppercolumbiaguide.com/fishing-chinook-salmon",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-20",
+      "locator": "The spring trip description lists Drano Lake for spring Chinook."
+    },
+    "supporting_sources": [
+      {
+        "url": "https://www.uppercolumbiaguide.com/about-us",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-20",
+        "locator": "The operator identifies Shane Magnuson as founder and operator of Upper Columbia Guide Service."
+      }
+    ],
+    "evidence_scope": "operator_advertises",
+    "offering_scope": "operator_business",
+    "fishery_jurisdiction": "WA",
+    "relationship": {
+      "species": "Chinook Salmon",
+      "waterway": "Drano Lake"
+    },
+    "editorial_status": "approved",
+    "publication_approved": true
+  },
+  {
+    "guide_id": "wa-026",
+    "kind": "species",
+    "value": "Albacore tuna",
+    "source": {
+      "url": "https://watuna.com/tuna-fishing-westport",
+      "source_type": "operator_site",
+      "reviewed_on": "2026-11-21",
+      "locator": "One-day Westport live-bait tuna charter explains hooking albacore on live bait."
+    },
+    "supporting_sources": [
+      {
+        "url": "https://watuna.com/our-boats",
+        "source_type": "operator_site",
+        "reviewed_on": "2026-11-21",
+        "locator": "Meet Your Crew identifies Darrell Johnson as the owner and operator of Far Corners Adventures."
+      }
+    ],
+    "evidence_scope": "operator_advertises",
+    "editorial_status": "approved",
+    "publication_approved": true,
+    "offering_scope": "operator_business",
+    "location": {
+      "city": "Westport",
+      "state": "WA"
+    },
+    "relationship": {
+      "species": "Albacore tuna",
+      "method": "Live-bait fishing"
+    }
   }
 ]

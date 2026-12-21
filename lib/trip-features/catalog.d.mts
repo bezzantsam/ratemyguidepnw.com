@@ -1,0 +1,31 @@
+export type EquipmentKind = 'boat' | 'rod' | 'reel';
+export type EquipmentBrand = {
+  brand: string;
+  models: string[];
+  aliases: string[];
+  source: string;
+  modelAliases?: Record<string, string[]>;
+  modelFamilies?: Record<string, string[]>;
+};
+export type CatalogPort = {
+  state: 'OR' | 'WA';
+  name: string;
+  aliases: string[];
+  source: string;
+};
+export const equipmentCatalog: Record<EquipmentKind, EquipmentBrand[]>;
+export type SaltwaterPort = CatalogPort;
+export const saltwaterPorts: CatalogPort[];
+export const riverDeparturePorts: CatalogPort[];
+export const tripDeparturePorts: CatalogPort[];
+export const oregonTownDepartures: CatalogPort[];
+export function oregonDepartureTown(label:string):CatalogPort|undefined;
+export function canonicalDepartureName(label:string, state?:import('./model.mjs').PortState):string;
+export function matchEquipmentBrand(kind: EquipmentKind, query: string): EquipmentBrand | undefined;
+export function matchEquipmentModel(group: EquipmentBrand | undefined, query: unknown): string | undefined;
+export function publicBoatEquipment(value: unknown): { brand: string; model?: string } | null;
+export function publicRodReelEquipment(value: unknown, kind: 'rod' | 'reel'): { brand: string; model?: string } | null;
+export function saltwaterFirstSpecies<T extends string>(items: readonly T[]): T[];
+export function speciesChoiceLabel(species: string): string | null;
+export function selectableSpeciesLabels(species: readonly string[]): string[];
+export function updateSpeciesChoice(selected: string[], choice: string, checked: boolean): string[];

@@ -28,3 +28,11 @@ test('report failure keeps the form and never claims success',async()=>{
   const h=harness(async()=>{throw Error('offline')});find(h.render(),n=>n.type==='button').props.onClick();find(h.render(),n=>n.type==='select').props.onChange({target:{value:'not_firsthand'}});await find(h.render(),n=>n.type==='form').props.onSubmit({preventDefault(){}});
   assert.ok(find(h.render(),n=>n.type==='form'));assert.match(find(h.render(),n=>n.props?.role==='status').props.children,/Couldn’t send/);
 });
+
+test('a report limit gives the reporter a useful retry window', async () => {
+  const h = harness(async () => { throw Object.assign(new Error(), {code: 'rate_limited'}); });
+  find(h.render(), n => n.type === 'button').props.onClick();
+  find(h.render(), n => n.type === 'select').props.onChange({target: {value: 'other'}});
+  await find(h.render(), n => n.type === 'form').props.onSubmit({preventDefault() {}});
+  assert.match(find(h.render(), n => n.props?.role === 'status').props.children, /10 reports in 24 hours/);
+});

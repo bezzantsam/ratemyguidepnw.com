@@ -1,0 +1,56 @@
+.group {
+  margin: 18px 25px 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+.suggested {
+  margin: 0 25px 8px;
+  min-inline-size: 0;
+  padding: 0;
+  border: 0;
+}
+.group legend, .suggested legend {
+  margin-bottom: 6px;
+  padding: 0;
+  color: var(--ink-2);
+  font-size: .875rem;
+  font-weight: 700;
+}
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.choices label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  padding: 7px 13px;
+  border: 1px solid var(--line-2);
+  border-radius: 24px;
+  background: var(--s1);
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.choices label:has(input:checked) {
+  background: var(--field);
+  border-color: var(--line);
+}
+.choices label:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+.choices input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.choices label:has(input:disabled) { cursor: default; }
+@media (max-width: 680px) { .group, .suggested { margin-inline: 15px; } }

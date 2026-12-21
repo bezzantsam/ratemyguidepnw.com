@@ -5,8 +5,8 @@ import {useEffect, useMemo, useRef, useState} from 'react';
 import AuthPanel from './AuthPanel';
 import useAccountSavedGuides from './useAccountSavedGuides';
 import {
-  deviceGuidesForImport, MAX_SAVED_GUIDES, readSavedGuides, savedGuideKey, subscribeSavedGuides,
-  type SavedGuideEntry, type SavedGuideIdentity,
+  deviceGuidesForImport, fetchNationalSavedCards, MAX_SAVED_GUIDES, readSavedGuides, savedGuideKey, subscribeSavedGuides,
+  type NationalSavedCard, type SavedGuideEntry, type SavedGuideIdentity,
 } from '@/lib/saved-guides';
 
 export default function SavedGuides({entries}: {entries: SavedGuideEntry[]}) {
@@ -17,6 +17,18 @@ export default function SavedGuides({entries}: {entries: SavedGuideEntry[]}) {
   const heading = useRef<HTMLHeadingElement>(null);
   const byPath = useMemo(() => new Map(entries.map(entry => [entry.href, entry])), [entries]);
   const byGuide = useMemo(() => new Map(entries.map(entry => [savedGuideKey(entry.guide), entry])), [entries]);
+  // National cards are looked up by id on the server; a failed lookup leaves the row without a link.
+  const nationalIds = useMemo(() => (items ?? []).filter(item => item.jurisdiction === 'US').map(item => item.sourceId).sort().join(','), [items]);
+  const [national, setNational] = useState<{ids: string; cards: Map<string, NationalSavedCard>} | null>(null);
+  useEffect(() => {
+    if (!nationalIds) return;
+    const controller = new AbortController();
+    fetchNationalSavedCards(nationalIds.split(','), controller.signal)
+      .then(cards => { if (!controller.signal.aborted) setNational({ids: nationalIds, cards}); })
+      .catch(() => { if (!controller.signal.aborted) setNational({ids: nationalIds, cards: new Map()}); });
+    return () => controller.abort();
+  }, [nationalIds]);
+  const nationalCards = national?.ids === nationalIds ? national.cards : undefined;
 
   useEffect(() => {
     if (!account) return;
@@ -53,7 +65,7 @@ export default function SavedGuides({entries}: {entries: SavedGuideEntry[]}) {
 
   return <section className="saved-guide-list" aria-labelledby="saved-guide-heading">
     <h2 id="saved-guide-heading" tabIndex={-1} ref={heading}>Your shortlist</h2>
-    {account !== undefined && <AuthPanel key={account?.id ?? 'signed-out'} emailOnly/>}
+    {account !== undefined && <AuthPanel key={account?.id ?? 'signed-out'}/>}
     {account === null && <p>Sign in to see your shortlist.</p>}
     {(account === undefined || account && items === undefined) && <p role="status">Loading saved guides…</p>}
     {account && items === null && <>
@@ -64,10 +76,12 @@ export default function SavedGuides({entries}: {entries: SavedGuideEntry[]}) {
     <div role="status">{notice && notice.account === account ? notice.text : ''}</div>
     {!!items?.length && <ul>{items.map(guide => {
       const key = savedGuideKey(guide);
-      const entry = byGuide.get(key);
+      const card = guide.jurisdiction === 'US' ? nationalCards?.get(guide.sourceId) : undefined;
+      const entry = card ? {href: card.path, name: card.name} : byGuide.get(key);
+      const lookingUp = guide.jurisdiction === 'US' && !nationalCards;
       return <li className="saved-guide-row" key={key}>
-        <div>{entry ? <Link href={entry.href}>{entry.name}</Link> : 'Listing no longer in the directory'}
-          <p>{guide.jurisdiction === 'WA' ? 'Washington' : 'Oregon'} listing</p>
+        <div>{entry ? <Link href={entry.href}>{entry.name}</Link> : lookingUp ? 'Loading listing…' : 'Listing no longer in the directory'}
+          <p>{guide.jurisdiction === 'WA' ? 'Washington' : guide.jurisdiction === 'OR' ? 'Oregon' : card?.state ?? 'National'} listing</p>
         </div>
         <button type="button" className="save-guide-button" disabled={pending}
           onClick={() => void remove(guide)} aria-label={`Remove ${entry?.name ?? 'unavailable listing'}`}>Remove</button>

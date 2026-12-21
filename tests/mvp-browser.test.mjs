@@ -68,9 +68,9 @@ test('public MVP discovery and fail-closed identity flow in a browser', {timeout
   await page.getByRole('link',{name:/John Hanson/}).first().click();
   await page.getByText('Synthetic test fixture — not a real offering.').waitFor();
   await page.getByText('Separate listings do not establish a combined trip',{exact:false}).waitFor();
-  const aliasSource=page.getByRole('link',{name:'Source for Synthetic Captain Alias'});
-  assert.match(await aliasSource.getAttribute('href'),/^https:\/\/fixture\.invalid\//);
-  assert.match(await aliasSource.innerText(),/Directory source/);
+  const aliasRow=page.locator('.guide-enrichment li').filter({has:page.getByText('Synthetic Captain Alias',{exact:true})});
+  assert.match(await aliasRow.innerText(),/Directory source/);
+  assert.equal(await aliasRow.getByRole('link').count(),0);
   assert.doesNotMatch(await page.content(),/Pending Secret Species|Rejected Secret Method/,'unapproved attributes do not reach the profile HTML or serialized props');
   await page.getByRole('link',{name:'← Search guides'}).click();
   await page.waitForURL(filteredUrl);await page.getByRole('link',{name:/John Hanson/}).first().waitFor();
@@ -118,7 +118,7 @@ test('public MVP discovery and fail-closed identity flow in a browser', {timeout
   assert.equal(await page.evaluate(()=>document.activeElement?.getAttribute('type')),'search','removing a search returns focus to the search box');
   await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined,configurable:true}));
   await page.getByRole('button',{name:'Copy search link'}).click();
-  assert.ok((await page.getByLabel('Search link',{exact:true}).inputValue()).startsWith('https://ratemyguidepnw.vercel.app/guides'));
+  assert.ok((await page.getByLabel('Search link',{exact:true}).inputValue()).startsWith('https://rateyourguide.com/guides'));
   await page.goto(`${origin}/guides/og-0000047?returnTo=${encodeURIComponent('https://evil.test')}`,{waitUntil:'domcontentloaded'});
   assert.equal(await page.getByRole('link',{name:'← Search guides'}).getAttribute('href'),'/guides');
   await page.goto(origin,{waitUntil:'domcontentloaded'});

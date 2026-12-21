@@ -1,0 +1,25 @@
+{
+ "note": "Permanent (301) redirects from a retired profile id to the card it was merged into. Read by middleware.ts through lib/national-profiles/redirects.ts. A retired id that has no keeper is not listed here: it is a 404. To add one: move the id to retired in profile-ids.json and add the pair here.",
+ "redirects": [
+  {
+   "from": "/hawaii/hi-deep-sea-fishing-kauai",
+   "to": "/hawaii/hi-captain-js-deep-sea-fishing-kauai",
+   "status": 301
+  },
+  {
+   "from": "/idaho/id-boise-river-guides",
+   "to": "/guides/og-0000924",
+   "status": 301
+  },
+  {
+   "from": "/idaho/id-idaho-angler",
+   "to": "/guides/og-0000939",
+   "status": 301
+  },
+  {
+   "from": "/oklahoma/ok-book-n-hook-fishing-guide-catfish",
+   "to": "/missouri/mo-book-n-hook-fishing-guide-walleye",
+   "status": 301
+  }
+ ]
+}

@@ -9,7 +9,7 @@ assert.ok(executablePath);
 const expected=['og-0000433','og-0000460','og-0000468','og-0000509','og-0000527','og-0002254','og-0003348'];
 const water='Wilson River';
 
-test('exact sourced Wilson River discovery works on home, directory and review finder', {timeout:120000},async t=>{
+test('exact sourced Wilson River discovery works on home and directory', {timeout:120000},async t=>{
  const browser=await chromium.launch({executablePath,headless:true});
  try{
   for(const width of [390,1366])await t.test(`${width}px`,async()=>{
@@ -42,10 +42,10 @@ test('exact sourced Wilson River discovery works on home, directory and review f
      return actual.join(',')===ids.join(',');
     },expected);
     const cards=page.locator('a.guide-result');
-    assert.equal(await cards.getByText('Advertised waters (source-linked): Wilson River',{exact:false}).count(),7);
+    assert.equal(await cards.locator('p').filter({hasText:/^Waters Wilson River\b/}).count(),7);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
    }
-   for(const path of ['/','/guides','/write-review']){
+   for(const path of ['/','/guides']){
     await page.goto(origin+path);
     const search=page.getByRole('searchbox');
     await page.waitForFunction(()=>!document.querySelector('input[type=search]')?.disabled);

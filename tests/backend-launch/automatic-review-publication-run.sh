@@ -87,10 +87,17 @@ for migration in \
  richer-review-ratings-v1.sql \
  richer-review-survey-v1.sql \
  review-moderator-own-submission-v1.sql \
- automatic-review-publication-v1.sql; do
+ automatic-review-publication-v1.sql \
+ review-trip-details-v2.sql; do
   "${ps[@]}" --single-transaction --file="$root/supabase/review-candidates/$migration"
 done
+if [[ ${1:-} == --helpful-votes ]]; then
+  "${ps[@]}" --single-transaction --file="$root/supabase/review-candidates/public-rating-breakdown-v1.sql" \
+    --file="$root/supabase/migrations/20261125203350_review_helpful_votes.sql"
+  "${ps[@]}" --file="$root/tests/backend-launch/review-helpful-votes.sql"
+fi
 "${ps[@]}" --file="$root/tests/backend-launch/automatic-review-publication-v1.sql"
+"${ps[@]}" --file="$root/tests/backend-launch/review-trip-details-v2.sql"
 "${ps[@]}" --file="$root/tests/backend-launch/automatic-review-publication-rollback-before.sql" \
  --file="$root/supabase/review-candidates/automatic-review-publication-v1-rollback.sql" \
  --file="$root/tests/backend-launch/automatic-review-publication-rollback-after.sql"

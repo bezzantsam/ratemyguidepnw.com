@@ -34,9 +34,9 @@ test('unapproved source-backed preview follows the actual directory journey',{ti
   const saved=page.url();await kelsey.waitFor();await page.screenshot({path:join(shots,'preview-directory-desktop.png'),fullPage:true});
   await page.getByRole('link',{name:/Kelsey Helfrich/}).first().click();await page.getByRole('heading',{name:'Kelsey Helfrich',exact:true}).waitFor();
   await page.getByText('Separate listings do not establish a combined trip or verify licensing.',{exact:false}).waitFor();
-  const methodSources=page.locator('.guide-enrichment').getByRole('link',{name:'Source for Fly fishing',exact:true});
-  assert.equal(await methodSources.count(),2,'two independently attributed method sources remain visible');
-  assert.equal(new Set(await methodSources.evaluateAll(links=>links.map(link=>link.href))).size,2);
+  const methods=page.locator('.guide-enrichment li').filter({has:page.getByText('Fly fishing',{exact:true})});
+  assert.equal(await methods.count(),2,'both sourced fishing facts stay visible');
+  assert.equal(await methods.getByRole('link').count(),0,'source evidence does not create a commercial referral');
   await page.getByText('Source explicitly connects: Rainbow Trout · Fly fishing · McKenzie River',{exact:false}).waitFor();
   await page.getByText('Source explicitly connects: Steelhead · Fly fishing · Rogue River',{exact:false}).waitFor();
   await page.screenshot({path:join(shots,'preview-profile-desktop.png'),fullPage:true});

@@ -14,7 +14,7 @@ type Props = {
  *
  * Source presence !== license validity
  * Approved account claim !== verified boat/USCG/license credentials
- * Moderated review !== independently proved completed trip
+ * An angler review describes a self-reported trip
  */
 export default function GuideTrustPanel({
   jurisdiction,
@@ -81,8 +81,8 @@ export default function GuideTrustPanel({
           </div>
           <span className="trust-state trust-state-unknown">Trip proof not certified</span>
           <p>
-            Rate Your Guide requires an account and moderation for review publication.
-            Those safeguards alone do not independently prove that a fishing trip occurred.
+            Signed-in anglers rate trips they took. The public review shows their ratings
+            and any details they share. Their account name and email stay private.
           </p>
           <p className="trust-note">
             Owner-supplied vessel details, ratings, and promotional claims are not

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {fishingOptions} from '../../lib/captain-fishing/catalog.mjs';
+import {installedTaxonomySql} from './taxonomy-fixture.mjs';
 import {handleGuideOfferings} from '../../lib/guide-offerings/handler.mjs';
 
 const env={RMG_GUIDE_OFFERINGS_ENABLED:'true',NEXT_PUBLIC_SUPABASE_URL:'https://example.invalid',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'synthetic'};
@@ -62,10 +63,58 @@ test('anonymous batch sends one bounded RPC and an exact suffix cursor with no c
  assert.equal(bad.status,400);
 });
 
-test('SQL validates exactly the method, gear and grouped target choices exposed to consumers',()=>{
- const sql=readFileSync('supabase/review-candidates/structured-guide-offerings-v1.sql','utf8');
- const choices=key=>sql.match(new RegExp("offering_choices_v1\\(trip->'"+key+"',ARRAY\\[([^\\]]+)\\]"))[1].split(',').map(value=>value.slice(1,-1));
- assert.deepEqual(choices('methodIds'),fishingOptions.filter(option=>option.kind==='method').map(option=>option.id));
- assert.deepEqual(choices('gearIds'),fishingOptions.filter(option=>option.kind==='gear').map(option=>option.id));
- assert.deepEqual(choices('species'),JSON.parse(readFileSync('lib/guide-offerings/species.json','utf8')));
+test('the Washington read batch is separate and uses only server catalog versions',async()=>{
+ const m=mock({data:{items:[],nextCursor:null}});
+ const waFlags={...env,RMG_CLAIMS_ENABLED:'true',RMG_WA_CLAIMS_ENABLED:'true'};
+ const listings=()=>[{sourceId:'wa-001',listingSha256:'a'.repeat(64)}];
+ const batch={operation:'public_wa_batch',afterSourceId:'wa-002',limit:10};
+ const invoke=(value,flags=waFlags)=>handleGuideOfferings(req(value,'ignored'),m.factory,flags,listings);
+ assert.deepEqual(await (await invoke(batch,env)).json(),{items:[],nextCursor:null});
+ assert.equal((await invoke({...batch,listings:listings()})).status,400);
+ assert.equal((await invoke({...batch,afterSourceId:source.sourceId})).status,400);
+ assert.deepEqual(await (await invoke(batch,{...waFlags,RMG_WA_CLAIMS_ENABLED:'false'})).json(),
+  {items:[],nextCursor:null});
+ assert.deepEqual(m.calls,[]);
+ assert.equal((await invoke(batch)).status,200);
+ assert.deepEqual(m.calls,[{},['rmg_guide_offerings_public_wa_batch_v1',{
+  p_listings:listings(),p_after:'wa-002',p_limit:10,
+ }]]);
+ assert.equal((await (await invoke({operation:'public_batch',afterSourceId:null,limit:10})).json()).waBatchAvailable,true);
+ const profile={operation:'public_profile',jurisdiction:'WA',sourceId:'wa-001'};
+ assert.deepEqual(await (await invoke(profile)).json(),{profile:null});
+ assert.deepEqual(m.calls.at(-1),['rmg_guide_offerings_public_wa_batch_v1',{
+  p_listings:listings(),p_after:null,p_limit:1,
+ }]);
+ const lastCalls=m.calls.length;
+ assert.deepEqual(await (await invoke({operation:'public_profile',jurisdiction:'WA',sourceId:'wa-002'})).json(),{profile:null});
+ assert.equal(m.calls.length,lastCalls);
+ const wrong=mock({data:{items:[{jurisdiction:'WA',sourceId:'wa-002'}],nextCursor:null}});
+ assert.equal((await handleGuideOfferings(req(profile),wrong.factory,waFlags,listings)).status,503);
+});
+
+test('the installed SQL validates exactly the captain method, gear and grouped target vocabulary',()=>{
+ const baseSql=readFileSync('supabase/review-candidates/structured-guide-offerings-v1.sql','utf8');
+ const sql=installedTaxonomySql('structured-guide-offerings-launch-gear-v1.sql',
+  'rmg_private.valid_guide_offerings_base_for_features_v1(jsonb,boolean)',{boatElectronics:true,tripEquipment:true,rodHolderModels:true});
+ assert.doesNotMatch(baseSql,/forward-facing-sonar/);
+ const choices=key=>sql.match(new RegExp("offering_choices_v1\\(trip->'"+key+"',ARRAY\\[([^\\]]+)\\]"))[1].split(',').map(value=>value.trim().slice(1,-1)).sort();
+ assert.deepEqual(choices('methodIds'),fishingOptions.filter(option=>option.kind==='method').map(option=>option.id).sort());
+ assert.deepEqual(choices('gearIds'),fishingOptions.filter(option=>option.kind==='gear').map(option=>option.id).sort());
+ assert.deepEqual(choices('species'),JSON.parse(readFileSync('lib/guide-offerings/species.json','utf8')).sort());
+});
+
+test('Washington offering APIs accept bare IDs and stamp only server-resolved current catalog versions',async()=>{
+ const flags={...env,RMG_CLAIMS_ENABLED:'true',RMG_WA_CLAIMS_ENABLED:'true'};
+ const wa={jurisdiction:'WA',sourceId:'wa-081'};
+ const digest='a'.repeat(64);
+ const listings=()=>[{sourceId:wa.sourceId,listingSha256:digest}];
+ const m=mock();
+ const get={operation:'owner_get',...wa};
+ assert.equal((await handleGuideOfferings(req(get),m.factory,flags,listings)).status,401);
+ assert.equal((await handleGuideOfferings(req({...get,sourceId:'wa-099'},'token'),m.factory,flags,listings)).status,403);
+ assert.equal((await handleGuideOfferings(req({...get,sourceId:wa.sourceId+'@claim:'+digest},'token'),m.factory,flags,listings)).status,400);
+ assert.deepEqual(m.calls,[]);
+ assert.equal((await handleGuideOfferings(req(get,'token'),m.factory,flags,listings)).status,200);
+ assert.deepEqual(m.calls.at(-1),['rmg_guide_offerings_authorized_v1',{p_operation:'owner_get',
+  p_input:{...wa,sourceId:wa.sourceId+'@claim:'+digest}}]);
 });

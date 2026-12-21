@@ -1,0 +1,501 @@
+/*
+ * Guide Finder panel. Scoped by CSS Modules, so nothing here touches the global
+ * stylesheet and nothing in it needs editing.
+ *
+ * Colours inherit the page's text colour and use translucent borders and fills,
+ * so the panel follows the site's light or dark surface. To match the brand
+ * exactly, set any of these custom properties on :root (all optional):
+ *   --gf-accent        action colour (button, links inside the panel)
+ *   --gf-accent-text   text on the action colour
+ *   --gf-focus         focus ring
+ *   --gf-surface       panel background
+ *   --gf-border        hairlines
+ *   --gf-radius        corner radius
+ *   --gf-max-width     width of the column when the panel sits outside <main>
+ *
+ * Patch 17: the site's own theme tokens (the theme file of patch 16: --accent, --s1, --s2, --line-2, --field, --ink, --focus,
+ * --danger) are the defaults, so the panel follows the light and dark themes and the toggle. The hex values after each
+ * token are only the fallback if the theme file is absent.
+ */
+
+.panel {
+  --_accent: var(--gf-accent, var(--accent, #0b5c7a));
+  --_accent-text: var(--gf-accent-text, var(--on-accent, #ffffff));
+  --_focus: var(--gf-focus, var(--focus, #1a73e8));
+  --_border: var(--gf-border, var(--line-2, rgba(120, 130, 140, 0.55)));
+  --_radius: var(--gf-radius, 12px);
+  --_soft: var(--s2, rgba(120, 130, 140, 0.1));
+  --_danger: var(--danger, #b3261e);
+
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  margin-block: 24px;
+  padding: clamp(14px, 4vw, 24px);
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  background: var(--gf-surface, var(--s1, transparent));
+  color: var(--ink, inherit);
+  font: inherit;
+  line-height: 1.5;
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+
+.panel *,
+.panel *::before,
+.panel *::after {
+  box-sizing: border-box;
+}
+
+.operatorEvidence { margin-block: 8px; }
+.operatorEvidence summary { min-block-size: 44px; padding-block: 10px; cursor: pointer; }
+.operatorEvidence ul { padding-inline-start: 1.25rem; }
+
+/* The panel when a layout renders it outside the page's own <main>. */
+.heading {
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+/* ---------- form ---------- */
+
+.form {
+  margin: 0;
+}
+
+.label {
+  display: block;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.input {
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+  min-block-size: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--_border);
+  border-radius: calc(var(--_radius) - 4px);
+  background: var(--field, Field);
+  color: var(--ink, FieldText);
+  /* 16px keeps iOS Safari from zooming the page when the field takes focus. */
+  font: inherit;
+  font-size: max(1rem, 16px);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.input::placeholder {
+  color: var(--ink-2, GrayText);
+  opacity: 1;
+}
+
+.submit {
+  flex: 0 0 auto;
+  min-block-size: 48px;
+  padding: 10px 20px;
+  border: 1px solid transparent;
+  border-radius: calc(var(--_radius) - 4px);
+  background: var(--_accent);
+  color: var(--_accent-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 120ms ease;
+}
+
+.submit:hover {
+  filter: brightness(1.1);
+}
+
+.submit:focus-visible {
+  outline-offset: 3px;
+}
+
+.submit:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+/* Visible focus on every interactive element in the panel, for keyboard users. */
+.input:focus-visible,
+.submit:focus-visible,
+.clear:focus-visible,
+.panel a:focus-visible {
+  outline: 3px solid var(--_focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.input:focus-visible {
+  border-radius: calc(var(--_radius) - 4px);
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+}
+
+.examplesLabel {
+  opacity: 0.75;
+}
+
+.example {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  padding: 2px 10px;
+  border: 1px solid var(--_border);
+  border-radius: 999px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.example:hover {
+  background: var(--_soft);
+  text-decoration: underline;
+}
+
+/* ---------- results ---------- */
+
+/* The result count is for screen readers; sighted readers get it in the answer sentence. */
+.status,
+.srOnly {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.log:empty {
+  display: none;
+}
+
+.exchange {
+  margin-block-start: 18px;
+  padding-block-start: 16px;
+  border-block-start: 1px solid var(--_border);
+}
+
+.asked {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+
+.askedLabel {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  /* Patch 50: 0.75 (was 0.7) keeps the label above 4.5:1 on the lightest point of the panel's glow. */
+  opacity: 0.75;
+}
+
+.notice {
+  margin: 0 0 8px;
+  padding: 8px 12px;
+  border-inline-start: 3px solid var(--_border);
+  background: var(--_soft);
+  font-size: 0.9rem;
+}
+
+.answer {
+  margin: 0;
+  white-space: pre-line;
+}
+
+.answer:empty {
+  display: none;
+}
+
+.error {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--_border);
+  border-inline-start: 4px solid var(--_danger);
+  background: var(--danger-bg, transparent);
+  border-radius: 6px;
+}
+
+.cardWhere a, .error a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.ref {
+  display: inline-block;
+  min-inline-size: max(24px, 1.5em);
+  min-block-size: 24px;
+  margin-inline: 2px;
+  padding: 0 5px;
+  border: 1px solid var(--_border);
+  border-radius: 999px;
+  font-size: 0.8em;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.cursor {
+  display: inline-block;
+  inline-size: 0.55em;
+  block-size: 1em;
+  margin-inline-start: 3px;
+  vertical-align: text-bottom;
+  background: currentColor;
+  opacity: 0.6;
+  animation: gf-blink 1s steps(2, start) infinite;
+}
+
+@keyframes gf-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 12px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  min-inline-size: 0;
+  padding: 14px;
+  border: 1px solid var(--_border);
+  border-radius: var(--_radius);
+  /* The site's card surface (the same step off the page as the /search cards). */
+  background: var(--s2, transparent);
+  /* Lets an in-panel citation link land below a sticky site header. */
+  scroll-margin-block-start: 96px;
+}
+
+.card:target {
+  outline: 3px solid var(--_focus);
+  outline-offset: 2px;
+}
+
+.cardName {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.cardWhere {
+  margin: 2px 0 10px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+
+.facts dt {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.facts dd {
+  margin: 0;
+}
+
+.cardLinks,
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cardLinks a,
+.more a,
+.searchLink a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  font-weight: 600;
+}
+
+/* The /search view of the question: the one next step the site itself recommends, so it is a button-shaped link. */
+.searchLink {
+  margin: 14px 0 0;
+}
+
+.searchLink a {
+  padding: 8px 16px;
+  border: 2px solid var(--_accent);
+  border-radius: calc(var(--_radius) - 4px);
+  min-block-size: 44px;
+  text-decoration: none;
+}
+
+.searchLink a:hover {
+  background: var(--_soft);
+}
+
+/* Follow-up questions. Each one was checked to have results before it was offered. */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
+.chipsLabel {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding: 4px 14px;
+  border: 1px solid var(--_border);
+  border-radius: 999px;
+  background: var(--s1, transparent);
+  color: inherit;
+  text-decoration: none;
+}
+
+.chip:hover {
+  background: var(--_soft);
+  text-decoration: underline;
+}
+
+.asked:focus-visible {
+  outline: 3px solid var(--_focus);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.footnote,
+.note {
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.note {
+  margin-block-start: 16px;
+}
+
+.tools {
+  margin: 10px 0 0;
+}
+
+.clear {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  font-size: 0.9rem;
+  color: inherit;
+}
+
+/* ---------- narrow screens (down to 320px) ---------- */
+
+@media (max-width: 30rem) {
+  .row {
+    flex-direction: column;
+  }
+
+  .input,
+  .submit {
+    flex: 0 0 auto;
+    inline-size: 100%;
+  }
+
+  .cardLinks,
+  .more {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .searchLink a {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cardLinks a,
+  .more a,
+  .example,
+  .clear {
+    min-block-size: 44px;
+  }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .submit {
+    transition: none;
+  }
+
+  .cursor {
+    animation: none;
+  }
+}
+
+/* ---------- forced colours (Windows high contrast) ---------- */
+
+@media (forced-colors: active) {
+  .submit {
+    border-color: ButtonText;
+  }
+
+  .cursor {
+    background: CanvasText;
+  }
+}
+
+@media print {
+  .form,
+  .examples,
+  .tools,
+  .cursor {
+    display: none;
+  }
+}
+
+/* "Why this listing": the reasons the site matched this card to the question. */
+.reasons { margin: 8px 0; padding: 8px 10px; border-inline-start: 3px solid var(--_accent, var(--accent, currentColor)); background: color-mix(in srgb, var(--_accent, var(--accent, currentColor)) 7%, transparent); border-radius: 4px; }
+.reasonsTitle { margin: 0 0 2px; font-size: 0.85rem; font-weight: 700; }
+.reasons ul { margin: 0; padding-inline-start: 1.1rem; }
+.reasons li { overflow-wrap: anywhere; }
