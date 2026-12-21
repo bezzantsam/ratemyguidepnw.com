@@ -389,7 +389,7 @@ export class CatalogSearch {
       const total = this.markets.reduce((sum, market) => sum + market.cards, 0);
       return {
         status: 'ok',
-        message: `Published listings cover ${this.markets.length} state pages (${total.toLocaleString('en-US')} listings) plus the Oregon and Washington guide directory at ${DIRECTORY_HREF}. States not in this list have no published coverage.`,
+        message: `Published listings cover ${this.markets.length} state pages (${total.toLocaleString('en-US')} listings) plus the Oregon and Washington guide search at ${DIRECTORY_HREF}. States not in this list have no published coverage.`,
         total: 0,
         rows: [],
         regions: this.markets.map((market) => ({ title: market.state, href: `/${market.slug}`, listings: market.cards })),
@@ -411,7 +411,7 @@ export class CatalogSearch {
       if (DIRECTORY_STATES.includes(stateName)) {
         return {
           status: 'directory_only',
-          message: `${stateName} is not a state page: its guides are in the Oregon and Washington guide directory at ${DIRECTORY_HREF}, which is searched separately (search_directory).`,
+          message: `${stateName} is not a state page: its guides are in the Oregon and Washington guide search at ${DIRECTORY_HREF}, which is searched separately (search_directory).`,
           state: { name: stateName, href: DIRECTORY_HREF, cards: 0 },
           ...empty,
         };

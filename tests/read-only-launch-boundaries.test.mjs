@@ -26,7 +26,7 @@ test('main navigation prioritizes reviews and keeps research out of the director
   assert.doesNotMatch(source,/write-review|Write a Review/i);
   assert.doesNotMatch(source,/Find your guide|>Oregon and Washington</);
   assert.match(source,/href="\/states">Browse by state/);
-  assert.doesNotMatch(source,/footer-finder|Oregon and Washington guide directory/);
+  assert.doesNotMatch(source,/footer-finder|Oregon and Washington guide (search|directory)/);
   assert.doesNotMatch(source,/href="\/(?:explore|saved)"/);
   assert.match(source,/href="\/about"/);
   assert.doesNotMatch(source,/Dock Talk|About the Listings|Real Trips\. Real Talk/);

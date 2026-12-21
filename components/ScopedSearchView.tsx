@@ -7,7 +7,7 @@ import type { ReactNode } from 'react';
 import type { ScopeGeo, ScopedRecord, ScopedResult } from '@/lib/scoped-search/core';
 import { ALL_US, SEARCH_PATH, countLine, ignoredNotice, scopedUrl, slugify, speciesPhrase } from '@/lib/scoped-search/core';
 
-const TAG: Record<ScopedRecord['source'], string> = { directory: 'Directory profile', national: 'Listed guide' };
+const TAG: Record<ScopedRecord['source'], string> = { directory: 'Listed guide', national: 'Listed guide' };
 const MAX_SPECIES_ON_CARD = 4;
 /** The profile's rating form: the profile page scrolls to it (components/AuthPanel.tsx reads ?intent=review, the browser reads the hash). */
 export const rateHref = (href: string): string => `${href}?intent=review#write-review`;
@@ -128,7 +128,7 @@ export function ScopedSearchView({ result, geo, dropped = [], note = '', answer,
 
       <p className="muted">Species and water types come from each profile or the page it links to. Rate Your Guide has not verified them, and a profile that lists none is not a statement about what the guide fishes for.</p>
       {result.rows.some((record) => record.captain) ? <p className="muted">“From the captain” is described by the captain who claimed the listing. Not checked by Rate Your Guide.</p> : null}
-      {touchesDirectory && query.water ? <p className="muted">Oregon and Washington directory profiles do not list a water type, so a water filter leaves them out.</p> : null}
+      {touchesDirectory && query.water ? <p className="muted">Oregon and Washington profiles do not list a water type, so a water filter leaves them out.</p> : null}
       {touchesDirectory ? <p className="muted"><a href={directoryHref}>More filters for Oregon and Washington (month, port, method) →</a></p> : null}
     </main>
   );

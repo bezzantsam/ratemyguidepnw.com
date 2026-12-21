@@ -109,7 +109,7 @@ export function Card({ card, id, trip, conversation }: { card: CitedCard; id: st
         </div>
       )}
       <dl className={styles.facts}>
-        {card.origin === 'directory' && <div><dt>Source</dt><dd>{card.originLabel}{card.directoryKind === 'charter-offering' ? ' (charter offering, no profile page)' : ''}</dd></div>}
+        {card.directoryKind === 'charter-offering' && <div><dt>Listing</dt><dd>Charter offering, no profile page</dd></div>}
         {card.rating && <div><dt>Published reviews</dt><dd>{card.rating.text}</dd></div>}
         {card.details?.map((line, position) => <div key={`detail-${position}`} data-unverified={line.unverified ? 'true' : undefined}><dt>{line.label}</dt><dd>{line.value}</dd></div>)}
         {card.vessel && <div><dt>Vessel</dt><dd>{card.vessel}</dd></div>}
@@ -130,7 +130,7 @@ export function Card({ card, id, trip, conversation }: { card: CitedCard; id: st
         </details>
       )}
       <ul className={styles.cardLinks}>
-        <li><a href={card.href}>{card.origin === 'directory' ? (card.directoryKind === 'charter-offering' ? 'See it in the guide directory' : 'Open the directory profile') : `See it on the ${card.state} page`}</a></li>
+        <li><a href={card.href}>{card.origin === 'directory' ? (card.directoryKind === 'charter-offering' ? 'See it in the Oregon and Washington search' : 'Open the profile') : `See it on the ${card.state} page`}</a></li>
         {card.sources.map((source) => (
           <li key={source.url}>
             <a href={source.url} rel="noreferrer">{source.label}<span className={styles.srOnly}>: {card.name}</span></a>

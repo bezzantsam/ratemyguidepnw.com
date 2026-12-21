@@ -112,8 +112,10 @@ test('/states lists 48 market states plus Oregon and Washington once, grouped by
   const lib = load('lib/markets.ts', {'./canonical-share': registry});
   const share = load('lib/canonical-share.ts', {});
   const runtime = {jsx: (type, props) => ({type, props}), jsxs: (type, props) => ({type, props}), Fragment: 'fragment'};
+  // Oregon and Washington take their count from the total that heads their own page.
+  const directoryTotals = {oregon: 1027, washington: 2345};
   const {default: StatesPage, metadata} = load('app/states/page.tsx', {
-    '@/lib/markets': lib, '@/lib/breadcrumbs': load('lib/breadcrumbs.ts', {'./canonical-share': share}), 'next/link': {__esModule: true, default: 'a'}, 'react/jsx-runtime': runtime,
+    '@/lib/markets': lib, '@/lib/state-directory': {directoryOverview: (slug) => ({total: directoryTotals[slug]})}, '@/lib/breadcrumbs': load('lib/breadcrumbs.ts', {'./canonical-share': share}), 'next/link': {__esModule: true, default: 'a'}, 'react/jsx-runtime': runtime,
   });
   assert.equal(metadata.alternates.canonical, '/states');
   assert.equal(metadata.robots.index, true);
@@ -140,12 +142,12 @@ test('/states lists 48 market states plus Oregon and Washington once, grouped by
   const present = usRegions.filter(region => markets.some(market => market.usRegion === region));
   assert.deepEqual(nodes.filter(node => node.type === 'h2').map(node => flatten(node.props.children)), [...present, 'All states, A to Z']);
 
-  // The directory states are in the West group, not in a block of their own, and carry the Directory tag.
+  // All 50 states read the same way: name and listing count. Oregon and Washington are in the West group, with no tag of their own.
   const sections = nodes.filter(node => node.type === 'section');
   assert.equal(sections.length, present.length + 1);
   assert.ok(sections.every(section => section.props.className === 'directory-panel state-list'));
   const rowsOf = root => collect(root).filter(node => node.type === 'li' && collect(node.props.children).some(link => link.type === 'a' && !link.props.href.startsWith('#'))).map(item => flatten(item.props.children));
-  const rowText = (state, card) => card == null ? `${state} Directory · guide profiles and search` : `${state} · ${card.toLocaleString('en-US')} listings`;
+  const rowText = (state, card) => `${state} · ${(card ?? directoryTotals[state.toLowerCase()]).toLocaleString('en-US')} listings`;
   const expectedStates = [...markets.map(market => ({state: market.state, usRegion: market.usRegion, href: '/' + market.slug, cards: market.cards})),
     {state: 'Oregon', usRegion: 'West', href: '/oregon', cards: null}, {state: 'Washington', usRegion: 'West', href: '/washington', cards: null}]
     .sort((left, right) => left.state.localeCompare(right.state, 'en'));
@@ -155,7 +157,9 @@ test('/states lists 48 market states plus Oregon and Washington once, grouped by
     assert.deepEqual(rowsOf(sections[index].props.children), expected.map(entry => rowText(entry.state, entry.cards)), region);
   });
   const west = rowsOf(sections[present.indexOf('West')].props.children);
-  assert.ok(west.includes('Oregon Directory · guide profiles and search') && west.includes('Washington Directory · guide profiles and search'));
+  assert.ok(west.includes('Oregon · 1,027 listings') && west.includes('Washington · 2,345 listings'));
+  assert.ok(!nodes.some(node => /Directory/.test(typeof node.props?.children === 'string' ? node.props.children : '')), 'no state is tagged Directory');
+  assert.doesNotMatch(flatten(nodes.find(node => node.type === 'main')), /Directory|directory/);
 
   // A to Z: every state once, in alphabetical order, with a jump link per letter that has a state.
   const atoz = sections[sections.length - 1];
@@ -166,11 +170,11 @@ test('/states lists 48 market states plus Oregon and Washington once, grouped by
   assert.equal(jump.length, 1);
   assert.deepEqual(collect(jump[0].props.children).filter(node => node.type === 'a').map(node => node.props.href), letters.map(letter => '#letter-' + letter));
 
-  // Links: every state twice (group list and A-Z list), the jump anchors, /guides, /, and top.
+  // Links: every state twice (group list and A-Z list), the jump anchors, /search, / and top.
   const hrefs = nodes.filter(node => node.type === 'a').map(node => node.props.href);
   const stateHrefs = hrefs.filter(href => href.startsWith('/') && href !== '/' && href !== '/guides' && href !== '/search');
   assert.deepEqual(stateHrefs.slice().sort(), [...expectedStates.map(entry => entry.href), ...expectedStates.map(entry => entry.href)].sort());
-  assert.ok(hrefs.includes('/guides') && hrefs.includes('/'));
+  assert.ok(hrefs.includes('/search') && hrefs.includes('/'));
   for (const href of hrefs.filter(href => href.startsWith('#'))) assert.ok(href === '#top' || nodes.some(node => node.props?.id === href.slice(1)), href + ' has a target');
 
   // One script, a BreadcrumbList for Home > States, and nothing else structured.

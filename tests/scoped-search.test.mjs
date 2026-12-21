@@ -244,7 +244,8 @@ test('the page: 44 px controls, chips remove a filter, empty state offers only n
   assert.match(plain, /Listed guide/);
   assert.doesNotMatch(card + plain, /book|contact|price|\$\d/i, 'no booking, contact or price on a result');
   const directoryCard = renderToStaticMarkup(React.createElement(view.ResultCard, {record: records.find(r => r.id === 'og-0000001')}));
-  assert.match(directoryCard, /Directory profile/);
+  assert.match(directoryCard, /Listed guide/);
+  assert.doesNotMatch(directoryCard, /Directory/, 'an Oregon or Washington result is labelled like every other state');
   assert.match(directoryCard, /href="\/guides\/og-0000001"/);
   // The Oregon and Washington directory keeps its own richer search: linked, with the same state and words.
   assert.match(html({scope: scope('oregon'), q: 'dana'}), /href="\/guides\?state=Oregon&amp;q=dana"/);

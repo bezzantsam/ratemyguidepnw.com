@@ -164,7 +164,7 @@ test('"steelhead guide on the Deschutes": directory profiles appear, built from 
   assert.deepEqual(dana.rating, { text: '4.7 out of 5, 3 published reviews', count: 3, average: '4.7' });
   // The page's search box got the content words only.
   assert.deepEqual(fake.runs[0], { q: 'steelhead deschutes' });
-  assert.match(result.message, /Oregon and Washington guide directory has 1 guide profile for search text "steelhead deschutes"/);
+  assert.match(result.message, /Oregon and Washington guide search has 1 guide profile for search text "steelhead deschutes"/);
   assertClean(result, 'plain search');
   // Search mode, end to end through the handler.
   const reply = await harness(SEARCH_MODE, 'default', { directory }).ask('steelhead guide on the Deschutes');
@@ -200,7 +200,7 @@ test('a fish nobody lists at that place: the place is shown without the species,
   const result = await directory.ask('halibut astoria', undefined, 5);
   assert.equal(result.status, 'ok');
   assert.deepEqual(names(result), ['Pat Coho']);
-  assert.match(result.message, /^Nothing in the Oregon and Washington guide directory matches all of "halibut astoria"\. Showing the place without the species filter:/);
+  assert.match(result.message, /^Nothing in the Oregon and Washington guide search matches all of "halibut astoria"\. Showing the place without the species filter:/);
   assert.deepEqual(result.applied, { port: 'Astoria' });
   // Nothing at all: the page's own alternatives are passed on, nothing is widened silently.
   const none = await directory.search({ species: 'Halibut', water: 'Deschutes River', limit: 5 });
@@ -238,7 +238,7 @@ test('national and directory results merge: both sources shown, labelled, counte
   // The model's view names the source on every row and carries no URL.
   const view = renderForModel(merged, new CardRegistry());
   assert.match(view, /"source":"State page listing"/);
-  assert.match(view, /"source":"Oregon and Washington guide directory"/);
+  assert.match(view, /"source":"Oregon and Washington guide search"/);
   assert.match(view, /"matches_by_source":\{"state_pages":\d+,"oregon_washington_directory":3\}/);
   assert.doesNotMatch(view, /https?:|www\./);
 });
@@ -262,7 +262,7 @@ test('routing: a named state searches one source, no state searches both, and a 
   // Nothing searchable: coverage of both sources.
   const hello = await plainSearch(catalog, directory, 'what do you cover?', 5);
   assert.match(hello.message, /state pages/);
-  assert.match(hello.message, /Oregon and Washington guide directory has 5 guide profiles \(Oregon 3, Washington 2\)/);
+  assert.match(hello.message, /Oregon and Washington guide search has 5 guide profiles \(Oregon 3, Washington 2\)/);
 });
 
 // ---------- visibility and private fields ----------
@@ -476,7 +476,7 @@ test('the directory cannot be read: Oregon questions point at /guides, other que
   const oregon = await harness(SEARCH_MODE, 'default', { directory }).ask('steelhead guide in Oregon');
   assert.equal(oregon.status, 200);
   assert.deepEqual(oregon.cards, []);
-  assert.match(oregon.text, /could not be searched just now.*\/guides/);
+  assert.match(oregon.text, /could not be read just now.*\/guides/);
   assert.deepEqual(oregon.links.map((link) => link.href), ['/guides']);
   const elsewhere = await harness(SEARCH_MODE, 'default', { directory }).ask('tarpon near Islamorada');
   assert.ok(elsewhere.cards.length > 0 && elsewhere.cards.every((card) => card.origin === 'market'));

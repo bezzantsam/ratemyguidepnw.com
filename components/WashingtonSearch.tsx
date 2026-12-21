@@ -18,7 +18,7 @@ export default function WashingtonSearch({guides}:{guides:Listing[]}){
  },[guides,query]);
  const pages=Math.max(1,Math.ceil(sorted.length/size)),current=Math.min(page,pages);
  return <section className="directory-panel">
-  <h2>Find a Washington captain</h2>
+  <h2>Find a Washington guide</h2>
   <div className="searchbar"><label>Search by captain, business or area
    <input type="search" value={query} onChange={event=>{setQuery(event.target.value);setPage(1)}} placeholder="Search Washington fishing guides"/>
   </label></div>

@@ -36,7 +36,7 @@ export const SPECIES_FOOTNOTE = 'Species and water types come from each listingâ
 /** Where a card comes from, in the words shown on it. */
 export const ORIGIN_LABEL: Readonly<Record<'market' | 'directory', string>> = {
   market: 'State page listing',
-  directory: 'Oregon and Washington guide directory',
+  directory: 'Oregon and Washington guide search',
 };
 
 /** The words the directory search page itself uses for a published rating summary. */

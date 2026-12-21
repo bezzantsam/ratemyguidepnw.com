@@ -68,7 +68,7 @@ export const TOOL_DEFS: readonly ToolDef[] = [
   {
     name: 'search_directory',
     description:
-      'Search the Oregon and Washington guide directory with the same search the /guides page runs. `text` is the page\'s search box: every word must match a guide\'s name, business, other names, registry area, advertised water, species or method (nicknames and small misspellings are tolerated). ' +
+      'Search the Oregon and Washington guide search with the same search the /guides page runs. `text` is the page\'s search box: every word must match a guide\'s name, business, other names, registry area, advertised water, species or method (nicknames and small misspellings are tolerated). ' +
       'The other arguments are the page\'s exact filters and combine with AND; a value the page does not have is rejected, not guessed (valid values are in the system prompt and in list_coverage). Most profiles list no species or waters, so start with text, or one filter, and narrow only if there are many results. ' +
       'Returns guide profiles and charter offerings, each with a ref, the lines the directory card shows and, where the page shows one, the published review summary. No prices, availability or contact details. Pass null for any argument you do not need.',
     parameters: {
@@ -102,7 +102,7 @@ export const TOOL_DEFS: readonly ToolDef[] = [
       properties: {
         scope: { type: ['string', 'null'], description: 'All US (null), a macro region or a state, for example "Pacific Northwest" or "Florida".' },
         species: { type: ['string', 'null'], description: 'A fish, for example "steelhead" or "redfish".' },
-        water: { type: ['string', 'null'], description: 'Offshore, Nearshore, Inshore and flats, Bay, River or stream, Fly and wade water, Lake or Reservoir. Oregon and Washington directory profiles list no water type.' },
+        water: { type: ['string', 'null'], description: 'Offshore, Nearshore, Inshore and flats, Bay, River or stream, Fly and wade water, Lake or Reservoir. Oregon and Washington profiles list no water type.' },
         text: { type: ['string', 'null'], description: 'Optional words from a name or a place. No filler words.' },
         limit: { type: ['integer', 'null'], description: `Rows to return, 1 to ${MAX_LIMIT}. Default 5.` },
       },
@@ -275,9 +275,9 @@ function renderCoverage(state: string, coverage: DirectoryCoverage): string {
   return JSON.stringify({
     status: coverage.available ? 'ok' : 'directory_only',
     message: coverage.available
-      ? `${state} is in the Oregon and Washington guide directory (${DIRECTORY_HREF}): ${(here?.profiles ?? 0).toLocaleString('en-US')} ${state} guide profiles of ${coverage.profiles.toLocaleString('en-US')}, plus ${coverage.charterOfferings} charter offerings without a profile page. Only ${coverage.vocabulary.profilesWithFishing} profiles list any fishing and ${coverage.vocabulary.profilesWithWaters} any water. Search it with search_directory.`
-      : `${state} is in the Oregon and Washington guide directory at ${DIRECTORY_HREF}, which could not be read just now.`,
-    source: 'Oregon and Washington guide directory',
+      ? `${state} is in the Oregon and Washington guide search (${DIRECTORY_HREF}): ${(here?.profiles ?? 0).toLocaleString('en-US')} ${state} guide profiles of ${coverage.profiles.toLocaleString('en-US')}, plus ${coverage.charterOfferings} charter offerings without a profile page. Only ${coverage.vocabulary.profilesWithFishing} profiles list any fishing and ${coverage.vocabulary.profilesWithWaters} any water. Search it with search_directory.`
+      : `${state} is in the Oregon and Washington guide search at ${DIRECTORY_HREF}, which could not be read just now.`,
+    source: 'Oregon and Washington guide search',
     profiles_by_state: coverage.byState.map((entry) => `${entry.state} (${entry.profiles})`),
     filter_values: {
       species: coverage.vocabulary.species,

@@ -252,9 +252,10 @@ test('header and footer (patch 15): the site reads as national', () => {
   assert.match(header, /<Link href="\/states">Browse by state<\/Link>/);
   assert.doesNotMatch(layout, /Find your guide/);
   // Patch 41: the footer no longer carries the regional directory line; Oregon and Washington lead its state list.
-  assert.doesNotMatch(layout, /Oregon and Washington guide directory|footer-finder/);
+  assert.doesNotMatch(layout, /Oregon and Washington guide (search|directory)|footer-finder/);
   assert.match(layout, /FOOTER_STATE_LINKS\.map/);
-  assert.match(read('app/states/page.tsx'), /<Link href="\/guides">the Oregon and Washington directory<\/Link>/);
+  // All 50 states read the same on /states: no state is singled out as a directory.
+  assert.doesNotMatch(read('app/states/page.tsx').replace(/\/\*\*[^]*?\*\//g, ''), /Oregon|Washington|Directory<|state-tag/);
 });
 
 test('home: it no longer imports the directory, the charters, the photo, the dock or the state lists', () => {

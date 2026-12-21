@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { breadcrumbJson } from '@/lib/breadcrumbs';
 import { PUBLISHED_STATE_COUNT, STATES_BY_US_REGION, STATE_ENTRIES, STATE_LETTERS, regionAnchor } from '@/lib/markets';
 import type { StateEntry } from '@/lib/markets';
+import { directoryOverview } from '@/lib/state-directory';
 
 export const metadata: Metadata = {
   title: 'Browse fishing guides and charters by state | Rate Your Guide',
@@ -14,25 +15,31 @@ export const metadata: Metadata = {
 
 const breadcrumbs = breadcrumbJson([{ name: 'Home', path: '/' }, { name: 'States', path: '/states' }]);
 
-function StateRow({ entry }: { entry: StateEntry }) {
+/**
+ * Every state reads the same way: its name and how many listings its page has. Oregon and Washington keep their listings in the
+ * profile search rather than a card catalog, so their count is the total that heads their own state page (lib/state-directory.ts).
+ */
+const listingCount = (entry: StateEntry): number =>
+  entry.cards ?? directoryOverview(entry.state.toLowerCase() as 'oregon' | 'washington', entry.state).total;
+
+function StateRow({ entry, count }: { entry: StateEntry; count: number }) {
   return (
     <li>
-      <Link href={entry.href}>{entry.state}</Link>
-      {entry.directory
-        ? <> <span className="state-tag">Directory</span> · guide profiles and search</>
-        : <> · {entry.cards?.toLocaleString('en-US')} listings</>}
+      <Link href={entry.href}>{entry.state}</Link> · {count.toLocaleString('en-US')} listings
     </li>
   );
 }
 
 export default function StatesPage() {
+  const counts = new Map(STATE_ENTRIES.map((entry) => [entry.state, listingCount(entry)]));
+  const row = (entry: StateEntry) => <StateRow key={entry.state} entry={entry} count={counts.get(entry.state)!} />;
   return (
     <main className="home-search" id="top">
       <nav className="crumbs" aria-label="Breadcrumb"><ol><li><Link href="/">Home</Link></li><li aria-current="page">States</li></ol></nav>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbs }} />
       <p className="eyebrow">BROWSE BY STATE</p>
       <h1>Fishing guides and charters by state</h1>
-      <p className="lead">Published coverage in {PUBLISHED_STATE_COUNT} states. Each state page lists operators by region and links to their public listings. Oregon and Washington are a searchable guide directory with profiles, marked Directory.</p>
+      <p className="lead">Published coverage in {PUBLISHED_STATE_COUNT} states. Each state page lists fishing guides and charters by area and links to their profiles.</p>
       <p><Link href="/search">Search guides by region, state and species →</Link></p>
       <nav className="state-jump" aria-label="Jump to a region group"><ul>
         {STATES_BY_US_REGION.map((group) => (
@@ -44,7 +51,7 @@ export default function StatesPage() {
         <section key={group.region} className="directory-panel state-list" aria-labelledby={regionAnchor(group.region)}>
           <h2 id={regionAnchor(group.region)}>{group.region}</h2>
           <ul>
-            {group.states.map((entry) => <StateRow key={entry.state} entry={entry} />)}
+            {group.states.map(row)}
           </ul>
         </section>
       ))}
@@ -57,12 +64,12 @@ export default function StatesPage() {
           <div key={letter} role="group" aria-labelledby={`letter-${letter}`}>
             <h3 id={`letter-${letter}`}>{letter}</h3>
             <ul>
-              {STATE_ENTRIES.filter((entry) => entry.state.startsWith(letter)).map((entry) => <StateRow key={entry.state} entry={entry} />)}
+              {STATE_ENTRIES.filter((entry) => entry.state.startsWith(letter)).map(row)}
             </ul>
           </div>
         ))}
       </section>
-      <p className="muted">Counts are the listings on each state page. Directory states have guide profiles you can search at <Link href="/guides">the Oregon and Washington directory</Link>. Inclusion is not an endorsement or verification.</p>
+      <p className="muted">Counts are the listings on each state page. Inclusion is not an endorsement or verification.</p>
       <nav className="state-foot" aria-label="Page links"><a href="#top">Back to top</a></nav>
     </main>
   );

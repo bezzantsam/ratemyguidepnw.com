@@ -124,7 +124,7 @@ export async function scopedSearch(args: ScopedArgs, source: ScopedSource, catal
   const result: SearchResult = {
     status: found.total > 0 ? 'ok' : 'no_match',
     message: found.total > 0
-      ? `${found.total.toLocaleString('en-US')} ${found.total === 1 ? 'guide' : 'guides'} in ${found.scopeLabel}${base.species ? ` list ${speciesPhrase(base.species)}` : ''} (state-page listings and Oregon and Washington directory profiles together).`
+      ? `${found.total.toLocaleString('en-US')} ${found.total === 1 ? 'guide' : 'guides'} in ${found.scopeLabel}${base.species ? ` list ${speciesPhrase(base.species)}` : ''} (state-page listings and Oregon and Washington profiles together).`
       : `No guides in ${found.scopeLabel} match${found.recovery.length ? `; ${found.recovery.map((option) => `${option.total.toLocaleString('en-US')} with ${option.label}`).join(', ')}` : ''}.`,
     total: found.total,
     rows,

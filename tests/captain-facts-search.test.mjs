@@ -151,7 +151,7 @@ test('reasons render on the /search card and on Guide Finder cards', async () =>
   const finder = load('lib/guide-finder/scoped.ts');
   const {getCatalog} = load('lib/guide-finder/search.ts');
   const source = {geo, run: async query => core.runScopedSearch(records, geo, query, {captain}), interpret: async text => phrase.interpretPhrase(text, records, geo, captain)};
-  const directory = {cardByKey: async key => ({key, origin: 'directory', originLabel: 'Oregon and Washington guide directory', name: key, state: 'Oregon', href: '/', stateHref: '/guides', region: {title: '', href: '/guides'}, locations: [], sources: []})};
+  const directory = {cardByKey: async key => ({key, origin: 'directory', originLabel: 'Oregon and Washington guide search', name: key, state: 'Oregon', href: '/', stateHref: '/guides', region: {title: '', href: '/guides'}, locations: [], sources: []})};
   const answer = await finder.captainSearch('guide with auto-inflating life jackets on the Siletz', source, getCatalog(), directory, 5);
   assert.equal(answer.status, 'ok');
   assert.equal(answer.rows[0].key, `directory/${ROVA}`);

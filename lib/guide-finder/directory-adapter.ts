@@ -160,7 +160,7 @@ export const DIRECTORY_NOT_PUBLISHED: readonly string[] = [
   'prices', 'availability or open dates', 'booking', 'phone numbers', 'email addresses', 'current licence or insurance status', 'the text of individual reviews',
 ];
 
-export const DIRECTORY_REGION = { title: 'Oregon and Washington guide directory', href: DIRECTORY_HREF } as const;
+export const DIRECTORY_REGION = { title: 'Oregon and Washington guide search', href: DIRECTORY_HREF } as const;
 const EMPTY_VOCABULARY: SiteVocabulary = { species: [], methods: [], waters: [], ports: [], areas: [], profilesWithFishing: 0, profilesWithWaters: 0 };
 const KEY_PREFIX = 'directory/';
 const CHARTER_PREFIX = 'directory/charter/';
@@ -271,11 +271,11 @@ export class SiteDirectoryAdapter implements DirectoryAdapter {
   private unavailable(): SearchResult {
     return {
       status: 'directory_only',
-      message: `The Oregon and Washington guide directory could not be searched just now. It has its own search at ${DIRECTORY_HREF}.`,
+      message: `The Oregon and Washington guide search could not be read just now. It is at ${DIRECTORY_HREF}.`,
       state: { name: 'Oregon and Washington', href: DIRECTORY_HREF, cards: 0 },
       total: 0,
       rows: [],
-      links: [{ href: DIRECTORY_HREF, label: 'Oregon and Washington guide directory' }],
+      links: [{ href: DIRECTORY_HREF, label: 'Oregon and Washington guide search' }],
     };
   }
 
@@ -297,7 +297,7 @@ export class SiteDirectoryAdapter implements DirectoryAdapter {
         rows: [],
         applied: { ...run.applied },
         ...(offers.length > 0 ? { alternatives: offers.map((option) => ({ label: option.label, matches: option.count })) } : {}),
-        links: [{ href: DIRECTORY_HREF, label: 'Oregon and Washington guide directory' }],
+        links: [{ href: DIRECTORY_HREF, label: 'Oregon and Washington guide search' }],
       };
     }
     const shownGuides = guides.slice(0, limit);
@@ -311,11 +311,11 @@ export class SiteDirectoryAdapter implements DirectoryAdapter {
     const shown = limit === 0 ? '' : total > rows.length ? ` Showing the first ${rows.length}.` : '';
     return {
       status: 'ok',
-      message: `${lead ? `${lead} ` : ''}The Oregon and Washington guide directory has ${counts} for ${what}.${shown}`,
+      message: `${lead ? `${lead} ` : ''}The Oregon and Washington guide search has ${counts} for ${what}.${shown}`,
       total,
       rows,
       applied: { ...run.applied },
-      links: [{ href: run.url, label: `${total === 1 ? 'This result' : `All ${total.toLocaleString('en-US')} results`} in the Oregon and Washington guide directory` }],
+      links: [{ href: run.url, label: `${total === 1 ? 'This result' : `All ${total.toLocaleString('en-US')} results`} in the Oregon and Washington guide search` }],
     };
   }
 
@@ -404,7 +404,7 @@ export class SiteDirectoryAdapter implements DirectoryAdapter {
         if (run) return await this.result(run, capped);
       }
       // 3. Nothing lists that fish there. Say so, and show the place without the fish, then the fish without the place.
-      const lead = `Nothing in the Oregon and Washington guide directory matches all of "${clip(asked, 80)}".`;
+      const lead = `Nothing in the Oregon and Washington guide search matches all of "${clip(asked, 80)}".`;
       if (where) {
         for (const form of forms) {
           const run = await accepted(form, false);
@@ -483,7 +483,7 @@ export class StubDirectoryAdapter implements DirectoryAdapter {
   private none(state: string): SearchResult {
     return {
       status: 'directory_only',
-      message: `${state} is covered by the Oregon and Washington guide directory at ${DIRECTORY_HREF}, which has its own search.`,
+      message: `${state} is covered by the Oregon and Washington guide search at ${DIRECTORY_HREF}.`,
       state: { name: state, href: DIRECTORY_HREF, cards: 0 },
       total: 0,
       rows: [],

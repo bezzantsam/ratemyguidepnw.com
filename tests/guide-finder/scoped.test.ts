@@ -37,8 +37,8 @@ class FixtureDirectory extends StubDirectoryAdapter implements DirectoryAdapter 
     const entry = directoryEntries.find((candidate) => `directory/${candidate.id}` === key);
     if (!entry) return undefined;
     return {
-      key, origin: 'directory', originLabel: 'Oregon and Washington guide directory', directoryKind: 'profile', name: entry.name, business: entry.business,
-      state: entry.states[0]!, href: entry.href, stateHref: '/guides', region: { title: 'Oregon and Washington guide directory', href: '/guides' }, locations: [], sources: [],
+      key, origin: 'directory', originLabel: 'Oregon and Washington guide search', directoryKind: 'profile', name: entry.name, business: entry.business,
+      state: entry.states[0]!, href: entry.href, stateHref: '/guides', region: { title: 'Oregon and Washington guide search', href: '/guides' }, locations: [], sources: [],
     };
   }
 }

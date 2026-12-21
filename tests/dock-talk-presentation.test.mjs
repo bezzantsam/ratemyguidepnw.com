@@ -53,8 +53,8 @@ async function directory(result, after) {
   const page = component('app/reviews/page.tsx', {
     '@/lib/canonical-share':{publicPageMetadata:(path,title,description)=>{
       assert.equal(path,'/reviews');
-      assert.equal(title,'Oregon and Washington fishing guide reviews | Rate Your Guide');
-      assert.match(description,/angler ratings and trip reviews.*Oregon and Washington/);
+      assert.equal(title,'Fishing guide reviews | Rate Your Guide');
+      assert.match(description,/angler ratings and trip reviews.*across the United States/);
       assert.match(description,/Dock Talk/);
       return {};
     }},
@@ -68,7 +68,7 @@ async function directory(result, after) {
 
 test('browsing older reviews keeps pagination explicit and empty and unavailable states distinct', async () => {
   const first = await directory({reviews, nextCursor:'next-page', status:'ready', total:15});
-  assert.match(first,/<h1>Oregon and Washington fishing guide reviews<\/h1>/);
+  assert.match(first,/<h1>Fishing guide reviews<\/h1>/);
   assert.match(first,/>Dock Talk<\/p>/);
   assert.match(first,/15 published angler reviews/);
   assert.match(first, /href="\/reviews\?after=next-page">Older reviews/);

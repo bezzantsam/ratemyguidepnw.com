@@ -114,7 +114,7 @@ test('every state page has a breadcrumb, a BreadcrumbList and page links, and a 
   assert.deepEqual(without, []);
 });
 
-test('/states has the 48 market states plus Oregon and Washington in the West group, an A-Z jump bar and a Directory tag', () => {
+test('/states has the 48 market states plus Oregon and Washington in the West group, and an A-Z jump bar', () => {
   assert.equal(markets.STATE_ENTRIES.length, 50);
   assert.deepEqual(JSON.parse(JSON.stringify(markets.STATE_ENTRIES.map(entry => entry.state))), JSON.parse(JSON.stringify(markets.STATE_ENTRIES.map(entry => entry.state).slice().sort((a, b) => a.localeCompare(b, 'en')))));
   const west = markets.STATES_BY_US_REGION.find(group => group.region === 'West').states.map(entry => entry.state);
@@ -130,7 +130,7 @@ test('/oregon: breadcrumb, BreadcrumbList, links to /guides and the Oregon searc
   const page = loadGraph('app/oregon/page.tsx', {externals: {'next/link': link, 'react/jsx-runtime': runtime, '@/lib/fishing-trip-topics': {fishingTripTopics: topics}, '@/lib/state-directory': {directoryOverview: () => overview}}});
   assert.equal(page.metadata.alternates.canonical, share.PUBLIC_ORIGIN + '/oregon');
   const nodes = collect(page.default());
-  assert.deepEqual(nodes.filter(node => node.type === 'h1').map(node => flatten(node.props.children)), ['Oregon fishing guides.']);
+  assert.deepEqual(nodes.filter(node => node.type === 'h1').map(node => flatten(node.props.children)), ['Fishing guides and charters in Oregon']);
   assertBreadcrumbOnly(nodes.filter(node => node.type === 'script'), [[1, 'Home', share.PUBLIC_ORIGIN + '/'], [2, 'States', share.PUBLIC_ORIGIN + '/states'], [3, 'Oregon', share.PUBLIC_ORIGIN + '/oregon']]);
   const hrefs = nodes.filter(node => node.type === 'a').map(node => node.props.href);
   for (const href of ['/guides', '/guides?state=Oregon', '/states', '/explore/oregon-steelhead-guides', '/']) assert.ok(hrefs.includes(href), href);

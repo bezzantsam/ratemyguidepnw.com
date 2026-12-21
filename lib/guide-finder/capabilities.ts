@@ -54,14 +54,14 @@ export function buildCapabilities(catalog: CatalogSearch, directory: DirectoryCo
   const body = (budget: number): string[] => {
     if (!directory.available) {
       return [
-        '### Source 2: Oregon and Washington guide directory (search_directory, get_guide)',
-        `The directory could not be read when this was generated. Tell anglers it has its own search at ${DIRECTORY_HREF}.`,
+        '### Source 2: Oregon and Washington guide search (search_directory, get_guide)',
+        `The Oregon and Washington guide search could not be read when this was generated. Tell anglers it is at ${DIRECTORY_HREF}.`,
       ];
     }
     const v = directory.vocabulary;
     const share = (part: number): number => Math.floor(budget * part);
     return [
-      '### Source 2: Oregon and Washington guide directory (search_directory, get_guide)',
+      '### Source 2: Oregon and Washington guide search (search_directory, get_guide)',
       `${count(directory.profiles)} guide profiles (${directory.byState.map((entry) => `${entry.state} ${count(entry.profiles)}`).join(', ')}) and ${count(directory.charterOfferings)} charter offerings that have no profile page. ` +
         'Profiles come from the Oregon guide registry export and from Washington association and directory lists; being listed is not a licence check.',
       'text works like the search box on the directory page: every word must match the guide name, business, other names, registry area, advertised water, species or method. Nicknames and small misspellings are tolerated; a registration number must match exactly; filler words ("guide", "near", "best") match nothing, so leave them out.',
@@ -85,7 +85,7 @@ export function buildCapabilities(catalog: CatalogSearch, directory: DirectoryCo
   const scoped = scopes.length === 0 ? [] : [
     '### Regions and species across states (search_scope)',
     `Both sources in one search, by scope: ${scopes.map((scope) => `${scope.name} ${count(scope.total)}`).join(', ')}. A scope is All US, one of those regions or one state.`,
-    'Use it for a region, or for one species across states. Filters: species (a grouped label), water (offshore, nearshore, inshore and flats, bay, river or stream, fly and wade water, lake, reservoir; Oregon and Washington directory profiles list no water type), text. Its result names the species, water types and places that have results in that scope; offer only those.',
+    'Use it for a region, or for one species across states. Filters: species (a grouped label), water (offshore, nearshore, inshore and flats, bay, river or stream, fly and wade water, lake, reservoir; Oregon and Washington profiles list no water type), text. Its result names the species, water types and places that have results in that scope; offer only those.',
     'The site puts a link to the same search under your answer. Same matches and order as the site\'s search page.',
   ];
   const head = [

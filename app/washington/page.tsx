@@ -11,8 +11,8 @@ import {directoryOverview} from '@/lib/state-directory';
 import {guideCount} from '@/lib/state-page';
 
 export const metadata = publicPageMetadata(
-  '/washington', 'Washington fishing guide directory | Rate Your Guide',
-  'Browse Washington fishing guide listings and find guides who offer trips in Washington.',
+  '/washington', 'Washington fishing guides and charters | Rate Your Guide',
+  'Washington fishing guides and charters on Rate Your Guide, each with its own profile page. Search by name, area or species.',
 );
 
 export default function Page(){
@@ -26,7 +26,7 @@ export default function Page(){
  const overview=directoryOverview('washington','Washington');
  return <main id="top">
  <Crumbs state="Washington" path="/washington"/>
- <Hero eyebrow="WASHINGTON FISHING GUIDE DIRECTORY" title="Washington captains." subtitle={overview.subtitle} scope="washington" state="Washington"/>
+ <Hero eyebrow="WASHINGTON FISHING OPERATORS" title="Fishing guides and charters in Washington" subtitle={overview.subtitle} scope="washington" state="Washington"/>
  <div className="state-results">
   <h2 id="results">{guideCount(overview.total)} in Washington</h2>
   <p className="muted">Search the Washington listings, and the guides who offer trips here, by name, area or species.</p>

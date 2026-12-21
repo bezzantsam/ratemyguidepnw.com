@@ -282,7 +282,7 @@ async function searchBoth(catalog: CatalogSearch, directory: DirectoryAdapter, q
   if (!args.text) {
     const coverage = await directory.coverage();
     if (!coverage.available) return national;
-    return { ...national, message: `${national.message} The Oregon and Washington guide directory has ${coverage.profiles.toLocaleString('en-US')} guide profiles (${coverage.byState.map((entry) => `${entry.state} ${entry.profiles.toLocaleString('en-US')}`).join(', ')}).` };
+    return { ...national, message: `${national.message} The Oregon and Washington guide search has ${coverage.profiles.toLocaleString('en-US')} guide profiles (${coverage.byState.map((entry) => `${entry.state} ${entry.profiles.toLocaleString('en-US')}`).join(', ')}).` };
   }
   const local = await directory.ask(args.text, undefined, limit);
   // The directory could not be read: the national answer stands, and says where the directory is.
@@ -301,13 +301,13 @@ export function linksFor(cards: readonly Card[], result?: SearchResult): FinderL
 
 function baseLinksFor(cards: readonly Card[], result?: SearchResult): FinderLink[] {
   const links: FinderLink[] = [];
-  if (result?.status === 'directory_only') return [{ href: DIRECTORY_HREF, label: 'Oregon and Washington guide directory' }];
+  if (result?.status === 'directory_only') return [{ href: DIRECTORY_HREF, label: 'Oregon and Washington guide search' }];
   if (result?.outside) {
     return [...result.outside.nearest.map((entry) => ({ href: entry.href, label: `Nearest covered: ${entry.state} (not ${result.outside!.place})` })), { href: STATES_HREF, label: 'Browse all states' }];
   }
   if (result && (result.status === 'no_coverage' || result.status === 'invalid')) return [{ href: STATES_HREF, label: 'Browse all states' }];
   // Built by the site's own URL function from the validated search, never from model output.
-  const directoryLinks = result?.links ?? (cards.some((card) => card.origin === 'directory') ? [{ href: DIRECTORY_HREF, label: 'Oregon and Washington guide directory' }] : []);
+  const directoryLinks = result?.links ?? (cards.some((card) => card.origin === 'directory') ? [{ href: DIRECTORY_HREF, label: 'Oregon and Washington guide search' }] : []);
   const market = cards.filter((card) => card.origin === 'market');
   const first = market[0];
   if (first && market.every((card) => card.region.href === first.region.href)) {

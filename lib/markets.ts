@@ -31,7 +31,7 @@ export const MARKETS_BY_US_REGION = US_REGION_ORDER
 /** The searchable Oregon and Washington directory. It is not a catalog market and has its own count. */
 export const DIRECTORY_COVERAGE = {
   href: '/guides',
-  label: 'Oregon and Washington guide directory',
+  label: 'Oregon and Washington guide search',
   states: ['Oregon', 'Washington'],
 } as const;
 
