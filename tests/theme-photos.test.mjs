@@ -117,7 +117,7 @@ test('home hero: the owner photo has alt text, width and height, is not lazy, ke
     '@/lib/canonical-share': {isProductionApex: () => false, publicPageMetadata: () => ({})},     '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({searchEnabled: false})}, './home.module.css': {__esModule: true, default: new Proxy({}, {get: (_, key) => String(key)})},
     'react/jsx-runtime': require('react/jsx-runtime'), 'react/jsx-dev-runtime': require('react/jsx-dev-runtime'),
     '@/components/GuideFinder': {__esModule: true, default: () => null},
-    '@/lib/guide-finder/config': {homeConciergeAvailable: () => false},
+    '@/lib/guide-finder/config': {homeConciergeAvailable: () => false, helpBotAvailable: () => false}, '@/components/AskBesideSearch': () => null,
     '@/components/HomeWaters': {__esModule: true, default: () => null}}; // patch 46: the place tiles are tested in home-search-trust-waters.test.mjs
   new Function('exports', 'require', code)(exports, key => { assert.ok(Object.hasOwn(stubs, key), `unexpected import ${key}`); return stubs[key]; });
   const html = renderToStaticMarkup(exports.default());

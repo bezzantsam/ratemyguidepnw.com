@@ -11,6 +11,9 @@ export const HELP_HIDDEN_PREFIXES: readonly string[] = ['/admin', '/api', '/site
 export const helpHiddenOn = (path: string): boolean =>
   HELP_HIDDEN_PREFIXES.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
 
+/** Sent on window by an "Ask AI" button beside a search box (detail: the words typed so far). The launcher cancels it when it opens the panel. */
+export const ASK_EVENT = 'ryg-ask-open';
+
 export const MAX_PATH_CHARS = 200;
 
 /** A site path as the browser reports it, or undefined when it is not one (query, hash, odd characters, too long). */

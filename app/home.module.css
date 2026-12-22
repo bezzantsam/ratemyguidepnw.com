@@ -36,3 +36,6 @@
 .conciergeLinks { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .conciergeLinks a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-underline-offset: 2px; }
 .conciergeLinks a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+/* "Ask AI" to the right of the Search button: opens the chat. Second to Search, so it takes the quiet surface colour. */
+.search .ask { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 18px; border: 1px solid var(--line-2); background: var(--s3); color: var(--ink); }

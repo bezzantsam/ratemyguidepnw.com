@@ -174,7 +174,7 @@ test('the home page (patch 14, 46) is a headline and one search box, no links in
   const home = load('app/page.tsx', {
     ...deps, 'react/jsx-runtime': runtime, 'next/link': link, './home.module.css': new Proxy({}, {get: (_, key) => String(key)}),
     'next/headers': {headers: async () => new Headers()}, '@/lib/canonical-share': {...share, publicPageMetadata: () => ({})},
-    '@/lib/guide-finder/config': {homeConciergeAvailable: () => false}, '@/components/GuideFinder': {__esModule: true, default: () => null}, '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({searchEnabled: false})}, '@/lib/review-availability': {reviewsOpen: () => true},
+    '@/lib/guide-finder/config': {homeConciergeAvailable: () => false, helpBotAvailable: () => false}, '@/components/AskBesideSearch': () => null, '@/components/GuideFinder': {__esModule: true, default: () => null}, '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({searchEnabled: false})}, '@/lib/review-availability': {reviewsOpen: () => true},
     '@/components/HomeWaters': {__esModule: true, default: () => null}, // patch 46: tested in home-search-trust-waters.test.mjs
   });
   const nodes = collect(home.default());

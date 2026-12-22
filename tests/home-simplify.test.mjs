@@ -190,7 +190,8 @@ function home({sponsored = false, places = () => null} = {}) {
   const page = load('app/page.tsx', {
     '@/components/HomeWaters': {__esModule: true, default: places},
     '@/components/GuideFinder': {__esModule: true, default: () => null},
-    '@/lib/guide-finder/config': {homeConciergeAvailable: () => false},
+    '@/lib/guide-finder/config': {homeConciergeAvailable: () => false, helpBotAvailable: () => false},
+    '@/components/AskBesideSearch': () => null,
     'react/jsx-runtime': jsxRuntime, 'next/link': {__esModule: true, default: Link}, 'next/headers': {headers: async () => new Headers()},
     './home.module.css': new Proxy({}, {get: (_, key) => String(key)}), '@/lib/canonical-share': {isProductionApex: () => false, publicPageMetadata: () => ({})},
     '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({searchEnabled: sponsored})}

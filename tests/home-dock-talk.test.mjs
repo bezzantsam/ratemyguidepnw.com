@@ -34,7 +34,7 @@ function home(places = () => React.createElement('section', {id: 'browse-by-plac
     '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({searchEnabled: false})},
     '@/components/HomeWaters': {__esModule: true, default: places},
     '@/components/GuideFinder': {__esModule: true, default: () => React.createElement('section', {'aria-label': 'Guide Finder'})},
-    '@/lib/guide-finder/config': {homeConciergeAvailable: () => concierge},
+    '@/lib/guide-finder/config': {homeConciergeAvailable: () => concierge, helpBotAvailable: () => false}, '@/components/AskBesideSearch': () => null,
   });
   return {page, html: renderToStaticMarkup(React.createElement(page.default))};
 }
