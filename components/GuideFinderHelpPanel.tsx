@@ -84,11 +84,9 @@ export interface GuideFinderHelpPanelProps {
   path: string;
   onClose: () => void;
   endpoint?: string;
-  /** Words typed in a search box before "Ask AI" was pressed: asked straight away, or put in the box when too short to ask. */
-  first?: string;
 }
 
-export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/guide-finder', first = '' }: GuideFinderHelpPanelProps) {
+export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/guide-finder' }: GuideFinderHelpPanelProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const titleId = `gf-help-${uid}-title`;
   const introId = `gf-help-${uid}-intro`;
@@ -219,17 +217,6 @@ export default function GuideFinderHelpPanel({ path, onClose, endpoint = '/api/g
       setBusy(false);
     }
   }, [busy, endpoint, path, turns, update]);
-
-  // Opened from a search box: ask what was typed there, once. The timer is cleared if the panel goes away first.
-  const askFirst = useRef(ask);
-  askFirst.current = ask;
-  useEffect(() => {
-    const words = first.trim();
-    if (!words) return;
-    const timer = setTimeout(() => { if (words.length >= 2) void askFirst.current(words); else setQuestion(words); }, 0);
-    return () => clearTimeout(timer);
-  }, [first]);
-
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); void ask(question); };
 

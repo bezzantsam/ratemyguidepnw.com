@@ -26,7 +26,8 @@ export default function Privacy() {
       details or comments you include. Your account name, email address and saved guides stay private.
       Include only details you are comfortable sharing publicly.</p>
     <p>When you claim a listing, moderators use your ownership evidence to decide who can manage
-      that profile. The evidence stays private. Approved trip offerings appear on the public listing.</p>
+      that profile. The evidence stays private. We email your sign-in address when we receive your claim
+      and when it is decided. Approved trip offerings appear on the public listing.</p>
     <p>On listings with guide photos, anyone can see the portrait or trip photos the guide shares.
       These photos are attributed to the guide.</p>
 

@@ -3,8 +3,7 @@ import {isProductionApex, publicPageMetadata} from '@/lib/canonical-share';
 import {premiumProfileControls} from '@/lib/guide-premium/profile-controls';
 import GuideFinder from '@/components/GuideFinder';
 import HomeWaters from '@/components/HomeWaters';
-import AskBesideSearch from '@/components/AskBesideSearch';
-import {helpBotAvailable, homeConciergeAvailable} from '@/lib/guide-finder/config';
+import {homeConciergeAvailable} from '@/lib/guide-finder/config';
 import styles from './home.module.css';
 
 const homeMetadata = publicPageMetadata(
@@ -51,8 +50,6 @@ export default function Home() {
               <label htmlFor="home-q" className={styles.hidden}>Guide name, river, town or fish</label>
               <input id="home-q" type="search" name="q" placeholder="Guide name, river, town or fish" maxLength={80} autoComplete="off" enterKeyHint="search" />
               <button type="submit">Search</button>
-              {/* The chat, to the right of the search box. Only when the assistant would answer (same rule as the floating button). */}
-              {helpBotAvailable(process.env) && <AskBesideSearch className={styles.ask} />}
             </form>
           </>
         )}

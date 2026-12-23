@@ -8,14 +8,13 @@ import test from 'node:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import GuideFinderLauncher, { loadHelpPanel } from '../../components/GuideFinderLauncher';
 import GuideFinderLauncherMount from '../../components/GuideFinderLauncherMount';
-import AskBesideSearch from '../../components/AskBesideSearch';
 import type { Env, GuideFinderConfig } from '../../lib/guide-finder/config';
 import { helpBotAvailable, readConfig } from '../../lib/guide-finder/config';
 import { resolvePageContext, scopedQuestion } from '../../lib/guide-finder/context';
 import { StubDirectoryAdapter } from '../../lib/guide-finder/directory-adapter';
 import { searchAnswer } from '../../lib/guide-finder/engine';
 import { createHandler } from '../../lib/guide-finder/handler';
-import { ASK_EVENT, HELP_HIDDEN_PREFIXES, cleanPagePath, helpHiddenOn } from '../../lib/guide-finder/page-context';
+import { HELP_HIDDEN_PREFIXES, cleanPagePath, helpHiddenOn } from '../../lib/guide-finder/page-context';
 import type { Provider, StartRequest } from '../../lib/guide-finder/provider';
 import type { MockScript } from '../../lib/guide-finder/provider-mock';
 import { MockProvider } from '../../lib/guide-finder/provider-mock';
@@ -324,7 +323,7 @@ test('a11y: dialog semantics, labelled controls, Escape closes, Tab wraps, focus
   const panel = source('components/GuideFinderHelpPanel.tsx');
   assert.match(panel, /event\.key === 'Escape'\) \{ event\.stopPropagation\(\); onClose\(\);/);
   assert.match(panel, /input\.current\?\.focus\(\)/, 'focus moves into the dialog');
-  assert.match(source('components/GuideFinderLauncher.tsx'), /if \(opened\.current && !open\) \{ \(from\.current \?\? button\.current\)\?\.focus\(\)/, 'focus returns to the button that opened the panel');
+  assert.match(source('components/GuideFinderLauncher.tsx'), /if \(opened\.current && !open\) button\.current\?\.focus\(\)/, 'focus returns to the launcher');
   const launcher = at('/', () => renderToStaticMarkup(<GuideFinderLauncher />));
   assert.match(launcher, /type="button"[^>]*aria-label="Ask a question[^"]*"[^>]*aria-haspopup="dialog"[^>]*aria-expanded="false"/);
   assert.match(launcher, /<svg aria-hidden="true"/);
@@ -358,26 +357,4 @@ test('styles: theme tokens only, 56 px round launcher clear of the safe area, sh
   // The launcher steps aside from the home page's search box (and anything marked data-help-avoid).
   assert.match(source('components/GuideFinderLauncher.tsx'), /\[data-help-avoid\],\.hero \[role="search"\]/);
   assert.match(source('app/page.tsx'), /<form className=\{styles\.search\} method="get" action="\/search" role="search"/);
-});
-
-// ---------- "Ask AI" to the right of the home search box ----------
-
-test('ask beside search: a submit to /guide-finder that opens the chat in place when the launcher answers', () => {
-  const html = renderToStaticMarkup(<form><AskBesideSearch className="ask" /></form>);
-  assert.match(html, /<button type="submit" class="ask" aria-haspopup="dialog" aria-label="Ask AI a question about fishing guides" formAction="\/guide-finder">/i);
-  assert.match(html, /<svg aria-hidden="true"[^>]*>.*<\/svg><span>Ask AI<\/span><\/button>/);
-  assert.equal(ASK_EVENT, 'ryg-ask-open');
-  const button = source('components/AskBesideSearch.tsx');
-  assert.match(button, /namedItem\('q'\)/, 'the words already typed go with the event');
-  assert.match(button, /if \(!window\.dispatchEvent\(new CustomEvent\(ASK_EVENT, \{ detail, cancelable: true \}\)\)\) event\.preventDefault\(\)/, 'the page is left only when nothing opened the panel');
-  const launcher = source('components/GuideFinderLauncher.tsx');
-  assert.match(launcher, /if \(off\) return;\s*const ask = \(event: Event\) => \{\s*event\.preventDefault\(\);/, 'the launcher answers only where it is shown');
-  assert.match(launcher, /addEventListener\(ASK_EVENT, ask\);\s*return \(\) => removeEventListener\(ASK_EVENT, ask\);/);
-  assert.match(launcher, /<HelpPanel path=\{path\} first=\{first\}/);
-  const panel = source('components/GuideFinderHelpPanel.tsx');
-  assert.match(panel, /if \(words\.length >= 2\) void askFirst\.current\(words\); else setQuestion\(words\);/, 'typed words are asked once; a single letter only fills the box');
-  // On the home page it is the last control in the search form, after Search, and only when the assistant would answer.
-  const home = source('app/page.tsx');
-  assert.match(home, /<button type="submit">Search<\/button>\s*\{\/\*[^*]*\*\/\}\s*\{helpBotAvailable\(process\.env\) && <AskBesideSearch className=\{styles\.ask\} \/>\}\s*<\/form>/);
-  assert.match(source('app/home.module.css'), /\.search \.ask \{[^}]*background: var\(--ink\); color: var\(--bg\);/);
 });

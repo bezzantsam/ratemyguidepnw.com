@@ -235,7 +235,8 @@ test('the admin card line: sent / waiting to retry (reason) / failed (reason)',(
 
 test('wiring: the submit route awaits the bounded send in after(); the admin card asks for its alert status',()=>{
   const launch=readFileSync(new URL('../../app/api/launch/route.ts',import.meta.url),'utf8');
-  assert.match(launch,/claimSubmitted:id=>after\(async\(\)=>\{await deliverClaimAlertNow\(id,process\.env,createClient,claimAlertListing,fetch,\{budgetMs:25000\}\)\}\)/);
+  // Migration 70 sends the claimant's "received" email beside it; both are awaited inside the same after().
+  assert.match(launch,/claimSubmitted:id=>after\(async\(\)=>\{await Promise\.all\(\[\s*deliverClaimAlertNow\(id,process\.env,createClient,claimAlertListing,fetch,\{budgetMs:25000\}\),/);
   assert.doesNotMatch(launch,/runtime\s*=\s*['"]edge/);
   const status=readFileSync(new URL('../../app/api/private/claim-alerts/status/route.ts',import.meta.url),'utf8');
   assert.match(status,/runtime = 'nodejs'/);assert.match(status,/after\(task\)/);assert.match(status,/\{limit: 5\}/);

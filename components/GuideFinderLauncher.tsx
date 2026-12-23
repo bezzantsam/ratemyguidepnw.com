@@ -6,7 +6,7 @@
 // of the home page's search box or anything marked data-help-avoid.
 import { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { ASK_EVENT, helpHiddenOn } from '../lib/guide-finder/page-context';
+import { helpHiddenOn } from '../lib/guide-finder/page-context';
 import styles from './GuideFinderLauncher.module.css';
 
 export const loadHelpPanel = () => import('./GuideFinderHelpPanel');
@@ -19,28 +19,12 @@ export default function GuideFinderLauncher({ hideOnHome = false }: { hideOnHome
   const [covered, setCovered] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const opened = useRef(false);
-  const from = useRef<HTMLElement | null>(null);
-  const [first, setFirst] = useState('');
-  const off = helpHiddenOn(path) || (hideOnHome && path === '/');
 
   // Focus goes back to the button when the panel closes.
   useEffect(() => {
-    if (opened.current && !open) { (from.current ?? button.current)?.focus(); from.current = null; }
+    if (opened.current && !open) button.current?.focus();
     opened.current = open;
   }, [open]);
-
-  // An "Ask AI" button beside a search box opens the panel with the words typed there; cancelling tells it not to leave the page.
-  useEffect(() => {
-    if (off) return;
-    const ask = (event: Event) => {
-      event.preventDefault();
-      from.current = document.activeElement as HTMLElement;
-      setFirst((event as CustomEvent<string>).detail);
-      setOpen(true);
-    };
-    addEventListener(ASK_EVENT, ask);
-    return () => removeEventListener(ASK_EVENT, ask);
-  }, [off]);
 
   useEffect(() => {
     let frame = 0;
@@ -62,15 +46,15 @@ export default function GuideFinderLauncher({ hideOnHome = false }: { hideOnHome
     return () => { resize?.disconnect(); cancelAnimationFrame(frame); removeEventListener('scroll', schedule); removeEventListener('resize', schedule); };
   }, [path, open]);
 
-  if (off) return null;
+  if (helpHiddenOn(path) || (hideOnHome && path === '/')) return null;
   return (
     <>
       <button ref={button} type="button" className={styles.launcher} hidden={open} data-covered={covered ? '' : undefined}
-        aria-label="Ask a question about guides or Rate Your Guide" aria-haspopup="dialog" aria-expanded={open} onClick={() => { setFirst(''); setOpen(true); }}>
+        aria-label="Ask a question about guides or Rate Your Guide" aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(true)}>
         <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>
         <span>Ask</span>
       </button>
-      {open && <Suspense fallback={null}><HelpPanel path={path} first={first} onClose={() => setOpen(false)} /></Suspense>}
+      {open && <Suspense fallback={null}><HelpPanel path={path} onClose={() => setOpen(false)} /></Suspense>}
     </>
   );
 }
