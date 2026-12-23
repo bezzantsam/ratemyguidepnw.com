@@ -379,5 +379,5 @@ test('ask beside search: a submit to /guide-finder that opens the chat in place 
   // On the home page it is the last control in the search form, after Search, and only when the assistant would answer.
   const home = source('app/page.tsx');
   assert.match(home, /<button type="submit">Search<\/button>\s*\{\/\*[^*]*\*\/\}\s*\{helpBotAvailable\(process\.env\) && <AskBesideSearch className=\{styles\.ask\} \/>\}\s*<\/form>/);
-  assert.match(source('app/home.module.css'), /\.search \.ask \{[^}]*background: var\(--s3\); color: var\(--ink\);/);
+  assert.match(source('app/home.module.css'), /\.search \.ask \{[^}]*background: var\(--ink\); color: var\(--bg\);/);
 });
