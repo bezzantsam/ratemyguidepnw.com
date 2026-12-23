@@ -76,7 +76,8 @@ CREATE TRIGGER enqueue_claim_notice_decided_v1 AFTER UPDATE OF status ON public.
   FOR EACH ROW WHEN (OLD.status = 'pending' AND NEW.status IN ('approved','denied'))
   EXECUTE FUNCTION rmg_private.enqueue_claim_notice_v1();
 
--- Lease one due notice (p_claim: only that claim's; NULL: the oldest due one). Returns NULL when nothing is due,
+-- Lease one due notice (p_claim: only that claim's; NULL: the oldest due one; of two due at the same instant the
+-- 'received' one first, so a stale one is dropped before the decision goes out). Returns NULL when nothing is due,
 -- {"outcome":"suppressed"} when the notice no longer applies, {"outcome":"uncertain"} when an attempt has been
 -- unresolved for 23 hours (before Resend's 24-hour idempotency window ends), else the facts for one email.
 CREATE FUNCTION public.rmg_lease_claim_notice_v1(p_worker_key text, p_claim uuid DEFAULT NULL)
@@ -88,7 +89,7 @@ BEGIN
   IF NOT EXISTS (SELECT 1 FROM rmg_private.claim_alert_control_v1 WHERE singleton AND enabled) THEN RETURN NULL; END IF;
   SELECT n.* INTO job FROM rmg_private.claim_notices_v1 n
     WHERE n.state = 'ready' AND n.next_attempt <= clock_timestamp() AND (p_claim IS NULL OR n.claim_id = p_claim)
-    ORDER BY n.next_attempt, n.queued_at, n.id FOR UPDATE SKIP LOCKED LIMIT 1;
+    ORDER BY n.next_attempt, (n.kind <> 'received'), n.queued_at, n.id FOR UPDATE SKIP LOCKED LIMIT 1;
   IF NOT FOUND THEN RETURN NULL; END IF;
   IF job.first_attempt <= clock_timestamp() - interval '23 hours' THEN
     UPDATE rmg_private.claim_notices_v1 SET state = 'uncertain', lease = NULL WHERE id = job.id;
