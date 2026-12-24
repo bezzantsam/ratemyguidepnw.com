@@ -108,7 +108,7 @@ test('the sitemap contains exactly the eligible registry profiles and public lan
     ...washington.washingtonGuides.map(guide => '/washington/' + guide.id),
     ...JSON.parse(read('lib/national-profiles/sitemap-paths.json'))];
   assert.equal(registry.oregonGuides.length, 1027);
-  assert.equal(washington.washingtonGuides.length, 158);
+  assert.equal(washington.washingtonGuides.length, 160);
   assert.equal(paths.size, rows.length);
   assert.deepEqual(paths, new Set(expected));
   await assert.rejects(sitemap('branch.vercel.app'), /404/);

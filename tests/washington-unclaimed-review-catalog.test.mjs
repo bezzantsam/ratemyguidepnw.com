@@ -8,17 +8,17 @@ const published = readCatalog();
 const manifestPath = new URL('../docs/research/identity-mapping/washington-unclaimed-review-catalog-v1.json', import.meta.url);
 const digest = text => createHash('sha256').update(text).digest('hex');
 
-test('all 158 rows reproduce exact current stable keys and versions in 06 wire format', () => {
+test('all 160 rows reproduce exact current stable keys and versions in 06 wire format', () => {
   const rows = classifyCatalog(published);
   assert.equal(serialize(rows), readFileSync(manifestPath, 'utf8'));
-  assert.equal(rows.length, 158);
-  assert.equal(rows.filter(row => row.holdReason === null).length, 158);
-  assert.equal(published.raw.length, 163);
+  assert.equal(rows.length, 160);
+  assert.equal(rows.filter(row => row.holdReason === null).length, 160);
+  assert.equal(published.raw.length, 165);
   const excluded = new Set(published.exclusions.map(row => row.key));
   assert.equal(excluded.size, 5);
   const byKey = new Map(published.raw.map(row => [published.sourceKey(row), row]));
   const byId = new Map(rows.map(row => [row.sourceId, row]));
-  assert.equal(byId.size, 158);
+  assert.equal(byId.size, 160);
   assert.deepEqual([...byId.keys()], [...byId.keys()].sort());
   for (const [key,id] of Object.entries(published.allocations)) {
     const row = byId.get(id);

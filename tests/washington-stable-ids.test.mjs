@@ -29,9 +29,13 @@ function load(assigned=allocations){
 test('all preexisting WA guide URLs exactly match the old source-order IDs',()=>{
  const guides=load().washingtonGuides;
  const api=load();
- const formerlyListed=rows.filter(row=>allocations[api.washingtonSourceKey(row)]);
+ const listed=rows.filter(row=>allocations[api.washingtonSourceKey(row)]);
+ const formerlyListed=listed.slice(0,158);
  assert.equal(formerlyListed.length,158);
- assert.equal(guides.length,formerlyListed.length);
+ assert.equal(guides.length,listed.length);
+ // Added after launch: appended rows with explicit IDs, skipping wa-158 to wa-162 (reserved for held rows).
+ assert.deepEqual(Array.from(guides.slice(158),g=>[g.id,g.name,g.business]),
+  [['wa-163','Jacob Lamont','Salmon Man Lamont'],['wa-164','Rodney','Rodfather Charters']]);
  for(let i=0;i<formerlyListed.length;i++){
   assert.equal(guides[i].id,'wa-'+String(i).padStart(3,'0'));
   assert.equal(guides[i].name,formerlyListed[i].name);
@@ -78,5 +82,5 @@ test('map covers every included imported source exactly once',()=>{
   assert.equal(ids.has(row.id),false);
   ids.add(row.id);
  }
- assert.equal(ids.size,158);
+ assert.equal(ids.size,160);
 });

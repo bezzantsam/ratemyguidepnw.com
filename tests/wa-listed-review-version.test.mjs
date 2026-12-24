@@ -31,7 +31,7 @@ test('server listing version matches the offline intake for all stable Washingto
   ].join('\n')],{encoding:'utf8',env:{...process.env,PYTHONDONTWRITEBYTECODE:'1'}});
   assert.equal(python.status,0,python.stderr);
   const versions=Object.entries(JSON.parse(python.stdout));
-  assert.equal(versions.length,158);
+  assert.equal(versions.length,160);
   for(const [id,expected] of versions)assert.equal(server.washingtonListedReviewVersion(id),expected,id);
   const registry=load(resolve('lib/washington.ts'));
   const published=new Set(registry.washingtonGuides.map(guide=>guide.id));
