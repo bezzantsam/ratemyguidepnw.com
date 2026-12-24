@@ -1,4 +1,4 @@
-import {WEBSITE_PLANS} from '../lib/website-plans/plans.mjs';
+import {OPEN_WEBSITE_PLANS} from '../lib/website-plans/plans.mjs';
 import * as foundingOffer from '../lib/guide-premium/founding-offer.mjs';
 import * as deployment from '../lib/guide-premium/deployment.mjs';
 import test from 'node:test';
@@ -94,7 +94,7 @@ test('the public guide page shows the approved annual terms only when a claim an
       '@/lib/national-profiles/search-server':{findNationalProfiles:()=>[]},
       '@/lib/guide-premium/flags':{premiumPilotEnabled:()=>flags.premiumPilotEnabled(host)},
       '@/lib/guide-premium/stripe.mjs':stripe,
-      '@/lib/website-plans/plans.mjs':{WEBSITE_PLANS},
+      '@/lib/website-plans/plans.mjs':{OPEN_WEBSITE_PLANS},
       '@/components/WebsitePlans':{default:()=>React.createElement('section',{id:'websites'})},
       '@/lib/directory':{directoryEntries:[]},'@/lib/directory-query':{findGuideIdentities:()=>[]},
       '@/lib/guide-premium/profile-controls':{premiumProfileControls:supported=>controls(supported,host)},

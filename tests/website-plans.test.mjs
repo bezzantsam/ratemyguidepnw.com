@@ -28,6 +28,14 @@ test('prices: Starter $19 ($190/year), Booked $39 ($390/year), no setup fee, fou
   assert.equal(US_STATES.length, 50);
 });
 
+test('only Starter is open: Booked is coming soon and cannot be requested, but stored Booked rows stay readable', () => {
+  assert.deepEqual(plans.OPEN_WEBSITE_PLANS.map(p => p.id), ['starter']);
+  assert.equal(plans.isOpenPlan('booked'), false);
+  assert.equal(plans.isPlan('booked'), true);
+  assert.equal(parseSubmission({...good, plan: 'booked'}), null);
+  assert.equal(parseSubmission({...good, plan: 'starter'}).p_plan, 'starter');
+});
+
 test('no setup fee is left in the site copy', async () => {
   const {readFileSync} = await import('node:fs');
   for (const file of ['components/WebsitePlans.tsx', 'components/WebsiteRequestForm.tsx', 'components/WebsiteCheckout.tsx',

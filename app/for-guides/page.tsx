@@ -11,7 +11,7 @@ import {claimAvailability} from '@/lib/guide-claims';
 import {premiumPilotEnabled} from '@/lib/guide-premium/flags';
 import {portalLoginUrl} from '@/lib/guide-premium/stripe.mjs';
 import WebsitePlans from '@/components/WebsitePlans';
-import {WEBSITE_PLANS} from '@/lib/website-plans/plans.mjs';
+import {OPEN_WEBSITE_PLANS} from '@/lib/website-plans/plans.mjs';
 
 export function generateMetadata() {
   const claimsOpen = claimAvailability().open;
@@ -40,7 +40,7 @@ export default async function ForGuides({searchParams}:{searchParams:Promise<{q?
     <h1>{claims.open ? 'Claim your guide listing' : 'Find your guide listing'}</h1>
     <p className="lead">{claims.open ? `Your listing is free to claim. Find your business, sign in with ${signInMethod}, and tell us how we can verify it’s yours.` : 'Search for your name or business to find your profile.'}</p>
     <p>Rate Your Guide charges no booking fee or commission. Anglers book directly with you.</p>
-    {!query && <a className="founding-jump" href="#websites">Need a website? Plans from ${Math.min(...WEBSITE_PLANS.map(plan=>plan.monthly))} a month</a>}{' '}
+    {!query && <a className="founding-jump" href="#websites">Need a website? ${Math.min(...OPEN_WEBSITE_PLANS.map(plan=>plan.monthly))} a month</a>}{' '}
     {showPremium && !query && <a className="founding-jump" href="#founding-captain">See what Founding Captain includes · {FOUNDING_PREMIUM_OFFER.priceLabel}</a>}
     <div className="captain-entry-columns">
       <section className="captain-entry-find" aria-label="Find your listing">

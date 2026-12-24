@@ -53,7 +53,7 @@ function fixture(clock={}){
   const requests=[],claim=deferred();
   const imports={
     react,'react/jsx-runtime':{jsx,jsxs:jsx},'./AuthPanel':{client:{auth}},
-    'next/link':{},'@/lib/website-plans/plans.mjs':{WEBSITE_PLANS:[],US_STATES:[]},
+    'next/link':{},'@/lib/website-plans/plans.mjs':{WEBSITE_PLANS:[],OPEN_WEBSITE_PLANS:[],isOpenPlan:()=>true,US_STATES:[]},
     '@/lib/launch-client':{createLaunchClient:()=>({claimAvailability:async()=>true,claimStatus:async()=>'none',
       submitClaim:()=>claim.promise})},
     './ClaimForm':{ClaimForm:'claim'},'./AmenitiesChecklist':{AmenitiesChecklist:'checklist',

@@ -96,7 +96,7 @@ export default function WebsiteRequestQueue({epoch,getAccessToken}:{epoch:number
         {!(item.subscriptionStatus&&!['canceled','incomplete_expired'].includes(item.subscriptionStatus))&&<fieldset disabled={busy}>
           <legend>Send checkout link</legend>
           <label>Plan <select value={(terms[item.id]??item).plan} onChange={e=>{const plan=e.target.value as Plan;setTerms(map=>({...map,[item.id]:{...(map[item.id]??{plan:item.plan,billing:item.billing}),plan}}))}}>
-            <option value="starter">Starter</option><option value="booked">Booked</option>
+            <option value="starter">Starter</option><option value="booked" disabled>Booked (coming soon)</option>
           </select></label>
           <label>Billing <select value={(terms[item.id]??item).billing} onChange={e=>{const billing=e.target.value as Billing;setTerms(map=>({...map,[item.id]:{...(map[item.id]??{plan:item.plan,billing:item.billing}),billing}}))}}>
             <option value="monthly">Monthly</option><option value="annual">Yearly</option>

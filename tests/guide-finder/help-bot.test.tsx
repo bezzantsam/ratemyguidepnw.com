@@ -25,7 +25,7 @@ import { SITE_TOPICS, claimsOpen, matchSiteFacts, siteFacts, siteRules } from '.
 import { executeTool, CardRegistry } from '../../lib/guide-finder/tools';
 import type { SiteFactCard } from '../../lib/guide-finder/types';
 import { claimAvailability } from '../../lib/guide-claims';
-import { FOUNDING_OFFER, WEBSITE_PLANS, annualPrice } from '../../lib/website-plans/plans.mjs';
+import { FOUNDING_OFFER, OPEN_WEBSITE_PLANS, WEBSITE_PLANS, annualPrice } from '../../lib/website-plans/plans.mjs';
 import { FOUNDING_PREMIUM_OFFER } from '../../lib/guide-premium/founding-offer.mjs';
 import { readReply } from './helpers';
 
@@ -188,11 +188,12 @@ test('site facts: website plan prices are exactly the ones in plans.mjs, and no 
     const facts = siteFacts(env);
     const websites = facts.find((fact) => fact.id === 'websites');
     assert.ok(websites);
-    for (const plan of WEBSITE_PLANS) {
+    assert.ok(websites.lines.some((line) => line.startsWith('Booked: coming soon, not available yet.')));
+    for (const plan of OPEN_WEBSITE_PLANS) {
       assert.ok(websites.lines.some((line) => line.startsWith(`${plan.name}: ${usd(plan.monthly)} per month, or ${usd(annualPrice(plan.monthly))} per year (two months free).`)), plan.name);
     }
     assert.match(factText([websites]), new RegExp(`first ${FOUNDING_OFFER.months} months free`));
-    const allowed = new Set([...WEBSITE_PLANS.flatMap((plan) => [usd(plan.monthly), usd(annualPrice(plan.monthly))]), FOUNDING_PREMIUM_OFFER.formattedPrice.split(' ')[0]]);
+    const allowed = new Set([...OPEN_WEBSITE_PLANS.flatMap((plan) => [usd(plan.monthly), usd(annualPrice(plan.monthly))]), FOUNDING_PREMIUM_OFFER.formattedPrice.split(' ')[0]]);
     for (const amount of factText(facts).match(/\$[\d,.]+/g) ?? []) assert.ok(allowed.has(amount.replace(/\.$/, '')), `${amount} comes from plans.mjs or founding-offer.mjs`);
   }
   // No price is typed into the knowledge file itself.
@@ -251,7 +252,7 @@ test('search mode: a site question is answered with the site facts, no listings,
   assert.equal(reply.cards.length, 0);
   assert.deepEqual(reply.followups, []);
   assert.match(reply.text, /Rate Your Guide’s own pages/);
-  for (const plan of WEBSITE_PLANS) assert.match(factText(facts), new RegExp(`\\${usd(plan.monthly)} per month`));
+  for (const plan of OPEN_WEBSITE_PLANS) assert.match(factText(facts), new RegExp(`\\${usd(plan.monthly)} per month`));
   // Without site facts wired (the old deployment shape) nothing changes.
   const plain = await readReply(await makeHandler(SEARCH, { site: null })(post({ question: 'tarpon near Islamorada' })));
   assert.equal(siteEvent(plain.events).length, 0);

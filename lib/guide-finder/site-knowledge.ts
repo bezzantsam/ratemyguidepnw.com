@@ -100,7 +100,7 @@ export function siteFacts(env: Env): SiteFact[] {
     id: 'websites', title: 'Website plans for guides', href: '/for-guides#websites', linkLabel: 'See website plans',
     lines: [
       'A professional site for your guide business, built and hosted for you. Keep your Rate Your Guide listing free either way. Your plan never changes your rating or where you appear in search.',
-      ...WEBSITE_PLANS.map((plan) => `${plan.name}: ${usd(plan.monthly)} per month, or ${usd(annualPrice(plan.monthly))} per year (two months free). ${plan.summary}`),
+      ...WEBSITE_PLANS.map((plan) => plan.comingSoon ? `${plan.name}: coming soon, not available yet. ${plan.summary}` : `${plan.name}: ${usd(plan.monthly)} per month, or ${usd(annualPrice(plan.monthly))} per year (two months free). ${plan.summary}`),
       'No setup fee. Monthly plans can be cancelled any time. If you already own a domain, it stays registered to you.',
       `While founding spots remain, the plans section shows a founding guide offer: the first ${FOUNDING_OFFER.months} months free, then the plan renews at its normal price.`,
       'Tell us about your business. We’ll reply by email with a plan for your site. You won’t be charged until you approve it.',

@@ -21,9 +21,11 @@ export default async function WebsitePlans() {
     <div className="website-plan-grid">
       {WEBSITE_PLANS.map(plan => <article key={plan.id} className="website-plan">
         <h3>{plan.name}</h3>
-        <p className="website-plan-price"><strong>{usd(plan.monthly)}</strong> per month</p>
-        <p className="website-plan-note">or {usd(annualPrice(plan.monthly))} per year (two months free)</p>
-        {founding && <p className="website-plan-founding">Founding guides: first {FOUNDING_OFFER.months} months free,
+        {plan.comingSoon ? <p className="website-plan-price"><strong>Coming soon</strong></p> : <>
+          <p className="website-plan-price"><strong>{usd(plan.monthly)}</strong> per month</p>
+          <p className="website-plan-note">or {usd(annualPrice(plan.monthly))} per year (two months free)</p>
+        </>}
+        {founding && !plan.comingSoon && <p className="website-plan-founding">Founding guides: first {FOUNDING_OFFER.months} months free,
           then {usd(plan.monthly)}/month (or {usd(annualPrice(plan.monthly))}/year). Cancel any time before then and you
           pay nothing.</p>}
         <p>{plan.summary}</p>

@@ -3,7 +3,7 @@
 import {useEffect,useId,useRef,useState,type FormEvent} from 'react';
 import AuthPanel from './AuthPanel';
 import {useAccountScope,type AccountScope} from './useAccountScope';
-import {US_STATES,WEBSITE_PLANS,isStateCode} from '@/lib/website-plans/plans.mjs';
+import {OPEN_WEBSITE_PLANS,US_STATES,isOpenPlan,isStateCode} from '@/lib/website-plans/plans.mjs';
 
 type Fields={plan:string;billing:string;businessName:string;state:string;currentWebsite:string;phone:string;notes:string};
 type Draft=Fields&{requestId:string;savedAt:number};
@@ -15,7 +15,7 @@ function load(draftKey:string|null):Draft{
   if(draftKey)try{
     const item=JSON.parse(window.localStorage.getItem(draftKey)??'null');
     if(item&&typeof item.requestId==='string'&&typeof item.savedAt==='number'&&item.savedAt>Date.now()-lifetime&&
-      Object.keys(empty).every(key=>typeof item[key]==='string'))return item;
+      Object.keys(empty).every(key=>typeof item[key]==='string'))return isOpenPlan(item.plan)?item:{...item,plan:empty.plan,requestId:crypto.randomUUID()};
   }catch{/* Storage is optional. */}
   return {...empty,...previewPrefill(window.location.search),requestId:crypto.randomUUID(),savedAt:Date.now()};
 }
@@ -140,7 +140,7 @@ function RequestDraft({account}:{account:AccountScope}){
     {session==='out'&&<p>Sign in before entering details. Signing in clears unsigned edits on this device.</p>}
     <form className="launch-form website-request-form" onSubmit={submit}>
       <fieldset><legend>Plan</legend>
-        {WEBSITE_PLANS.map(plan=><label key={plan.id} className="website-choice"><input type="radio" name="plan" value={plan.id}
+        {OPEN_WEBSITE_PLANS.map(plan=><label key={plan.id} className="website-choice"><input type="radio" name="plan" value={plan.id}
           checked={draft.plan===plan.id} disabled={busy} onChange={()=>edit({plan:plan.id})}/> {plan.name} (${plan.monthly}/month)</label>)}
       </fieldset>
       <fieldset><legend>Billing</legend>
