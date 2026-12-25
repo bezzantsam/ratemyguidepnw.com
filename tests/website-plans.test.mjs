@@ -119,3 +119,36 @@ test('paused requests and bidi/control characters', async () => {
   const generic = fake({rpcResult: {data: null, error: {code: 'P0001'}}});
   assert.equal((await handleWebsiteRequests(req(good), generic.createClient, env)).status, 503);
 });
+
+test('a saved request emails the owner once, with the guide as reply-to; a failed email never fails the request', async () => {
+  const {sendWebsiteRequestAlert} = await import('../lib/website-plans/alert.mjs');
+  const mailEnv = {VERCEL_ENV: 'production', RMG_REVIEW_ALERT_OWNER_EMAIL: 'owner@site.example', RMG_REVIEW_ALERT_FROM: 'Site <alerts@site.example>',
+    RMG_REVIEW_ALERT_RESEND_API_KEY: 're_x', RMG_REVIEW_ALERT_DB_KEY: 'a'.repeat(64)};
+  let details;
+  const withEmail = {...user, email: 'guide@boat.example'};
+  const res = await handleWebsiteRequests(req(good), fake({authUser: withEmail}).createClient, env, {submitted: d => { details = d; }});
+  assert.equal(res.status, 200);
+
+  const sent = [];
+  const reply = (status, body) => new Response(JSON.stringify(body), {status});
+  const ok = async (url, init) => { sent.push({key: init.headers['Idempotency-Key'], ...JSON.parse(init.body)}); return reply(200, {id: rid}); };
+  assert.equal(await sendWebsiteRequestAlert(details, mailEnv, ok), 'sent');
+  assert.equal(sent.length, 1);
+  assert.deepEqual([sent[0].to, sent[0].reply_to, sent[0].key], [['owner@site.example'], ['guide@boat.example'], 'website-request/' + rid]);
+  assert.match(sent[0].subject, /Reel Deal Charters/);
+  assert.match(sent[0].text, /\(503\) 555-0100[\s\S]*Line one\nLine two/);
+
+  let tries = 0;
+  const flaky = async (...a) => ++tries < 3 ? reply(500, {}) : ok(...a);
+  assert.equal(await sendWebsiteRequestAlert(details, mailEnv, flaky, async () => {}), 'sent');
+  assert.equal(sent[1].key, sent[0].key, 'a retry reuses the same key');
+  assert.equal(await sendWebsiteRequestAlert(details, mailEnv, async () => reply(500, {}), async () => {}), 'failed');
+  assert.equal(await sendWebsiteRequestAlert(details, {...mailEnv, VERCEL_ENV: 'preview'}, ok), 'skipped');
+  assert.equal(sent.length, 2, 'previews never email');
+
+  const broken = await handleWebsiteRequests(req(good), fake().createClient, env, {submitted: () => { throw Error('mail down'); }});
+  assert.equal(broken.status, 200);
+  let called = false;
+  await handleWebsiteRequests(req(good), fake({rpcResult: {data: null, error: {code: 'P4290'}}}).createClient, env, {submitted: () => { called = true; }});
+  assert.equal(called, false, 'nothing is emailed when nothing was saved');
+});
