@@ -9,7 +9,7 @@ import {STRIPE_WEBHOOK_EVENTS} from '../lib/guide-premium/webhook.mjs';
 
 const env = {
   RMG_WEBSITE_CHECKOUT_ENABLED:'true', RMG_WEBSITE_WEBHOOK_ENABLED:'true',
-  NEXT_PUBLIC_SUPABASE_URL:'http://localhost:9876', NEXT_PUBLIC_SUPABASE_ANON_KEY:'fixture-public',
+  NEXT_PUBLIC_SUPABASE_URL:'http://localhost:9876', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'fixture-public',
   SUPABASE_SERVICE_ROLE_KEY:'fixture-service', NEXT_PUBLIC_SITE_URL:'https://guides.example',
   STRIPE_SECRET_KEY:'sk_test_fixture', STRIPE_WEBHOOK_SECRET:'whsec_premium', STRIPE_WEBSITE_WEBHOOK_SECRET:'whsec_website',
   STRIPE_WEBSITE_STARTER_MONTHLY_PRICE_ID:'price_sm', STRIPE_WEBSITE_STARTER_ANNUAL_PRICE_ID:'price_sa',
@@ -52,7 +52,7 @@ function fixture({config = {}, user = {id:userId, email_confirmed_at:'now', is_a
         return retireResult;
       }};
     }
-    assert.equal(key, env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
+    assert.equal(key, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY);
     assert.equal(opts.global.headers.Authorization, 'Bearer guideToken');
     return {auth:{getUser:async () => { calls.push('auth'); return {data:{user}}; }},
       rpc:async (name, params) => {
@@ -111,6 +111,7 @@ test('configuration gates fail closed', () => {
   assert.equal(websiteCheckoutEnabled(env), true);
   assert.equal(websiteWebhookEnabled(env), true);
   for (const override of [
+    {NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:undefined, NEXT_PUBLIC_SUPABASE_ANON_KEY:'legacy'},
     {RMG_WEBSITE_CHECKOUT_ENABLED:undefined}, {RMG_WEBSITE_WEBHOOK_ENABLED:'false'}, {STRIPE_WEBSITE_BOOKED_MONTHLY_PRICE_ID:undefined},
     {STRIPE_WEBSITE_BOOKED_ANNUAL_PRICE_ID:'price_sm'}, {STRIPE_WEBSITE_STARTER_MONTHLY_PRICE_ID:'prod_x'},
     {STRIPE_WEBSITE_WEBHOOK_SECRET:'whsec_premium'}, {STRIPE_WEBSITE_WEBHOOK_SECRET:undefined},
@@ -327,14 +328,20 @@ function event(type, object, extra = {}) {
 function subscription(changes = {}) {
   return {id:subId, object:'subscription', livemode:false, customer:customerId, status:'active', collection_method:'charge_automatically',
     pause_collection:null, cancel_at:null, current_period_end:now + 30 * 86400, metadata:{website_attempt_id:attemptId, website_request_id:requestId},
-    items:{has_more:false, data:[{quantity:1, price:recurring('price_bm','month',3900)}]},
-    latest_invoice:{object:'invoice', livemode:false, subscription:subId, customer:customerId, status:'paid', amount_remaining:0, paid_out_of_band:false},
+    current_period_start:now - 10,
+    items:{has_more:false, data:[{id:'si_site', quantity:1, price:recurring('price_bm','month',3900)}]},
+    latest_invoice:{object:'invoice', id:'in_site', livemode:false, subscription:subId, customer:customerId, status:'paid',
+      amount_remaining:0, paid_out_of_band:false, currency:'usd', amount_paid:3900, billing_reason:'subscription_cycle',
+      lines:{has_more:false, data:[{type:'subscription', subscription_item:'si_site', price:{id:'price_bm'}, proration:false,
+        quantity:1, amount:3900, period:{start:now - 10, end:now + 30 * 86400}}]},
+      charge:{object:'charge', id:'ch_site', livemode:false, invoice:'in_site', customer:customerId, currency:'usd',
+        paid:true, captured:true, amount_captured:3900, status:'succeeded', amount_refunded:0, disputed:false}},
     ...changes};
 }
 const binding = (changes = {}) => ({attemptId, requestId, version:0, bound:false, plan:'booked', billing:'monthly',
   priceId:'price_bm', founding:false, ...changes});
 
-function hook({config = {}, sub = subscription(), lookup = () => ({data:binding()}), session, reconcile = {data:true}, release = {data:true}} = {}) {
+function hook({disputes, config = {}, sub = subscription(), lookup = () => ({data:binding()}), session, reconcile = {data:true}, release = {data:true}} = {}) {
   const calls = [];
   const createClient = (url, key) => {
     assert.equal(key, env.SUPABASE_SERVICE_ROLE_KEY);
@@ -350,7 +357,16 @@ function hook({config = {}, sub = subscription(), lookup = () => ({data:binding(
     const endpoint = new URL(url);
     assert.equal(options.method, 'GET', 'webhook never writes to Stripe');
     calls.push({path:endpoint.pathname, search:endpoint.search});
-    if (endpoint.pathname === '/v1/subscriptions/' + subId) return Response.json(sub);
+    if (endpoint.pathname === '/v1/subscriptions/' + subId) {
+      const expanded = endpoint.searchParams.getAll('expand[]');
+      const snapshot = structuredClone(sub);
+      if (!expanded.includes('items.data.price.currency_options')) delete snapshot.items.data[0].price.currency_options;
+      if (!expanded.includes('latest_invoice.charge')) snapshot.latest_invoice.charge = 'ch_site';
+      return Response.json(snapshot);
+    }
+    if (endpoint.pathname === '/v1/charges/ch_site') return Response.json(sub.latest_invoice.charge);
+    if (endpoint.pathname === '/v1/invoices/in_site') return Response.json(sub.latest_invoice);
+    if (endpoint.pathname === '/v1/disputes' && endpoint.searchParams.get('charge') === 'ch_site' && disputes) return Response.json(disputes);
     if (endpoint.pathname === '/v1/checkout/sessions') return Response.json(session ?? {has_more:false, data:[{object:'checkout.session', livemode:false,
       mode:'subscription', status:'complete', customer:customerId, subscription:subId, client_reference_id:attemptId, currency:'usd', amount_total:3900}]});
     throw Error('unexpected ' + url);
@@ -366,9 +382,11 @@ function hook({config = {}, sub = subscription(), lookup = () => ({data:binding(
 const reconciled = calls => calls.filter(call => call.name === 'rmg_website_reconcile_subscription_v1');
 
 test('webhook endpoint subscribes to its own event list and Premium keeps its own', () => {
-  assert.deepEqual([...WEBSITE_WEBHOOK_EVENTS].sort(), ['checkout.session.completed','checkout.session.expired',
+  assert.deepEqual([...WEBSITE_WEBHOOK_EVENTS].sort(), ['charge.dispute.closed','charge.dispute.created',
+    'charge.dispute.updated','charge.refunded','checkout.session.completed','checkout.session.expired',
     'customer.subscription.created','customer.subscription.deleted',
-    'customer.subscription.paused','customer.subscription.resumed','customer.subscription.updated','invoice.paid','invoice.payment_failed']);
+    'customer.subscription.paused','customer.subscription.resumed','customer.subscription.updated',
+    'invoice.marked_uncollectible','invoice.paid','invoice.payment_failed','invoice.voided']);
   assert.ok(STRIPE_WEBHOOK_EVENTS.includes('charge.refunded'), 'Premium list unchanged');
 });
 
@@ -392,7 +410,7 @@ test('webhook signature: exact bytes, own secret, tolerance and version are enfo
   assert.equal((await versioned.run({...completed, api_version:'2025-01-01'})).status, 400);
   assert.equal(versioned.calls.length, 0);
   const unsupported = hook();
-  assert.equal((await unsupported.run(event('charge.refunded', {invoice:'in_1'}))).status, 200);
+  assert.equal((await unsupported.run(event('customer.created', {}))).status, 200);
   assert.equal(unsupported.calls.length, 0);
   assert.equal((await hook({config:{RMG_WEBSITE_WEBHOOK_ENABLED:'false'}}).run(completed)).status, 503);
 });
@@ -556,7 +574,7 @@ test('founding webhook: a trial counts as active only for a founding attempt wit
 
 test('expired Checkout sessions hand their founding spot back through the signed webhook', async () => {
   const expired = event('checkout.session.expired', {object:'checkout.session', mode:'subscription', status:'expired',
-    client_reference_id:attemptId});
+    client_reference_id:attemptId, metadata:{website_attempt_id:attemptId}});
   const h = hook();
   assert.equal((await h.run(expired)).status, 200);
   assert.deepEqual(h.calls, [{name:'rmg_website_release_founding_v1', params:{p_attempt_id:attemptId, p_live_mode:false}}]);
@@ -565,7 +583,8 @@ test('expired Checkout sessions hand their founding spot back through the signed
   for (const release of [{error:{code:'XX000'}}, {data:null}]) {
     assert.equal((await hook({release}).run(expired)).status, 503, 'retry until the release is recorded');
   }
-  for (const object of [{mode:'payment', status:'expired', client_reference_id:attemptId},
+  for (const object of [{mode:'subscription',status:'expired',client_reference_id:attemptId},
+    {mode:'payment', status:'expired', client_reference_id:attemptId},
     {mode:'subscription', status:'open', client_reference_id:attemptId}, {mode:'subscription', status:'expired', client_reference_id:'x'}]) {
     const ignored = hook();
     assert.equal((await ignored.run(event('checkout.session.expired', object))).status, 200);
@@ -574,4 +593,90 @@ test('expired Checkout sessions hand their founding spot back through the signed
   const wrongVersion = hook();
   assert.equal((await wrongVersion.run({...expired, api_version:'2025-01-01'})).status, 400);
   assert.equal(wrongVersion.calls.length, 0);
+});
+
+test('missing website bindings request redelivery, known historical subscriptions are harmless', async () => {
+  const paid = event('invoice.paid', {subscription:subId});
+  const missing = hook({lookup:() => ({data:null})});
+  assert.equal((await missing.run(paid)).status, 503);
+  assert.equal(reconciled(missing.calls).length, 0);
+  const old = hook({lookup:() => ({data:{superseded:true}})});
+  assert.equal((await old.run(paid)).status, 200);
+  assert.equal(old.calls.length, 1);
+  const broken = subscription();
+  delete broken.items.data[0].price.currency_options;
+  const h = hook({sub:broken});
+  assert.equal((await h.run(paid)).status, 503);
+  assert.equal(reconciled(h.calls).length, 0);
+});
+
+const bound = () => ({data:binding({bound:true, version:5})});
+test('a regular renewal must cover the current term in full, even on a delayed paid event', async () => {
+  for (const change of [
+    s => {s.latest_invoice.amount_paid=0}, s => {s.latest_invoice.charge=null},
+    s => {s.latest_invoice.charge.captured=false}, s => {s.latest_invoice.charge.amount_captured=1},
+    s => {s.latest_invoice.charge.amount_refunded=1}, s => {s.latest_invoice.lines.data[0].period.start--},
+    s => {s.latest_invoice.lines.data[0].proration=true}, s => {s.latest_invoice.lines.data[0].price.id='price_other'},
+  ]) {
+    const sub=subscription();
+    change(sub);
+    const h=hook({sub,lookup:bound});
+    assert.equal((await h.run(event('invoice.paid',{subscription:subId}))).status,200);
+    assert.equal(reconciled(h.calls)[0].params.p_active,false,String(change));
+  }
+});
+
+test('annual renewal uses the pinned yearly amount and caps coverage at scheduled cancellation', async () => {
+  const sub=subscription({cancel_at:now+1234,current_period_end:now+365*86400});
+  sub.items.data[0].price=catalog.price_sa;
+  const invoice=sub.latest_invoice, line=invoice.lines.data[0];
+  line.price.id='price_sa';
+  line.period.end=sub.current_period_end;
+  invoice.amount_paid=invoice.charge.amount_captured=line.amount=19000;
+  const h=hook({sub,lookup:()=>({data:binding({bound:true,plan:'starter',billing:'annual',priceId:'price_sa'})})});
+  assert.equal((await h.run(event('invoice.payment_failed',{subscription:subId}))).status,200);
+  const result=reconciled(h.calls)[0].params;
+  assert.equal(result.p_active,true);
+  assert.equal(result.p_period_end,new Date(sub.cancel_at*1000).toISOString());
+});
+
+test('refund and dispute events reconcile the current charge, including a won dispute and stale refund',async()=>{
+  for(const [type,refund,status,active] of [
+    ['charge.refunded',3900,null,false],['charge.refunded',0,null,true],
+    ['charge.dispute.created',0,'needs_response',false],['charge.dispute.closed',0,'lost',false],
+    ['charge.dispute.closed',0,'won',true],['charge.dispute.updated',0,'under_review',false],
+  ]){
+    const sub=subscription();
+    Object.assign(sub.latest_invoice.charge,{amount_refunded:refund,disputed:Boolean(status)});
+    const h=hook({lookup:bound,sub,disputes:{has_more:false,data:[{status,charge:'ch_site',livemode:false}]}});
+    assert.equal((await h.run(event(type,status?{charge:'ch_site'}:{invoice:'in_site'}))).status,200,type);
+    assert.equal(reconciled(h.calls)[0].params.p_active,active,type);
+  }
+  const foreign=hook();
+  assert.equal((await foreign.run(event('charge.refunded',{invoice:null}))).status,200);
+  assert.equal(foreign.calls.length,0);
+});
+
+test('half-enabled configurations preserve billing access and never create a new checkout',async()=>{
+  for(const config of [{RMG_WEBSITE_WEBHOOK_ENABLED:undefined},{RMG_WEBSITE_CHECKOUT_ENABLED:undefined},
+    {STRIPE_WEBSITE_BOOKED_ANNUAL_PRICE_ID:undefined}]){
+    const h=fixture({config});
+    assert.equal((await h.run(offerBody)).status,503);
+    assert.equal((await h.run(checkoutBody)).status,503);
+    assert.equal((await (await h.run({operation:'view',requestId})).json()).canPay,false);
+    assert.equal(stripeWrites(h.calls).length,0);
+    assert.equal((await h.run({operation:'portal',requestId})).status,200);
+  }
+  const h=hook({config:{RMG_WEBSITE_CHECKOUT_ENABLED:undefined},lookup:bound});
+  assert.equal((await h.run(event('invoice.paid',{subscription:subId}))).status,200);
+  assert.equal(reconciled(h.calls).length,1);
+});
+
+test('signature covers the full byte stream and rejects over-limit input before any side effect',async()=>{
+  const raw=JSON.stringify(event('customer.created',{name:'café'}),null,2);
+  const h=hook();
+  assert.equal((await h.run(raw)).status,200);
+  assert.equal((await h.run(raw,{timestamp:now+301})).status,400);
+  assert.equal((await h.run(raw+' '.repeat(1024*1024))).status,400);
+  assert.equal(h.calls.length,0);
 });

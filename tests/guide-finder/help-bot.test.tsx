@@ -192,7 +192,7 @@ test('site facts: website plan prices are exactly the ones in plans.mjs, and no 
     for (const plan of OPEN_WEBSITE_PLANS) {
       assert.ok(websites.lines.some((line) => line.startsWith(`${plan.name}: ${usd(plan.monthly)} per month, or ${usd(annualPrice(plan.monthly))} per year (two months free).`)), plan.name);
     }
-    assert.match(factText([websites]), new RegExp(`first ${FOUNDING_OFFER.months} months free`));
+    assert.match(factText([websites]), new RegExp(`first ${FOUNDING_OFFER.trialDays} days free`));
     const allowed = new Set([...OPEN_WEBSITE_PLANS.flatMap((plan) => [usd(plan.monthly), usd(annualPrice(plan.monthly))]), FOUNDING_PREMIUM_OFFER.formattedPrice.split(' ')[0]]);
     for (const amount of factText(facts).match(/\$[\d,.]+/g) ?? []) assert.ok(allowed.has(amount.replace(/\.$/, '')), `${amount} comes from plans.mjs or founding-offer.mjs`);
   }

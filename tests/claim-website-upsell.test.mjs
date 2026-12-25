@@ -164,7 +164,7 @@ test('"Not yet" shows the website offer, founding line only while spots are left
   findAll(tree, n => n.type === 'input' && n.props.type === 'radio')[1].props.onChange();
   tree = render();
   const offer = find(tree, n => n.props?.className === 'claim-website-offer');
-  assert.equal(text(offer.props.children[0]), 'We build websites for guides. $19/month, and as one of our first 10 founding guides your first 3 months are free. Cancel before then and you pay nothing.');
+  assert.equal(text(offer.props.children[0]), 'We build websites for guides. $19/month, and as one of our first 10 founding guides your first 90 days are free. Cancel before then and you pay nothing.');
   assert.match(text(offer), /4 of 10 founding spots left\./);
   const box = find(offer, n => n.type === 'input' && n.props.type === 'checkbox');
   assert.equal(box.props.checked, false);

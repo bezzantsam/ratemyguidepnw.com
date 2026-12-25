@@ -15,7 +15,7 @@ export default async function WebsitePlans() {
     {founding && <div className="website-founding" role="note">
       <p><strong>{foundingHeadline(founding)}</strong></p>
       <p>For the first {founding.cap} guides who subscribe. Your card is saved at checkout but not charged
-        for {FOUNDING_OFFER.months} months. After that your plan renews at its normal price. Cancel any time before
+        for {FOUNDING_OFFER.trialDays} days. After that your plan renews at its normal price. Cancel any time before
         then and you pay nothing.</p>
     </div>}
     <div className="website-plan-grid">
@@ -25,7 +25,7 @@ export default async function WebsitePlans() {
           <p className="website-plan-price"><strong>{usd(plan.monthly)}</strong> per month</p>
           <p className="website-plan-note">or {usd(annualPrice(plan.monthly))} per year (two months free)</p>
         </>}
-        {founding && !plan.comingSoon && <p className="website-plan-founding">Founding guides: first {FOUNDING_OFFER.months} months free,
+        {founding && !plan.comingSoon && <p className="website-plan-founding">Founding guides: first {FOUNDING_OFFER.trialDays} days free,
           then {usd(plan.monthly)}/month (or {usd(annualPrice(plan.monthly))}/year). Cancel any time before then and you
           pay nothing.</p>}
         <p>{plan.summary}</p>

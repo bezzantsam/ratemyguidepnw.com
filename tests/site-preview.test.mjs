@@ -137,11 +137,11 @@ test('national fixture: card facts only (departure, species, water types, vessel
 });
 
 test('banner: the founding offer and prices come from the plans; the CTA opens the website request with the listing filled in', () => {
-  assert.equal(model.PREVIEW_OFFER, 'Founding guides: first 3 months free, then $19/month.');
+  assert.equal(model.PREVIEW_OFFER, 'Founding guides: first 90 days free, then $19/month.');
   assert.equal(model.STARTER_MONTHLY, plans.WEBSITE_PLANS[0].monthly);
   const markup = html(model.buildSitePreview(oregon));
   assert.match(markup, /Preview — this is what your site could look like\./);
-  assert.match(markup, /Founding guides: first 3 months free, then \$19\/month\./);
+  assert.match(markup, /Founding guides: first 90 days free, then \$19\/month\./);
   assert.match(markup, /href="\/for-guides\?business=Reel\+Deal\+Guide\+Service&amp;state=OR#website-request"[^>]*>Get this website/);
   assert.equal(paths.websiteRequestHref('X Y', 'oregon'), '/for-guides?business=X+Y#website-request');
   assert.ok(!markup.includes('Claim your free listing'), 'no claim link without claimHref');

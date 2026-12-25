@@ -26,7 +26,7 @@ test('founding spots: reads only the public count for the deployment mode, with 
   assert.deepEqual(f.calls[0], {url:env.NEXT_PUBLIC_SUPABASE_URL, key:'fixture-public', persist:false});
   assert.deepEqual(f.calls[1], {name:'rmg_website_founding_spots_v1', params:{p_live_mode:false}});
   assert.equal(f.calls[2].signal, signal);
-  assert.equal(foundingHeadline({left:3, cap:10}), 'Founding guide offer: first 3 months free — 3 of 10 spots left');
+  assert.equal(foundingHeadline({left:3, cap:10}), 'Founding guide offer: first 90 days free — 3 of 10 spots left');
 });
 
 test('founding spots: hidden when none are left or anything is in doubt', async () => {

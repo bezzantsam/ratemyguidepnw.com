@@ -116,7 +116,7 @@ export default function AuthPanel({moderatorReview,onSignedIn,profilePath,return
   if(returnPath==='/suggest-guide')return origin+returnPath;
   // Auth appends its response as a fragment, so the return carries no fragment of its own.
   if(returnPath==='/for-guides')return origin+'/for-guides?intent=website';
-  if(returnPath&&/^\/website-checkout\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/.test(returnPath))return origin+returnPath;
+  if(returnPath&&/^\/website-checkout\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}(?:\?checkout=return)?$/.test(returnPath))return origin+returnPath;
   if(claimIntent&&profilePath)return origin+guideAuthRedirectPath(`${profilePath}?intent=claim`,profilePath,true);
   const params=new URLSearchParams(search);
   params.delete('returnTo');

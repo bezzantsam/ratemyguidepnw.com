@@ -17,7 +17,7 @@ function find(node,predicate) {
   if(predicate(node)) return node;
   for(const child of [node.props?.children].flat(Infinity)){const result=find(child,predicate);if(result)return result}
 }
-function setup({moderator=false,moderatorReview=null,authCheck=false,emailOnly=false,googleEnabled=true,claimIntent=false,profile='/guides/og-0002254',oauthReply=async()=>({data:{url:'https://provider.invalid'},error:null}),otpReply=async()=>({error:null}),storage=new Map(),getSession=async()=>({data:{session:null},error:null}),sessionStorage=new Map(),onSignedIn}={}) {
+function setup({returnPath,moderator=false,moderatorReview=null,authCheck=false,emailOnly=false,googleEnabled=true,claimIntent=false,profile='/guides/og-0002254',oauthReply=async()=>({data:{url:'https://provider.invalid'},error:null}),otpReply=async()=>({error:null}),storage=new Map(),getSession=async()=>({data:{session:null},error:null}),sessionStorage=new Map(),onSignedIn}={}) {
   const cells=[], scrolled=[];let cursor=0,effects=[],listener,oauth,otp,replaced;
   const location={origin:'https://preview.example',pathname:profile??'/saved',search:'?intent=review',hash:'#write-review'};
   const jobs=new Map(),events=new Map();let timer=0,signOutOptions;
@@ -42,7 +42,7 @@ function setup({moderator=false,moderatorReview=null,authCheck=false,emailOnly=f
   const document={getElementById:id=>({scrollIntoView:()=>scrolled.push(id)})};
   const emailRequests=compile('lib/auth-email-request.ts',{},{window:browser});
   const panel=compile('components/AuthPanel.tsx',{react,'@supabase/supabase-js':{createClient:()=>({auth})},'@/lib/canonical-share':canonical,'@/lib/review-search-return':context,'@/lib/auth-email-request':emailRequests},{window:browser,document,Event,URLSearchParams,process:{env:{NEXT_PUBLIC_SUPABASE_URL:'https://example.invalid',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'public',NEXT_PUBLIC_RMG_GOOGLE_AUTH_ENABLED:googleEnabled?'true':undefined}}});
-  return {profile,location,scrolled,get oauth(){return oauth},get otp(){return otp},get otpCalls(){return otpCalls},get replaced(){return replaced},get signOutOptions(){return signOutOptions},render(){cursor=0;effects=[];return panel.default({profilePath:moderator?undefined:profile,moderator,moderatorReview,authCheck,emailOnly,claimIntent,onSignedIn})},start(){for(const fn of effects)fn()},resume(){events.get('pageshow')?.()},emit(session){listener('SIGNED_IN',session)},
+  return {profile,location,scrolled,get oauth(){return oauth},get otp(){return otp},get otpCalls(){return otpCalls},get replaced(){return replaced},get signOutOptions(){return signOutOptions},render(){cursor=0;effects=[];return panel.default({returnPath,profilePath:moderator?undefined:profile,moderator,moderatorReview,authCheck,emailOnly,claimIntent,onSignedIn})},start(){for(const fn of effects)fn()},resume(){events.get('pageshow')?.()},emit(session){listener('SIGNED_IN',session)},
     flush(){for(const [id,fn] of jobs){jobs.delete(id);fn()}}};
 }
 
@@ -310,4 +310,70 @@ test('moderator sign-in retains the validated review reference and Oregon suffix
  await new Promise(setImmediate);
  assert.equal(h.otp.options.emailRedirectTo,'https://preview.example/admin?source=OG.9999001.F%26F&review='+id);
  assert.equal(h.otp.options.shouldCreateUser,false);
+});
+
+test('website email sign-in keeps only the checkout UUID and fixed return marker', async()=>{
+  const path='/website-checkout/3c1f0a2e-5b7d-4e8f-9a01-23456789abcd';
+  for(const suffix of ['', '?checkout=return', '?returnTo=https://foreign.invalid', '#x', '/next']){
+    const h=setup({profile:null,authCheck:true,emailOnly:true,returnPath:path+suffix});
+    find(h.render(),n=>n.type==='input').props.onChange({target:{value:'guide@example.invalid'}});
+    find(h.render(),n=>n.type==='button'&&n.props.children==='Email me a sign-in link').props.onClick();
+    await new Promise(setImmediate);
+    const dest=new URL(h.otp.options.emailRedirectTo);
+    assert.equal(dest.origin,h.location.origin);
+    assert.equal(dest.pathname+dest.search,['','?checkout=return'].includes(suffix)?path+suffix:'/saved');
+    assert.equal(dest.hash,'');
+  }
+});
+
+test('checkout isolates account changes and refreshes an uncertain return without offering a second payment', async()=>{
+  let listener,timer,session={user:{id:'first'},access_token:'fixture'},cursor=0;
+  const cells=[],effects=[],replies=[
+    {offer:{plan:'starter',billing:'monthly',expiresAt:'2030-01-01',amounts:{recurring:1900}},canPay:true,founding:{spotsLeft:0}},
+    {businessName:'Private Guide',subscription:{plan:'starter',billing:'monthly',status:'active',active:false},canManage:true},
+  ];
+  const react={
+    useState(initial){const i=cursor++;if(!(i in cells))cells[i]=initial;
+      return [cells[i],v=>{cells[i]=typeof v==='function'?v(cells[i]):v}]},
+    useEffect(fn){effects.push(fn)},
+  };
+  const client={auth:{getSession:async()=>({data:{session}}),onAuthStateChange(fn){
+    listener=fn;return {data:{subscription:{unsubscribe(){}}}};
+  }}};
+  const page=compile('components/WebsiteCheckout.tsx',{react,'./AuthPanel':{client},
+    '@/lib/website-plans/plans.mjs':{WEBSITE_PLANS:[],FOUNDING_OFFER:{trialDays:90,months:3}}},{
+    window:{setTimeout(fn){timer=fn},clearTimeout(){timer=null}},
+    queueMicrotask,
+    fetch:async(_,init)=>{
+      assert.equal(JSON.parse(init.body).operation,'view');
+      return replies.length?Response.json(replies.shift()):new Response(null,{status:503});
+    },
+  });
+  function render(fn,props,start=0){cursor=start;effects.length=0;return fn(props)}
+  function text(node){
+    if(Array.isArray(node))return node.map(text).join('');
+    return typeof node==='string'?node:textChild(node);
+  }
+  function textChild(node){return node?.props?text(node.props.children):''}
+  const props={requestId:'3c1f0a2e-5b7d-4e8f-9a01-23456789abcd',result:'return'};
+  const owner=()=>render(page.default,props);
+  owner();const cleanup=effects[0]();
+  await new Promise(setImmediate);
+  assert.match(text(owner()),/Don’t pay again/);
+  assert.doesNotMatch(text(owner()),/Approve and pay/);
+  timer();
+  await new Promise(setImmediate);
+  assert.match(text(owner()),/Private Guide.*Not confirmed yet.*Manage billing/);
+  assert.doesNotMatch(text(owner()),/Don’t pay again|· Active/);
+  session={user:{id:'second'},access_token:'other'};
+  listener('SIGNED_IN',session);
+  assert.doesNotMatch(text(owner()),/Private Guide/,'the previous account disappears at once');
+  await new Promise(setImmediate);
+  assert.match(text(owner()),/couldn’t check billing/);
+  assert.doesNotMatch(text(owner()),/Private Guide|Nothing has been charged/);
+  replies.push({subscription:{plan:'starter',billing:'monthly',status:'active',active:true},canManage:true});
+  find(owner(),n=>n.type==='button'&&n.props.children==='Refresh billing status').props.onClick();
+  cleanup();owner();effects[0]();
+  await new Promise(setImmediate);
+  assert.match(text(owner()),/· Active/,'Refresh recovers after a failed check');
 });

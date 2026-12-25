@@ -20,7 +20,7 @@ const STARTER_PRICE=WEBSITE_PLANS[0].monthly;
 /** The offer card's wording: the founding line only while spots are left. */
 export function websiteOfferText(spots:FoundingSpots|null|undefined):string {
   return spots&&spots.left>0
-    ?`We build websites for guides. $${STARTER_PRICE}/month, and as one of our first ${spots.cap} founding guides your first ${FOUNDING_OFFER.months} months are free. Cancel before then and you pay nothing.`
+    ?`We build websites for guides. $${STARTER_PRICE}/month, and as one of our first ${spots.cap} founding guides your first ${FOUNDING_OFFER.trialDays} days are free. Cancel before then and you pay nothing.`
     :`We build websites for guides. $${STARTER_PRICE}/month.`;
 }
 export const PREVIEW_LINK_LABEL='See a free preview of your site';

@@ -11,7 +11,7 @@ type Item={id:string;plan:Plan;billing:Billing;businessName:string;state:string;
 type Sent={link:string;plan:Plan;billing:Billing;expiresAt:string};
 const checkoutErrors:Record<number,string>={403:'Only site admins can send checkout links.',
   409:'This request is closed, already subscribed, or has a checkout open right now. Try again later.',
-  503:'Checkout is not configured (Stripe prices or keys missing or mismatched). Nothing was sent.'};
+  503:'Checkout is unavailable. Refresh to check whether the offer was saved.'};
 type Status='new'|'contacted'|'building'|'live'|'closed';
 const statuses:Status[]=['new','contacted','building','live','closed'];
 const labels:Record<Status,string>={new:'New',contacted:'Contacted',building:'Building',live:'Live',closed:'Closed'};
@@ -28,6 +28,7 @@ export default function WebsiteRequestQueue({epoch,getAccessToken}:{epoch:number
     if(!token)throw new Error('Sign in again.');
     const response=await fetch('/api/website-requests',{method:'POST',cache:'no-store',
       headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(body)});
+    if(response.status===409)throw new Error('Resolve the existing checkout before closing this request.');
     if(response.status===403)throw new Error('This account cannot see website requests.');
     if(!response.ok)throw new Error('Website requests are unavailable right now.');
     return response.json();
@@ -59,6 +60,7 @@ export default function WebsiteRequestQueue({epoch,getAccessToken}:{epoch:number
   }
 
   async function sendCheckout(item:Item){
+    setSent(map=>{const next={...map};delete next[item.id];return next});
     const chosen=terms[item.id]??{plan:item.plan,billing:item.billing};
     setBusy(true);setError('');
     try{
@@ -91,8 +93,8 @@ export default function WebsiteRequestQueue({epoch,getAccessToken}:{epoch:number
         <label>Status <select value={item.status} disabled={busy} onChange={e=>void setStatus(item,e.target.value as Status)}>
           {statuses.map(s=><option key={s} value={s}>{labels[s]}</option>)}
         </select></label>
-        <p>Billing: {item.subscriptionStatus?`subscription ${item.subscriptionStatus}${item.subscriptionActive?(item.subscriptionStatus==='trialing'?' (free trial, card on file)':' (paid)'):''}${item.foundingGuide?' · founding guide':''}`:
-          item.offer?`checkout link sent for ${item.offer.plan==='booked'?'Booked':'Starter'}, ${item.offer.billing==='annual'?'yearly':'monthly'} (open until ${new Date(item.offer.expiresAt).toLocaleDateString()})`:'no checkout link yet'}</p>
+        <p>Billing: {item.subscriptionStatus?`subscription ${item.subscriptionStatus}${item.subscriptionActive?(item.subscriptionStatus==='trialing'?' (free trial, card on file)':' (paid)'):['active','trialing'].includes(item.subscriptionStatus)?' (access not confirmed)':''}${item.foundingGuide?' · founding guide':''}`:
+          item.offer?`checkout link ready for ${item.offer.plan==='booked'?'Booked':'Starter'}, ${item.offer.billing==='annual'?'yearly':'monthly'} (open until ${new Date(item.offer.expiresAt).toLocaleDateString()})`:'no current checkout link'}</p>
         {!(item.subscriptionStatus&&!['canceled','incomplete_expired'].includes(item.subscriptionStatus))&&<fieldset disabled={busy}>
           <legend>Send checkout link</legend>
           <label>Plan <select value={(terms[item.id]??item).plan} onChange={e=>{const plan=e.target.value as Plan;setTerms(map=>({...map,[item.id]:{...(map[item.id]??{plan:item.plan,billing:item.billing}),plan}}))}}>
