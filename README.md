@@ -1,68 +1,69 @@
-# Rate Your Guide — Oregon and Washington fishing guide directory
+# Rate Your Guide
 
-Independent Oregon and Washington fishing-guide discovery, built with Next.js App Router and TypeScript. Registry listings and attributed business information are not current license verification, personal endorsements, ownership verification or booking availability.
+**Live at [rateyourguide.com](https://rateyourguide.com).** An independent directory of 9,000+ fishing guide and charter listings across all 50 states, with angler reviews and an AI assistant that answers questions from the published listings.
 
-**Pre-launch, read-only scope:** search, filtering, stable profile links and listing-source explanations are available in the candidate. Reviews, profile claims, moderation, owner edits and media uploads are unavailable. The ordinary directory must work without a live backend. This application restriction does not prove the separately hosted database or API is secure. Never commit credentials to this public repository.
+Built with Next.js (App Router), React, TypeScript and PostgreSQL (Supabase), and hosted on Vercel.
 
-## Local development and validation
+## What it does
 
-Use **Node 22.x** (declared in `.nvmrc` and `package.json`). The committed npm v3 lockfile records the dependency graph; routine installation must not resolve a new one.
+- **Search and browse** by state, area, water, species or guide name.
+- **Guide profiles** that link to the source behind each listing.
+- **Angler reviews** in a public feed and on guide profiles.
+- **Listing claims.** Guides can ask to claim their free listing, and each request is reviewed before it is approved.
+- **Guide Finder**, an AI assistant that takes plain-language questions.
+
+Listings come from public sources. They are not live license checks, endorsements or proof of availability.
+
+## How the AI assistant works
+
+The code is in `lib/guide-finder/`, and the API route is `app/api/guide-finder/`.
+
+1. **Search runs first.** Ordinary code searches the listings and gives the model the matching rows.
+2. **The model answers or refines.** It can call search tools for a limited number of rounds, and the answer streams to the browser.
+3. **Code builds every listing card.** The model can only cite rows retrieved for that question.
+4. **An output guard checks the text.** It removes links, contact details, prices and citations that do not match a retrieved listing.
+5. **Limits are enforced on the server.** There are per-visitor and site-wide rate limits, daily and monthly spending limits, and a kill switch. When the model is unavailable or a limit is reached, visitors get plain search instead.
+
+The evaluation questions are in `eval/guide-finder/`, including a 300-question set. Defects found by that evaluation have regression tests in `tests/guide-finder/eval-fixes.test.ts`.
+
+## Run it locally
+
+Use **Node 22.x** (see `.nvmrc`).
 
 ```sh
-node --version
 npm run verify:dependencies
 npm ci --no-audit --no-fund
 npm run dev
-# Open the actual local URL printed by Next.js.
-npm run check
-npm run test:isolation
 ```
 
-`verify:dependencies` runs offline. `test:dependencies` checks missing/stale locks, runtime agreement, registry/integrity metadata and install-path boundaries. `check` includes dependency, scientific-data, directory/identity, launch-smoke, TypeScript and production-build checks. Every build runs the offline dependency guard first. These checks are not a complete security audit or editorial approval.
+The AI assistant, sign-in, reviews and claims need server settings that are not in this repository. The assistant is off by default. Never commit credentials here.
 
-## Public application scope
-
-- `/` and `/guides`: guide discovery and URL-backed filters.
-- `/guides/[slug]`: Oregon source-record profiles.
-- `/washington` and `/washington/[id]`: Washington directory and stable source-record profiles.
-- `/guides/verification`: explanations of evidence and unavailable verification.
-- `/waterways` and `/waterways/[slug]`: source-context browsing.
-- `/reviews`, `/claim/[id]` and `/admin`: explicit unavailable states, not working submission or moderation interfaces.
-- `/about`: mission and pre-launch context.
-
-The directory uses static registry data, not a live licensing lookup or a completed database import. The Oregon source has 1,027 registrations. Washington source allocations and unresolved cross-state links are governed by separate tests; matching names alone must not merge people. No guide ratings are invented.
-
-## Separate research and editorial work
-
-Chrome.ai remains a separate research/ML portfolio project. Legacy `/intel/*` pages, public-source datasets and scientific checks remain preserved in this repository; research promotion has been removed from the RMG homepage/navigation. This is not a claim that every legacy route has already been extracted. Historical implementation records remain in Git history and `docs/chinook-intel-integration.md`. Public historical source provenance is recorded in `docs/chinook-2026-source-audit.md`; it is not prospective forecast skill.
-
-Pending research, held observations and proposed Washington identities do not become approved facts through a build or merge. The offline editorial workflow and clearly labeled disposable preview are documented in `docs/qa/editorial-review-workflow.md` and `docs/qa/editorial-visual-rehearsal.md`. Optional later research PRs are not silently included in this candidate.
-
-## Isolated browser validation
-
-Choose a local Chromium/Chrome executable and an explicit Git tree. The runners copy tracked source, excluding credentials and local environment files, into disposable workspaces. Each uses `npm ci`, its own dummy backend and app ports, and its own cleanup. No shared `.next` output or live credentials are used.
+## Tests
 
 ```sh
-TREE=$(git rev-parse 'HEAD^{tree}')
-BROWSER_EXECUTABLE='/path/to/chrome' node scripts/browser-isolation.mjs ordinary "$TREE"
-BROWSER_EXECUTABLE='/path/to/chrome' bash scripts/build-fixture-browser.sh "$TREE"
+npm run check              # dependency, data, directory and launch tests, type check, production build
+npm run test:guide-finder  # AI assistant tests
+npm run test:isolation     # browser test isolation
 ```
 
-For deliberately staged changes, `git write-tree` supplies the test tree; unstaged/untracked work is excluded. Synthetic builds are test-only and must never be deployed.
+GitHub Actions runs the site build workflow on pull requests and on pushes to `main`.
 
-## Release boundary
+## Project layout
 
-See `docs/qa/read-only-launch-handoff.md` and `docs/qa/dependency-reproducibility.md`. Vercel's repository engine override selects Node 22.x for a future authorized deployment, with a frozen install command. Its minor/patch versions remain platform-managed; no existing hosted deployment or setting is changed by these files.
+| Path | Contents |
+| --- | --- |
+| `app/` | Pages and API routes |
+| `components/` | Interface components |
+| `lib/` | Search, listings, assistant and shared logic |
+| `data/` | Public-source listing and research data |
+| `eval/` | AI assistant evaluation questions |
+| `tests/` | Automated tests |
+| `docs/` | Design notes, data contracts and QA records |
 
-Before release, review the exact candidate and CI evidence, confirm the intended hosting project/domain and rollback target, and obtain the applicable release approval. Backend migrations and local authorization/storage proposals are separate work: do not apply them or enable writes as part of the directory release.
+## Releases
 
-## Public search indexing
+Pushing to `main` does not deploy the site. Production releases are packaged, checked and approved separately. Some documents in `docs/` describe earlier stages of the project.
 
-The Production deployment serves the public sitemap at `https://rateyourguide.com/sitemap.xml`.
-It contains directory and information pages, Oregon registry listings and accepted Washington directory listings.
-The site publishes apex canonical and social links. Query URLs and private workflows return a noindex
-directive. Alternate hosts and Preview deployments block indexing and omit the sitemap.
-Previously shared Vercel links still resolve. Application sign-in returns to the requesting app host,
-including protected QA when authorized. `auth.rateyourguide.com` is the chosen
-sender domain. SMTP, Auth delivery templates, and provider return URL approval
-are configured outside this repository.
+## Fishery research
+
+The `/intel` pages, their public-source data and their checks are a separate Chinook salmon research project kept in this repository. See `docs/chinook-intel-integration.md` and `docs/chinook-2026-source-audit.md`.
