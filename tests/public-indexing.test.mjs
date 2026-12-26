@@ -42,7 +42,7 @@ test('clean public pages and the sitemap are crawlable only on the production ap
   const {header, robots} = requestPolicy();
   for (const path of ['/', '/guides', '/california', '/states',
     ...['alabama','alaska','arizona','arkansas','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug),
-    '/explore', '/reviews', '/for-guides', '/washington', '/oregon', '/guides/verification',
+    '/explore', '/reviews', '/for-guides', '/guide-websites', '/washington', '/oregon', '/guides/verification',
     '/privacy', '/terms', '/about', '/explore/oregon-steelhead-guides', '/guides/og-0001225-f-f', '/washington/wa-144', '/kansas/ks-flint-oak', '/robots.txt', '/sitemap.xml']) {
     assert.equal(header(path), null, path);
   }
@@ -99,7 +99,7 @@ test('the sitemap contains exactly the eligible registry profiles and public lan
     assert.equal(url.href, url.origin + url.pathname);
     return url.pathname;
   }));
-  const expected = ['/', '/guides', '/washington', '/explore', '/reviews', '/for-guides', '/about', '/guides/verification', '/privacy', '/terms', '/states', '/oregon',
+  const expected = ['/', '/guides', '/washington', '/explore', '/reviews', '/for-guides', '/guide-websites', '/about', '/guides/verification', '/privacy', '/terms', '/states', '/oregon',
     ...['alabama','alaska','arizona','arkansas','california','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug),
     ...['buoy-10-salmon-guides','umpqua-river-fishing-guides','oregon-steelhead-guides','washington-salmon-guides',
       'washington-walleye-guides','banks-lake-potholes-reservoir-guides'].map(slug => '/explore/' + slug),
@@ -153,7 +153,7 @@ test('optional Search Console ownership metadata appears on the production apex 
   const token = 'synthetic-verification';
   async function homeMetadata(host, environment, value) {
     const env = {VERCEL_ENV:environment, RMG_GOOGLE_SITE_VERIFICATION:value};
-    const deps = Object.fromEntries(['react/jsx-runtime','next/link','./home.module.css','@/lib/guide-finder/config','@/lib/guide-premium/profile-controls','@/lib/review-availability','@/components/HomeWaters','@/components/GuideFinder'].map(key=>[key,{}]));
+    const deps = Object.fromEntries(['react/jsx-runtime','next/link','./home.module.css','@/lib/guide-finder/config','@/lib/guide-premium/profile-controls','@/lib/review-availability','@/components/HomeWaters','@/components/WebsiteOfferBand','@/components/GuideFinder'].map(key=>[key,{}]));
     const share = load('lib/canonical-share.ts',{},env);
     const home = load('app/page.tsx', {...deps,
       'next/headers':{headers:async()=>new Headers({host})},

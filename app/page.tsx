@@ -3,6 +3,7 @@ import {isProductionApex, publicPageMetadata} from '@/lib/canonical-share';
 import {premiumProfileControls} from '@/lib/guide-premium/profile-controls';
 import GuideFinder from '@/components/GuideFinder';
 import HomeWaters from '@/components/HomeWaters';
+import WebsiteOfferBand from '@/components/WebsiteOfferBand';
 import {homeConciergeAvailable} from '@/lib/guide-finder/config';
 import styles from './home.module.css';
 
@@ -62,6 +63,7 @@ export default function Home() {
       {/* Patch 46: the most-listed states and fishing towns, from the published listings; with none, nothing renders.
           Patch 48: directly below the hero and the trust line; Dock Talk is no longer on the home page (it stays on /reviews). */}
       <HomeWaters />
+      <WebsiteOfferBand />
     </main>
   );
 }

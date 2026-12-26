@@ -155,6 +155,7 @@ test('the footer links Oregon, Washington, the ten largest states by card count 
     '@/lib/guide-premium/flags': {premiumPilotEnabled: () => false}, '@/lib/guide-premium/stripe.mjs': {portalLoginUrl: () => null},
     '@/lib/guide-claims': {claimAvailability: () => ({open: false})}, '@/lib/markets': markets,
     '@/components/VisitBeacon': {__esModule: true, default: () => null}, // patch 49: tested in admin-pulse.test.mjs
+    '@/components/WebsiteOfferLink': {__esModule: true, default: () => null}, // patch 71: tested in guide-websites.test.mjs
     '@/components/GuideFinderLauncherMount': {__esModule: true, default: () => null}, // patch 53: tested in help-bot.test.mjs and tests/guide-finder/help-bot.test.tsx
   });
   const nodes = collect(layout.default({children: null}));
@@ -175,6 +176,7 @@ test('the home page (patch 14, 46) is a headline and one search box, no links in
     ...deps, 'react/jsx-runtime': runtime, 'next/link': link, './home.module.css': new Proxy({}, {get: (_, key) => String(key)}),
     'next/headers': {headers: async () => new Headers()}, '@/lib/canonical-share': {...share, publicPageMetadata: () => ({})},
     '@/lib/guide-finder/config': {homeConciergeAvailable: () => false}, '@/components/GuideFinder': {__esModule: true, default: () => null}, '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({searchEnabled: false})}, '@/lib/review-availability': {reviewsOpen: () => true},
+    '@/components/WebsiteOfferBand': {__esModule: true, default: () => null},
     '@/components/HomeWaters': {__esModule: true, default: () => null}, // patch 46: tested in home-search-trust-waters.test.mjs
   });
   const nodes = collect(home.default());

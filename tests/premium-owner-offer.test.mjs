@@ -94,8 +94,7 @@ test('the public guide page shows the approved annual terms only when a claim an
       '@/lib/national-profiles/search-server':{findNationalProfiles:()=>[]},
       '@/lib/guide-premium/flags':{premiumPilotEnabled:()=>flags.premiumPilotEnabled(host)},
       '@/lib/guide-premium/stripe.mjs':stripe,
-      '@/lib/website-plans/plans.mjs':{OPEN_WEBSITE_PLANS},
-      '@/components/WebsitePlans':{default:()=>React.createElement('section',{id:'websites'})},
+      '@/components/WebsiteOfferCard':{default:()=>null},'@/components/WebsiteSectionRedirect':{default:()=>null},
       '@/lib/directory':{directoryEntries:[]},'@/lib/directory-query':{findGuideIdentities:()=>[]},
       '@/lib/guide-premium/profile-controls':{premiumProfileControls:supported=>controls(supported,host)},
       '@/lib/guide-claims':compile('lib/guide-claims.ts',{},{process:{env:host}})

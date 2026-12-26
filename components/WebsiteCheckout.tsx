@@ -144,7 +144,7 @@ export default function WebsiteCheckout({requestId,result}:{requestId:string;res
           <li>No setup fee</li>
         </ul>
         {view.canPay&&(view.founding.reserved||view.founding.spotsLeft>0)&&<p className="website-founding">
-          {view.founding.reserved?'A founding spot is held for this checkout.':`${view.founding.spotsLeft} of ${view.founding.cap} founding spots left.`}{' '}
+          {view.founding.reserved?'A founding spot is held for this checkout.':`For the first ${view.founding.cap} guides.`}{' '}
           If Stripe shows a trial, your first {FOUNDING_OFFER.trialDays} days are free. Your card is then charged automatically unless you cancel first.
         </p>}
         <p>Check the amount due today and the renewal terms in Stripe before approving. Cancel any time from Manage billing.</p>
