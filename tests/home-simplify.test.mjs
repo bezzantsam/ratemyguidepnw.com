@@ -189,6 +189,7 @@ const Link = ({href, children, ...rest}) => React.createElement('a', {href, ...r
 function home({sponsored = false, places = () => null} = {}) {
   const page = load('app/page.tsx', {
     '@/components/HomeWaters': {__esModule: true, default: places},
+    '@/components/WebsiteOfferBand': {__esModule: true, default: () => null},
     '@/components/GuideFinder': {__esModule: true, default: () => null},
     '@/lib/guide-finder/config': {homeConciergeAvailable: () => false},
     'react/jsx-runtime': jsxRuntime, 'next/link': {__esModule: true, default: Link}, 'next/headers': {headers: async () => new Headers()},

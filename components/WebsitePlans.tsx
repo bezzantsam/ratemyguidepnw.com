@@ -1,6 +1,6 @@
 import {createClient} from '@supabase/supabase-js';
 import {FOUNDING_OFFER, WEBSITE_PLANS, annualPrice} from '@/lib/website-plans/plans.mjs';
-import {foundingHeadline, foundingSpots} from '@/lib/website-plans/founding.mjs';
+import {FOUNDING_HEADLINE, foundingSpots} from '@/lib/website-plans/founding.mjs';
 import WebsiteRequestForm from './WebsiteRequestForm';
 
 const usd = (n: number) => '$' + n.toLocaleString('en-US');
@@ -9,12 +9,12 @@ export default async function WebsitePlans() {
   // Shown only while spots remain; hidden whenever the count cannot be read.
   const founding = await foundingSpots({createClient, env: process.env, signal: AbortSignal.timeout(3000)});
   return <section id="websites" className="website-plans" aria-labelledby="website-plans-title">
-    <h2 id="website-plans-title">Need a website? We’ll build it.</h2>
+    <h2 id="website-plans-title">Plans and prices</h2>
     <p className="lead">A professional site for your guide business, built and hosted for you. Keep your Rate Your Guide
       listing free either way. Your plan never changes your rating or where you appear in search.</p>
     {founding && <div className="website-founding" role="note">
-      <p><strong>{foundingHeadline(founding)}</strong></p>
-      <p>For the first {founding.cap} guides who subscribe. Your card is saved at checkout but not charged
+      <p><strong>{FOUNDING_HEADLINE}</strong></p>
+      <p>For the first {founding.cap} guides. Your card is saved at checkout but not charged
         for {FOUNDING_OFFER.trialDays} days. After that your plan renews at its normal price. Cancel any time before
         then and you pay nothing.</p>
     </div>}

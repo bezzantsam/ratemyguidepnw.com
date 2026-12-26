@@ -10,8 +10,8 @@ import {FOUNDING_PREMIUM_OFFER} from '@/lib/guide-premium/founding-offer.mjs';
 import {claimAvailability} from '@/lib/guide-claims';
 import {premiumPilotEnabled} from '@/lib/guide-premium/flags';
 import {portalLoginUrl} from '@/lib/guide-premium/stripe.mjs';
-import WebsitePlans from '@/components/WebsitePlans';
-import {OPEN_WEBSITE_PLANS} from '@/lib/website-plans/plans.mjs';
+import WebsiteOfferCard from '@/components/WebsiteOfferCard';
+import WebsiteSectionRedirect from '@/components/WebsiteSectionRedirect';
 
 export function generateMetadata() {
   const claimsOpen = claimAvailability().open;
@@ -37,10 +37,10 @@ export default async function ForGuides({searchParams}:{searchParams:Promise<{q?
   const galleryAvailable = process.env.RMG_GUIDE_PHOTOS_ENABLED === 'true' &&
     (!claims.washington || process.env.RMG_WA_GUIDE_PHOTOS_ENABLED === 'true');
   return <main className="captain-entry launch-controls">
+    <WebsiteSectionRedirect/>
     <h1>{claims.open ? 'Claim your guide listing' : 'Find your guide listing'}</h1>
     <p className="lead">{claims.open ? `Your listing is free to claim. Find your business, sign in with ${signInMethod}, and tell us how we can verify it’s yours.` : 'Search for your name or business to find your profile.'}</p>
     <p>Rate Your Guide charges no booking fee or commission. Anglers book directly with you.</p>
-    {!query && <a className="founding-jump" href="#websites">Need a website? ${Math.min(...OPEN_WEBSITE_PLANS.map(plan=>plan.monthly))} a month</a>}{' '}
     {showPremium && !query && <a className="founding-jump" href="#founding-captain">See what Founding Captain includes · {FOUNDING_PREMIUM_OFFER.priceLabel}</a>}
     <div className="captain-entry-columns">
       <section className="captain-entry-find" aria-label="Find your listing">
@@ -50,6 +50,7 @@ export default async function ForGuides({searchParams}:{searchParams:Promise<{q?
           </label>
           <button>Find my listing</button>
         </form>
+        {!query && <WebsiteOfferCard from="for-guides"/>}
         {query && <section aria-label="Matching listings">
           {matches.length || national.length ? <ul>{matches.slice(0,12).map(guide=><li key={guide.href}>
             <Link href={'/claim/'+encodeURIComponent(guide.id)}>{guide.name}{guide.business ? ' · '+guide.business : ''}</Link>
@@ -62,6 +63,7 @@ export default async function ForGuides({searchParams}:{searchParams:Promise<{q?
           {process.env.RMG_GUIDE_SUGGESTIONS_ENABLED==='true' &&
             <Link href={'/suggest-guide?'+new URLSearchParams({name:query})}>My guide business isn’t listed</Link>}
         </section>}
+        {query && <WebsiteOfferCard from="for-guides"/>}
         {claims.open && <section aria-labelledby="free-claim">
           <h2 id="free-claim">Your free profile</h2>
           <p>We’ll review your ownership request.{process.env.RMG_GUIDE_OFFERINGS_ENABLED === 'true' && ' Once verified, you can list the trips you run, the species you target, and the gear on board.'}
@@ -76,7 +78,6 @@ export default async function ForGuides({searchParams}:{searchParams:Promise<{q?
         <a href="#captain-listing-name">Find my listing to get started ↑</a>
       </section>}
     </div>
-    <WebsitePlans/>
     {billingLogin && <p className="captain-billing">Already a subscriber? <a href={billingLogin} rel="noreferrer">Manage your billing</a></p>}
   </main>;
 }

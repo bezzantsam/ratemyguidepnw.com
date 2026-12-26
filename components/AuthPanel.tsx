@@ -37,7 +37,7 @@ function restoreProfileReturn(profilePath:string,claimIntent:boolean,acceptedTok
  if(search==='?intent=claim'&&hash!=='#claim-profile')document.getElementById('claim-profile')?.scrollIntoView();
 }
 
-export default function AuthPanel({moderatorReview,onSignedIn,profilePath,returnPath,claimIntent=false,moderator=false,authCheck=false,emailOnly=false}:{moderatorReview?:LinkedReview|null;onSignedIn?:()=>void;profilePath?:string;returnPath?:'/suggest-guide'|'/for-guides'|`/website-checkout/${string}`;claimIntent?:boolean;moderator?:boolean;authCheck?:boolean;emailOnly?:boolean}){
+export default function AuthPanel({moderatorReview,onSignedIn,profilePath,returnPath,claimIntent=false,moderator=false,authCheck=false,emailOnly=false}:{moderatorReview?:LinkedReview|null;onSignedIn?:()=>void;profilePath?:string;returnPath?:'/suggest-guide'|'/guide-websites'|`/website-checkout/${string}`;claimIntent?:boolean;moderator?:boolean;authCheck?:boolean;emailOnly?:boolean}){
  const allowGoogle=googleAuthEnabled&&!moderator&&!authCheck&&!emailOnly;
  const[email,setEmail]=useState(''),[message,setMessage]=useState(''),[user,setUser]=useState<{email?:string}|null>(null),[ready,setReady]=useState(false),[busy,setBusy]=useState(false),[googlePending,setGooglePending]=useState(false);
  const onSignedInRef=useRef(onSignedIn);onSignedInRef.current=onSignedIn;
@@ -115,7 +115,7 @@ export default function AuthPanel({moderatorReview,onSignedIn,profilePath,return
   if(moderator)return origin+'/admin'+(moderatorReview?'?source='+encodeURIComponent(moderatorReview.source.sourceId)+'&review='+encodeURIComponent(moderatorReview.id):'');
   if(returnPath==='/suggest-guide')return origin+returnPath;
   // Auth appends its response as a fragment, so the return carries no fragment of its own.
-  if(returnPath==='/for-guides')return origin+'/for-guides?intent=website';
+  if(returnPath==='/guide-websites')return origin+'/guide-websites?intent=website';
   if(returnPath&&/^\/website-checkout\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}(?:\?checkout=return)?$/.test(returnPath))return origin+returnPath;
   if(claimIntent&&profilePath)return origin+guideAuthRedirectPath(`${profilePath}?intent=claim`,profilePath,true);
   const params=new URLSearchParams(search);

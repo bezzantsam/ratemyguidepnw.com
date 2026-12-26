@@ -53,6 +53,7 @@ function home({sponsored = false} = {}) {
     'next/headers': {headers: async () => new Headers()}, '@/lib/canonical-share': {isProductionApex: () => false, publicPageMetadata: () => ({})},
     '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({searchEnabled: sponsored})},
     '@/components/HomeWaters': {__esModule: true, default: () => null},
+    '@/components/WebsiteOfferBand': {__esModule: true, default: () => null},
   });
   return renderToStaticMarkup(React.createElement(page.default));
 }

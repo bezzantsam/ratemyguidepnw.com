@@ -39,7 +39,7 @@ test('only Starter is open: Booked is coming soon and cannot be requested, but s
 test('no setup fee is left in the site copy', async () => {
   const {readFileSync} = await import('node:fs');
   for (const file of ['components/WebsitePlans.tsx', 'components/WebsiteRequestForm.tsx', 'components/WebsiteCheckout.tsx',
-    'components/launch/WebsiteRequestQueue.tsx', 'app/for-guides/page.tsx', 'lib/website-plans/checkout.mjs']) {
+    'components/launch/WebsiteRequestQueue.tsx', 'app/for-guides/page.tsx', 'app/guide-websites/page.tsx', 'lib/website-plans/checkout.mjs']) {
     const src = readFileSync(new URL('../' + file, import.meta.url), 'utf8');
     assert.doesNotMatch(src.replace(/No setup fee/g, ''), /setup fee|SETUP_FEE|\$79|\$129|\$199/i, file);
   }
@@ -101,9 +101,9 @@ test('admin queue and status changes', async () => {
 test('sign-in return for the website form carries no fragment (auth appends its tokens as one)', async () => {
   const {readFileSync} = await import('node:fs');
   const src = readFileSync(new URL('../components/AuthPanel.tsx', import.meta.url), 'utf8');
-  const line = src.split('\n').find(l => l.includes("returnPath==='/for-guides'"));
-  assert.ok(line && !line.includes('#'), 'redirect for /for-guides must not include #');
-  assert.match(line, /\/for-guides\?intent=website/);
+  const line = src.split('\n').find(l => l.includes("returnPath==='/guide-websites'"));
+  assert.ok(line && !line.includes('#'), 'redirect for /guide-websites must not include #');
+  assert.match(line, /\/guide-websites\?intent=website/);
 });
 
 test('paused requests and bidi/control characters', async () => {
