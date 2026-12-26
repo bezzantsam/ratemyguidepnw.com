@@ -7,6 +7,7 @@ import { pendingEngagementPaths } from '@/lib/national-profiles/pending-engageme
 // Patch 23a: the approved owner's extras, also exactly as on an Oregon profile and behind the same flags: guide photos
 // (RMG_GUIDE_PHOTOS_ENABLED), Premium booking link / website and its editor, the founding-captain offer, and owner replies to reviews.
 import type { Metadata } from 'next';
+import { BRAND_NAME, canonicalProfileUrl, PUBLIC_ORIGIN } from '@/lib/canonical-share';
 import { breadcrumbJson } from '../breadcrumbs';
 import { ClaimProfile } from '@/components/launch/ClaimProfile';
 import { ClaimCallout } from '@/components/launch/ClaimCallout';
@@ -73,10 +74,19 @@ function profileDescription(state: string, profile: NationalProfile): string {
 }
 
 export function profileMetadata(data: StateProfiles, profile: NationalProfile): Metadata {
+  const url = canonicalProfileUrl(profilePath(data.slug, profile.id));
+  const title = `${profile.name} | Fishing guide in ${data.state} | ${BRAND_NAME}`;
+  const description = profileDescription(data.state, profile);
+  const image = `${PUBLIC_ORIGIN}/share-card.png`;
   return {
-    title: `${profile.name} | Fishing guide in ${data.state} | Rate Your Guide`,
-    description: profileDescription(data.state, profile),
-    alternates: { canonical: profilePath(data.slug, profile.id) },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'website', url, title, description, siteName: BRAND_NAME,
+      images: [{ url: image, width: 1200, height: 630, alt: `${BRAND_NAME} fishing guide directory` }],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
     robots: profile.thin ? { index: false, follow: true } : { index: true, follow: true },
   };
 }

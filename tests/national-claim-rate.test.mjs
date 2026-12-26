@@ -62,6 +62,7 @@ const render = load('lib/national-profiles/render.tsx', {
   '../state-areas': load('lib/state-areas.ts', {'./canonical-share': share}),
   '../guide-finder/operator-facts': {profileWebsiteFacts: () => []}, '../guide-finder/pilot-operator-facts': {operatorFacts: () => undefined},
   '../breadcrumbs': load('lib/breadcrumbs.ts', {'./canonical-share': share}), 'react/jsx-runtime': jsx,
+  '@/lib/canonical-share': share,
   '@/components/launch/ClaimProfile': {ClaimProfile}, '@/components/launch/ClaimCallout': {ClaimCallout}, '@/components/launch/claim-callout-model': calloutModel, '@/components/launch/GuideEngagement': {GuideEngagement}, '@/components/launch/ProfileSharing': {ProfileSharing}, ...ownerExtras,
 });
 const engagement = env => render.ProfileEngagement({profile: seaHunter, path: seaHunterPath, env});

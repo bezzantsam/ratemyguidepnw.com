@@ -23,6 +23,7 @@ function requestPolicy(host = apex, env = {VERCEL_ENV:'production'}) {
   const share = load('lib/canonical-share.ts', {}, env);
   const dependencies = {
     '@/lib/canonical-share': share,
+    '@/lib/robots-policy': load('lib/robots-policy.ts', {'./canonical-share': share}),
     'next/headers': {headers: async () => new Headers({host})},
     'next/navigation': {notFound: () => {throw Error('404');}},
   };
@@ -47,8 +48,17 @@ test('clean public pages and the sitemap are crawlable only on the production ap
     assert.equal(header(path), null, path);
   }
   const policy = await robots();
-  assert.equal(policy.rules.allow, '/');
+  const rules = Array.isArray(policy.rules) ? policy.rules : [policy.rules];
+  const fallback = rules.find(rule => rule.userAgent === '*');
+  assert.equal(fallback.allow, '/');
+  assert.equal(fallback.disallow, '/api/');
   assert.equal(policy.sitemap, 'https://rateyourguide.com/sitemap.xml');
+  for (const agent of ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Bytespider', 'AhrefsBot']) {
+    assert.equal(rules.find(rule => rule.userAgent === agent)?.disallow, '/', agent);
+  }
+  for (const agent of ['Googlebot', 'Bingbot', 'facebookexternalhit', 'Twitterbot', 'OAI-SearchBot']) {
+    assert.equal(rules.some(rule => rule.userAgent === agent), false, agent);
+  }
   for (const path of ['/admin', '/saved', '/claim/wa-144', '/suggest-guide', '/auth/callback',
     '/api/launch', '/explore/unknown-guides', '/explore/washington-walleye-guides?state=WA', '/claim/wa-144/checkout-return', '/intel/methodology', '/listings/anything', '/waterways',
     '/guides?state=Oregon', '/for-guides?q=example', '/california?utm_source=facebook', '/states?utm_source=facebook', '/oregon?utm_source=facebook',

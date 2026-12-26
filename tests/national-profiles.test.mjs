@@ -152,7 +152,7 @@ test('no two profiles share a normalised name, locality and link host', () => {
 
 test('labels: location and link kinds use the released wording, departure only where the data says so', () => {
   let departures = 0;
-  const {locationLabel, sourceLabel} = load('lib/national-profiles/render.tsx', {'../breadcrumbs': {breadcrumbJson: () => ''}, 'react/jsx-runtime': {}, ...engagementComponents});
+  const {locationLabel, sourceLabel} = load('lib/national-profiles/render.tsx', {'../breadcrumbs': {breadcrumbJson: () => ''}, 'react/jsx-runtime': {}, '@/lib/canonical-share': share, ...engagementComponents});
   assert.deepEqual({...locationLabel}, KINDS);
   assert.deepEqual({...sourceLabel}, SOURCES);
   for (const {slug, profile} of allProfiles) {
@@ -164,7 +164,7 @@ test('labels: location and link kinds use the released wording, departure only w
 });
 
 test('a guide known from a state agency list says which list, links to a page a person can read, and claims nothing more', () => {
-  const {sourceText} = load('lib/national-profiles/render.tsx', {'../breadcrumbs': {breadcrumbJson: () => ''}, 'react/jsx-runtime': {}, ...engagementComponents});
+  const {sourceText} = load('lib/national-profiles/render.tsx', {'../breadcrumbs': {breadcrumbJson: () => ''}, 'react/jsx-runtime': {}, '@/lib/canonical-share': share, ...engagementComponents});
   assert.equal(sourceText({kind: 'state-directory', url: 'https://example.gov/', label: 'Ohio’s Lake Erie fishing guide directory'}), 'Listed in Ohio’s Lake Erie fishing guide directory');
   assert.equal(sourceText({kind: 'state-directory', url: 'https://example.gov/'}), 'State directory listing');
   assert.equal(sourceText({kind: 'marketplace', url: 'https://example.com/', label: 'Lakehead'}), 'Marketplace listing: Lakehead');
@@ -209,7 +209,7 @@ test('thin profiles (no species, marketplace links only) are noindex and out of 
 
 const jsx = {jsx: (type, props) => ({type, props}), jsxs: (type, props) => ({type, props})};
 const breadcrumbs = load('lib/breadcrumbs.ts', {'./canonical-share': share});
-const render = load('lib/national-profiles/render.tsx', {'../breadcrumbs': breadcrumbs, 'react/jsx-runtime': jsx, ...engagementComponents});
+const render = load('lib/national-profiles/render.tsx', {'../breadcrumbs': breadcrumbs, 'react/jsx-runtime': jsx, '@/lib/canonical-share': share, ...engagementComponents});
 const collect = root => { const found = []; const visit = node => { if (node == null || typeof node === 'boolean') return; if (Array.isArray(node)) return node.forEach(visit); if (typeof node === 'object' && node.type) { found.push(node); visit(node.props?.children); } }; visit(root); return found; };
 const flat = v => Array.isArray(v) ? v.map(flat).join('') : typeof v === 'object' && v ? flat(v.props?.children) : v == null || typeof v === 'boolean' ? '' : String(v);
 
@@ -266,7 +266,10 @@ test('reserved optional slots render nothing until populated', () => {
 test('metadata: canonical path, noindex only on thin profiles', () => {
   for (const {slug, profile} of allProfiles) {
     const meta = render.profileMetadata(states[slug], profile);
-    assert.equal(meta.alternates.canonical, `/${slug}/${profile.id}`);
+    assert.equal(meta.alternates.canonical, `https://rateyourguide.com/${slug}/${profile.id}`);
+    assert.equal(meta.openGraph.url, meta.alternates.canonical);
+    assert.equal(meta.openGraph.title, meta.title);
+    assert.equal(meta.twitter.title, meta.title);
     assert.equal(meta.robots.index, !profile.thin, profile.id);
     assert.equal(meta.robots.follow, true);
     assert.ok(meta.title.includes(profile.name) && meta.title.endsWith('Rate Your Guide'));
@@ -339,7 +342,7 @@ test('profile routes prebuild nothing and render only registered ids', async () 
     const element = await route.default({params: Promise.resolve({id: first.id})});
     assert.equal(element.type, render.ProfilePage);
     assert.equal(element.props.profile.id, first.id);
-    assert.equal((await route.generateMetadata({params: Promise.resolve({id: first.id})})).alternates.canonical, `/${slug}/${first.id}`);
+    assert.equal((await route.generateMetadata({params: Promise.resolve({id: first.id})})).alternates.canonical, `https://rateyourguide.com/${slug}/${first.id}`);
     rendered++;
   }
   assert.equal(rendered, 48);
