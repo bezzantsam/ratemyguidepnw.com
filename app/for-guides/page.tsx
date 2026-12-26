@@ -1,12 +1,9 @@
 import { pendingEngagementPaths } from '@/lib/national-profiles/pending-engagement';
 import {publicPageMetadata} from '@/lib/canonical-share';
 import Link from 'next/link';
-import FoundingCaptainOffer, {FoundingCaptainBenefits} from '@/components/launch/FoundingCaptainOffer';
 import {directoryEntries} from '@/lib/directory';
 import {findGuideIdentities} from '@/lib/directory-query';
 import {findNationalProfiles} from '@/lib/national-profiles/search-server';
-import {premiumProfileControls} from '@/lib/guide-premium/profile-controls';
-import {FOUNDING_PREMIUM_OFFER} from '@/lib/guide-premium/founding-offer.mjs';
 import {claimAvailability} from '@/lib/guide-claims';
 import {premiumPilotEnabled} from '@/lib/guide-premium/flags';
 import {portalLoginUrl} from '@/lib/guide-premium/stripe.mjs';
@@ -16,8 +13,8 @@ import {OPEN_WEBSITE_PLANS} from '@/lib/website-plans/plans.mjs';
 export function generateMetadata() {
   const claimsOpen = claimAvailability().open;
   const title = claimsOpen ? 'Claim your guide listing | Rate Your Guide' : 'Find your guide listing | Rate Your Guide';
-  const description = claimsOpen && premiumProfileControls(true).checkoutEnabled
-    ? `Claim your listing for free. Rate Your Guide charges no booking fee or commission. Founding Captain Premium adds direct booking links for ${FOUNDING_PREMIUM_OFFER.priceLabel} per verified listing.`
+  const description = claimsOpen
+    ? 'Claim your listing for free. Rate Your Guide charges no booking fee or commission.'
     : 'Find your fishing guide business in the Rate Your Guide directory.';
   return publicPageMetadata('/for-guides', title, description);
 }
@@ -29,10 +26,8 @@ export default async function ForGuides({searchParams}:{searchParams:Promise<{q?
   // Patch 22: national cards (every state but Oregon and Washington) are claimed on their own profile page, as Oregon ones are.
   const national = query ? findNationalProfiles(query, null, 12) : [];
   const nationalClaims = process.env.NEXT_PUBLIC_RMG_CLAIMS_ENABLED === 'true';
-  const premium = premiumProfileControls(true);
   const claims = claimAvailability();
   const billingLogin = portalLoginUrl(process.env, premiumPilotEnabled());
-  const showPremium = claims.open && premium.checkoutEnabled;
   const signInMethod = process.env.NEXT_PUBLIC_RMG_GOOGLE_AUTH_ENABLED === 'true' ? 'Google or an email link' : 'an email link';
   const galleryAvailable = process.env.RMG_GUIDE_PHOTOS_ENABLED === 'true' &&
     (!claims.washington || process.env.RMG_WA_GUIDE_PHOTOS_ENABLED === 'true');
@@ -40,10 +35,9 @@ export default async function ForGuides({searchParams}:{searchParams:Promise<{q?
     <h1>{claims.open ? 'Claim your guide listing' : 'Find your guide listing'}</h1>
     <p className="lead">{claims.open ? `Your listing is free to claim. Find your business, sign in with ${signInMethod}, and tell us how we can verify it’s yours.` : 'Search for your name or business to find your profile.'}</p>
     <p>Rate Your Guide charges no booking fee or commission. Anglers book directly with you.</p>
-    {!query && <a className="founding-jump" href="#websites">Need a website? ${Math.min(...OPEN_WEBSITE_PLANS.map(plan=>plan.monthly))} a month</a>}{' '}
-    {showPremium && !query && <a className="founding-jump" href="#founding-captain">See what Founding Captain includes · {FOUNDING_PREMIUM_OFFER.priceLabel}</a>}
+    {!query && <a className="founding-jump" href="#websites">Need a website? ${Math.min(...OPEN_WEBSITE_PLANS.map(plan=>plan.monthly))} a month</a>}
     <div className="captain-entry-columns">
-      <section className="captain-entry-find" aria-label="Find your listing">
+      <section className="captain-entry-find surface-glow" aria-label="Find your listing">
         <form className="launch-form" action="/for-guides" method="get">
           <label htmlFor="captain-listing-name">Guide or business name
             <input id="captain-listing-name" name="q" type="search" defaultValue={query} maxLength={120} required/>
@@ -68,13 +62,6 @@ export default async function ForGuides({searchParams}:{searchParams:Promise<{q?
           {galleryAvailable && ' Add your captain portrait and up to eight trip photos.'} No credit card required.</p>
         </section>}
       </section>
-      {showPremium && <section className="captain-entry-premium surface-glow" aria-labelledby="founding-captain">
-        <h2 id="founding-captain">Founding Captain Premium</h2>
-        <FoundingCaptainOffer/>
-        <FoundingCaptainBenefits {...premium}/>
-        <p>After we approve your claim, open your profile and select <strong>Start Premium checkout</strong> to subscribe through Stripe.</p>
-        <a href="#captain-listing-name">Find my listing to get started ↑</a>
-      </section>}
     </div>
     <WebsitePlans/>
     {billingLogin && <p className="captain-billing">Already a subscriber? <a href={billingLogin} rel="noreferrer">Manage your billing</a></p>}

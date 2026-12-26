@@ -29,7 +29,7 @@ function requestPolicy(host = apex, env = {VERCEL_ENV:'production'}) {
   const robots = load('app/robots.ts', dependencies).default;
   const {middleware} = load('middleware.ts', {
     './lib/canonical-share': share, 'next/server': {NextResponse: {next: () => new Response()}},
-    './lib/national-profiles/redirects': {PROFILE_REDIRECT_STATUS: 301, profileRedirectTarget: () => null}, './lib/home-redirect': {LEGACY_HOME_STATUS: 301, legacyHomeTarget: () => undefined}, './lib/retired-pages': {RETIRED_PAGE_STATUS: 308, retiredPageTarget: () => undefined}, // the redirects themselves are tested in tests/national-profiles.test.mjs
+    './lib/national-profiles/redirects': {PROFILE_REDIRECT_STATUS: 301, profileRedirectTarget: () => null}, './lib/home-redirect': {LEGACY_HOME_STATUS: 301, legacyHomeTarget: () => undefined}, './lib/legacy-host-redirect': {LEGACY_HOST_REDIRECT_STATUS: 308, legacyHostRedirectUrl: () => undefined}, './lib/retired-pages': {RETIRED_PAGE_STATUS: 308, retiredPageTarget: () => undefined}, // the redirects themselves are tested in tests/national-profiles.test.mjs
   });
   function header(path) {
     const nextUrl = new URL(path, 'https://' + host);

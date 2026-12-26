@@ -406,7 +406,7 @@ test('middleware: a retired id with a keeper answers 301 to the keeper, a retire
   const nextServer = {NextResponse: {next: () => fakeResponse({kind: 'next'}), redirect: (url, status) => { calls.push([String(url), status]); return fakeResponse({kind: 'redirect', url: String(url), status}); }}};
   const redirects = load('lib/national-profiles/redirects.ts', {'./profile-redirects.json': redirectsFile});
   assert.equal(redirects.PROFILE_REDIRECT_STATUS, 301);
-  const mw = load('middleware.ts', {'next/server': nextServer, './lib/canonical-share': load('lib/canonical-share.ts', {}, {process: {env: {VERCEL_ENV: 'production'}}}), './lib/national-profiles/redirects': redirects, './lib/home-redirect': load('lib/home-redirect.ts'), './lib/retired-pages': load('lib/retired-pages.ts')}, {URL});
+  const mw = load('middleware.ts', {'next/server': nextServer, './lib/canonical-share': load('lib/canonical-share.ts', {}, {process: {env: {VERCEL_ENV: 'production'}}}), './lib/national-profiles/redirects': redirects, './lib/home-redirect': load('lib/home-redirect.ts'), './lib/legacy-host-redirect': {LEGACY_HOST_REDIRECT_STATUS: 308, legacyHostRedirectUrl: () => undefined}, './lib/retired-pages': load('lib/retired-pages.ts')}, {URL});
   const request = (pathname, search = '') => ({nextUrl: {pathname, search}, url: 'https://rateyourguide.com' + pathname + search, headers: {get: () => 'rateyourguide.com'}});
   for (const {from, to} of redirectsFile.redirects) {
     const res = mw.middleware(request(from));

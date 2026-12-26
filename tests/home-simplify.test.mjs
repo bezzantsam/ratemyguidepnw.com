@@ -168,7 +168,7 @@ test('middleware: the redirect is a real 301 and touches nothing else', () => {
   const response = extra => ({headers: {set() {}}, ...extra});
   const next = {NextResponse: {next: () => response({kind: 'next'}), redirect: (to, status) => { calls.push([String(to), status]); return response({kind: 'redirect', status, url: String(to)}); }}};
   const share = load('lib/canonical-share.ts', {}, {VERCEL_ENV: 'production'});
-  const mw = load('middleware.ts', {'next/server': next, './lib/canonical-share': share, './lib/national-profiles/redirects': {PROFILE_REDIRECT_STATUS: 301, profileRedirectTarget: () => null}, './lib/home-redirect': redirect, './lib/retired-pages': load('lib/retired-pages.ts')});
+  const mw = load('middleware.ts', {'next/server': next, './lib/canonical-share': share, './lib/national-profiles/redirects': {PROFILE_REDIRECT_STATUS: 301, profileRedirectTarget: () => null}, './lib/home-redirect': redirect, './lib/legacy-host-redirect': {LEGACY_HOST_REDIRECT_STATUS: 308, legacyHostRedirectUrl: () => undefined}, './lib/retired-pages': load('lib/retired-pages.ts')});
   const request = (pathname, search = '') => ({nextUrl: {pathname, search}, url: `https://rateyourguide.com${pathname}${search}`, headers: {get: () => 'rateyourguide.com'}});
   const moved = mw.middleware(request('/', '?state=Oregon&species=Steelhead&q=tillamook'));
   assert.equal(moved.kind, 'redirect');

@@ -298,7 +298,7 @@ test('patch 23a: owner photos, Premium booking and the founding offer appear beh
   assert.deepEqual(plain(claim.props.photoEditor.props.source), source);
   assert.equal(claim.props.premiumEditor.type, PremiumBookingEditor);
   assert.deepEqual({jurisdiction: claim.props.premiumEditor.props.jurisdiction, sourceId: claim.props.premiumEditor.props.sourceId, repliesEnabled: claim.props.premiumEditor.props.repliesEnabled}, {...source, repliesEnabled: true});
-  assert.equal(claim.props.foundingOffer.type, FoundingCaptainClaimDetails);
+  assert.equal(claim.props.foundingOffer, undefined);
   assert.equal(claim.props.approvedEditor, undefined);
   const page = collect(render.ProfilePage({data: alabama, profile: seaHunter, env: on}));
   assert.deepEqual(plain(page.find(node => node.type === PublicBookingLink).props), source);
@@ -311,7 +311,7 @@ test('patch 23a: owner photos, Premium booking and the founding offer appear beh
   }
   const noPilot = {...on, RMG_PREMIUM_BOOKING_ENABLED: 'false'};
   assert.equal(engagement(noPilot).props.children.props.premiumEditor, undefined);
-  assert.equal(engagement(noPilot).props.children.props.foundingOffer, false);
+  assert.equal(engagement(noPilot).props.children.props.foundingOffer, undefined);
   assert.equal(collect(render.ProfilePage({data: alabama, profile: seaHunter, env: noPilot})).some(node => node.type === PublicBookingLink), false);
 });
 
