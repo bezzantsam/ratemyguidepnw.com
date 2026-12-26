@@ -92,7 +92,7 @@ export function siteFacts(env: Env): SiteFact[] {
   });
 
   facts.push({
-    id: 'websites', title: 'Website plans for guides', href: '/for-guides#websites', linkLabel: 'See website plans',
+    id: 'websites', title: 'Website plans for guides', href: '/guide-websites', linkLabel: 'See website plans',
     lines: [
       'A professional site for your guide business, built and hosted for you. Keep your Rate Your Guide listing free either way. Your plan never changes your rating or where you appear in search.',
       ...WEBSITE_PLANS.map((plan) => plan.comingSoon ? `${plan.name}: coming soon, not available yet. ${plan.summary}` : `${plan.name}: ${usd(plan.monthly)} per month, or ${usd(annualPrice(plan.monthly))} per year (two months free). ${plan.summary}`),

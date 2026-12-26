@@ -142,8 +142,8 @@ test('banner: the founding offer and prices come from the plans; the CTA opens t
   const markup = html(model.buildSitePreview(oregon));
   assert.match(markup, /Preview — this is what your site could look like\./);
   assert.match(markup, /Founding guides: first 90 days free, then \$19\/month\./);
-  assert.match(markup, /href="\/for-guides\?business=Reel\+Deal\+Guide\+Service&amp;state=OR#website-request"[^>]*>Get this website/);
-  assert.equal(paths.websiteRequestHref('X Y', 'oregon'), '/for-guides?business=X+Y#website-request');
+  assert.match(markup, /href="\/guide-websites\?business=Reel\+Deal\+Guide\+Service&amp;state=OR#website-request"[^>]*>Get this website/);
+  assert.equal(paths.websiteRequestHref('X Y', 'oregon'), '/guide-websites?business=X+Y#website-request');
   assert.ok(!markup.includes('Claim your free listing'), 'no claim link without claimHref');
   assert.match(markup, /<fieldset disabled="">/, 'the booking form is a disabled sample');
   assert.doesNotMatch(markup, /<script/i, 'no client script in the preview');
@@ -387,12 +387,12 @@ test('banner: unclaimed listing leads with "Claim your free listing — then get
   let markup = await render();
   assert.deepEqual(cta(markup), ['/guides/og-0003138?intent=claim#claim-profile', model.CLAIM_FIRST_CTA]);
   assert.equal(model.CLAIM_FIRST_CTA, 'Claim your free listing — then get this site');
-  assert.match(markup, /<a class="bannerLink" href="\/for-guides\?business=Rova%27s\+Guide\+Service&amp;state=OR#website-request">Get this website<\/a>/,
+  assert.match(markup, /<a class="bannerLink" href="\/guide-websites\?business=Rova%27s\+Guide\+Service&amp;state=OR#website-request">Get this website<\/a>/,
     'the website request stays as the secondary link, named as the heading names the business');
 
   records = {...records, claimed: true};
   markup = await render();
-  assert.deepEqual(cta(markup), ['/for-guides?business=Rova%27s+Guide+Service&amp;state=OR#website-request', 'Get this website']);
+  assert.deepEqual(cta(markup), ['/guide-websites?business=Rova%27s+Guide+Service&amp;state=OR#website-request', 'Get this website']);
   assert.ok(!markup.includes('Claim your free listing'));
 
   records = {...records, claimed: null};

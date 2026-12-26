@@ -20,7 +20,7 @@ test('public pages and claim entry points no longer market Founding Captain or $
     assert.doesNotMatch(read(file), /Founding Captain|\$19\.99|founding-captain|FOUNDING_PREMIUM_OFFER/, file);
   }
   assert.doesNotMatch(read('app/for-guides/page.tsx'), /FoundingCaptainOffer|premiumProfileControls|checkoutEnabled/);
-  assert.match(read('app/for-guides/page.tsx'), /Need a website\? \$\{Math\.min\(\.\.\.OPEN_WEBSITE_PLANS\.map\(plan=>plan\.monthly\)\)\} a month/);
+  assert.match(read('app/for-guides/page.tsx'), /<WebsiteOfferCard from="for-guides"\/>/);
   assert.match(read('app/for-guides/page.tsx'), /Manage your billing/);
 });
 

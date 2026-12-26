@@ -128,7 +128,6 @@ export function ClaimForm({onSubmit,intake,businessName='',initialWebsite='',fou
       {hasWebsite==='no'&&<div className="claim-website-offer">
         <p>{websiteOfferText(foundingSpots)}</p>
         {previewHref&&<p><a href={previewHref} target="_blank" rel="noopener">{PREVIEW_LINK_LABEL}<span className="sr-only"> (opens in a new tab)</span></a></p>}
-        {foundingSpots&&foundingSpots.left>0&&<p className="muted">{foundingSpots.left} of {foundingSpots.cap} founding spots left.</p>}
         <label><input type="checkbox" checked={wantsWebsite} disabled={busy} onChange={event=>setWantsWebsite(event.target.checked)}/>
           {' '}{WEBSITE_INTEREST_LABEL}</label>
       </div>}

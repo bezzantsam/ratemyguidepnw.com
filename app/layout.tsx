@@ -4,6 +4,7 @@ import { BRAND_NAME, PUBLIC_ORIGIN } from '@/lib/canonical-share';
 import {claimAvailability} from '@/lib/guide-claims';
 import {FOOTER_STATE_LINKS} from '@/lib/markets';
 import VisitBeacon from '@/components/VisitBeacon';
+import WebsiteOfferLink from '@/components/WebsiteOfferLink';
 import GuideFinderLauncherMount from '@/components/GuideFinderLauncherMount';
 import './globals.css';
 import './theme.css';
@@ -27,6 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
             <div className="site-navigation-links">
               <Link href="/states">Browse by state</Link>
               <Link href="/about">About</Link>
+              <WebsiteOfferLink from="header">Guide websites</WebsiteOfferLink>
             </div>
             <Link className="site-claim" href="/for-guides">{claimAvailability().open ? 'Claim your listing' : 'For guides'}</Link>
           </nav>
