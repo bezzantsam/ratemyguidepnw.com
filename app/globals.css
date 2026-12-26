@@ -240,6 +240,19 @@ nav a{display:inline-flex;align-items:center;min-height:44px}
 .admin-pulse-visit-numbers dd{margin:0;font-size:24px;font-weight:800;line-height:1.1}
 .admin-pulse-spark{display:block;margin-top:6px}.admin-pulse-spark polyline{stroke:var(--accent)}
 @media(max-width:680px){.admin-pulse{padding:12px}.admin-pulse-tiles{grid-template-columns:1fr 1fr}.admin-pulse-stats{grid-template-columns:1fr}.admin-pulse-tile{padding:8px 10px}.admin-pulse-count{font-size:22px}}
+.admin-billing{margin:0 0 24px;padding:16px;border:1px solid var(--line-2);border-radius:14px;background:var(--s2)}
+.admin-billing h2{margin:0 0 4px;font-size:22px}
+.admin-billing .admin-dock-talk-private{font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-2);border:1px solid var(--line-2);border-radius:999px;padding:2px 8px;vertical-align:middle;margin-left:6px}
+.admin-billing-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.admin-billing-alert{border-color:var(--danger)}
+.admin-billing-alert .admin-pulse-big{color:var(--danger)}
+.admin-billing-list{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.admin-billing-card{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--s1);overflow-wrap:anywhere}
+.admin-billing-card.needs-attention{border-color:var(--danger);background:var(--s3)}
+.admin-billing-name,.admin-billing-meta,.admin-billing-follow{margin:0}
+.admin-billing-meta{margin-top:4px;font-size:13px;color:var(--ink-2)}
+.admin-billing-follow{margin-top:6px;font-weight:700;color:var(--danger)}
+@media(max-width:680px){.admin-billing{padding:12px}.admin-billing-stats{grid-template-columns:1fr}}
 
 .state-switch button{min-width:44px;min-height:44px}
 
