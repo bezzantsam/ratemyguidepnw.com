@@ -189,7 +189,7 @@ function ClaimForAccount({account,jurisdiction='OR',sourceId,profilePath,approve
       {status==='denied'&&<p role="status">{washington?'Your application was not approved. Editing remains unavailable.':'Your claim was not approved. You do not have editing access.'}</p>}
       {(status==='pending'||status==='approved'||status==='denied')&&<button type="button" onClick={()=>void refresh()}>Check claim status</button>}
       {websiteRequest?.state==='sending'&&<p role="status">Sending your website request…</p>}
-      {websiteRequest?.state==='sent'&&<p role="status">Thanks. We’ll contact you about a website.</p>}
+      {websiteRequest?.state==='sent'&&<p role="status">Thanks. We’ll personally review your website request and email you a checkout link. Nothing is charged until you approve it. Founding 10 stays free for the trial period after checkout.</p>}
       {websiteRequest?.state==='failed'&&<p role="status">Your claim was sent, but we couldn’t send your website request.{' '}
         <button type="button" onClick={()=>void sendWebsiteRequest(websiteRequest.request)}>Send website request again</button></p>}
       {status==='pending'&&amenitiesEditor}

@@ -1,5 +1,5 @@
 import {createClient} from '@supabase/supabase-js';
-import {FOUNDING_OFFER, WEBSITE_PLANS, annualPrice} from '@/lib/website-plans/plans.mjs';
+import {FOUNDING_OFFER, GUIDE_SITE_DEMO_URL, WEBSITE_PLANS, annualPrice} from '@/lib/website-plans/plans.mjs';
 import {foundingHeadline, foundingSpots} from '@/lib/website-plans/founding.mjs';
 import WebsiteRequestForm from './WebsiteRequestForm';
 
@@ -12,6 +12,11 @@ export default async function WebsitePlans() {
     <h2 id="website-plans-title">Need a website? We’ll build it.</h2>
     <p className="lead">A professional site for your guide business, built and hosted for you. Keep your Rate Your Guide
       listing free either way. Your plan never changes your rating or where you appear in search.</p>
+    <aside className="website-demo" aria-label="Live guide site demo">
+      <p><strong>See what you’re getting.</strong> Preview a finished guide site before you request yours.</p>
+      <p><a className="website-demo-link" href={GUIDE_SITE_DEMO_URL} target="_blank" rel="noopener noreferrer">
+        Preview a live guide site<span className="sr-only"> (opens in a new tab)</span></a></p>
+    </aside>
     {founding && <div className="website-founding" role="note">
       <p><strong>{foundingHeadline(founding)}</strong></p>
       <p>For the first {founding.cap} guides who subscribe. Your card is saved at checkout but not charged
@@ -35,7 +40,7 @@ export default async function WebsitePlans() {
     <p className="website-plan-note">No setup fee. Monthly plans can be cancelled any time. If you already own a domain,
       it stays registered to you.</p>
     <h3 id="website-request">Get started</h3>
-    <p>Tell us about your business. We’ll reply by email with a plan for your site.
+    <p>Tell us about your business. We’ll personally review your request and email a checkout link.
       You won’t be charged until you approve it.</p>
     <WebsiteRequestForm/>
   </section>;

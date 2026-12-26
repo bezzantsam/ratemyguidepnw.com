@@ -525,6 +525,11 @@ nav.crumbs, nav.state-regions, nav.state-jump, nav.state-links, nav.footer-state
 .website-plan-note { color: color-mix(in srgb, currentColor 70%, transparent); }
 .website-founding { border: 1px solid color-mix(in srgb, currentColor 30%, transparent); border-radius: 12px; padding: 14px 18px; margin-block: 16px; }
 .website-founding p { margin: 4px 0; }
+.website-demo { border: 1px solid var(--line-2); border-radius: 12px; padding: 14px 18px; margin-block: 16px; background: var(--s1); }
+.website-demo p { margin: 4px 0; }
+.website-demo-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: .18em; }
+.website-request-done { max-width: 560px; }
+.website-request-done p { margin: .6em 0; }
 .website-plan-founding { font-weight: 600; }
 .website-plan ul { padding-left: 20px; }
 .website-request-form { max-width: 560px; }

@@ -3,7 +3,7 @@
 import {useEffect,useId,useRef,useState,type FormEvent} from 'react';
 import AuthPanel from './AuthPanel';
 import {useAccountScope,type AccountScope} from './useAccountScope';
-import {OPEN_WEBSITE_PLANS,US_STATES,isOpenPlan,isStateCode} from '@/lib/website-plans/plans.mjs';
+import {FOUNDING_OFFER,GUIDE_SITE_DEMO_URL,OPEN_WEBSITE_PLANS,US_STATES,isOpenPlan,isStateCode} from '@/lib/website-plans/plans.mjs';
 
 type Fields={plan:string;billing:string;businessName:string;state:string;currentWebsite:string;phone:string;notes:string};
 type Draft=Fields&{requestId:string;savedAt:number};
@@ -133,7 +133,10 @@ function RequestDraft({account}:{account:AccountScope}){
 
   if(sent)return <div className="website-request-done" role="status">
     <h4>Request received</h4>
-    <p>Thanks. We’ll email you with a plan and a quote. Nothing is charged until you approve it.</p>
+    <p>We’ll personally review your request and email you a checkout link. Nothing is charged until you approve that plan.</p>
+    <p>If you qualify for Founding 10, checkout saves your card and starts a {FOUNDING_OFFER.trialDays}-day free trial.
+      Nothing is charged during that trial. Cancel before it ends and you pay nothing.</p>
+    <p><a href={GUIDE_SITE_DEMO_URL} target="_blank" rel="noopener noreferrer">Preview a live guide site<span className="sr-only"> (opens in a new tab)</span></a></p>
   </div>;
   if(!draft)return <p role="status">Loading…</p>;
   return <>

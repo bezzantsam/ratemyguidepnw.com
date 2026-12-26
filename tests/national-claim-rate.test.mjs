@@ -266,7 +266,7 @@ test('/for-guides finds a national card and leads to its claim section', async (
     '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({checkoutEnabled: false})},
     '@/lib/guide-premium/founding-offer.mjs': {FOUNDING_PREMIUM_OFFER: {priceLabel: '$0'}}, '@/lib/guide-claims': {claimAvailability: () => ({open: true, washington: false})},
     '@/lib/guide-premium/flags': {premiumPilotEnabled: () => false}, '@/lib/guide-premium/stripe.mjs': {portalLoginUrl: () => null}, '@/components/WebsitePlans': {__esModule: true, default: () => null},
-    '@/lib/website-plans/plans.mjs': {OPEN_WEBSITE_PLANS: [{monthly: 19}]},
+    '@/lib/website-plans/plans.mjs': {GUIDE_SITE_DEMO_URL: 'https://sites.rateyourguide.com', OPEN_WEBSITE_PLANS: [{monthly: 19}]},
     'react/jsx-runtime': jsx,
   }, {process: {env: {NEXT_PUBLIC_RMG_CLAIMS_ENABLED: 'true'}}});
   const nodes = collect(await page.default({searchParams: Promise.resolve({q: 'Homer Halibut Hunters'})}));
