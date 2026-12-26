@@ -1,4 +1,4 @@
--- Migration 71: read-only website billing snapshot for /admin.
+-- Migration 72: read-only website billing snapshot for /admin.
 -- Apply in ONE transaction. Does not change Stripe webhook logic or existing checkout tables.
 -- Requires public.is_site_admin() and the website checkout tables/functions from migrations 24/26/29.
 --
@@ -14,7 +14,7 @@ BEGIN
     OR to_regclass('rmg_private.website_founding_slots_v1') IS NULL
     OR to_regprocedure('rmg_private.website_founding_cap_v1()') IS NULL
     OR to_regprocedure('rmg_private.website_founding_taken_v1(boolean)') IS NULL THEN
-    RAISE EXCEPTION '71: website checkout tables or public.is_site_admin() is missing' USING ERRCODE = 'P5071';
+    RAISE EXCEPTION '72: website checkout tables or public.is_site_admin() is missing' USING ERRCODE = 'P5072';
   END IF;
 END $pre$;
 

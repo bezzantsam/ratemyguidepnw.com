@@ -114,13 +114,13 @@ test('the billing panel shows founding spots, active rows, and highlights follow
   assert.equal(h.calls[0].init.headers.authorization,'Bearer synthetic-admin-token');
 });
 
-test('before migration 71 the panel says billing visibility is not on yet',async()=>{
+test('before migration 72 the panel says billing visibility is not on yet',async()=>{
   const tree=await harness({response:()=>Response.json({error:'not_installed'},{status:503})}).settle();
-  assert.match(textOf(tree),/Turns on once migration 71 is applied/);
+  assert.match(textOf(tree),/Turns on once migration 72 is applied/);
 });
 
-test('migration 71 is a site-admin read of existing checkout tables and never grants anon or service_role',()=>{
-  const sql=read('supabase/review-candidates/71-admin-website-billing.sql');
+test('migration 72 is a site-admin read of existing checkout tables and never grants anon or service_role',()=>{
+  const sql=read('supabase/review-candidates/72-admin-website-billing.sql');
   assert.match(sql,/CREATE OR REPLACE FUNCTION public\.rmg_admin_website_billing_v1\(p_live_mode boolean\)/);
   assert.match(sql,/IF auth\.uid\(\) IS NULL OR public\.is_site_admin\(\) IS DISTINCT FROM true THEN/);
   assert.match(sql,/REVOKE ALL ON FUNCTION public\.rmg_admin_website_billing_v1\(boolean\) FROM PUBLIC, anon, authenticated, service_role;/);
