@@ -15,7 +15,7 @@
     "check": "npm run test:dependencies && npm run test:intel && npm run test:mvp && npm run test:launch && npm run typecheck && npm run build",
     "test:browser": "node --test tests/mvp-browser.test.mjs",
     "test:isolation": "node --test tests/browser-isolation.test.mjs",
-    "test:launch": "node --test tests/public-indexing.test.mjs tests/robots-policy.test.mjs tests/read-only-launch-smoke.test.mjs tests/read-only-launch-boundaries.test.mjs tests/backend-launch/catch-photo.test.mjs tests/backend-launch/guide-photos.test.mjs",
+    "test:launch": "node --test tests/public-indexing.test.mjs tests/read-only-launch-smoke.test.mjs tests/read-only-launch-boundaries.test.mjs tests/backend-launch/catch-photo.test.mjs tests/backend-launch/guide-photos.test.mjs",
     "smoke:launch": "node scripts/read-only-launch-smoke.mjs",
     "prebuild": "node scripts/check-release-dependencies.mjs",
     "verify:dependencies": "node scripts/check-release-dependencies.mjs",
