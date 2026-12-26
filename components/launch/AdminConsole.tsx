@@ -21,6 +21,7 @@ import ClaimAlertStatus from './ClaimAlertStatus';
 import AdminPulse from './AdminPulse';
 import AdminDockTalk from './AdminDockTalk';
 import AdminTripRequests from './AdminTripRequests';
+import AdminWebsiteBilling from './AdminWebsiteBilling';
 import {ADMIN_TOOLS,ADMIN_QUEUES,APPROVAL_NOTE_STARTERS,CLAIM_REJECTION_REASONS,REVIEW_NOTE_STARTERS,REVIEW_REJECTION_REASONS,
   REVISION_REJECTION_REASONS,countText,decisionProblem,decisionReason,defaultQueue,isMainQueue,isOverdue,queueFromHash,
   sideQueueCounts,submittedDate,waitingFor,type AdminCounts,type AdminQueue} from '@/lib/admin-attention';
@@ -280,6 +281,7 @@ export function AdminConsole({
       enabledQueues={enabledQueues} onOpen={openQueue} refresh={pulseRefresh}/>}
     {!claimsOnly&&access.status==='operator'&&<AdminDockTalk key={'dock-'+access.epoch} epoch={access.epoch} getAccessToken={getAccessToken} refresh={pulseRefresh}/>}
     {!claimsOnly&&access.status==='operator'&&<AdminTripRequests key={'trips-'+access.epoch} epoch={access.epoch} getAccessToken={getAccessToken} refresh={pulseRefresh}/>}
+    {!claimsOnly&&access.status==='operator'&&<AdminWebsiteBilling key={'billing-'+access.epoch} epoch={access.epoch} getAccessToken={getAccessToken} refresh={pulseRefresh}/>}
     <p className="eyebrow">SITE OPERATIONS</p><h1>Moderation</h1><AuthPanel moderator moderatorReview={linkedReview}/>
     {access.status==='loading'&&<p role="status">Checking operator access…</p>}{access.status==='signed_out'&&<p>Sign in with an authorized operator account.</p>}{access.status==='denied'&&<p role="status">This account does not have operator access. Sign out, then use your authorized moderator email.</p>}
     {access.status==='expired'&&<p role="status">Your moderator session could not be verified. Check access again, or sign out and request a new link.</p>}
