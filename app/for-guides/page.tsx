@@ -40,9 +40,11 @@ export default async function ForGuides({searchParams}:{searchParams:Promise<{q?
     <h1>{claims.open ? 'Claim your guide listing' : 'Find your guide listing'}</h1>
     <p className="lead">{claims.open ? `Your listing is free to claim. Find your business, sign in with ${signInMethod}, and tell us how we can verify it’s yours.` : 'Search for your name or business to find your profile.'}</p>
     <p>Rate Your Guide charges no booking fee or commission. Anglers book directly with you.</p>
-    {!query && <a className="founding-jump" href="#websites">Need a website? ${Math.min(...OPEN_WEBSITE_PLANS.map(plan=>plan.monthly))} a month</a>}{' '}
-    {!query && <a className="founding-jump" href={GUIDE_SITE_DEMO_URL} target="_blank" rel="noopener noreferrer">Preview a live guide site<span className="sr-only"> (opens in a new tab)</span></a>}{' '}
-    {showPremium && !query && <a className="founding-jump" href="#founding-captain">See what Founding Captain includes · {FOUNDING_PREMIUM_OFFER.priceLabel}</a>}
+    {!query && <p className="founding-jumps">
+      <a className="founding-jump" href="#websites">Need a website? ${Math.min(...OPEN_WEBSITE_PLANS.map(plan=>plan.monthly))} a month</a>
+      <a className="founding-jump" href={GUIDE_SITE_DEMO_URL} target="_blank" rel="noopener noreferrer">Preview a live guide site<span className="sr-only"> (opens in a new tab)</span></a>
+      {showPremium && <a className="founding-jump" href="#founding-captain">See what Founding Captain includes · {FOUNDING_PREMIUM_OFFER.priceLabel}</a>}
+    </p>}
     <div className="captain-entry-columns">
       <section className="captain-entry-find" aria-label="Find your listing">
         <form className="launch-form" action="/for-guides" method="get">
