@@ -28,6 +28,26 @@ test('prices: Starter $19 ($190/year), Booked $39 ($390/year), no setup fee, fou
   assert.equal(US_STATES.length, 50);
 });
 
+test('Founding 10 conversion copy: live demo, next-step confirmation, and edit scope', async () => {
+  const {readFileSync} = await import('node:fs');
+  const read = file => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+  assert.equal(plans.GUIDE_SITE_DEMO_URL, 'https://sites.rateyourguide.com');
+  assert.match(WEBSITE_PLANS[0].features.join('\n'), /Founding 10: text and photo updates included during the founding offer/);
+  assert.match(WEBSITE_PLANS[0].features.join('\n'), /After that, changes stay available on request/);
+  for (const file of ['app/for-guides/page.tsx', 'components/WebsitePlans.tsx', 'components/WebsiteRequestForm.tsx']) {
+    assert.match(read(file), /GUIDE_SITE_DEMO_URL/, file);
+  }
+  const plansUi = read('components/WebsitePlans.tsx');
+  assert.match(plansUi, /Preview a live guide site/);
+  assert.match(plansUi, /personally review your request and email a checkout link/);
+  assert.match(plansUi, /No setup fee\. Monthly plans can be cancelled any time\./);
+  const form = read('components/WebsiteRequestForm.tsx');
+  assert.match(form, /personally review your request and email you a checkout link/);
+  assert.match(form, /FOUNDING_OFFER\.trialDays/);
+  assert.match(form, /Nothing is charged during that trial/);
+  assert.match(read('lib/guide-finder/site-knowledge.ts'), /GUIDE_SITE_DEMO_URL/);
+});
+
 test('only Starter is open: Booked is coming soon and cannot be requested, but stored Booked rows stay readable', () => {
   assert.deepEqual(plans.OPEN_WEBSITE_PLANS.map(p => p.id), ['starter']);
   assert.equal(plans.isOpenPlan('booked'), false);
