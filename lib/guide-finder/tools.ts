@@ -126,7 +126,7 @@ export const TOOL_DEFS: readonly ToolDef[] = [
   {
     name: 'site_info',
     description:
-      'Rate Your Guide\'s own published wording about the site itself, by topic: rate (how to rate a guide), moderation (how reviews are moderated and reported), claim (claiming a listing), premium (Founding Captain Premium), websites (website plans for guides), privacy, about (what the site is, fees, where listings come from). ' +
+      'Rate Your Guide\'s own published wording about the site itself, by topic: rate (how to rate a guide), moderation (how reviews are moderated and reported), claim (claiming a listing), premium (Guide Premium), websites (website plans for guides), privacy, about (what the site is, fees, where listings come from). ' +
       'Use it for questions about the site, not about guides. The facts it returns are shown to the visitor under your answer with their exact prices; answer from them only and never restate a dollar amount. A topic the site does not publish right now returns not_published.',
     parameters: {
       type: 'object',

@@ -26,7 +26,6 @@ import { executeTool, CardRegistry } from '../../lib/guide-finder/tools';
 import type { SiteFactCard } from '../../lib/guide-finder/types';
 import { claimAvailability } from '../../lib/guide-claims';
 import { FOUNDING_OFFER, OPEN_WEBSITE_PLANS, WEBSITE_PLANS, annualPrice } from '../../lib/website-plans/plans.mjs';
-import { FOUNDING_PREMIUM_OFFER } from '../../lib/guide-premium/founding-offer.mjs';
 import { readReply } from './helpers';
 
 const tree = process.env.GF_TREE ?? '';
@@ -193,21 +192,19 @@ test('site facts: website plan prices are exactly the ones in plans.mjs, and no 
       assert.ok(websites.lines.some((line) => line.startsWith(`${plan.name}: ${usd(plan.monthly)} per month, or ${usd(annualPrice(plan.monthly))} per year (two months free).`)), plan.name);
     }
     assert.match(factText([websites]), new RegExp(`first ${FOUNDING_OFFER.trialDays} days free`));
-    const allowed = new Set([...OPEN_WEBSITE_PLANS.flatMap((plan) => [usd(plan.monthly), usd(annualPrice(plan.monthly))]), FOUNDING_PREMIUM_OFFER.formattedPrice.split(' ')[0]]);
-    for (const amount of factText(facts).match(/\$[\d,.]+/g) ?? []) assert.ok(allowed.has(amount.replace(/\.$/, '')), `${amount} comes from plans.mjs or founding-offer.mjs`);
+    const allowed = new Set(OPEN_WEBSITE_PLANS.flatMap((plan) => [usd(plan.monthly), usd(annualPrice(plan.monthly))]));
+    for (const amount of factText(facts).match(/\$[\d,.]+/g) ?? []) assert.ok(allowed.has(amount.replace(/\.$/, '')), `${amount} comes from plans.mjs`);
   }
   // No price is typed into the knowledge file itself.
   assert.doesNotMatch(source('lib/guide-finder/site-knowledge.ts').replace(/^\s*\/\/.*$/gm, ''), /\$\d|\b19\b|\b39\b|19\.99/);
 });
 
-test('site facts follow the page flags: Founding Captain only while /for-guides shows it; claims and reviews match their pages', () => {
-  assert.equal(siteFacts({}).some((fact) => fact.id === 'premium'), false, 'premium hidden while checkout is off');
-  assert.equal(siteFacts({ ...PREMIUM, RMG_CLAIMS_ENABLED: 'false' }).some((fact) => fact.id === 'premium'), false, 'premium hidden while claims are closed');
+test('site facts follow the page flags: public Guide Premium pricing is retired; claims and reviews match their pages', () => {
   const premium = siteFacts(PREMIUM).find((fact) => fact.id === 'premium');
   assert.ok(premium);
-  assert.ok(premium.lines[0]?.startsWith(`Founding captains pay ${FOUNDING_PREMIUM_OFFER.priceLabel} per verified listing.`));
-  assert.doesNotMatch(factText([premium]), /Sponsored/, 'search placement only when it is switched on');
-  assert.match(factText(siteFacts({ ...PREMIUM, RMG_PREMIUM_SEARCH_ENABLED: 'true' }).filter((fact) => fact.id === 'premium')), /labeled Sponsored/);
+  assert.match(factText([premium]), /not a current public offer/);
+  assert.doesNotMatch(factText([premium]), /\$19\.99|Founding captains pay|Start Premium checkout/);
+  assert.doesNotMatch(factText(siteFacts({ ...PREMIUM, RMG_PREMIUM_SEARCH_ENABLED: 'true' })), /\$19\.99|Founding captains pay/);
   assert.match(factText(siteFacts({}).filter((fact) => fact.id === 'claim')), /Profile claims are currently unavailable/);
   assert.match(factText(siteFacts(PREMIUM).filter((fact) => fact.id === 'claim')), /free to claim/);
   assert.match(factText(siteFacts({}).filter((fact) => fact.id === 'rate')), /Review submissions are currently unavailable/);
@@ -241,7 +238,7 @@ test('site questions are recognised; listing questions are not', () => {
   for (const listing of ['best rated tarpon guide in Florida', 'does this guide have a website', 'how much is a tarpon charter in Islamorada', 'steelhead on the Deschutes', 'highly reviewed walleye guides']) {
     assert.deepEqual(topic(listing), [], listing);
   }
-  assert.deepEqual(matchSiteFacts('What does Founding Captain cost?', siteFacts({})), [], 'nothing to show when the site does not publish it');
+  assert.deepEqual(matchSiteFacts('What does Founding Captain cost?', siteFacts({})).map((fact) => fact.id), ['premium']);
 });
 
 test('search mode: a site question is answered with the site facts, no listings, and the exact plan prices', async () => {
@@ -267,10 +264,11 @@ test('assistant mode: matched facts are attached and shown; the model never prin
   const reply = await readReply(await makeHandler(MOCK, { seen, site: PREMIUM })(post({ question: 'What does Founding Captain Premium cost?' })));
   assert.equal(reply.mode, 'assistant');
   assert.deepEqual(siteEvent(reply.events).map((fact) => fact.id), ['premium']);
-  assert.match(seen[0]?.blocks?.site ?? '', new RegExp(FOUNDING_PREMIUM_OFFER.priceLabel.replace(/[$.]/g, '\\$&')));
+  assert.match(seen[0]?.blocks?.site ?? '', /not a current public offer/);
+  assert.doesNotMatch(seen[0]?.blocks?.site ?? '', /\$19\.99|Founding captains pay/);
   assert.equal(seen[0]?.retrieved, undefined, 'no listing search for a site question');
   assert.match(seen[0]?.system ?? '', /## Questions about Rate Your Guide itself/);
-  assert.match(seen[0]?.system ?? '', /premium \(Founding Captain Premium\)/);
+  assert.match(seen[0]?.system ?? '', /premium \(Guide Premium\)/);
   assert.match(reply.text, /box below/);
 
   const tool = await readReply(await makeHandler(MOCK, { script: 'site-tool' })(post({ question: 'tell me about your packages' })));
@@ -281,7 +279,7 @@ test('assistant mode: matched facts are attached and shown; the model never prin
   const registry = new CardRegistry();
   const context = { catalog, directory: new StubDirectoryAdapter(), registry, site: siteFacts({}) };
   assert.equal((await executeTool({ id: 'a', name: 'site_info', input: { topic: 'refunds' } }, context)).isError, true);
-  assert.match((await executeTool({ id: 'b', name: 'site_info', input: { topic: 'premium' } }, context)).content, /not_published/);
+  assert.deepEqual((await executeTool({ id: 'b', name: 'site_info', input: { topic: 'premium' } }, context)).facts?.map((fact) => fact.id), ['premium']);
   const ok = await executeTool({ id: 'c', name: 'site_info', input: { topic: 'privacy' } }, context);
   assert.deepEqual(ok.facts?.map((fact) => fact.id), ['privacy']);
   assert.doesNotMatch(ok.content, /https?:\/\//);

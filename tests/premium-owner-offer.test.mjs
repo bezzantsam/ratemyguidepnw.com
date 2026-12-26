@@ -81,7 +81,7 @@ test('sales pause hides purchase offers while subscribers retain billing managem
 });
 
 
-test('the public guide page shows the approved annual terms only when a claim and checkout path are open', async()=>{
+test('the public guide page keeps claim copy and the website offer card, and does not market legacy Guide Premium', async()=>{
   assert.match(terms,/Founding captains/);
   assert.match(terms,/\$19\.99 USD per year/);
   assert.match(terms,/renews automatically/);
@@ -90,21 +90,16 @@ test('the public guide page shows the approved annual terms only when a claim an
     const page=compile('app/for-guides/page.tsx',{
       '@/lib/national-profiles/pending-engagement': compile('lib/national-profiles/pending-engagement.ts'),
       '@/lib/canonical-share':{publicPageMetadata:()=>({})},
-      'next/link':{default:'a'},'@/components/launch/FoundingCaptainOffer':offer,'@/lib/guide-premium/founding-offer.mjs':foundingOffer,
+      'next/link':{default:'a'},
       '@/lib/national-profiles/search-server':{findNationalProfiles:()=>[]},
       '@/lib/guide-premium/flags':{premiumPilotEnabled:()=>flags.premiumPilotEnabled(host)},
       '@/lib/guide-premium/stripe.mjs':stripe,
-      '@/components/WebsiteOfferCard':{default:()=>null},'@/components/WebsiteSectionRedirect':{default:()=>null},
+      '@/components/WebsiteOfferCard':{default:({from})=>React.createElement('div',{'data-offer':from})},'@/components/WebsiteSectionRedirect':{default:()=>null},
       '@/lib/directory':{directoryEntries:[]},'@/lib/directory-query':{findGuideIdentities:()=>[]},
-      '@/lib/guide-premium/profile-controls':{premiumProfileControls:supported=>controls(supported,host)},
       '@/lib/guide-claims':compile('lib/guide-claims.ts',{},{process:{env:host}})
     },{process:{env:host}});
     return renderToStaticMarkup(await page.default({searchParams:Promise.resolve({})}));
   }
-  for(const stateFlags of [
-    {NEXT_PUBLIC_RMG_CLAIMS_ENABLED:'true',RMG_WA_CLAIMS_ENABLED:'false'},
-    {NEXT_PUBLIC_RMG_CLAIMS_ENABLED:'false',RMG_WA_CLAIMS_ENABLED:'true'}
-  ])assert.ok((await guidePage({...env,...stateFlags})).includes(terms));
   const landing=await guidePage({...env,RMG_GUIDE_OFFERINGS_ENABLED:'true',RMG_GUIDE_PHOTOS_ENABLED:'true'});
   assert.match(landing,/Your listing is free to claim/);
   assert.match(landing,/Rate Your Guide charges no booking fee or commission/);
@@ -112,12 +107,10 @@ test('the public guide page shows the approved annual terms only when a claim an
   assert.match(landing,/sign in with an email link/);
   assert.match(await guidePage({...env,NEXT_PUBLIC_RMG_GOOGLE_AUTH_ENABLED:'true'}),/sign in with Google or an email link/);
   assert.match(landing,/captain portrait and up to eight trip photos/);
-  assert.match(landing,/Book a trip/);
-  assert.match(landing,/Reply publicly/);
-  assert.match(landing,/priority placement labeled Sponsored/);
-  assert.doesNotMatch(landing,/<button[^>]*>Start Premium checkout|checkout\.stripe\.com/);
+  assert.match(landing,/data-offer="for-guides"/);
+  assert.doesNotMatch(landing,/Founding Captain|Founding captains|\$19\.99|Guide Premium|Start Premium checkout|checkout\.stripe\.com/);
   const limited=await guidePage({...env,RMG_PREMIUM_SEARCH_ENABLED:'false',NEXT_PUBLIC_RMG_PREMIUM_REPLIES_ENABLED:'false'});
-  assert.doesNotMatch(limited,/Sponsored|Reply publicly|eight trip photos/);
+  assert.doesNotMatch(limited,/Sponsored|Reply publicly|eight trip photos|Founding Captain|\$19\.99/);
   for(const stopped of [
     {RMG_PREMIUM_BILLING_ENABLED:'false'},{STRIPE_PREMIUM_ANNUAL_PRICE_ID:''},
     {RMG_CLAIMS_ENABLED:'false'},{NEXT_PUBLIC_RMG_CLAIMS_ENABLED:'false',RMG_WA_CLAIMS_ENABLED:'false'}

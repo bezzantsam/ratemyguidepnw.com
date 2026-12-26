@@ -241,7 +241,7 @@ test('indexing: the middleware sends noindex for previews and the sitemap never 
   const share = load('lib/canonical-share.ts', {}, {process: {env: {VERCEL_ENV: 'production'}}});
   const {middleware} = load('middleware.ts', {'./lib/canonical-share': share, 'next/server': {NextResponse: {next: () => new Response()}},
     './lib/national-profiles/redirects': {PROFILE_REDIRECT_STATUS: 301, profileRedirectTarget: () => null},
-    './lib/home-redirect': {LEGACY_HOME_STATUS: 301, legacyHomeTarget: () => undefined}, './lib/retired-pages': {RETIRED_PAGE_STATUS: 308, retiredPageTarget: () => undefined}});
+    './lib/home-redirect': {LEGACY_HOME_STATUS: 301, legacyHomeTarget: () => undefined}, './lib/legacy-host-redirect': {LEGACY_HOST_REDIRECT_STATUS: 308, legacyHostRedirectUrl: () => undefined}, './lib/retired-pages': {RETIRED_PAGE_STATUS: 308, retiredPageTarget: () => undefined}});
   for (const path of ['/site-preview/or/og-0000410', '/site-preview/us/ks-flint-oak?theme=coast']) {
     const nextUrl = new URL(path, 'https://rateyourguide.com');
     assert.equal(middleware({nextUrl, headers: new Headers({host: 'rateyourguide.com'})}).headers.get('x-robots-tag'), 'noindex, nofollow', path);

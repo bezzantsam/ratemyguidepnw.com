@@ -1,10 +1,10 @@
 // Patch 53: what Guide Finder knows about Rate Your Guide itself (rating a guide, review moderation, claiming a listing,
-// Founding Captain Premium, website plans, privacy, what the site is).
+// Guide Premium, website plans, privacy, what the site is).
 //
 // Every line is the site's own published wording, taken from the page that shows it (terms, privacy, about, for-guides,
 // the website plans section) and switched by the same flags those pages use, so the bot never describes an offer the
-// site is not showing. Prices are never typed here: they come from lib/website-plans/plans.mjs and
-// lib/guide-premium/founding-offer.mjs, the same values the plans section and checkout use.
+// site is not showing. Prices are never typed here: they come from lib/website-plans/plans.mjs, the same values the
+// plans section uses. Public Guide Premium pricing is retired, so the bot does not quote that legacy rate.
 //
 // How it is used:
 //   - matchSiteFacts()   deterministic: a question about the site gets its facts in both modes (search mode shows them
@@ -15,7 +15,6 @@
 import type { Env } from './config';
 import type { SiteFactCard } from './types';
 import { FOUNDING_OFFER, WEBSITE_PLANS, annualPrice } from '../website-plans/plans.mjs';
-import { FOUNDING_PREMIUM_OFFER } from '../guide-premium/founding-offer.mjs';
 import { premiumProfileControls } from '../guide-premium/profile-controls';
 
 export const SITE_TOPICS = ['rate', 'moderation', 'claim', 'premium', 'websites', 'privacy', 'about'] as const;
@@ -82,19 +81,15 @@ export function siteFacts(env: Env): SiteFact[] {
       lines: ['Search for your name or business to find your profile. Profile claims are currently unavailable.'],
     });
 
-  // Shown on /for-guides only while claims are open and checkout is enabled; otherwise the bot has nothing to say about it.
-  if (claims && premium.checkoutEnabled) {
-    facts.push({
-      id: 'premium', title: 'Founding Captain Premium', href: '/for-guides#founding-captain', linkLabel: 'See what Founding Captain includes',
-      lines: [
-        `Founding captains pay ${FOUNDING_PREMIUM_OFFER.priceLabel} per verified listing. Your subscription renews automatically unless you cancel in Manage billing before your next renewal. You keep Premium through the end of the year you paid for.`,
-        'Send anglers straight to your booking page: add a “Book a trip” button and your website link. Rate Your Guide charges no booking fee or commission.',
-        ...(premium.searchEnabled ? ['Get found for the trips you run: priority placement labeled Sponsored when an angler searches for a species or gear that matches your trips. Name searches keep their usual order.'] : []),
-        ...(premium.repliesEnabled ? ['Reply publicly as the captain. Your reply appears alongside the angler’s review.'] : []),
-        'After we approve your claim, open your profile and select Start Premium checkout to subscribe through Stripe.',
-      ],
-    });
-  }
+  // Public Premium pricing is retired. Keep a short answer so a Premium question is not treated as a listing search.
+  facts.push({
+    id: 'premium', title: 'Guide Premium', href: '/terms', linkLabel: 'Terms of service',
+    lines: [
+      'Guide Premium is not a current public offer. Claiming a listing is free.',
+      'Website plans for guides are listed separately. A website plan never changes a rating or where a listing appears in search.',
+      'Existing subscribers can manage billing from their listing. Terms of service describe those subscriptions.',
+    ],
+  });
 
   facts.push({
     id: 'websites', title: 'Website plans for guides', href: '/guide-websites', linkLabel: 'See website plans',

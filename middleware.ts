@@ -2,10 +2,14 @@ import {NextResponse, type NextRequest} from 'next/server';
 import {isProductionApex, isSearchPagePath} from './lib/canonical-share';
 import {PROFILE_REDIRECT_STATUS, profileRedirectTarget} from './lib/national-profiles/redirects';
 import {LEGACY_HOME_STATUS, legacyHomeTarget} from './lib/home-redirect';
+import {LEGACY_HOST_REDIRECT_STATUS, legacyHostRedirectUrl} from './lib/legacy-host-redirect';
 import {RETIRED_PAGE_STATUS, retiredPageTarget} from './lib/retired-pages';
 
 export function middleware(request: NextRequest) {
   const {pathname, search} = request.nextUrl;
+  // The previous public hostname moves permanently to rateyourguide.com, path and query kept.
+  const legacyHost = legacyHostRedirectUrl(request.headers.get('host'), pathname, search, request.method);
+  if (legacyHost) return NextResponse.redirect(legacyHost, LEGACY_HOST_REDIRECT_STATUS);
   // A retired national profile id moves permanently to the card it was merged into: a real 301, no query string carried over.
   const moved = profileRedirectTarget(pathname);
   if (moved) return NextResponse.redirect(new URL(moved, request.url), PROFILE_REDIRECT_STATUS);
