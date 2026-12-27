@@ -1,0 +1,2085 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-27",
+  "publication_approved": false,
+  "batch_id": "batch-016",
+  "records": [
+    {
+      "guide_id": "OG.0003366",
+      "name": "Joseph Lefebvre",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://visitgoldbeach.com/attractions/",
+          "source_type": "tourism_directory",
+          "locator": "Visit Gold Beach lists Joey's Guide Service and does not print a website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "541-661-0091",
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://visitgoldbeach.com/attractions/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Gold Beach lists Joey's Guide Service at 541-661-0091. The listing surname is not printed.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Gold Beach"
+          ],
+          "confidence": 0.7,
+          "sources": [
+            {
+              "url": "https://visitgoldbeach.com/attractions/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Gold Beach lists Joey's Guide Service among Gold Beach fishing guides.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing"
+          ],
+          "confidence": 0.68,
+          "sources": [
+            {
+              "url": "https://visitgoldbeach.com/attractions/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Gold Beach lists Joey's Guide Service under fishing guides and services.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Visit Gold Beach lists Joey's Guide Service among fishing guides in Gold Beach. The listing does not print Joseph Lefebvre, and the operator site did not load during this review.",
+          "confidence": 0.66,
+          "sources": [
+            {
+              "url": "https://visitgoldbeach.com/attractions/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Gold Beach lists Joey's Guide Service at 541-661-0091.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Business-name match only. Visit Gold Beach prints Joey's Guide Service and does not print Joseph Lefebvre.",
+        "chetcoroguefishing.com failed to load over HTTPS and HTTP. The failed fetch was not treated as a dead site, and search snippets were not used.",
+        "Joels Guide Service is a separate Gold Beach listing and was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003371",
+      "name": "Brandon Gray",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.brandongraysguidedfishing.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched HTTPS operator site for Brandon Gray's Guided Fishing. No copyright year was printed.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/brandon-grays-guided-fishing/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon HTML links https://www.brandongraysguidedfishing.com.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://www.brandongraysguidedfishing.com/",
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/brandon-grays-guided-fishing/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon HTML links the operator website.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.brandongraysguidedfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Brandon Gray's Guided Fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "503-608-8590",
+          "confidence": 0.93,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/brandon-grays-guided-fishing/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (503) 608-8590.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.brandongraysguidedfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Operator homepage prints (503) 608-8590.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Salmon",
+            "Steelhead"
+          ],
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/brandon-grays-guided-fishing/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon says Brandon Gray specializes in salmon and steelhead.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.brandongraysguidedfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided salmon and steelhead trips.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://fishingbooker.com/profile/view/949692",
+              "source_type": "marketplace",
+              "locator": "FishingBooker profile names Brandon Gray and salmon and steelhead.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": {
+          "value": [
+            "Fishing"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.brandongraysguidedfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided salmon and steelhead trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Brandon Gray's Guided Fishing offers guided salmon and steelhead trips on Oregon rivers. Travel Oregon and the operator site print the same phone number for the business.",
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/brandon-grays-guided-fishing/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names Brandon Gray and salmon and steelhead.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.brandongraysguidedfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Brandon Gray's Guided Fishing and the phone number.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "City left blank. Travel Oregon and the operator homepage say Portland. FishingBooker lists Oregon City and also says the business is in the Portland and Tillamook area.",
+        "Listing business is Brandon A Gray's Guided Fishing. Fetched pages print Brandon Gray's Guided Fishing.",
+        "Email was not stored. No rivers were named on the fetched pages."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003384",
+      "name": "Justin White",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Justin White or Justin J White's Guide Service. LinkedIn, people-search, and a Sharky's captain page that prints only Capt. Justin were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003386",
+      "name": "James Allen",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names James Allen Guide Service. A registry scrape and an older Allen's Guide Service page that does not print James were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003393",
+      "name": "Tyler VanSlyke",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Tyler VanSlyke or Finatical Fishing Adventures. Registry scrapes and LinkedIn were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003402",
+      "name": "Kai Wolfe",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched current Oregon tourism or operator page names Kai Wolfe as an Oregon guide. Alaska license scrapes were not used. Wolfe Pack Guide Service names Richard and Scott Wolfe and was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003433",
+      "name": "Hayden Vough",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched current tourism or operator page advertises H2Vough Guide Service. A 2017 shop-employee post, LinkedIn, and a registry filing list were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003436",
+      "name": "Ryan Keelin",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://metaspey.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched HTTPS METASPEY homepage prints copyright 2026 and names Ryan Keelin.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://metaspey.com/",
+          "confidence": 0.93,
+          "sources": [
+            {
+              "url": "https://metaspey.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Ryan Keelin and METASPEY.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "541-500-7459",
+          "confidence": 0.93,
+          "sources": [
+            {
+              "url": "https://metaspey.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints 541 500 7459 beside Ryan Keelin.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Wild fish",
+            "Anadromous fish"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://metaspey.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage says the guide hunts anadromous and wild fish. Individual species are not named.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Klamath River",
+            "Trinity River",
+            "Rogue River",
+            "California coast",
+            "Oregon coast",
+            "Klamath Basin"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://metaspey.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Klamath, Trinity, Rogue, CA/OR Coast, and Klamath Basin.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": null,
+        "advertised_trip_types": {
+          "value": [
+            "Fly fishing"
+          ],
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://metaspey.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided double-hand and single-hand fly fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Ryan Keelin guides fly fishing trips through METASPEY on waters in California and Oregon. The site names the Klamath, Trinity, and Rogue rivers, the California and Oregon coast, and the Klamath Basin.",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://metaspey.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Ryan Keelin, fly fishing, and the listed waters.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Email and Instagram were not stored. The listing has no business name. The site does not print a city."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003443",
+      "name": "Lucas Hintz",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://ldhoutdoors.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched HTTPS LDH Outdoors homepage prints copyright 2026.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://ldhoutdoors.com/",
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://ldhoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names LDH Outdoors. The fetched pages do not print Lucas Hintz.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "503-805-5318",
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://ldhoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints 503-805-5318.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://ldhoutdoors.com/pages/about-us",
+              "source_type": "operator_site",
+              "locator": "About page prints 503-805-5318.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://ldhoutdoors.com/pages/contact",
+              "source_type": "operator_site",
+              "locator": "Contact page prints +1 503-805-5318.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://ldhoutdoors.com/products/guided-fishing-trip",
+              "source_type": "operator_site",
+              "locator": "Guided-trip page prints 503-805-5318.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Salmon",
+            "Steelhead",
+            "Sturgeon"
+          ],
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://ldhoutdoors.com/products/guided-fishing-trip",
+              "source_type": "operator_site",
+              "locator": "Guided-trip page says LDH Outdoors guides for salmon, steelhead, and sturgeon.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Willamette River",
+            "Columbia River",
+            "Oregon coast"
+          ],
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://ldhoutdoors.com/products/guided-fishing-trip",
+              "source_type": "operator_site",
+              "locator": "Guided-trip page names the Willamette River, the Columbia River, and the Oregon coast.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Gresham"
+          ],
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://ldhoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage says LDH Outdoors is based in Gresham, Oregon.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://ldhoutdoors.com/pages/contact",
+              "source_type": "operator_site",
+              "locator": "Contact page lists Gresham, Oregon.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing"
+          ],
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://ldhoutdoors.com/products/guided-fishing-trip",
+              "source_type": "operator_site",
+              "locator": "Product page advertises a guided fishing trip.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "LDH Outdoors is based in Gresham and advertises guided fishing on the Willamette River, the Columbia River, and the Oregon coast. The trip page lists salmon, steelhead, and sturgeon.",
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://ldhoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names LDH Outdoors and Gresham.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://ldhoutdoors.com/products/guided-fishing-trip",
+              "source_type": "operator_site",
+              "locator": "Trip page names the waters and species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Business-name match. Fetched LDH pages do not print Lucas Hintz. Confidence is lower for that reason.",
+        "Search snippets that printed 503-805-8318 were not used. Fetched homepage, about, contact, and trip pages all print 503-805-5318.",
+        "Email was not stored. LinkedIn was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003457",
+      "name": "Codie Paul",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://legion.fishing/",
+          "source_type": "operator_site",
+          "locator": "Fetched HTTPS Legion Fishing homepage prints copyright 2026.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://legion.fishing/",
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://legion.fishing/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Legion Fishing. The fetched text does not print Codie Paul.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "541-660-0504",
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://legion.fishing/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints (541) 660-0504.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Salmon",
+            "Steelhead",
+            "Bottom fish",
+            "Chinook"
+          ],
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://legion.fishing/",
+              "source_type": "operator_site",
+              "locator": "Homepage names salmon, steelhead, bottom fish, summer steelhead, and fall Chinook.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Rogue River",
+            "Chetco River"
+          ],
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://legion.fishing/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Rogue, Chetco, and Gold Beach fishing, including the Middle Rogue.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Grants Pass",
+            "Merlin",
+            "Brookings",
+            "Gold Beach"
+          ],
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://legion.fishing/",
+              "source_type": "operator_site",
+              "locator": "Homepage names the Grants Pass, Merlin, Brookings, and Gold Beach area.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing"
+          ],
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://legion.fishing/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided fishing trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Legion Fishing advertises guided river and ocean trips from the Grants Pass, Merlin, Brookings, and Gold Beach area. The site names the Rogue and Chetco rivers and lists salmon, steelhead, bottom fish, and Chinook.",
+          "confidence": 0.7,
+          "sources": [
+            {
+              "url": "https://legion.fishing/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Legion Fishing, the waters, locations, and species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Business-name match. Fetched page text does not print Codie Paul. An image filename was not used as a source.",
+        "The about URL returned 404. Registry scrapes were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003510",
+      "name": "Roland Wilson",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://tributecharters.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched HTTPS Tribute Charters homepage loads. The printed copyright year 2035 is a site template value, and the page is otherwise current.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://tributecharters.com/",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://tributecharters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Tribute Charters and Depoe Bay.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.oregonfishreports.com/charter_boats/tribute-or.php",
+              "source_type": "third_party_directory",
+              "locator": "Oregon Fish Reports names Tribute Charters and Captain Roland Wilson.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": null,
+        "advertised_species": {
+          "value": [
+            "Bottom fish",
+            "Rockfish",
+            "Lingcod",
+            "Crab",
+            "Salmon",
+            "Tuna",
+            "Halibut"
+          ],
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://tributecharters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists bottom fishing, rockfish, lingcod, crab, salmon, tuna, and halibut.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.oregonfishreports.com/charter_boats/tribute-or.php",
+              "source_type": "third_party_directory",
+              "locator": "Fish counts name albacore, rockfish, and lingcod.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Depoe Bay"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://tributecharters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Depoe Bay Harbor.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.oregonfishreports.com/charter_boats/tribute-or.php",
+              "source_type": "third_party_directory",
+              "locator": "Oregon Fish Reports lists Depoe Bay.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing",
+            "Crabbing"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://tributecharters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists fishing trips and a rockfish, lingcod, and crab trip.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Oregon Fish Reports names Captain Roland Wilson as the skipper of Tribute Charters in Depoe Bay. The charter site lists bottom fishing, rockfish, lingcod, crab, salmon, tuna, and halibut trips.",
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.oregonfishreports.com/charter_boats/tribute-or.php",
+              "source_type": "third_party_directory",
+              "locator": "Page names Captain Roland Wilson, Tribute, and Depoe Bay.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://tributecharters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists the trip types and Depoe Bay.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Phone left blank. Tribute Charters prints (760) 705-5187. Oregon Fish Reports prints (541) 390-8135 for the Tribute.",
+        "The Tribute homepage does not print Roland Wilson. The name match rests on Oregon Fish Reports.",
+        "Email was not stored. A March 2024 fish report was not used for contact details."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003512",
+      "name": "Joseph Headlee",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/joe-headlee-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Fetched Travel Oregon HTML links Facebook and Instagram and does not link an operator website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "541-953-2497",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/joe-headlee-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (541) 953-2497.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://business.thrivingoregon.com/business/joe-headlee-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Thriving Oregon prints 541-953-2497.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Salmon",
+            "Steelhead",
+            "Chinook",
+            "Coho",
+            "Rockfish",
+            "Lingcod"
+          ],
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://business.thrivingoregon.com/business/joe-headlee-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Thriving Oregon says the service offers salmon and steelhead trips.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://captainexperiences.com/trip/15685/salmon-fishing-trip",
+              "source_type": "marketplace",
+              "locator": "Captain Experiences guide bio names salmon, rockfish, and lingcod, and the trip text names Chinook and coho.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Siuslaw River"
+          ],
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://captainexperiences.com/trip/15685/salmon-fishing-trip",
+              "source_type": "marketplace",
+              "locator": "Guide bio says Captain Joe primarily fishes the Siuslaw River and the waters off Florence.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": null,
+        "advertised_trip_types": {
+          "value": [
+            "Fishing"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://business.thrivingoregon.com/business/joe-headlee-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Thriving Oregon lists a fishing charter.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://captainexperiences.com/trip/15685/salmon-fishing-trip",
+              "source_type": "marketplace",
+              "locator": "Captain Experiences lists a salmon fishing trip.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Joe Headlee Guide Service is listed by Travel Oregon and Thriving Oregon with the same phone number. Thriving Oregon says the service runs salmon and steelhead trips from the Port of Siuslaw near Florence.",
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/joe-headlee-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names Joe Headlee Guide Service and the phone number.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://business.thrivingoregon.com/business/joe-headlee-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Thriving Oregon names the Port of Siuslaw, Florence, salmon, and steelhead.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "City left blank. Travel Oregon says Springfield. Thriving Oregon and Captain Experiences say Florence. Captain Experiences also says the trip heads out from the Springfield area.",
+        "Willamette River and McKenzie River appear under areas fished on Captain Experiences, but the same page also labels the water type as a lake. Those waters were left off.",
+        "Listing name is Joseph Headlee. Fetched pages print Joe Headlee or Joe H.",
+        "Travel Oregon markdown shows a Website label, but the fetched HTML links only Facebook and Instagram.",
+        "Email was not stored. A Port of Siuslaw permit list fetched earlier did not name him."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003541",
+      "name": "Christopher Childs",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.firstlightoutfitter.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched HTTPS First Light Outfitters homepage prints copyright 2026.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://www.firstlightoutfitter.com/",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.firstlightoutfitter.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage says the business is owned and operated by Chris Childs.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": null,
+        "advertised_species": {
+          "value": [
+            "Steelhead",
+            "King salmon"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.firstlightoutfitter.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Deschutes steelhead, Alaska king salmon, and winter steelhead.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Deschutes River"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.firstlightoutfitter.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided fly fishing for steelhead on the lower Deschutes River.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Maupin"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.firstlightoutfitter.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage says First Light Outfitters is based out of Maupin, Oregon.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fly fishing"
+          ],
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://www.firstlightoutfitter.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided fly fishing and swung-fly trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "First Light Outfitters is based in Maupin and is owned and operated by fly fishing guide Chris Childs. The site advertises steelhead trips on the lower Deschutes and also lists Alaska king salmon and winter steelhead trips.",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.firstlightoutfitter.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Chris Childs, Maupin, the Deschutes, and the listed trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing name is Christopher Childs. The site prints Chris Childs.",
+        "No phone is printed on the fetched homepage. Email was not stored.",
+        "Alaska king salmon is advertised as a trip. No Alaska water was named, so none was stored."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003542",
+      "name": "Dustin Bonnie-Overman",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched page ties Dustin Bonnie-Overman to a guide listing. A Morrisons rafting page names Dustin Overman and was not treated as a confirmed match. Obituaries were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003544",
+      "name": "Shanna'Le Orton",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://alumni.sou.edu/from-foster-child-origins-alumna-blossoms-as-an-outdoor-conservation-leader/",
+          "source_type": "third_party_directory",
+          "locator": "Fetched SOU alumni page names Sha Orton and does not print a guide-service website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "The SOU alumni page names Sha Orton and says she teaches fly fishing. It does not name Wade Strong Outfitters or advertise current guide trips, so no fields were filled from it.",
+        "Adventure Oregon is a registry scrape and was not used. BBB pages timed out and were not used. LinkedIn was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003549",
+      "name": "Daniel Coelho",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://visitgoldbeach.com/attractions/",
+          "source_type": "tourism_directory",
+          "locator": "Visit Gold Beach lists Twin Spin Guide Service and does not print a website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "541-698-7513",
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://visitgoldbeach.com/attractions/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Gold Beach lists Twin Spin Guide Service (Dan Coelho) at 541-698-7513.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Gold Beach"
+          ],
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://visitgoldbeach.com/attractions/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Gold Beach lists Twin Spin Guide Service among Gold Beach fishing guides.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://visitgoldbeach.com/attractions/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Gold Beach lists Twin Spin Guide Service under fishing guides and services.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Visit Gold Beach lists Twin Spin Guide Service under Dan Coelho with a Gold Beach phone number. The listing does not name the waters or species for that guide service.",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://visitgoldbeach.com/attractions/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Gold Beach lists Twin Spin Guide Service (Dan Coelho) at 541-698-7513.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing name is Daniel Coelho. Visit Gold Beach prints Dan Coelho. Species and waters were not assigned from the general Gold Beach fishing text."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003588",
+      "name": "Kalen Calia",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://caliasguideservice.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched HTTPS Calia's Forever Rogue Guide Service homepage. No copyright year was printed.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://caliasguideservice.com/",
+          "confidence": 0.93,
+          "sources": [
+            {
+              "url": "https://caliasguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage title names Calia's Forever Rogue Guide Service.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://caliasguideservice.com/about",
+              "source_type": "operator_site",
+              "locator": "About page names Kalen Calia.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "541-415-1317",
+          "confidence": 0.93,
+          "sources": [
+            {
+              "url": "https://caliasguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints 541-415-1317.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://caliasguideservice.com/about",
+              "source_type": "operator_site",
+              "locator": "About page prints 541-415-1317.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": {
+          "value": [
+            "Rogue River",
+            "Klamath River",
+            "Umpqua River"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://caliasguideservice.com/about",
+              "source_type": "operator_site",
+              "locator": "About page names guiding and rowing on the Rogue, Klamath, and Umpqua Rivers.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": null,
+        "advertised_trip_types": {
+          "value": [
+            "Fishing",
+            "Rafting"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://caliasguideservice.com/about",
+              "source_type": "operator_site",
+              "locator": "About page describes fishing from a drift boat and raft guiding on Class IV water.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Kalen Calia runs Calia's Forever Rogue Guide Service and describes fishing from a boat on the Rogue. The about page also names guiding and rowing on the Klamath and Umpqua rivers.",
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://caliasguideservice.com/about",
+              "source_type": "operator_site",
+              "locator": "About page names Kalen Calia and the three rivers.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "No fish species or city are printed on the fetched pages. Indigo Creek Outfitters is named as a separate rafting business and was not stored as this listing's contact."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003593",
+      "name": "Joshua Bladt",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://sharkyscharterfishing.com/capt-josh-bladt/",
+          "source_type": "operator_site",
+          "locator": "Fetched Sharky's captain page names Josh Bladt and does not print a personal website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": {
+          "value": [
+            "Trout",
+            "Tuna",
+            "Halibut",
+            "Salmon",
+            "Lingcod",
+            "Rockfish",
+            "Steelhead"
+          ],
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://sharkyscharterfishing.com/capt-josh-bladt/",
+              "source_type": "operator_site",
+              "locator": "Captain page says Josh fishes from high-mountain trout to tuna runs.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://sharkyscharterfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Josh Bladt as a captain and lists halibut, tuna, salmon, lingcod, rockfish, and drift-boat steelhead.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Charleston",
+            "Coos Bay"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://sharkyscharterfishing.com/capt-josh-bladt/",
+              "source_type": "operator_site",
+              "locator": "Captain page lists the Charleston dock address.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://sharkyscharterfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Charleston and Coos Bay.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://sharkyscharterfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists ocean and river fishing charters and names Josh Bladt as a captain.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Sharky's Charter Fishing names Josh Bladt as captain of The Eagle out of Charleston. The company site lists ocean trips for halibut, tuna, salmon, lingcod, and rockfish, plus drift-boat steelhead trips.",
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://sharkyscharterfishing.com/capt-josh-bladt/",
+              "source_type": "operator_site",
+              "locator": "Captain page names Capt. Josh Bladt and Charleston.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://sharkyscharterfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Josh Bladt and the trip types.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing name is Joshua Bladt and the business is Josh Bladt Guide Service LLC. Fetched pages print Josh Bladt and Sharky's Charter Fishing.",
+        "Company phone 541-260-9110 was not stored as his personal phone. Sharky's website was not stored as his website.",
+        "Email was not stored."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003600",
+      "name": "Soren Fontana",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Soren Fontana Guide Service. Registry scrapes, people-search, LinkedIn, and a Facebook group comment were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003603",
+      "name": "Reese Johnson",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://fishingbooker.com/charters/view/37013",
+          "source_type": "marketplace",
+          "locator": "FishingBooker listing names Reese Johnson's Guide Service and does not print a website URL.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": {
+          "value": [
+            "Chinook salmon",
+            "Coho salmon",
+            "Steelhead",
+            "Sturgeon",
+            "Crab"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://fishingbooker.com/charters/view/37013",
+              "source_type": "marketplace",
+              "locator": "Listing names Chinook salmon, coho salmon, steelhead, sturgeon, and crab.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Lower Columbia River"
+          ],
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://fishingbooker.com/profile/view/1306387",
+              "source_type": "marketplace",
+              "locator": "Captain profile says Reese Johnson grew up fishing the Lower Columbia River.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Warrenton"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://fishingbooker.com/charters/view/37013",
+              "source_type": "marketplace",
+              "locator": "Listing places Reese Johnson's Guide Service in Warrenton.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://fishingbooker.com/profile/view/1306387",
+              "source_type": "marketplace",
+              "locator": "Captain profile places Reese Johnson in Warrenton.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing",
+            "Crabbing"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://fishingbooker.com/charters/view/37013",
+              "source_type": "marketplace",
+              "locator": "Listing offers fishing trips and a crabbing trip.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "FishingBooker lists Reese Johnson's Guide Service in Warrenton and names Reese Johnson as the captain. The listing names Chinook salmon, coho salmon, steelhead, sturgeon, and crab.",
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://fishingbooker.com/charters/view/37013",
+              "source_type": "marketplace",
+              "locator": "Charter page names the business, Warrenton, and the species.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://fishingbooker.com/profile/view/1306387",
+              "source_type": "marketplace",
+              "locator": "Profile names Reese Johnson and Warrenton.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "FishingBooker says to check a website named Reese Johnson Guide Service, but the fetched pages do not print a URL. No operator site was stored.",
+        "No phone is printed on the fetched FishingBooker pages. Registry scrapes were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003610",
+      "name": "Justin Thompson",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.justinthompsonfishing.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched HTTPS Justin Thompson Fishing homepage advertises 2026 trips. The copyright line does not print a year.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://www.justinthompsonfishing.com/",
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://www.justinthompsonfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Justin Thompson Fishing and Gold Beach Oregon trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "530-917-5619",
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://www.justinthompsonfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints 530-917-5619.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.justinthompsonfishing.com/gold-beach-oregon-king-salmon-fishing-guide",
+              "source_type": "operator_site",
+              "locator": "Gold Beach page prints 530-917-5619.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.justinthompsonfishing.com/meet-justin",
+              "source_type": "operator_site",
+              "locator": "About page prints 530-917-5619.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "King salmon",
+            "Coho salmon",
+            "Steelhead",
+            "Rainbow trout",
+            "Brown trout",
+            "Kokanee",
+            "Spotted bass"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.justinthompsonfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names king salmon, kokanee, rainbow trout, brown trout, spotted bass, steelhead, and Sacramento River salmon.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.justinthompsonfishing.com/gold-beach-oregon-king-salmon-fishing-guide",
+              "source_type": "operator_site",
+              "locator": "Gold Beach page names Chinook salmon, coho salmon, and steelhead.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Rogue River",
+            "Sacramento River",
+            "Trinity River",
+            "Smith River",
+            "Shasta Lake"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.justinthompsonfishing.com/gold-beach-oregon-king-salmon-fishing-guide",
+              "source_type": "operator_site",
+              "locator": "Gold Beach page names the Rogue River.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.justinthompsonfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names the Sacramento River, Trinity River, Smith River, and Shasta Lake.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.justinthompsonfishing.com/meet-justin",
+              "source_type": "operator_site",
+              "locator": "About page names the Sacramento, Trinity, and Smith rivers.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Gold Beach",
+            "Redding"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.justinthompsonfishing.com/gold-beach-oregon-king-salmon-fishing-guide",
+              "source_type": "operator_site",
+              "locator": "Gold Beach page advertises king salmon trips in Gold Beach, Oregon.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.justinthompsonfishing.com/meet-justin",
+              "source_type": "operator_site",
+              "locator": "About page says Justin Thompson is a Redding, California native and guide.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.justinthompsonfishing.com/gold-beach-oregon-king-salmon-fishing-guide",
+              "source_type": "operator_site",
+              "locator": "Gold Beach page advertises guided king salmon trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Justin Thompson Fishing is based in Redding and advertises 2026 king salmon trips in Gold Beach on the Rogue River. The site also lists Sacramento River, Trinity River, Smith River, and Shasta Lake trips.",
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.justinthompsonfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Redding, Gold Beach, and the other waters.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.justinthompsonfishing.com/gold-beach-oregon-king-salmon-fishing-guide",
+              "source_type": "operator_site",
+              "locator": "Gold Beach page names Captain Justin Thompson and the Rogue River.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Email was not stored. Hype lines on the homepage were not copied into the description."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003620",
+      "name": "Robert Belshe",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Robert Belshe or Old Guys Reel Adventures. Registry scrapes were not used. Robert A Cobb's Reel Fishing Trips is a different business and was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003624",
+      "name": "Tyler Barron",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Tyler Barron or Pair-A-Dice Guide Service. Registry scrapes were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003625",
+      "name": "William Merritt",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.onemoreguideservice.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched HTTPS One More Guide Service homepage prints copyright 2026.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/one-more-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon HTML links https://www.onemoreguideservice.com/.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://www.onemoreguideservice.com/",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://www.onemoreguideservice.com/captain-will-merritt-of-charleston",
+              "source_type": "operator_site",
+              "locator": "Captain page names Captain Will Merritt.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/one-more-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon links the One More Guide Service website and names Captain Will Merritt.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "541-580-5078",
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://www.onemoreguideservice.com/contact-us",
+              "source_type": "operator_site",
+              "locator": "Contact page prints (541) 580-5078.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/one-more-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (541) 580-5078.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Salmon",
+            "Steelhead",
+            "Halibut",
+            "Albacore tuna",
+            "Lingcod",
+            "Rockfish",
+            "Smallmouth bass",
+            "Dungeness crab",
+            "Chinook salmon"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.onemoreguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names salmon, steelhead, halibut, albacore tuna, rockfish, lingcod, smallmouth bass, and Dungeness crab.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.onemoreguideservice.com/captain-will-merritt-of-charleston",
+              "source_type": "operator_site",
+              "locator": "Captain page names albacore tuna, Pacific halibut, Chinook salmon, lingcod, and bocaccio rockfish.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Umpqua River",
+            "Coos Bay",
+            "Pacific Ocean"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.onemoreguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names the Umpqua River, Coos Bay, and Charleston ocean trips.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.onemoreguideservice.com/captain-will-merritt-of-charleston",
+              "source_type": "operator_site",
+              "locator": "Captain page names the Pacific Ocean and the Umpqua River.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Charleston",
+            "Coos Bay"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.onemoreguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Charleston and Coos Bay.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/one-more-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Charleston.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing",
+            "Crabbing",
+            "Wildlife tour"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.onemoreguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists fishing, crabbing, whale watching, and bird watching.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "One More Guide Service is led by Captain Will Merritt and operates from the Charleston Marina and the Umpqua River. The site lists salmon, steelhead, halibut, albacore tuna, lingcod, rockfish, bass, and crab trips.",
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.onemoreguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Captain Will Merritt, Charleston, and the Umpqua River.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.onemoreguideservice.com/captain-will-merritt-of-charleston",
+              "source_type": "operator_site",
+              "locator": "Captain page names Will Merritt and the trip species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing name is William Merritt and the listing business is Will's Service LLC. Fetched pages print Captain Will Merritt and One More Guide Service. Will's Service LLC is not printed.",
+        "Email was not stored."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003628",
+      "name": "Blake Bay",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bent-beak-outfitters/",
+          "source_type": "tourism_directory",
+          "locator": "Fetched Travel Oregon HTML links Facebook and Instagram and does not link an operator website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "541-591-5795",
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bent-beak-outfitters/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints 541-591-5795.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.discoverklamath.com/eat-stay-play/bentbeak-outfitters",
+              "source_type": "tourism_directory",
+              "locator": "Discover Klamath prints 541-591-5795.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Trout",
+            "Salmon",
+            "Steelhead"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.discoverklamath.com/eat-stay-play/bentbeak-outfitters",
+              "source_type": "tourism_directory",
+              "locator": "Discover Klamath names trout, salmon, and steelhead.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Williamson River",
+            "Rogue River"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.discoverklamath.com/eat-stay-play/bentbeak-outfitters",
+              "source_type": "tourism_directory",
+              "locator": "Discover Klamath names the Williamson River and Rogue River.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Klamath Falls",
+            "Klamath Basin"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bent-beak-outfitters/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Klamath Falls.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.discoverklamath.com/eat-stay-play/bentbeak-outfitters",
+              "source_type": "tourism_directory",
+              "locator": "Discover Klamath says the service is based in the Klamath Basin.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing",
+            "Turkey hunting",
+            "Waterfowl hunting",
+            "Upland hunting"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bent-beak-outfitters/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon says Blake Bay guides fishing, turkey, waterfowl, and upland trips.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.discoverklamath.com/eat-stay-play/bentbeak-outfitters",
+              "source_type": "tourism_directory",
+              "locator": "Discover Klamath names fishing trips and turkey hunts.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Travel Oregon names Blake Bay as the guide for Bent Beak Outfitters fishing, turkey, waterfowl, and upland trips based in Klamath Falls. Discover Klamath says the fishing trips cover trout, salmon, and steelhead on the Williamson and Rogue rivers.",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bent-beak-outfitters/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names Blake Bay, Bent Beak Outfitters, and Klamath Falls.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.discoverklamath.com/eat-stay-play/bentbeak-outfitters",
+              "source_type": "tourism_directory",
+              "locator": "Discover Klamath names Blake Bay, the rivers, and the fish species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Travel Southern Oregon repeats the Travel Oregon trip sentence and prints other phone numbers that are not clearly assigned to Bent Beak. Those numbers were not stored.",
+        "Email was not stored. Discover Klamath uses the spelling Bentbeak."
+      ],
+      "research_status": "reviewed"
+    }
+  ]
+}
