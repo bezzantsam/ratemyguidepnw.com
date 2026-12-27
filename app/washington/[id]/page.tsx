@@ -1,7 +1,6 @@
 import ProfileConfirmationBadge from '@/components/launch/ProfileConfirmationBadge';
 import {PublicBookingLink,PremiumBookingEditor} from '@/components/launch/PremiumBooking';
 import {premiumProfileControls} from '@/lib/guide-premium/profile-controls';
-import {FoundingCaptainClaimDetails} from '@/components/launch/FoundingCaptainOffer';
 import {premiumPilotEnabled} from '@/lib/guide-premium/flags';
 import {GuidePhotos,GuidePhotoEditor} from '@/components/launch/GuidePhotos';
 import CaptainTripCards from '@/components/CaptainTripCards';
@@ -55,7 +54,6 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
   const save=listed?<SaveGuideButton key={`save:${g.id}`} href={path} name={g.name} guide={{jurisdiction:'WA',sourceId:g.id}}/>:undefined;
   const premiumControls=premiumProfileControls(reviewSource?.kind==='catalog');
   const claim=claimsEnabled&&<ClaimProfile key={`claim:${g.id}`} jurisdiction="WA" sourceId={g.id} profilePath={path}
-    foundingOffer={premiumEnabled&&premiumControls.checkoutEnabled&&<FoundingCaptainClaimDetails {...premiumControls}/>}
     premiumEditor={premiumEnabled?<PremiumBookingEditor {...photoSource} {...premiumControls}/>:undefined}
     photoEditor={photosEnabled?<GuidePhotoEditor source={photoSource}/>:undefined}
     approvedEditor={tripsEnabled?<CaptainTripsEditor key={g.id} jurisdiction="WA" sourceId={g.id}

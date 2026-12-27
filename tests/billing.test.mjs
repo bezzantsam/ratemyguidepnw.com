@@ -7,7 +7,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 const session=id=>id?{user:{id},access_token:id}:null;
 const reply=data=>({ok:true,status:200,json:async()=>data});
 const plan=(name,requestId='one')=>reply({requestId,businessName:name+' private',canManage:true,canPay:true,
-  subscription:{plan:'starter',billing:'annual',status:'active'},
+  subscription:{plan:'starter',billing:'annual',status:'active',active:true},
   offer:{plan:'starter',billing:'annual',expiresAt:'2030-01-01',amounts:{recurring:100}},founding:{}});
 
 function fixture(respond){
@@ -36,7 +36,7 @@ function fixture(respond){
     getSession:async()=>({data:{session:session(id)}}),
   };
   const load=modules({mocks:{react,'./AuthPanel':{client:{auth}}},
-    window:{location:{assign:url=>redirects.push(url)}},
+    window:{location:{assign:url=>redirects.push(url)},setTimeout,clearTimeout},
     fetch:async(_,init)=>{
       const call={...JSON.parse(init.body),owner:init.headers.Authorization.slice(7)};
       calls.push(call);
@@ -74,7 +74,7 @@ for(const transition of ['direct','signed out','late response'])test('billing vi
   const page=await h.settle();
   assert.equal(page.name,undefined);
   assert.match(page.error,/different account/);
-  assert.deepEqual(page.buttons,[]);
+  assert.deepEqual(page.buttons.map(b=>b.children),['Refresh billing status'],'only a fresh look is offered, never a payment');
   assert.deepEqual(h.calls.map(c=>[c.owner,c.operation]),[['A','view'],['B','view']]);
 });
 
@@ -123,9 +123,9 @@ test('an action error removes the entire old plan',async()=>{
   const h=fixture(({operation})=>operation==='view'?plan('A'):{status:409});
   (await h.settle()).buttons[1].onClick();
   const page=await h.settle();
-  assert.match(page.error,/refresh/);
+  assert.match(page.error,/Checkout could not continue/);
   assert.equal(page.name,undefined);
-  assert.deepEqual(page.buttons,[]);
+  assert.deepEqual(page.buttons.map(b=>b.children),['Refresh billing status'],'only a fresh look is offered, never a payment');
 });
 
 for(const [index,operation,host] of [[0,'checkout','checkout.stripe.com'],[1,'portal','billing.stripe.com']]){
@@ -176,5 +176,5 @@ test('a response for another request cannot populate the current plan',async()=>
   const page=await h.settle();
   assert.equal(page.name,undefined);
   assert.ok(page.error);
-  assert.deepEqual(page.buttons,[]);
+  assert.deepEqual(page.buttons.map(b=>b.children),['Refresh billing status'],'only a fresh look is offered, never a payment');
 });

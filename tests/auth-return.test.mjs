@@ -5,6 +5,7 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import vm from 'node:vm';
 
+import * as ad from '../lib/website-plans/ad.mjs';
 const require=createRequire(import.meta.url),ts=require('typescript');
 function compile(path,imports={},globals={}) {
   const code=ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{target:ts.ScriptTarget.ES2020,module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
@@ -41,7 +42,7 @@ function setup({returnPath,moderator=false,moderatorReview=null,authCheck=false,
   const context=compile('lib/review-search-return.ts',{'./directory-url':directory},{window:browser,URLSearchParams});
   const document={getElementById:id=>({scrollIntoView:()=>scrolled.push(id)})};
   const emailRequests=compile('lib/auth-email-request.ts',{},{window:browser});
-  const panel=compile('components/AuthPanel.tsx',{react,'@supabase/supabase-js':{createClient:()=>({auth})},'@/lib/canonical-share':canonical,'@/lib/review-search-return':context,'@/lib/auth-email-request':emailRequests},{window:browser,document,Event,URLSearchParams,process:{env:{NEXT_PUBLIC_SUPABASE_URL:'https://example.invalid',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'public',NEXT_PUBLIC_RMG_GOOGLE_AUTH_ENABLED:googleEnabled?'true':undefined}}});
+  const panel=compile('components/AuthPanel.tsx',{react,'@/lib/website-plans/ad.mjs':ad,'@supabase/supabase-js':{createClient:()=>({auth})},'@/lib/canonical-share':canonical,'@/lib/review-search-return':context,'@/lib/auth-email-request':emailRequests},{window:browser,document,Event,URLSearchParams,process:{env:{NEXT_PUBLIC_SUPABASE_URL:'https://example.invalid',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'public',NEXT_PUBLIC_RMG_GOOGLE_AUTH_ENABLED:googleEnabled?'true':undefined}}});
   return {profile,location,scrolled,get oauth(){return oauth},get otp(){return otp},get otpCalls(){return otpCalls},get replaced(){return replaced},get signOutOptions(){return signOutOptions},render(){cursor=0;effects=[];return panel.default({returnPath,profilePath:moderator?undefined:profile,moderator,moderatorReview,authCheck,emailOnly,claimIntent,onSignedIn})},start(){for(const fn of effects)fn()},resume(){events.get('pageshow')?.()},emit(session){listener('SIGNED_IN',session)},
     flush(){for(const [id,fn] of jobs){jobs.delete(id);fn()}}};
 }
@@ -376,4 +377,14 @@ test('checkout isolates account changes and refreshes an uncertain return withou
   cleanup();owner();effects[0]();
   await new Promise(setImmediate);
   assert.match(text(owner()),/· Active/,'Refresh recovers after a failed check');
+});
+
+test('the website form sign-in link remembers a visit from the ad, and only then',async()=>{
+  for(const [mark,expected] of [[null,'/guide-websites?intent=website'],['visit','/guide-websites?intent=website&ad=1']]){
+    const h=setup({returnPath:'/guide-websites',emailOnly:true,authCheck:true,profile:null,sessionStorage:new Map(mark?[[ad.AD_STORAGE_KEY,mark]]:[])});
+    find(h.render(),n=>n.type==='input').props.onChange({target:{value:'guide@example.invalid'}});
+    find(h.render(),n=>n.type==='button'&&n.props.children==='Email me a sign-in link').props.onClick();
+    await new Promise(setImmediate);
+    assert.equal(h.otp.options.emailRedirectTo,'https://preview.example'+expected);
+  }
 });

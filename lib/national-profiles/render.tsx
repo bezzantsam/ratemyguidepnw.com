@@ -5,8 +5,9 @@ import { pendingEngagementPaths } from '@/lib/national-profiles/pending-engageme
 // exactly like an Oregon profile (app/guides/[slug]/page.tsx): GuideEngagement (rating summary, "Rate <name>", reviews, the
 // review form) with ClaimProfile inside it, behind the same NEXT_PUBLIC_RMG_LAUNCH_ENABLED / NEXT_PUBLIC_RMG_CLAIMS_ENABLED flags.
 // Patch 23a: the approved owner's extras, also exactly as on an Oregon profile and behind the same flags: guide photos
-// (RMG_GUIDE_PHOTOS_ENABLED), Premium booking link / website and its editor, the founding-captain offer, and owner replies to reviews.
+// (RMG_GUIDE_PHOTOS_ENABLED), Premium booking link / website and its editor, and owner replies to reviews.
 import type { Metadata } from 'next';
+import { BRAND_NAME, canonicalProfileUrl, PUBLIC_ORIGIN } from '@/lib/canonical-share';
 import { breadcrumbJson } from '../breadcrumbs';
 import { ClaimProfile } from '@/components/launch/ClaimProfile';
 import { ClaimCallout } from '@/components/launch/ClaimCallout';
@@ -14,7 +15,6 @@ import { nationalClaimName } from '@/components/launch/claim-callout-model';
 import { GuideEngagement } from '@/components/launch/GuideEngagement';
 import { ProfileSharing } from '@/components/launch/ProfileSharing';
 import { PublicBookingLink, PremiumBookingEditor } from '@/components/launch/PremiumBooking';
-import { FoundingCaptainClaimDetails } from '@/components/launch/FoundingCaptainOffer';
 import { GuidePhotos, GuidePhotoEditor } from '@/components/launch/GuidePhotos';
 import { premiumPilotEnabled } from '@/lib/guide-premium/flags';
 import { premiumProfileControls } from '@/lib/guide-premium/profile-controls';
@@ -73,10 +73,19 @@ function profileDescription(state: string, profile: NationalProfile): string {
 }
 
 export function profileMetadata(data: StateProfiles, profile: NationalProfile): Metadata {
+  const url = canonicalProfileUrl(profilePath(data.slug, profile.id));
+  const title = `${profile.name} | Fishing guide in ${data.state} | ${BRAND_NAME}`;
+  const description = profileDescription(data.state, profile);
+  const image = `${PUBLIC_ORIGIN}/share-card.png`;
   return {
-    title: `${profile.name} | Fishing guide in ${data.state} | Rate Your Guide`,
-    description: profileDescription(data.state, profile),
-    alternates: { canonical: profilePath(data.slug, profile.id) },
+    title,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      type: 'website', url, title, description, siteName: BRAND_NAME,
+      images: [{ url: image, width: 1200, height: 630, alt: `${BRAND_NAME} fishing guide directory` }],
+    },
+    twitter: { card: 'summary_large_image', title, description, images: [image] },
     robots: profile.thin ? { index: false, follow: true } : { index: true, follow: true },
   };
 }
@@ -115,7 +124,6 @@ export function claimSection(profile: NationalProfile, path: string, env: Engage
   const source = profileSource(profile);
   const premiumControls = premiumProfileControls(flags.reviews, env as NodeJS.ProcessEnv);
   return <ClaimProfile key={`claim:${profile.id}`} jurisdiction="US" sourceId={profile.id} profilePath={path}
-    foundingOffer={flags.premium && premiumControls.checkoutEnabled && <FoundingCaptainClaimDetails {...premiumControls} />}
     premiumEditor={flags.premium ? <PremiumBookingEditor {...source} {...premiumControls} /> : undefined}
     photoEditor={flags.photos ? <GuidePhotoEditor source={source} /> : undefined}
     approvedEditor={flags.trips ? <CaptainTripsEditor key={profile.id} jurisdiction="US" sourceId={profile.id}

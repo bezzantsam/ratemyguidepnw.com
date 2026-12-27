@@ -6,6 +6,7 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import vm from 'node:vm';
 import {handleVisit,beaconStep,flushPending,countablePath,isBot,localDay,MAX_PAGES_PER_REQUEST} from '../lib/site-visits.mjs';
+import * as clicksModule from '../lib/website-plans/clicks.mjs';
 import {parsePulse,visitStats,sparkPoints,changeText,shortDate,handleAdminPulse} from '../lib/admin-pulse.mjs';
 
 const require=createRequire(import.meta.url),ts=require('typescript');
@@ -49,7 +50,7 @@ function harness({response=()=>Response.json({pulse:raw}),counts=null,enabled=['
     useState(initial){const i=cursor++;if(!(i in cells))cells[i]=initial;return [cells[i],value=>{cells[i]=typeof value==='function'?value(cells[i]):value}]},
     useEffect(fn,deps){const i=cursor++;const same=cells[i]&&deps.every((d,j)=>Object.is(d,cells[i][j]));if(!same){cells[i]=deps;effects.push(fn)}},
   };
-  const mod=compile('components/launch/AdminPulse.tsx',{react,'@/lib/admin-attention':attention(),'@/lib/admin-pulse.mjs':pulseModule},{
+  const mod=compile('components/launch/AdminPulse.tsx',{react,'@/lib/admin-attention':attention(),'@/lib/admin-pulse.mjs':pulseModule,'@/lib/website-plans/clicks.mjs':clicksModule},{
     fetch:async(url,init)=>{calls.push({url,init});return response(url,init)},
     document:{getElementById:()=>({scrollIntoView(){}})},JSON,Response});
   const getAccessToken=async()=> 'synthetic-admin-token';
@@ -136,7 +137,7 @@ test('pulse helpers: parse drops bad fields, stats fill missing days, sparkline 
 test('the admin pulse route needs a token, uses the admin token (not a service key), and maps database errors',async()=>{
   const req=(headers={},body='')=>new Request('https://x.invalid/api/admin-pulse',{method:'POST',headers,body});
   const env={NEXT_PUBLIC_SUPABASE_URL:'https://db.invalid',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'pub',SUPABASE_SERVICE_ROLE_KEY:'never-used'};
-  let seen;const client=result=>(url,key,options)=>({rpc:async(name,args)=>{seen={url,key,auth:options.global.headers.Authorization,name,args};return result}});
+  let seen;const client=result=>(url,key,options)=>({rpc:async(name,args)=>{if(name!=='rmg_admin_pulse_v1')return {data:null,error:{code:'PGRST202'}};seen={url,key,auth:options.global.headers.Authorization,name,args};return result}});
   assert.equal((await handleAdminPulse(req(),client({}),env)).status,401);
   let r=await handleAdminPulse(req({authorization:'Bearer t1'}),client({data:raw,error:null}),env);
   assert.equal(r.status,200);assert.deepEqual(seen,{url:'https://db.invalid',key:'pub',auth:'Bearer t1',name:'rmg_admin_pulse_v1',args:{p_mark_seen:true}});

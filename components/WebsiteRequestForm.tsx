@@ -2,7 +2,9 @@
 
 import {useEffect,useId,useRef,useState,type FormEvent} from 'react';
 import AuthPanel from './AuthPanel';
+import {countOffer} from './offerCount';
 import {useAccountScope,type AccountScope} from './useAccountScope';
+import {AD_RETURN,WEBSITE_RETURN,adRequest} from '@/lib/website-plans/ad.mjs';
 import {OPEN_WEBSITE_PLANS,US_STATES,isOpenPlan,isStateCode} from '@/lib/website-plans/plans.mjs';
 
 type Fields={plan:string;billing:string;businessName:string;state:string;currentWebsite:string;phone:string;notes:string};
@@ -19,7 +21,7 @@ function load(draftKey:string|null):Draft{
   }catch{/* Storage is optional. */}
   return {...empty,...previewPrefill(window.location.search),requestId:crypto.randomUUID(),savedAt:Date.now()};
 }
-/** Patch 43: "Get this website" on a website preview opens this form as /for-guides?business=…&state=…#website-request. */
+/** Patch 43: "Get this website" on a website preview opens this form as /guide-websites?business=…&state=…#website-request. */
 export function previewPrefill(search:string):Partial<Fields>{
   const params=new URLSearchParams(search);
   const business=(params.get('business')??'').replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/gu,' ').trim().slice(0,120);
@@ -28,9 +30,9 @@ export function previewPrefill(search:string):Partial<Fields>{
   return {businessName:business,...(isStateCode(state)?{state}:{}),notes:'I saw my website preview.'};
 }
 function restoreWebsiteReturn(){
-  if(window.location.pathname!=='/for-guides'||window.location.search!=='?intent=website'||window.location.hash)return;
-  window.history.replaceState(window.history.state,'','/for-guides#websites');
-  document.getElementById('websites')?.scrollIntoView();
+  if(window.location.pathname!=='/guide-websites'||![WEBSITE_RETURN,AD_RETURN].includes(window.location.search)||window.location.hash)return;
+  window.history.replaceState(window.history.state,'','/guide-websites#website-request');
+  document.getElementById('website-request')?.scrollIntoView();
 }
 function save(draftKey:string|null,draft:Draft){if(draftKey)try{window.localStorage.setItem(draftKey,JSON.stringify(draft))}catch{/* Fields stay in this tab. */}}
 function clear(draftKey:string|null){if(draftKey)try{window.localStorage.removeItem(draftKey)}catch{/* Storage is optional. */}}
@@ -127,6 +129,7 @@ function RequestDraft({account}:{account:AccountScope}){
       if(!account.current())return;
       if(typeof result?.id!=='string'||result.status!=='new')throw new Error();
       clear(draftKey);setSent(true);
+      try{if(adRequest(window.sessionStorage))countOffer('ad-request')}catch{/* Not counted. */}
     }catch{setError('We couldn’t confirm your request. Your details are still in this tab, so try again.')}
     finally{sending.current=false;setBusy(false)}
   }
@@ -162,7 +165,7 @@ function RequestDraft({account}:{account:AccountScope}){
     {session==='out'&&<section>
       <h4>Sign in to send your request</h4>
       <p>We use your sign-in email to reply.</p>
-      <AuthPanel emailOnly authCheck returnPath="/for-guides"/>
+      <AuthPanel emailOnly authCheck returnPath="/guide-websites"/>
     </section>}
   </>;
 }

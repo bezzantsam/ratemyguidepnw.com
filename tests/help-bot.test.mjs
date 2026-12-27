@@ -31,10 +31,10 @@ test('the launcher ships alone: the panel is a dynamic import, and nothing in th
   assert.ok(Buffer.byteLength(launcher.replace(/\n\s*\n/g, '\n')) <= 3072, 'launcher source at most 3 KB');
 });
 
-test('site knowledge takes every price from plans.mjs / founding-offer.mjs, never a typed number', () => {
+test('site knowledge takes every price from plans.mjs, never a typed number', () => {
   const knowledge = code('lib/guide-finder/site-knowledge.ts');
   assert.match(knowledge, /from '\.\.\/website-plans\/plans\.mjs'/);
-  assert.match(knowledge, /from '\.\.\/guide-premium\/founding-offer\.mjs'/);
+  assert.doesNotMatch(knowledge, /from '\.\.\/guide-premium\/founding-offer\.mjs'/);
   assert.doesNotMatch(knowledge, /\$\d|19\.99/);
   for (const plan of WEBSITE_PLANS) assert.doesNotMatch(knowledge, new RegExp(`\\b${plan.monthly}\\b`), `${plan.name} price not typed in`);
 });

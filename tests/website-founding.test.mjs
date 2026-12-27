@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {foundingHeadline, foundingSpots} from '../lib/website-plans/founding.mjs';
+import {FOUNDING_HEADLINE, foundingSpots} from '../lib/website-plans/founding.mjs';
 
 const env = {NEXT_PUBLIC_SUPABASE_URL:'http://localhost:9876', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'fixture-public',
   RMG_PREMIUM_STRIPE_MODE:'test'};
@@ -26,7 +26,7 @@ test('founding spots: reads only the public count for the deployment mode, with 
   assert.deepEqual(f.calls[0], {url:env.NEXT_PUBLIC_SUPABASE_URL, key:'fixture-public', persist:false});
   assert.deepEqual(f.calls[1], {name:'rmg_website_founding_spots_v1', params:{p_live_mode:false}});
   assert.equal(f.calls[2].signal, signal);
-  assert.equal(foundingHeadline({left:3, cap:10}), 'Founding guide offer: first 90 days free — 3 of 10 spots left');
+  assert.equal(FOUNDING_HEADLINE, 'Founding guide offer: first 90 days free', 'never a count of spots left');
 });
 
 test('founding spots: hidden when none are left or anything is in doubt', async () => {

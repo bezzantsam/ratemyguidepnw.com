@@ -4,7 +4,7 @@ import {FOUNDING_PREMIUM_OFFER} from '@/lib/guide-premium/founding-offer.mjs';
 
 export const metadata = publicPageMetadata(
   '/terms', 'Terms of service | Rate Your Guide',
-  'Read the terms for sharing reviews, claiming a fishing guide listing and using Guide Premium.',
+  'Read the terms for sharing reviews, claiming a fishing guide listing and managing an existing Guide Premium subscription.',
 );
 
 export default function Terms() {
@@ -23,10 +23,10 @@ export default function Terms() {
       ownership evidence. If your claim is approved, describe the trips you actually offer and
       keep the fishing areas, methods and equipment on your profile accurate.</p>
     <h2>Guide Premium subscriptions</h2>
-    <p>Guide Premium is optional. The founding captain rate is {FOUNDING_PREMIUM_OFFER.priceLabel} per verified listing.
-      Stripe shows your total before you pay. Your subscription renews each year until you cancel.
-      Open <strong>Manage billing</strong> on your listing to stop the next renewal. You keep Premium
-      through the end of the year you paid for.</p>
+    <p>Existing Guide Premium subscriptions stay optional. Those subscriptions use the founding captain rate of {FOUNDING_PREMIUM_OFFER.priceLabel} per verified listing.
+      Stripe shows the total before payment. A subscription renews each year until it is cancelled.
+      Open <strong>Manage billing</strong> on the listing to stop the next renewal. Premium stays
+      through the end of the year already paid for.</p>
     <p>Sponsored placements are labeled. Anglers’ ratings stay independent of a guide’s subscription.</p>
     <h2>Share photos on your guide profile</h2>
     <p>Upload photos you took or have permission to publish. Ask everyone recognizable in a photo

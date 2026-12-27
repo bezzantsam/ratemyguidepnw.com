@@ -58,7 +58,7 @@ export function helpRequestBody(question: string, history: readonly { role: stri
 }
 
 // First path segments that are site pages, not a state or a profile.
-const SITE_PAGES = new Set(['about', 'privacy', 'terms', 'for-guides', 'states', 'search', 'saved', 'reviews', 'explore', 'claim', 'listings', 'suggest-guide', 'website-checkout', 'write-review', 'intel', 'waterways']);
+const SITE_PAGES = new Set(['about', 'privacy', 'terms', 'for-guides', 'guide-websites', 'states', 'search', 'saved', 'reviews', 'explore', 'claim', 'listings', 'suggest-guide', 'website-checkout', 'write-review', 'intel', 'waterways']);
 
 /** Starting questions for the page: about this listing on a profile, about this state on a state page, about the site elsewhere. */
 export function suggestionsFor(path: string): string[] {

@@ -31,6 +31,9 @@ export default function Privacy() {
     <p>On listings with guide photos, anyone can see the portrait or trip photos the guide shares.
       These photos are attributed to the guide.</p>
 
+    <p>We count daily visits, clicks on our website offer, and how many visits and website requests came from our
+      ads. These are totals only, saved without your name, account, cookie or IP address.</p>
+
     <h2>The site assistant and trip requests</h2>
     <p>Questions you type to the site assistant are sent to our AI provider to write the answer. We may keep
       the question, the answer and the listings shown for up to 30 days to check and improve answers. They are
