@@ -1,0 +1,3836 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-27",
+  "batch_id": "batch-024",
+  "publication_approved": false,
+  "records": [
+    {
+      "guide_id": "OG.0001208",
+      "name": "Ian Premo",
+      "business": null,
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "broken_or_dead",
+      "web_presence_sources": [
+        {
+          "url": "https://premofishing.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched premofishing.com returned unrendered PHP source rather than a guide page. The listing already stores www.premofishing.com.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.premofishing.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.premofishing.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The listed site returned unrendered PHP source and was classified broken_or_dead. Search snippets were not used. No current page printed Ian Premo."
+      ]
+    },
+    {
+      "guide_id": "OG.0001216",
+      "name": "Larry Magee",
+      "business": null,
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.big-k.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Big K Guest Ranch homepage uses HTTPS, prints copyright through 2026, and offers guided fishing. The page does not print Larry Magee. The listing already stores this website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.big-k.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "541-459-2210",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.southernoregon.org/cities/oakland/guides-tours/guides-charters/larry-j-magees-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon prints Larry J Magee's Guide Service and (541) 459-2210.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Oakland"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.southernoregon.org/cities/oakland/guides-tours/guides-charters/larry-j-magees-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon lists Oakland.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fishing"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.southernoregon.org/cities/oakland/guides-tours/guides-charters/larry-j-magees-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon lists fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Larry Magee is listed with Larry J Magee's Guide Service in Oakland. Travel Southern Oregon prints his phone and lists fishing.",
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://www.southernoregon.org/cities/oakland/guides-tours/guides-charters/larry-j-magees-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Page names Larry J Magee, Oakland, the phone, and fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.big-k.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The Big K lodge phone was not stored. The ranch homepage does not print Larry Magee."
+      ]
+    },
+    {
+      "guide_id": "OG.0001225.F&F",
+      "name": "Scott Cook",
+      "business": "Fly and Field Guide Services LLC",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.flyandfield.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Fly and Field homepage uses HTTPS, prints copyright 2026, and lists guided trips. The listing already stores this website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.flyandfield.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "541-318-1616",
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.flyandfield.com/pages/scott-cook",
+              "source_type": "operator_site",
+              "locator": "Scott Cook page prints (541) 318-1616.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.flyandfield.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints the same shop phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Steelhead",
+            "Redband trout",
+            "Brown trout",
+            "Rainbow trout",
+            "Whitefish"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.flyandfield.com/pages/guided-trips",
+              "source_type": "operator_site",
+              "locator": "Guided trips page lists summer steelhead, native trout, whitefish, Fall River rainbows and browns, and Deschutes redband rainbows.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Deschutes River",
+            "Crooked River",
+            "Fall River",
+            "Crane Prairie Reservoir",
+            "Paulina Lake",
+            "East Lake",
+            "Wickiup Reservoir",
+            "Diamond Lake"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.flyandfield.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Lower Deschutes, Crooked River, Fall River, Diamond Lake, Crane Prairie, Paulina Lake, East Lake, and Wickiup.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.flyandfield.com/pages/scott-cook",
+              "source_type": "operator_site",
+              "locator": "Scott Cook page names Crane Prairie Reservoir.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Bend",
+            "Sunriver"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.flyandfield.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Bend and Sunriver shops.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fly fishing"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.flyandfield.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided fly fishing trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Scott Cook owns Fly and Field Outfitters in Bend and Sunriver. The shop offers guided fly fishing on the Deschutes, Crooked River, Fall River, and Cascade lakes.",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.flyandfield.com/pages/scott-cook",
+              "source_type": "operator_site",
+              "locator": "Page names Scott Cook and says his family purchased the shop.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.flyandfield.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists the waters and shop locations.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.flyandfield.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The phone is the shop line printed on the owner page and homepage. The guided trips page also prints a toll-free number, 1-866-800-2812, which was not stored."
+      ]
+    },
+    {
+      "guide_id": "OG.0001229",
+      "name": "Darrell Martin",
+      "business": "Day Dreamer Sportfishing Adventures",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ddsportfishing.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Day Dreamer homepage names Darrell Martin. The listing stores DayDreamerSportFishing.com, which returned HTTP 500 and was not treated as dead.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.DayDreamerSportFishing.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Steelhead",
+            "Rainbow trout",
+            "Chinook salmon",
+            "Coho salmon",
+            "Halibut",
+            "Lingcod",
+            "Cabezon",
+            "Dungeness crab"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.ddsportfishing.com/what-we-offer",
+              "source_type": "operator_site",
+              "locator": "Offer page lists steelhead, rainbow trout, Chinook, silver salmon, halibut, lingcod, cabezon, and Dungeness crab.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Nestucca River",
+            "Wilson River",
+            "Trask River",
+            "Kilchis River",
+            "Siletz River",
+            "Nehalem River",
+            "Alsea River",
+            "Pacific Ocean"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.ddsportfishing.com/what-we-offer",
+              "source_type": "operator_site",
+              "locator": "Offer page names those rivers and ocean trips from a dory.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Hebo",
+            "Pacific City"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.ddsportfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Hebo.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.ddsportfishing.com/what-we-offer",
+              "source_type": "operator_site",
+              "locator": "Offer page names Pacific City and Cape Kiwanda.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fishing",
+            "Crabbing"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.ddsportfishing.com/what-we-offer",
+              "source_type": "operator_site",
+              "locator": "Offer page describes fishing and crab trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Darrell Martin captains Day Dreamer Sportfishing Adventures from Hebo and Pacific City. The operator site lists river trips for steelhead and salmon and ocean trips for bottom fish, halibut, and crab.",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.ddsportfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Darrell Martin and Hebo.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.ddsportfishing.com/what-we-offer",
+              "source_type": "operator_site",
+              "locator": "Offer page lists the waters and species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.DayDreamerSportFishing.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Phone was left blank because the operator site prints 503-812-4900 and Travel Oregon prints (503) 398-6212. The listed website failed to load and was not treated as dead."
+      ]
+    },
+    {
+      "guide_id": "OG.0001230",
+      "name": "Kyle Hall",
+      "business": "Kyle Hall Outdoors LLC",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "http://www.kylehalloutdoors.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched kylehalloutdoors.com over HTTP, names Kyle Hall Outdoors, and prints copyright 2006/2008. The listing stores KyleHallOutdoors.net, which dropped the connection and was not treated as dead.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.KyleHallOutdoors.net",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "360-921-4866",
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "http://www.kylehalloutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints 360-921-4866 and names Kyle.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://www.kylehalloutdoors.com/kho_fishing.htm",
+              "source_type": "operator_site",
+              "locator": "Fishing page prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Chinook salmon",
+            "Coho salmon",
+            "Steelhead",
+            "Sturgeon",
+            "Walleye",
+            "Pheasant",
+            "Quail",
+            "Chukar",
+            "Waterfowl"
+          ],
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "http://www.kylehalloutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists steelhead, sturgeon, coho, Chinook, walleye, pheasant, quail, chukar, and waterfowl.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Columbia River",
+            "Tillamook Bay",
+            "Yaquina Bay",
+            "Yaquina River"
+          ],
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "http://www.kylehalloutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists the Columbia River, Tillamook Bay, and Yaquina Bay and River.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://www.kylehalloutdoors.com/kho_fishing.htm",
+              "source_type": "operator_site",
+              "locator": "Fishing page names Buoy 10.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Camas"
+          ],
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "http://www.kylehalloutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage says the service is based in Camas, Washington.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fishing",
+            "Hunting"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "http://www.kylehalloutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises fishing and hunting.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Kyle Hall Outdoors is based in Camas, Washington, and lists fishing for salmon, steelhead, sturgeon, and walleye. The fetched site prints a 2006 to 2008 copyright and uses HTTP.",
+          "existing": null,
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "http://www.kylehalloutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Kyle, Camas, the phone, and the species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.KyleHallOutdoors.net",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The listed .net site dropped the connection and was not treated as dead. The working .com site is dated."
+      ]
+    },
+    {
+      "guide_id": "OG.0001232",
+      "name": "Shane Brooks-Pirrone",
+      "business": "King Fishers Guide Service",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/king-fishers-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon names Shane Brooks and King Fishers Guide Service. KingFishersguideservice.com returned HTTP 500 and was not treated as dead.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "KingFishersguideservice.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "541-670-7980",
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/king-fishers-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (541) 670-7980 and names Shane Brooks.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Chetco River",
+            "Rogue River",
+            "Elk River",
+            "Sixes River"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/king-fishers-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists the Chetco, Rogue, Elk, and Sixes rivers.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Brookings",
+            "Gold Beach",
+            "Port Orford"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/king-fishers-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Brookings, Gold Beach, and Port Orford.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fishing"
+          ],
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/king-fishers-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists the business as a guide service and shows a salmon photo caption.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Shane Brooks operates King Fishers Guide Service from Brookings. Travel Oregon lists trips on the Chetco, Rogue, Elk, and Sixes rivers.",
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/king-fishers-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names Shane Brooks, the phone, and the waters.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "KingFishersguideservice.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The listing surname is Brooks-Pirrone. Travel Oregon prints Shane Brooks. The operator site failed to load and was not treated as dead."
+      ]
+    },
+    {
+      "guide_id": "OG.0001236",
+      "name": "James Crystal",
+      "business": "Chipor Holdings LLC",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.orangetorpedo.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Orange Torpedo homepage uses HTTPS, prints copyright 2026, and names Chipor Holdings. The listing already stores this website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.orangetorpedo.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Rogue River",
+            "Salmon River",
+            "Klamath River",
+            "North Umpqua River",
+            "Owyhee River"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.orangetorpedo.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Rogue, Salmon, Klamath, North Umpqua, and Owyhee rafting.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Merlin"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.orangetorpedo.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Merlin, Oregon.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Rafting",
+            "Kayaking"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.orangetorpedo.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises whitewater rafting and kayaking.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Jim Crystal is listed as owner and guide of Orange Torpedo Trips in Merlin. The company offers rafting and kayaking on the Rogue, Salmon, Klamath, North Umpqua, and Owyhee rivers.",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.orangetorpedo.com/about-us/staff/",
+              "source_type": "operator_site",
+              "locator": "Staff page names Jim Crystal as owner and guide.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.orangetorpedo.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists the rivers and Merlin.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.orangetorpedo.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The site prints Jim Crystal rather than James Crystal. Phone was left blank because the site prints a toll-free number, a text number, a Merlin number, and a Riggins number, and none is labeled as his personal line."
+      ]
+    },
+    {
+      "guide_id": "OG.0001273",
+      "name": "John Kallas",
+      "business": "Wild Food Adventures",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://wildfoodadventures.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Wild Food Adventures homepage uses HTTPS and prints copyright 2026. The listing already stores this website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "https://wildfoodadventures.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "503-775-3828",
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/wild-food-adventures/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints 503-775-3828 and names John Kallas.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Portland"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/wild-food-adventures/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Portland.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://wildfoodadventures.com/about/john-kallas/",
+              "source_type": "operator_site",
+              "locator": "About page says he moved to Portland.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Foraging"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/wild-food-adventures/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon says John Kallas provides wild edible plant and foraging workshops and guiding.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://wildfoodadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage describes foraging workshops.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "John Kallas owns Wild Food Adventures and teaches edible wild plant and foraging workshops. Travel Oregon lists the school in Portland.",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://wildfoodadventures.com/about/john-kallas/",
+              "source_type": "operator_site",
+              "locator": "About page names John Kallas as owner and instructor.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/wild-food-adventures/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names John Kallas, Portland, and the phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "https://wildfoodadventures.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "guide_id": "OG.0001298",
+      "name": "Steven Crisler",
+      "business": "Southern Oregon Sport Fishing",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "https://southernoregonsportfishing.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Southern Oregon Sport Fishing homepage uses HTTPS, names Steve Crisler, and prints copyright 2020. The listing stores a misspelled website string.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "southeroregonsportfishing.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "541-778-2650",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://southernoregonsportfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints 541-778-2650.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://southernoregonsportfishing.com/contact-us",
+              "source_type": "operator_site",
+              "locator": "Contact page prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/southern-oregon-sport-fishing/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Salmon",
+            "Steelhead",
+            "Halibut",
+            "Bottom fish",
+            "Crab"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://southernoregonsportfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists salmon, steelhead, bottom fish, crab, and halibut.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Rogue River",
+            "Umpqua River",
+            "Pacific Ocean"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://southernoregonsportfishing.com/about",
+              "source_type": "operator_site",
+              "locator": "About page lists Oregon Coast, Rogue, and Umpqua River trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fishing"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://southernoregonsportfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided fishing trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Steve Crisler guides coastal and river fishing trips with Southern Oregon Sport Fishing. The operator site lists salmon, steelhead, halibut, bottom fish, and crab.",
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://southernoregonsportfishing.com/about",
+              "source_type": "operator_site",
+              "locator": "About page names Steve Crisler.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://southernoregonsportfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists the species and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "southeroregonsportfishing.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The site prints Steve Crisler rather than Steven Crisler. Location was left blank because the contact page lists Gold Beach and Travel Oregon lists Central Point. Copyright 2020 makes the site dated."
+      ]
+    },
+    {
+      "guide_id": "OG.0001332",
+      "name": "Erik Brigham",
+      "business": "Erik's World Class Fishing Adventures LLC",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://columbiariverfish.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Erik's World Class Fishing Adventures homepage uses HTTPS, prints copyright 2026, and names Erik Brigham. The listing stores TopGuidesNW.com, which names a different owner.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.TopGuidesNW.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Chinook salmon",
+            "Coho salmon",
+            "Steelhead",
+            "Sturgeon",
+            "Walleye"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://columbiariverfish.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Chinook, coho, steelhead, sturgeon, and walleye.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://columbiariverfish.com/team/erik-brigham/",
+              "source_type": "operator_site",
+              "locator": "Team page says Erik Brigham guides for salmon, steelhead, and sturgeon.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Columbia River",
+            "Lewis River",
+            "Cowlitz River",
+            "Willamette River",
+            "Tillamook Bay",
+            "Drano Lake",
+            "Wind River",
+            "Kalama River",
+            "Chehalis River"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://columbiariverfish.com/team/erik-brigham/",
+              "source_type": "operator_site",
+              "locator": "Team page lists those waters and Buoy 10.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Woodland"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://columbiariverfish.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Woodland, Washington.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fishing"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://columbiariverfish.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Erik Brigham guides salmon, steelhead, and sturgeon trips from Woodland, Washington. The operator site lists the Columbia River and several tributaries.",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://columbiariverfish.com/team/erik-brigham/",
+              "source_type": "operator_site",
+              "locator": "Team page names Erik Brigham and the waters.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://columbiariverfish.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Erik Brigham and Woodland.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.TopGuidesNW.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Phone was left blank because the fetched pages print 360-355-6921 and a tel link of 3605132331. TopGuidesNW.com names Bill Rivas and was not used for Erik Brigham's facts. The listing already stores a website, so the working site was not proposed."
+      ]
+    },
+    {
+      "guide_id": "OG.0001340",
+      "name": "Thomas Treadway",
+      "business": "Oregon Fishing LLC",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.oregonfishing.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched oregonfishing.com uses HTTPS and lists Medford. The page does not print Thomas or Tim Treadway. The listing already stores this website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.oregonfishing.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.oregonfishing.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The fetched homepage does not print Thomas Treadway, so Medford and the phone on that page were not stored. Registry scrapes and LinkedIn were not used."
+      ]
+    },
+    {
+      "guide_id": "OG.0001344",
+      "name": "Kevin Newell",
+      "business": "Total Fisherman Guide Service",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "https://www.theoregonfishingguides.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Oregon Fishing Guides homepage names Kevin Newell and prints copyright 2011. The listing stores totalfisherrman.com, which returned HTTP 500 and was not treated as dead.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.totalfisherrman.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "360-430-2521",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.theoregonfishingguides.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints 360-430-2521 for Capt Kevin Newell.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Chinook salmon",
+            "Coho salmon",
+            "Sturgeon",
+            "Steelhead",
+            "Dungeness crab"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.theoregonfishingguides.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists salmon, sturgeon, steelhead, bottom fish, and Dungeness crab, and names spring Chinook and coho.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Columbia River",
+            "Willamette River",
+            "Tillamook Bay",
+            "Pacific Ocean"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.theoregonfishingguides.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists the Columbia River, Willamette River, Tillamook Bay, and the Pacific Ocean.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Portland",
+            "Astoria"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.theoregonfishingguides.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Portland and Astoria areas.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fishing",
+            "Crabbing"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.theoregonfishingguides.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises fishing and crab trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Kevin Newell co-owns Total Fisherman Guide Service with Lacey DeWeert. The operator site lists salmon, sturgeon, steelhead, and crab trips around Portland, Astoria, and Tillamook Bay.",
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.theoregonfishingguides.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Kevin Newell, the phone, waters, and species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.totalfisherrman.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Copyright 2011 makes the site dated. The listed website failed to load and was not treated as dead."
+      ]
+    },
+    {
+      "guide_id": "OG.0001353",
+      "name": "Bruce Silvey",
+      "business": "Odell Lake Lodge & Resort LLC",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "https://www.odelllakeresort.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Odell Lake Lodge homepage uses HTTPS and prints copyright 2012. The page does not print Bruce Silvey. The listing website field is an email address.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "odelllakelodge@odelllakelodge.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "odelllakelodge@odelllakelodge.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The lodge pages do not print Bruce Silvey, so the lodge phone and Odell Lake facts were not stored. Registry scrapes were not used."
+      ]
+    },
+    {
+      "guide_id": "OG.0001355",
+      "name": "Mark Moncrief",
+      "business": "Tri-State Outfitters",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "https://tri-stateoutfitters.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Tri-State Outfitters homepage uses HTTPS and still advertises outfitter tags through May 30, 2012. The listing website is empty.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Kokanee",
+          "Rainbow trout",
+          "Lake trout",
+          "Bass",
+          "Crappie",
+          "Catfish",
+          "Sturgeon"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://tri-stateoutfitters.com/",
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://www.tri-stateoutfitters.com/about.htm",
+              "source_type": "operator_site",
+              "locator": "About page names Mark Moncrief and Tri-State Outfitters.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "541-426-4468",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.tri-stateoutfitters.com/about.htm",
+              "source_type": "operator_site",
+              "locator": "About page prints 541-426-4468 and names Mark Moncrief.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://tri-stateoutfitters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Wallowa Lake",
+            "Hells Canyon Reservoir",
+            "Oxbow Reservoir",
+            "Brownlee Reservoir"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.tri-stateoutfitters.com/fish.htm",
+              "source_type": "operator_site",
+              "locator": "Fishing page lists Wallowa Lake, Hells Canyon, Oxbow, and Brownlee.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Enterprise"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.tri-stateoutfitters.com/about.htm",
+              "source_type": "operator_site",
+              "locator": "About page says Mark and Jill Moncrief operate from Enterprise.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fishing",
+            "Hunting"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://tri-stateoutfitters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided hunting and fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Mark Moncrief owns Tri-State Outfitters in Enterprise and offers guided hunting and fishing trips. The fishing page lists Wallowa Lake and the Hells Canyon, Oxbow, and Brownlee reservoirs.",
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.tri-stateoutfitters.com/about.htm",
+              "source_type": "operator_site",
+              "locator": "About page names Mark Moncrief and Enterprise.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.tri-stateoutfitters.com/fish.htm",
+              "source_type": "operator_site",
+              "locator": "Fishing page lists the waters.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Kokanee",
+            "Rainbow trout",
+            "Lake trout",
+            "Bass",
+            "Crappie",
+            "Catfish",
+            "Sturgeon"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The site still refers to a 2012 tag deadline, so it is classified http_or_dated. Existing species were left unchanged."
+      ]
+    },
+    {
+      "guide_id": "OG.0001359",
+      "name": "Steve Lentz",
+      "business": "Far and Away Adventures",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://far-away.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Far and Away homepage uses HTTPS and lists 2026 trips. The listing already stores this website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.far-away.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "208-726-8888",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://far-away.com/about/",
+              "source_type": "operator_site",
+              "locator": "About page names Steve and Annie Lentz and prints 208-726-8888.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://far-away.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Middle Fork Salmon River",
+            "Bruneau River",
+            "Owyhee River"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://far-away.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists the Middle Fork of the Salmon, Bruneau, and Owyhee rivers.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Ketchum"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://far-away.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Ketchum, Idaho.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Rafting"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://far-away.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided rafting trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Steve Lentz is named with Annie Lentz on the Far and Away Adventures about page. The company offers rafting trips on the Middle Fork of the Salmon, Bruneau, and Owyhee rivers from Ketchum, Idaho.",
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://far-away.com/about/",
+              "source_type": "operator_site",
+              "locator": "About page names Steve and Annie Lentz.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://far-away.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists the rivers, Ketchum, and the phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.far-away.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "guide_id": "OG.0001368",
+      "name": "Georg Adelt",
+      "business": "High Country Expeditions LLC",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.highcountryexpeditions.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched High Country Expeditions homepage uses HTTPS and prints copyright 2026. The listing already stores this website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.highcountryexpeditions.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "541-822-8288",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.highcountryexpeditions.com/about-us/",
+              "source_type": "operator_site",
+              "locator": "About page names Georg Adelt and prints (541) 822-8288.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.highcountryexpeditions.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "McKenzie River",
+            "Deschutes River",
+            "Upper Klamath River",
+            "Lower Klamath River",
+            "Owyhee River",
+            "Salmon River"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.highcountryexpeditions.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists McKenzie, Deschutes, Upper Klamath, Lower Klamath, Owyhee, and California Salmon rafting.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Rafting"
+          ],
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://www.highcountryexpeditions.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises whitewater rafting trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Georg Adelt is the guide and president of High Country Expeditions. The company offers rafting trips on the McKenzie, Deschutes, Klamath, Owyhee, and California Salmon rivers.",
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.highcountryexpeditions.com/about-us/",
+              "source_type": "operator_site",
+              "locator": "About page names Georg Adelt.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.highcountryexpeditions.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists the rivers and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.highcountryexpeditions.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The homepage names nearby towns as trip starting points and does not print a single base city, so location was left blank."
+      ]
+    },
+    {
+      "guide_id": "OG.0001399.DJFL",
+      "name": "David Jones",
+      "business": "Davey Jones Fishing Locker LLC",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/davey-jones-fishing-locker/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon HTML links facebook.com/kokaneeguide for Davey Jones Fishing Locker. daveyjonesfishinglocker.com returned HTTP 500 and was not treated as dead.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.daveyjonesfishinglocker.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "541-915-5710",
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/davey-jones-fishing-locker/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (541) 915-5710 for Davey Jones Fishing Locker.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Kokanee"
+          ],
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://www.exposureshows.com/attractions/look-whos-talking.html",
+              "source_type": "third_party_directory",
+              "locator": "Exposure show page says Dave Jones of Davey Jones Fishing Locker guides for kokanee.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Odell Lake"
+          ],
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://www.exposureshows.com/attractions/look-whos-talking.html",
+              "source_type": "third_party_directory",
+              "locator": "Exposure page says Dave Jones guides on Odell Lake.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Eugene"
+          ],
+          "existing": null,
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/davey-jones-fishing-locker/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Eugene.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fishing"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/davey-jones-fishing-locker/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon describes a guided adventure with Davey Jones.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.exposureshows.com/attractions/look-whos-talking.html",
+              "source_type": "third_party_directory",
+              "locator": "Exposure page describes kokanee guiding.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Dave Jones guides kokanee trips on Odell Lake with Davey Jones Fishing Locker. Travel Oregon lists the business in Eugene.",
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://www.exposureshows.com/attractions/look-whos-talking.html",
+              "source_type": "third_party_directory",
+              "locator": "Page names Dave Jones, kokanee, and Odell Lake.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/davey-jones-fishing-locker/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Eugene and the phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.daveyjonesfishinglocker.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The fetched pages print Davey Jones or Dave Jones rather than David Jones. The operator site failed to load and was not treated as dead."
+      ]
+    },
+    {
+      "guide_id": "OG.0001408",
+      "name": "Connor Taplin",
+      "business": "CT Sport Fishing",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/ct-sport-fishing/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon HTML links facebook.com/CTSportFishing and names Connor of CT Sport Fishing. The listing website is empty.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Salmon",
+          "Steelhead",
+          "Sturgeon"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "503-956-6397",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/ct-sport-fishing/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints 503-956-6397 and names Connor.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Tillamook"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/ct-sport-fishing/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Tillamook.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fishing"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/ct-sport-fishing/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon describes a guided fishing adventure.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Connor Taplin is listed with CT Sport Fishing in Tillamook. Travel Oregon prints his phone and describes guided fishing trips.",
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/ct-sport-fishing/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names Connor, Tillamook, and the phone. The listing name is Connor Taplin.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Salmon",
+            "Steelhead",
+            "Sturgeon"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Travel Oregon prints Connor and the business name, and does not print the surname Taplin. Existing species were left unchanged. Facebook was not stored as the website."
+      ]
+    },
+    {
+      "guide_id": "OG.0001424",
+      "name": "Demar Hagger",
+      "business": "Big Bite Fishin Charters",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://bigbitefishincharters.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Big Bite homepage uses HTTPS, prints copyright 2026, and names Captain Demar Hagger. The listing website is empty.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Salmon",
+          "Halibut",
+          "Lingcod",
+          "Crabbing",
+          "Albacore tuna"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://bigbitefishincharters.com/",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://bigbitefishincharters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Captain Demar Hagger and Big Bite Fishin Charters.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "503-333-4634",
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://bigbitefishincharters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints 503.333.4634.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/big-bite-fishin-charters/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints the same phone and names Demar Hagger.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Pacific Ocean"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://bigbitefishincharters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage says the boat travels between Newport and Astoria.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Garibaldi"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://bigbitefishincharters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Garibaldi Marina.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/big-bite-fishin-charters/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Garibaldi.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fishing",
+            "Crabbing"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://bigbitefishincharters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists salmon, halibut, lingcod, crab, and albacore trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Demar Hagger captains Big Bite Fishin Charters from Garibaldi Marina. The operator site lists salmon, halibut, lingcod, crab, and albacore trips between Newport and Astoria.",
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://bigbitefishincharters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Demar Hagger, Garibaldi, the phone, and the species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Salmon",
+            "Halibut",
+            "Lingcod",
+            "Crabbing",
+            "Albacore tuna"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Existing species were left unchanged."
+      ]
+    },
+    {
+      "guide_id": "OG.0001434",
+      "name": "Luke Spencer",
+      "business": "Clackamas River Outfitters LLC",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.clackamasriveroutfitters.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Clackamas River Outfitters homepage uses HTTPS and prints copyright 2026. The listing already stores this website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.clackamasriveroutfitters.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "503-586-3241",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://clackamasriveroutfitters.com/quick-contact/",
+              "source_type": "operator_site",
+              "locator": "Contact page names Luke Spencer and prints 503-586-3241.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.clackamasriveroutfitters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Clackamas River"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.clackamasriveroutfitters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage describes tours on the Clackamas River.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://clackamasriveroutfitters.com/about-us/",
+              "source_type": "operator_site",
+              "locator": "About page names Luke Spencer and Clackamas River trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Estacada"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.clackamasriveroutfitters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Estacada.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Kayaking",
+            "Paddleboarding"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.clackamasriveroutfitters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage offers kayak and paddleboard rentals, lessons, and tours.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Luke Spencer owns Clackamas River Outfitters in Estacada and guides kayak and paddleboard trips on the Clackamas River. The contact page prints his phone.",
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://clackamasriveroutfitters.com/about-us/",
+              "source_type": "operator_site",
+              "locator": "About page names Luke Spencer as owner, instructor, and guide.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://clackamasriveroutfitters.com/quick-contact/",
+              "source_type": "operator_site",
+              "locator": "Contact page prints his name and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.clackamasriveroutfitters.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": []
+    },
+    {
+      "guide_id": "OG.0001474",
+      "name": "Chance Caruso",
+      "business": null,
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.radcamps.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched R.A.D. Camps homepage uses HTTPS and prints copyright 2026. The listing already stores this website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.radcamps.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "541-204-0440",
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://www.radcamps.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints 541-204-0440.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.radcamps.com/about",
+              "source_type": "operator_site",
+              "locator": "About page names Chance as owner and prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Bend"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.radcamps.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists Bend.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://bendmagazine.com/summer-camps-in-bend-oregon/",
+              "source_type": "third_party_directory",
+              "locator": "Bend Magazine names Chance Caruso and R.A.D. Camps.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Youth camp"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.radcamps.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists outdoor youth camps, including overnight trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Chance Caruso owns RAD Camps in Bend and runs outdoor day camps and overnight trips for kids. The camp site names Chance as owner and prints the Bend phone.",
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://bendmagazine.com/summer-camps-in-bend-oregon/",
+              "source_type": "third_party_directory",
+              "locator": "Article names Chance Caruso and says he took over R.A.D. Camps in 2021.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.radcamps.com/about",
+              "source_type": "operator_site",
+              "locator": "About page names Chance as owner.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.radcamps.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The camp site names Chance and does not print Caruso. Bend Magazine prints the full name. The camp phone was stored as the business line."
+      ]
+    },
+    {
+      "guide_id": "OG.0001475",
+      "name": "Curtis Ciszek",
+      "business": "Jet Boat Fly Guides",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "https://www.Jetboatflyguides.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Jet Boat Fly Guides homepage uses HTTPS and prints copyright 2020. The listing already stores this website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.Jetboatflyguides.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "503-961-2632",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.Jetboatflyguides.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints 503.961.2632.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.Jetboatflyguides.com/about",
+              "source_type": "operator_site",
+              "locator": "About page names Curtis Ciszek and prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Redband trout",
+            "Steelhead"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.Jetboatflyguides.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage says the Deschutes holds Columbia River redband trout and steelhead, with trout trips all season and steelhead from July through October.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Deschutes River"
+          ],
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://www.Jetboatflyguides.com/about",
+              "source_type": "operator_site",
+              "locator": "About page says Curtis Ciszek guides the lower Deschutes.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fly fishing"
+          ],
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://www.Jetboatflyguides.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises jet boat fly fishing trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Curtis Ciszek guides jet boat fly fishing trips on the lower Deschutes River. The operator site lists redband trout and summer steelhead.",
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.Jetboatflyguides.com/about",
+              "source_type": "operator_site",
+              "locator": "About page names Curtis Ciszek and the lower Deschutes.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.Jetboatflyguides.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists the species and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.Jetboatflyguides.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Copyright 2020 makes the site dated. The about page mentions a childhood move to Bend and does not print a current business city, so location was left blank."
+      ]
+    },
+    {
+      "guide_id": "OG.0001530",
+      "name": "Shane Conrad",
+      "business": "Stout Creek Outfitters",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.stoutcreekrafting.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Stout Creek Outfitters homepage describes Deschutes rafting. The page does not print Shane Conrad. The listing stores stoutcreekoutfitters.com, which returned HTTP 500 and was not treated as dead.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.stoutcreekoutfitters.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "503-896-6014",
+          "existing": null,
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://www.stoutcreekrafting.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints (503) 896-6014 for Stout Creek Outfitters.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visitcentraloregon.com/poi/stout-creek-outfitters/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Central Oregon prints the same phone and the email shane.conrad@gmail.com.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Deschutes River"
+          ],
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://www.stoutcreekrafting.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage says the permit covers the Lower Deschutes River.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Rafting",
+            "Kayaking",
+            "Paddleboarding"
+          ],
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://www.stoutcreekrafting.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage offers rafting, kayaking, and stand-up paddleboarding.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Stout Creek Outfitters offers rafting, kayaking, and paddleboarding on the lower Deschutes. Visit Central Oregon prints a phone and an email that contains Conrad.",
+          "existing": null,
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://www.stoutcreekrafting.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names the business, the Deschutes, and the phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visitcentraloregon.com/poi/stout-creek-outfitters/",
+              "source_type": "tourism_directory",
+              "locator": "Page prints the same phone and shane.conrad@gmail.com.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.stoutcreekoutfitters.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The operator page does not print Shane Conrad. Location was left blank because the operator page lists Sandy and Visit Central Oregon lists a Redmond address. The listed website failed to load and was not treated as dead."
+      ]
+    },
+    {
+      "guide_id": "OG.0001540",
+      "name": "John Wibbens",
+      "business": "JW's Guide Service",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://www.instagram.com/jwsguideservice/",
+          "source_type": "operator_site",
+          "locator": "The listing website is an Instagram address. Winchester Bay and Travel Oregon pages were used for facts.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "https://www.instagram.com/jwsguideservice/",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "541-619-3752",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.discoverwinchesterbay.com/fishingguide",
+              "source_type": "tourism_directory",
+              "locator": "Winchester Bay page lists John Wibbens, JW's Guide Service, and 541-619-3752.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/jws-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Salmon",
+            "Steelhead"
+          ],
+          "existing": null,
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/jws-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon says JW's Guide Service offers salmon and steelhead trips. The page does not print Wibbens.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Albany"
+          ],
+          "existing": null,
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/jws-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Albany. The page does not print Wibbens.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fishing"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/jws-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon describes guided fishing trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "John Wibbens is listed with JW's Guide Service on a Winchester Bay guide page. Travel Oregon lists the business in Albany and describes salmon and steelhead trips.",
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://www.discoverwinchesterbay.com/fishingguide",
+              "source_type": "tourism_directory",
+              "locator": "Page names John Wibbens and the phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/jws-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Albany, the same phone, and the species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "https://www.instagram.com/jwsguideservice/",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The listing website is Instagram, so web presence is social_only."
+      ]
+    },
+    {
+      "guide_id": "OG.0001559",
+      "name": "Timothy Price",
+      "business": null,
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "broken_or_dead",
+      "web_presence_sources": [
+        {
+          "url": "https://www.dotcalmfishingcharters.com/",
+          "source_type": "operator_site",
+          "locator": "Fetched Dot Calm homepage is a Squarespace Website Expired page. The listing already stores this website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": "www.dotcalmfishingcharters.com",
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "503-333-9729",
+          "existing": null,
+          "confidence": 0.7,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/dot-calm-fishing-charters/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (503) 333-9729 for Dot Calm Fishing Charters. The page does not print Timothy Price.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Portland"
+          ],
+          "existing": null,
+          "confidence": 0.7,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/dot-calm-fishing-charters/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Portland.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Dot Calm Fishing Charters is listed in Portland with a phone on Travel Oregon. The fetched operator site is an expired Squarespace page, and the Travel Oregon page does not print Timothy Price.",
+          "existing": null,
+          "confidence": 0.68,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/dot-calm-fishing-charters/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists the business, Portland, and the phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.dotcalmfishingcharters.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage says the Squarespace account has expired.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": "www.dotcalmfishingcharters.com",
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The operator site is expired, so web presence is broken_or_dead. Facts are stored at lower confidence because Travel Oregon does not print Timothy Price."
+      ]
+    }
+  ],
+  "counts": {
+    "records": 25,
+    "proposed_additions": 107,
+    "conflicts": 0,
+    "unchanged": 68,
+    "fields_filled": {
+      "website": 2,
+      "phone": 19,
+      "advertised_species": 9,
+      "advertised_waters": 16,
+      "advertised_locations": 18,
+      "advertised_trip_types": 21,
+      "description": 22
+    }
+  },
+  "limitations": [
+    "Review proposal only; no publication authorization or live database mapping.",
+    "Unverified fields remain null.",
+    "Business offerings do not establish individual expertise or current license status.",
+    "Descriptions are original summaries of cited public pages, not copied marketing copy."
+  ]
+}
