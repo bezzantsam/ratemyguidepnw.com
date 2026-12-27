@@ -1,0 +1,2170 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-27",
+  "publication_approved": false,
+  "batch_id": "batch-008",
+  "records": [
+    {
+      "guide_id": "OG.0000153",
+      "name": "Forrest Foxworthy",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/forrest-foxworthys-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Forrest Foxworthy's Guide Service in Oregon City with a phone and no operator website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(503) 720-6993",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/forrest-foxworthys-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (503) 720-6993.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Oregon City"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/forrest-foxworthys-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Oregon City.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Travel Oregon lists Forrest Foxworthy's Guide Service in Oregon City and prints the phone 503-720-6993. The listing marks Oregon State Marine Board recognition and does not show an operator website. The fetched tourism page does not name rivers or species.",
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/forrest-foxworthys-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, town, and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "A conservation blog names Foxworthy as a Deschutes guide, but that page is outside the proposal source types and was not used. A CCA page that may list another phone was not used because the earlier URL returned 404."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000300",
+      "name": "Samuel Dodenhoff",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/sam-dodenhoff-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Sam Dodenhoff Guide Service in Eagle Point and links a Facebook page for that business.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://www.southernoregon.org/cities/eagle-point/guides-tours/guides-charters/sam-dodenhoff-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Southern Oregon lists the same business and fishing.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "541-908-2051",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/sam-dodenhoff-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints 541-908-2051.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Eagle Point"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/sam-dodenhoff-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Eagle Point.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing trip"
+          ],
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/sam-dodenhoff-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon describes a guided fishing experience.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.southernoregon.org/cities/eagle-point/guides-tours/guides-charters/sam-dodenhoff-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon lists fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Travel Oregon lists Sam Dodenhoff Guide Service in Eagle Point and prints the phone 541-908-2051. The listing describes a guided fishing experience and links a Facebook page rather than an operator website. The fetched pages do not name specific rivers or fish.",
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/sam-dodenhoff-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, town, phone, and Facebook link.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.southernoregon.org/cities/eagle-point/guides-tours/guides-charters/sam-dodenhoff-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon names the business and fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing name is Samuel Dodenhoff and the listing business is Samuel L Dodenhoff Guide Service. Tourism pages use Sam Dodenhoff Guide Service. Facebook itself was not retrieved."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000398",
+      "name": "William Jespersen",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name William Jespersen.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://www.stevensmarine.com/fishing-guides",
+          "source_type": "industry_directory",
+          "locator": "Fetched Stevens Marine guide list does not name William Jespersen.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No current tourism or operator page tying William Jespersen to a guide business was verified. Nalu Charters pages name Mike Jespersen and were not used. People-search pages were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000404",
+      "name": "Michel Assink",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+          "source_type": "tourism_directory",
+          "locator": "Experience Roseburg Umpqua District guide list, updated March 1 2026, names Michel Assink and Mike Assink's Guide Service with a phone and no website.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://www.southernoregon.org/cities/roseburg/guides-tours/guides-charters/mike-assinks-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Southern Oregon lists Mike Assink's Guide Service and fishing, with no phone in the fetched contact block.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(541) 863-1568",
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "Guide list prints Michel Assink and (541) 863-1568.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": {
+          "value": [
+            "Fishing trip"
+          ],
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://www.southernoregon.org/cities/roseburg/guides-tours/guides-charters/mike-assinks-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon lists fishing.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "The source is a fishing guide list.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "The Experience Roseburg Umpqua District fishing guide list names Michel Assink of Mike Assink's Guide Service and prints the phone 541-863-1568. Travel Southern Oregon lists the same business and fishing. The March 2026 list does not show a website, and the fetched pages do not name rivers or species for this guide.",
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "Guide list names Michel Assink, the business, and the phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.southernoregon.org/cities/roseburg/guides-tours/guides-charters/mike-assinks-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon names the business and fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "The Roseburg list publishes an email, which was not copied into the proposal fields."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000406",
+      "name": "Bret Barber",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bret-barber-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Bret Barber Guide Service in Shady Cove with a phone and no operator website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(541) 941-1966",
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bret-barber-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (541) 941-1966.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Shady Cove"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bret-barber-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Shady Cove.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Travel Oregon lists Bret Barber Guide Service in Shady Cove and prints the phone 541-941-1966. The listing marks Oregon State Marine Board recognition and does not show an operator website. The fetched page does not name rivers or species.",
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bret-barber-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, town, and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing business is blank. A lodging page in search results printed a different phone and was not fetched, so it was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000407",
+      "name": "Steven Terrill",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bobber-down-fishing-adventures/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Bobber Down Fishing Adventures in Lincoln City and links facebook.com/Bobberdownfishingadventures.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://visittheoregoncoast.com/cities/lincoln-city/activities/bobber-down-fishing-adventures/",
+          "source_type": "tourism_directory",
+          "locator": "Oregon Coast Visitors Association lists the same business, Lincoln City address, phone, and Facebook.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(503) 435-8797",
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bobber-down-fishing-adventures/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (503) 435-8797.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visittheoregoncoast.com/cities/lincoln-city/activities/bobber-down-fishing-adventures/",
+              "source_type": "tourism_directory",
+              "locator": "Oregon Coast page prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Lincoln City"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bobber-down-fishing-adventures/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Lincoln City.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visittheoregoncoast.com/cities/lincoln-city/activities/bobber-down-fishing-adventures/",
+              "source_type": "tourism_directory",
+              "locator": "Oregon Coast page lists 2920 Siletz Hwy, Lincoln City.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Travel Oregon and the Oregon Coast Visitors Association list Bobber Down Fishing Adventures in Lincoln City and print the phone 503-435-8797. Both pages link Facebook and do not list an operator website. The fetched pages do not print the name Steven Terrill.",
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/bobber-down-fishing-adventures/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, town, phone, and Facebook.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visittheoregoncoast.com/cities/lincoln-city/activities/bobber-down-fishing-adventures/",
+              "source_type": "tourism_directory",
+              "locator": "Oregon Coast page names the business, address, and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Business name matches the listing. Personal name was not printed on the fetched tourism pages. Facebook itself was not retrieved."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000413",
+      "name": "Earl Lowe",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.southernoregon.org/cities/grants-pass/guides-tours/guides-charters/big-foot-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Southern Oregon lists Big Foot Guide Service in Grants Pass with a phone and fishing, and no website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(541) 659-0878",
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://www.southernoregon.org/cities/grants-pass/guides-tours/guides-charters/big-foot-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon prints (541) 659-0878 for Big Foot Guide Service.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Grants Pass"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://www.southernoregon.org/cities/grants-pass/guides-tours/guides-charters/big-foot-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Listing address is 810 NW B St, Grants Pass.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing trip"
+          ],
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://www.southernoregon.org/cities/grants-pass/guides-tours/guides-charters/big-foot-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Activities listed include fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Travel Southern Oregon lists Big Foot Guide Service at 810 NW B Street in Grants Pass and prints the phone 541-659-0878. The listing activities include fishing and guides. The fetched page does not print the name Earl Lowe.",
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://www.southernoregon.org/cities/grants-pass/guides-tours/guides-charters/big-foot-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Tourism page names the business, address, phone, and fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Business name matches the listing. Personal name was not on the fetched tourism page. People-search pages were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000440",
+      "name": "Jeffrey Baker",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/getn-bit-guide-service-llc/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Get'n Bit Guide Service LLC in Bay City and links a Facebook page.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://visittheoregoncoast.com/cities/bay-city/activities/getn-bit-guide-service-llc/",
+          "source_type": "tourism_directory",
+          "locator": "Oregon Coast Visitors Association lists the same business, town, phone, and Facebook.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(503) 300-0119",
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/getn-bit-guide-service-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (503) 300-0119.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visittheoregoncoast.com/cities/bay-city/activities/getn-bit-guide-service-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Oregon Coast page prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Bay City"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/getn-bit-guide-service-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Bay City.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visittheoregoncoast.com/cities/bay-city/activities/getn-bit-guide-service-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Oregon Coast page lists Bay City.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Travel Oregon and the Oregon Coast Visitors Association list Get'n Bit Guide Service LLC in Bay City and print the phone 503-300-0119. Both pages link Facebook and do not list an operator website. The fetched pages do not print the name Jeffrey Baker.",
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/getn-bit-guide-service-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, town, phone, and Facebook.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visittheoregoncoast.com/cities/bay-city/activities/getn-bit-guide-service-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Oregon Coast page names the business, town, and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Business name matches the listing. Personal name was not printed on the fetched tourism pages."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000442",
+      "name": "Kevin Duncan",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/duncans-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Duncan's Guide Service in Oregon City with a phone and no operator website.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://www.stevensmarine.com/fishing-guides",
+          "source_type": "industry_directory",
+          "locator": "Stevens Marine lists Duncan's Guide Service, Kevin Duncan, and the same phone, with no website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(503) 888-1029",
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/duncans-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (503) 888-1029.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.stevensmarine.com/fishing-guides",
+              "source_type": "industry_directory",
+              "locator": "Stevens Marine lists Kevin Duncan and the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Oregon City"
+          ],
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/duncans-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Oregon City.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Travel Oregon lists Duncan's Guide Service in Oregon City and prints the phone 503-888-1029. Stevens Marine lists the same business, guide Kevin Duncan, and the same phone. Neither fetched page lists a website.",
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/duncans-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, town, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.stevensmarine.com/fishing-guides",
+              "source_type": "industry_directory",
+              "locator": "Stevens Marine names Kevin Duncan and the phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "A Facebook mirror was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000444",
+      "name": "Gil Muhleman",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://deschutesangler.com/pages/deschutes-river-guides-and-outfitters",
+          "source_type": "industry_directory",
+          "locator": "Deschutes Angler names Gil Muhleman and Away Outfitters and does not list a website or phone for him.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": {
+          "value": [
+            "Trout",
+            "Steelhead"
+          ],
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://deschutesangler.com/pages/deschutes-river-guides-and-outfitters",
+              "source_type": "industry_directory",
+              "locator": "Page says Gil Muhleman specializes in Deschutes trips for redsides and steelhead.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Deschutes River"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://deschutesangler.com/pages/deschutes-river-guides-and-outfitters",
+              "source_type": "industry_directory",
+              "locator": "Page places his trips on the Deschutes.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": null,
+        "advertised_trip_types": {
+          "value": [
+            "Multi day trip"
+          ],
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://deschutesangler.com/pages/deschutes-river-guides-and-outfitters",
+              "source_type": "industry_directory",
+              "locator": "Page says he specializes in multiple day trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Deschutes Angler names Gil Muhleman and Away Outfitters and says he specializes in multiple day trips on the Deschutes for trout and steelhead. The fetched page does not print a phone or website for him. No operator site was verified in this review.",
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://deschutesangler.com/pages/deschutes-river-guides-and-outfitters",
+              "source_type": "industry_directory",
+              "locator": "Deschutes Angler names Gil Muhleman, Away Outfitters, and the Deschutes trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Phone left blank because the fetched guide page does not publish one. The shop phone on that page belongs to Deschutes Angler."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000447",
+      "name": "Lamon Darby",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/lee-darbys-fishing/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Lee Darby's Fishing in Bay City. The fetched page does not print Lamon Darby.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "Travel Oregon describes Lee Darby's Fishing and prints a phone, but the fetched page does not print Lamon Darby. Facts were not copied onto this listing. An Oregon business-registry scrape was not used. The operator site leedarbysfishing.com failed to connect in this review."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000448",
+      "name": "Travis Mattoon",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/adrift-angling/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Adrift Angling in Pacific City with a phone and no operator website.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://visittheoregoncoast.com/cities/pacific-city/activities/adrift-angling/",
+          "source_type": "tourism_directory",
+          "locator": "Oregon Coast Visitors Association lists the same business, Pacific City, and phone.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(503) 929-6847",
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/adrift-angling/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (503) 929-6847.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visittheoregoncoast.com/cities/pacific-city/activities/adrift-angling/",
+              "source_type": "tourism_directory",
+              "locator": "Oregon Coast page prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Pacific City"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/adrift-angling/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Pacific City.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visittheoregoncoast.com/cities/pacific-city/activities/adrift-angling/",
+              "source_type": "tourism_directory",
+              "locator": "Oregon Coast page lists Pacific City.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Travel Oregon and the Oregon Coast Visitors Association list Adrift Angling in Pacific City and print the phone 503-929-6847. Neither fetched page lists a website. The fetched tourism pages do not print the name Travis Mattoon or name a river.",
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/adrift-angling/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, town, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visittheoregoncoast.com/cities/pacific-city/activities/adrift-angling/",
+              "source_type": "tourism_directory",
+              "locator": "Oregon Coast page names the business, town, and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Business name matches the listing. A 2014 newspaper gallery was not used as a current source."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000480",
+      "name": "Jack Smith",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/all-seasons-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists All Seasons Guide Service in Tillamook and links http://www.allseasonsguideservice.net.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://fishermans-marine.com/pages/pro-staff",
+          "source_type": "industry_directory",
+          "locator": "Fisherman's Marine pro staff lists Jack Smith, All Seasons Guide Service, and a phone.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "http://www.allseasonsguideservice.net/",
+          "source_type": "operator_site",
+          "locator": "The linked operator site returned 502 and could not be read in this review.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(503) 842-6313",
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/all-seasons-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (503) 842-6313.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://fishermans-marine.com/pages/pro-staff",
+              "source_type": "industry_directory",
+              "locator": "Pro staff page prints 503-842-6313 for Jack Smith.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Salmon",
+            "Steelhead",
+            "Sturgeon"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://fishermans-marine.com/pages/pro-staff",
+              "source_type": "industry_directory",
+              "locator": "Pro staff page says Jack Smith specializes in salmon, steelhead, and sturgeon.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Deschutes River",
+            "Columbia River"
+          ],
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://fishermans-marine.com/pages/pro-staff",
+              "source_type": "industry_directory",
+              "locator": "Pro staff page names Deschutes summer steelhead and Columbia River sturgeon.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Tillamook"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/all-seasons-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Tillamook.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Salmon trip",
+            "Steelhead trip",
+            "Sturgeon trip"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://fishermans-marine.com/pages/pro-staff",
+              "source_type": "industry_directory",
+              "locator": "Pro staff page names those fisheries.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Travel Oregon lists All Seasons Guide Service in Tillamook and prints the phone 503-842-6313. Fisherman's Marine names Jack Smith with that business and phone, and says he guides salmon, steelhead, and sturgeon, including Deschutes summer steelhead and Columbia River sturgeon. The operator site linked by Travel Oregon could not be read in this review.",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/all-seasons-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, Tillamook, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://fishermans-marine.com/pages/pro-staff",
+              "source_type": "industry_directory",
+              "locator": "Pro staff page names Jack Smith, the business, phone, and fisheries.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Website left blank because the linked operator site could not be read. CCA Washington lists All Seasons Guide Service and Jack Smith but the fetched list item does not print a website URL. North Coast was not added as a waterbody."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000487",
+      "name": "Robert Stockton",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/robert-s-stockton-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Robert S Stockton Guide Service in Shady Cove with a phone and no operator website.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://www.southernoregon.org/cities/shady-cove/guides-tours/guides-charters/robert-s-stockton-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Southern Oregon lists the same business, Shady Cove, phone, and fishing.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "541-878-2315",
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/robert-s-stockton-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints 541-878-2315.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.southernoregon.org/cities/shady-cove/guides-tours/guides-charters/robert-s-stockton-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Shady Cove"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/robert-s-stockton-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Shady Cove.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.southernoregon.org/cities/shady-cove/guides-tours/guides-charters/robert-s-stockton-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon lists Shady Cove.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing trip"
+          ],
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://www.southernoregon.org/cities/shady-cove/guides-tours/guides-charters/robert-s-stockton-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon lists fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Travel Oregon and Travel Southern Oregon list Robert S Stockton Guide Service in Shady Cove and print the phone 541-878-2315. The Southern Oregon page lists fishing as an activity. Neither fetched page lists an operator website.",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/robert-s-stockton-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, town, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.southernoregon.org/cities/shady-cove/guides-tours/guides-charters/robert-s-stockton-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon names the business, town, phone, and fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing name is Robert Stockton and listing business is blank. Tourism pages use Robert S Stockton Guide Service. The Facebook link on the Travel Oregon page points to Travel Oregon, not to the guide."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000491",
+      "name": "Michael Divita",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "https://www.mckenzieriverguideservice.com/",
+          "source_type": "operator_site",
+          "locator": "McKenzie River Guide Service names Michael Divita. Copyright 2023.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/michael-joseph-guide-service-llc/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Michael Joseph Guide Service LLC in Bend with the same phone.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://www.mckenzieriverguideservice.com/",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.mckenzieriverguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page names Michael Divita.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.mckenzieriverguideservice.com/contact",
+              "source_type": "operator_site",
+              "locator": "Contact page names Michael Divita as owner and guide.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "(541) 520-9951",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.mckenzieriverguideservice.com/contact",
+              "source_type": "operator_site",
+              "locator": "Contact page prints (541) 520-9951.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/michael-joseph-guide-service-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints the same phone for Michael Joseph Guide Service LLC.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": {
+          "value": [
+            "McKenzie River"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.mckenzieriverguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes drift boat fly fishing on the McKenzie River.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Bend"
+          ],
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/michael-joseph-guide-service-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Bend for Michael Joseph Guide Service LLC.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fly fishing",
+            "Drift boat trip"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.mckenzieriverguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes drift boat fly-fishing trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "McKenzie River Guide Service names Michael Divita as the guide and the contact page prints the phone 541-520-9951. The site describes drift boat fly-fishing trips on the McKenzie River. Travel Oregon lists Michael Joseph Guide Service LLC in Bend with the same phone.",
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.mckenzieriverguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page names Michael Divita and the McKenzie River.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.mckenzieriverguideservice.com/contact",
+              "source_type": "operator_site",
+              "locator": "Contact page prints the phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/michael-joseph-guide-service-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the listing business and the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing business is Michael Joseph Guide Service LLC. Operator site brand is McKenzie River Guide Service. Site copyright is 2023."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000505",
+      "name": "David McCann",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/dave-mccanns-northwest-river-guides-inc/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Dave McCann's Northwest River Guides Inc in Bend with a phone and no operator website.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://visitcentraloregon.com/poi/dave-mccanns-northwest-river-guides-inc/",
+          "source_type": "tourism_directory",
+          "locator": "Visit Central Oregon lists the same business, Bend, and phone.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://fishermans-marine.com/pages/pro-staff",
+          "source_type": "industry_directory",
+          "locator": "Fisherman's Marine lists Dave McCann and the same phone. The page says Website but the fetched text does not show a URL.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(503) 310-7928",
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/dave-mccanns-northwest-river-guides-inc/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (503) 310-7928.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visitcentraloregon.com/poi/dave-mccanns-northwest-river-guides-inc/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Central Oregon prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://fishermans-marine.com/pages/pro-staff",
+              "source_type": "industry_directory",
+              "locator": "Pro staff page prints 503-310-7928 for Dave McCann.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Steelhead",
+            "Trout",
+            "Salmon",
+            "Sturgeon"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://fishermans-marine.com/pages/pro-staff",
+              "source_type": "industry_directory",
+              "locator": "Pro staff page names Deschutes steelhead and trout, North Coast salmon and steelhead, and Columbia salmon and sturgeon.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Deschutes River",
+            "Columbia River"
+          ],
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://fishermans-marine.com/pages/pro-staff",
+              "source_type": "industry_directory",
+              "locator": "Pro staff page names the Deschutes and Columbia.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Bend"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/dave-mccanns-northwest-river-guides-inc/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Bend.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visitcentraloregon.com/poi/dave-mccanns-northwest-river-guides-inc/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Central Oregon lists Bend.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Steelhead trip",
+            "Salmon trip",
+            "Sturgeon trip",
+            "Trout trip"
+          ],
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://fishermans-marine.com/pages/pro-staff",
+              "source_type": "industry_directory",
+              "locator": "Pro staff page names those fisheries.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Travel Oregon and Visit Central Oregon list Dave McCann's Northwest River Guides Inc in Bend and print the phone 503-310-7928. Fisherman's Marine lists Dave McCann with the same phone and names Deschutes steelhead and trout, North Coast salmon and steelhead, and Columbia salmon and sturgeon. The fetched tourism pages do not list a website.",
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/dave-mccanns-northwest-river-guides-inc/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, Bend, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visitcentraloregon.com/poi/dave-mccanns-northwest-river-guides-inc/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Central Oregon names the business and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://fishermans-marine.com/pages/pro-staff",
+              "source_type": "industry_directory",
+              "locator": "Pro staff page names Dave McCann, phone, and fisheries.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing name is David McCann. Sources use Dave McCann. Pro staff business name is Dave McCann Guide Service; the phone matches the tourism listings."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000522",
+      "name": "Richard Wolfe",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "https://wolfepackfishing.com/",
+          "source_type": "operator_site",
+          "locator": "Wolfe Pack Guide Service page names Richard Wolfe. Copyright 2011.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+          "source_type": "tourism_directory",
+          "locator": "2026 Umpqua guide list names Richard Wolfe, Wolfe Pack Guide Service, a phone, and wolfepackfishing.com.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://wolfepackfishing.com/",
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://wolfepackfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Site names Richard and Wolfe Pack Guide Service.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "2026 guide list links wolfepackfishing.com for Richard Wolfe.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": null,
+        "advertised_species": {
+          "value": [
+            "Steelhead",
+            "Chinook Salmon",
+            "Coho Salmon",
+            "Shad",
+            "Smallmouth bass"
+          ],
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://wolfepackfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Site names steelhead, spring and fall Chinook, coho, shad, and smallmouth bass.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Umpqua River",
+            "Coquille River",
+            "Elk River",
+            "Sixes River"
+          ],
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://wolfepackfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Site names the Umpqua, Coquille, Elk, and Sixes.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": null,
+        "advertised_trip_types": {
+          "value": [
+            "Guided fishing trip"
+          ],
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://wolfepackfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Site offers guided fishing trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Wolfe Pack Guide Service names Richard Wolfe and describes guided trips on the Umpqua, Coquille, Elk, and Sixes for steelhead, salmon, shad, and smallmouth bass. The operator page copyright is 2011. A 2026 Umpqua guide list prints a different phone than the old site, so the phone was left blank.",
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://wolfepackfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Site names Richard, rivers, and species.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "2026 list names Richard Wolfe and a phone that does not match the 2011 site.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Phone conflict: operator site prints (541) 445-2254 and the 2026 Roseburg list prints (541) 580-2183. Phone left null. Listing business is Richard K Wolfe Guide Service; sources use Wolfe Pack Guide Service. The 2026 list also links wolfepackfishing.com for Douglas Wolfe."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000524",
+      "name": "Douglas Miller",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/miller-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Miller Guide Service in Otis and links a Facebook page.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://visittheoregoncoast.com/activities/directory/otis/",
+          "source_type": "tourism_directory",
+          "locator": "Oregon Coast Otis directory lists Miller Guide Service and the same phone.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(541) 996-4084",
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/miller-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (541) 996-4084.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visittheoregoncoast.com/activities/directory/otis/",
+              "source_type": "tourism_directory",
+              "locator": "Oregon Coast directory prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Otis"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/miller-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Otis.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visittheoregoncoast.com/activities/directory/otis/",
+              "source_type": "tourism_directory",
+              "locator": "Oregon Coast directory lists Otis.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Travel Oregon lists Miller Guide Service in Otis and prints the phone 541-996-4084. The Oregon Coast Otis directory lists the same business and phone. The fetched pages do not print the name Douglas Miller, and Travel Oregon links Facebook rather than an operator website.",
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/miller-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, Otis, phone, and Facebook.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visittheoregoncoast.com/activities/directory/otis/",
+              "source_type": "tourism_directory",
+              "locator": "Oregon Coast directory names the business and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Business name matches the listing. Personal name was not printed on the fetched pages. An older directory phone was not fetched and was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000539",
+      "name": "Clifford Godley",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.stevensmarine.com/fishing-guides",
+          "source_type": "industry_directory",
+          "locator": "Stevens Marine lists Double Jay Guide Service with Jeffrey Nichols, not Clifford Godley.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "The listing business Double Jay Guide Service appears on Stevens Marine under a different guide name. No page tying Clifford Godley to that business was verified. Bankruptcy notices were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000582",
+      "name": "Jeffrey Daniels",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/jeff-daniels-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Jeff Daniels Guide Service in Roseburg, a phone, and a Facebook link.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+          "source_type": "tourism_directory",
+          "locator": "2026 Umpqua guide list names Jeffrey Daniels, Jeff Daniels Guide Service, and the same phone, with no website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "541-430-1762",
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/jeff-daniels-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints 541-430-1762.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "Guide list prints (541) 430-1762 for Jeffrey Daniels.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Roseburg"
+          ],
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/jeff-daniels-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Roseburg.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing trip"
+          ],
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/jeff-daniels-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon describes a guided fishing adventure.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Travel Oregon lists Jeff Daniels Guide Service in Roseburg and prints the phone 541-430-1762. The March 2026 Umpqua District guide list names Jeffrey Daniels and the same phone. Travel Oregon links Facebook, and the guide list does not show a website.",
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/jeff-daniels-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, Roseburg, phone, and Facebook.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "Guide list names Jeffrey Daniels and the phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing name is Jeffrey Daniels. Travel Oregon uses Jeff Daniels. Facebook itself was not retrieved."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000601",
+      "name": "Colin Carr",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/carrs-wild-trout-adventures-llc/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Carr's Wild Trout Adventures LLC in Bend with a phone and no operator website.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://visitcentraloregon.com/poi/carrs-wild-trout-adventures-llc/",
+          "source_type": "tourism_directory",
+          "locator": "Visit Central Oregon lists the same business and phone, and an email beginning colinjcarr.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "541-325-1796",
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/carrs-wild-trout-adventures-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints 541-325-1796.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visitcentraloregon.com/poi/carrs-wild-trout-adventures-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Central Oregon prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Bend"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/carrs-wild-trout-adventures-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Bend.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Travel Oregon and Visit Central Oregon list Carr's Wild Trout Adventures LLC in Bend and print the phone 541-325-1796. Visit Central Oregon publishes an email that includes the name Colin Carr. The fetched pages do not list a website or name rivers.",
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/carrs-wild-trout-adventures-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, Bend, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://visitcentraloregon.com/poi/carrs-wild-trout-adventures-llc/",
+              "source_type": "tourism_directory",
+              "locator": "Visit Central Oregon names the business, phone, and email.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing has no business name. Identity rests on the Visit Central Oregon email and the matching guide surname. A second phone on aggregator pages was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000603",
+      "name": "Shaun Carpenter",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/end-of-the-rogue-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists End of the Rogue Guide Service in Gold Beach with a phone and no operator website.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://lexslanding.com/preferred-guides",
+          "source_type": "tourism_directory",
+          "locator": "Lex's Landing names Shaun Carpenter and End of the Rogue Guide service with the same phone.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(541) 247-2049",
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/end-of-the-rogue-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (541) 247-2049.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://lexslanding.com/preferred-guides",
+              "source_type": "tourism_directory",
+              "locator": "Lex's Landing prints 541-247-2049.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": {
+          "value": [
+            "Rogue River"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://lexslanding.com/preferred-guides",
+              "source_type": "tourism_directory",
+              "locator": "Lex's Landing says to fish the Rogue River with Shaun Carpenter.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Gold Beach"
+          ],
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/end-of-the-rogue-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Gold Beach.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Guided fishing trip"
+          ],
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://lexslanding.com/preferred-guides",
+              "source_type": "tourism_directory",
+              "locator": "Lex's Landing describes year-round Rogue River fishing with Shaun Carpenter.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Travel Oregon lists End of the Rogue Guide Service in Gold Beach and prints the phone 541-247-2049. Lex's Landing names Shaun Carpenter with that business, the same phone, and Rogue River trips. The fetched pages do not list an operator website.",
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/end-of-the-rogue-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, Gold Beach, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://lexslanding.com/preferred-guides",
+              "source_type": "tourism_directory",
+              "locator": "Lex's Landing names Shaun Carpenter, the business, phone, and Rogue River.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "endoftherogue.com returned 500, but no fetched listing linked that domain, so it was not used for web presence. Cell number was not stored as the primary phone."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000606",
+      "name": "Rob Yuen",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "https://ca1268.wixsite.com/secretsguideservice",
+          "source_type": "operator_site",
+          "locator": "Secrets Guide Service page names Rob Yuen and prints 541.479.2296. Copyright 2018.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://ca1268.wixsite.com/secretsguideservice",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://ca1268.wixsite.com/secretsguideservice",
+              "source_type": "operator_site",
+              "locator": "Page names Rob Yuen and Secrets Guide Service.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "541-479-2296",
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://ca1268.wixsite.com/secretsguideservice",
+              "source_type": "operator_site",
+              "locator": "Page prints 541.479.2296.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Chinook Salmon",
+            "Steelhead"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://ca1268.wixsite.com/secretsguideservice",
+              "source_type": "operator_site",
+              "locator": "Page lists spring Chinook, fall Chinook, summer and fall steelhead, and winter steelhead.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": {
+          "value": [
+            "Drift boat trip"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://ca1268.wixsite.com/secretsguideservice",
+              "source_type": "operator_site",
+              "locator": "Page says the method of choice is drift boating.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Secrets Guide Service names Rob Yuen and prints the phone 541-479-2296. The page describes drift boat trips for Chinook salmon and steelhead on Southern Oregon rivers. The site copyright is 2018, and the page does not name specific rivers.",
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://ca1268.wixsite.com/secretsguideservice",
+              "source_type": "operator_site",
+              "locator": "Page names Rob Yuen, phone, species, and drift boats.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing has no business name. Site copyright is 2018. Price on the page was not copied."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000614",
+      "name": "Peter McMenamin",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://business.thrivingoregon.com/business/pete-mcmenamin-guide-service/",
+          "source_type": "third_party_directory",
+          "locator": "Thriving Oregon lists Pete McMenamin Guide Service in Florence with a phone and no website. Page says verified and updated Jul 8 2026.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "541-990-1016",
+          "confidence": 0.64,
+          "sources": [
+            {
+              "url": "https://business.thrivingoregon.com/business/pete-mcmenamin-guide-service/",
+              "source_type": "third_party_directory",
+              "locator": "Directory prints 541-990-1016.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Salmon"
+          ],
+          "confidence": 0.62,
+          "sources": [
+            {
+              "url": "https://business.thrivingoregon.com/business/pete-mcmenamin-guide-service/",
+              "source_type": "third_party_directory",
+              "locator": "Directory says trips target seasonal salmon runs and other species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Florence"
+          ],
+          "confidence": 0.68,
+          "sources": [
+            {
+              "url": "https://business.thrivingoregon.com/business/pete-mcmenamin-guide-service/",
+              "source_type": "third_party_directory",
+              "locator": "Directory says the service operates from the Port of Siuslaw in Florence.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing charter"
+          ],
+          "confidence": 0.64,
+          "sources": [
+            {
+              "url": "https://business.thrivingoregon.com/business/pete-mcmenamin-guide-service/",
+              "source_type": "third_party_directory",
+              "locator": "Directory category is fishing charter.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "A Thriving Oregon directory page lists Pete McMenamin Guide Service as a Florence fishing charter and prints the phone 541-990-1016. The page says trips operate from the Port of Siuslaw and target seasonal salmon runs. The directory marks the listing verified and updated in July 2026, and no operator website was shown.",
+          "confidence": 0.62,
+          "sources": [
+            {
+              "url": "https://business.thrivingoregon.com/business/pete-mcmenamin-guide-service/",
+              "source_type": "third_party_directory",
+              "locator": "Directory names the business, Florence, phone, and salmon charters.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing business is Peter W McMenamin Guide Service. Only a community directory was verified. A Lincoln City site for Captain Peter Doerflinger is a different guide and was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0000619",
+      "name": "Donald Grieve",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/donald-k-grieve-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Oregon lists Donald K Grieve Guide Service in Glide with a phone and no operator website.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://www.southernoregon.org/cities/glide/guides-tours/guides-charters/donald-k-grieve-guide-service/",
+          "source_type": "tourism_directory",
+          "locator": "Travel Southern Oregon lists the same business, Glide, phone, fishing, and rafting.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "(541) 821-8540",
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/donald-k-grieve-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon prints (541) 821-8540.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.southernoregon.org/cities/glide/guides-tours/guides-charters/donald-k-grieve-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Glide"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/donald-k-grieve-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon lists Glide.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.southernoregon.org/cities/glide/guides-tours/guides-charters/donald-k-grieve-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon lists Glide.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing trip",
+            "Rafting trip"
+          ],
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://www.southernoregon.org/cities/glide/guides-tours/guides-charters/donald-k-grieve-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon lists fishing and rafting.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Travel Oregon and Travel Southern Oregon list Donald K Grieve Guide Service in Glide and print the phone 541-821-8540. The Southern Oregon page lists fishing and rafting. Neither fetched page lists a website, and Grieve's Guide Service in Shady Cove is a different business.",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://traveloregon.com/plan-your-trip/guides-tours/guides-charters/donald-k-grieve-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Oregon names the business, Glide, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.southernoregon.org/cities/glide/guides-tours/guides-charters/donald-k-grieve-guide-service/",
+              "source_type": "tourism_directory",
+              "locator": "Travel Southern Oregon names the business, town, phone, and activities.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Do not confuse with Grieve's Guide Service Inc in Shady Cove, which names Vernon and Amy Grieve."
+      ],
+      "research_status": "reviewed"
+    }
+  ]
+}
