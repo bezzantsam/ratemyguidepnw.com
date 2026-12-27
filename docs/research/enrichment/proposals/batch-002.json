@@ -1,0 +1,4175 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-27",
+  "batch_id": "batch-002",
+  "publication_approved": false,
+  "records": [
+    {
+      "guide_id": "wa-108",
+      "name": "Keith Colston",
+      "business": "Stay Bent Fishing Tours",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://vtfishingguide.com/",
+          "source_type": "operator_site",
+          "locator": "Stay Bent Fishing Tours site describes Keith's Vermont guide business and shows 2026 guest reviews.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://localfishingguides.com/stay-bent-fishing-tours",
+          "source_type": "third_party_directory",
+          "locator": "Directory lists Keith Colston and links sbfishingtours.com, which redirects to the Vermont site.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://vtfishingguide.com/",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://vtfishingguide.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Stay Bent Fishing Tours and Vermont trips.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://localfishingguides.com/stay-bent-fishing-tours",
+              "source_type": "third_party_directory",
+              "locator": "Directory website link is http://sbfishingtours.com/, which redirects to vtfishingguide.com.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "802-296-1791",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://vtfishingguide.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists (802) 296-1791.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://localfishingguides.com/stay-bent-fishing-tours",
+              "source_type": "third_party_directory",
+              "locator": "Directory lists 802-296-1791 for Keith Colston.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Bass",
+            "Trout"
+          ],
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://vtfishingguide.com/",
+              "source_type": "operator_site",
+              "locator": "Home page advertises bass and trout fishing in Vermont.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Bethel, Vermont",
+            "Vermont"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://vtfishingguide.com/",
+              "source_type": "operator_site",
+              "locator": "Contact block lists 1311 Brink Hill Road, Bethel, Vermont.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Bass trip",
+            "Trout trip"
+          ],
+          "existing": null,
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://vtfishingguide.com/",
+              "source_type": "operator_site",
+              "locator": "Home page offers Vermont bass and trout guided trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Keith Colston operates Stay Bent Fishing Tours, and the current operator website describes guided bass and trout trips in Vermont. The site lists a Bethel, Vermont address and a booking phone, and guest reviews on the page are dated 2026. A Washington directory page lists the same business and phone, but the operator site reviewed here does not describe Washington trips.",
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://vtfishingguide.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes Vermont guided trips, the Bethel address, and the phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://localfishingguides.com/stay-bent-fishing-tours",
+              "source_type": "third_party_directory",
+              "locator": "Directory page lists Stay Bent Fishing Tours and Keith Colston.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Geography needs review: this Washington listing matches a Vermont operator site.",
+        "Vermont waters from the operator site were not copied onto this Washington listing.",
+        "The directory also lists Columbia River; that water was not confirmed on the operator site."
+      ]
+    },
+    {
+      "guide_id": "wa-009",
+      "name": "Ben Overmars",
+      "business": "Morning Mist Guide Service",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "http://www.morningmistguideservice.net/about",
+          "source_type": "operator_site",
+          "locator": "About page names Capt. Ben Overmars and Morning Mist Guide Service.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Ben Overmars / Morning Mist Guide Service and links the operator site.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Salmon",
+          "Steelhead",
+          "Lingcod",
+          "Rockfish",
+          "Halibut",
+          "Tuna"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "http://www.morningmistguideservice.net/",
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "http://www.morningmistguideservice.net/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Morning Mist Guide Service.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link for Ben Overmars.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "(253) 778-9057",
+          "existing": null,
+          "confidence": 0.93,
+          "sources": [
+            {
+              "url": "http://www.morningmistguideservice.net/contact",
+              "source_type": "operator_site",
+              "locator": "Contact page says call or text (253) 778-9057.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Washington coastal rivers",
+            "Pacific Ocean"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "http://www.morningmistguideservice.net/fishingtrips",
+              "source_type": "operator_site",
+              "locator": "Trip page describes coastal river salmon and steelhead and Pacific Ocean offshore trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Westport, Washington"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "http://www.morningmistguideservice.net/about",
+              "source_type": "operator_site",
+              "locator": "About page says offshore trips operate out of Mutineer Charters in Westport, Washington.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Drift boat",
+            "Jet sled",
+            "Raft",
+            "Offshore charter"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "http://www.morningmistguideservice.net/about",
+              "source_type": "operator_site",
+              "locator": "About page lists a drift boat, jet sled, and raft, and the Gold Rush charter boat.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Ben Overmars owns Morning Mist Guide Service and guides salmon and steelhead on Washington coastal rivers. The operator site says he also runs offshore trips from March through September on the charter boat Gold Rush out of Westport. The contact page publishes a booking phone number.",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "http://www.morningmistguideservice.net/about",
+              "source_type": "operator_site",
+              "locator": "About page names Ben Overmars and describes the river and Westport operations.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://www.morningmistguideservice.net/contact",
+              "source_type": "operator_site",
+              "locator": "Contact page lists the booking phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Salmon",
+            "Steelhead",
+            "Lingcod",
+            "Rockfish",
+            "Halibut",
+            "Tuna"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Specific river names were not listed on the pages reviewed.",
+        "Existing species already match the trip page and were left unchanged."
+      ]
+    },
+    {
+      "guide_id": "wa-016",
+      "name": "Cameron Black",
+      "business": "Gone Catchin",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.gonecatchin.com/",
+          "source_type": "operator_site",
+          "locator": "Gone Catchin home page names Cameron Black and current trip types.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Cameron Black / Gone Catchin and links the operator site.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Salmon",
+          "Steelhead",
+          "Sturgeon",
+          "Kokanee",
+          "Bass"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://www.gonecatchin.com/",
+          "existing": null,
+          "confidence": 0.94,
+          "sources": [
+            {
+              "url": "https://www.gonecatchin.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Gone Catchin and Cameron Black.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "360-921-5079",
+          "existing": null,
+          "confidence": 0.94,
+          "sources": [
+            {
+              "url": "https://www.gonecatchin.com/contact/",
+              "source_type": "operator_site",
+              "locator": "Contact page lists 360-921-5079.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Columbia River",
+            "Lake Merwin",
+            "Yale Lake"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.gonecatchin.com/buoy-10-salmon-fishing/",
+              "source_type": "operator_site",
+              "locator": "Buoy 10 page describes fall salmon fishing at the mouth of the Columbia River.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.gonecatchin.com/kokanee-fishing/",
+              "source_type": "operator_site",
+              "locator": "Kokanee page names guided trips on Lake Merwin and Yale Lake.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Southwest Washington",
+            "Astoria, Oregon"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.gonecatchin.com/kokanee-fishing/",
+              "source_type": "operator_site",
+              "locator": "Kokanee page places Merwin and Yale trips in Southwest Washington.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.gonecatchin.com/buoy-10-salmon-fishing/",
+              "source_type": "operator_site",
+              "locator": "Buoy 10 page says trips run out of the Astoria area.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Buoy 10 salmon trip",
+            "Winter steelhead trip",
+            "Kokanee trip",
+            "Sturgeon trip",
+            "Bass trip"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.gonecatchin.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists spring Chinook, Buoy 10 salmon, winter steelhead, kokanee, sturgeon, and bass trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Cameron Black operates Gone Catchin and books salmon, steelhead, sturgeon, kokanee, and bass trips in Washington and Oregon. The operator site lists Columbia River Buoy 10 salmon trips out of the Astoria area and kokanee trips on Lake Merwin and Yale Lake. A booking phone number is published on the contact page.",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.gonecatchin.com/",
+              "source_type": "operator_site",
+              "locator": "Home page names Cameron Black and the trip menu.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.gonecatchin.com/contact/",
+              "source_type": "operator_site",
+              "locator": "Contact page lists the phone number.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.gonecatchin.com/kokanee-fishing/",
+              "source_type": "operator_site",
+              "locator": "Kokanee page names Lake Merwin and Yale Lake.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Salmon",
+            "Steelhead",
+            "Sturgeon",
+            "Kokanee",
+            "Bass"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Existing species already match the home page and were left unchanged.",
+        "A Willamette forecast article was not treated as proof of a current Willamette trip."
+      ]
+    },
+    {
+      "guide_id": "wa-017",
+      "name": "Camrin Johnson",
+      "business": "Red’s Flyshop",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://redsflyfishing.com/pages/guide-bio-camrin-johnson",
+          "source_type": "operator_site",
+          "locator": "Red's Fly Shop guide bio names Camrin Johnson and the Yakima and Naches rivers.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Camrin Johnson / Red's Flyshop and links https://www.redsflyshop.com/.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [
+          "Yakima River",
+          "Naches River"
+        ],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://www.redsflyshop.com/",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link for Camrin Johnson / Red's Flyshop.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://redsflyfishing.com/pages/guide-bio-camrin-johnson",
+              "source_type": "operator_site",
+              "locator": "Shop bio page names Camrin Johnson as a fly fishing and hunting guide.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "(509) 933-2300",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://redsflyfishing.com/pages/guide-bio-camrin-johnson",
+              "source_type": "operator_site",
+              "locator": "Guide bio page lists the shop phone (509) 933-2300.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Trout"
+          ],
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://redsflyfishing.com/pages/guide-bio-camrin-johnson",
+              "source_type": "operator_site",
+              "locator": "Bio says Camrin guides on the Yakima and Naches and discusses trout fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Ellensburg, Washington"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://redsflyfishing.com/pages/guide-bio-camrin-johnson",
+              "source_type": "operator_site",
+              "locator": "Bio says Camrin lives in Ellensburg and lists the shop at 14706 Hwy. 821, Ellensburg.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Fly fishing",
+            "Dry-fly fishing",
+            "Euro nymphing"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://redsflyfishing.com/pages/guide-bio-camrin-johnson",
+              "source_type": "operator_site",
+              "locator": "Bio says he guides dry fly fishing and Euro nymphing on the Yakima and Naches.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Camrin Johnson is a fly fishing and hunting guide at Red's Fly Shop in Ellensburg, Washington. The shop bio says he guides on the Yakima and Naches rivers, including dry fly fishing and Euro nymphing. The shop publishes a phone number used for guided trips.",
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://redsflyfishing.com/pages/guide-bio-camrin-johnson",
+              "source_type": "operator_site",
+              "locator": "Guide bio names Camrin Johnson, Ellensburg, the rivers, and the shop phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Camrin Johnson.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Yakima River",
+            "Naches River"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Yakima River and Naches River are already on the listing.",
+        "The phone is the shop booking number published on the guide bio page."
+      ]
+    },
+    {
+      "guide_id": "wa-024",
+      "name": "Craig Mitchell",
+      "business": "Mitchell Sportfishing",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://mitchellsportfishing.com/",
+          "source_type": "operator_site",
+          "locator": "Mitchell Sportfishing home page describes Columbia River guided trips and a phone.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Craig Mitchell / Mitchell Sportfishing and links the operator site.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [
+          "Columbia River"
+        ],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://mitchellsportfishing.com/",
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://mitchellsportfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Mitchell Sportfishing.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "509-480-5945",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://mitchellsportfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Contact block lists +1-509-480-5945.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Guided river trip"
+          ],
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://mitchellsportfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says the business offers guided fishing trips on the Columbia River.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Craig Mitchell is listed by the Washington State Guides Association as Mitchell Sportfishing. The operator website describes guided fishing trips on the Columbia River and publishes a contact phone number. The home page reviewed here does not name Craig Mitchell or list target species.",
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://mitchellsportfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes Columbia River guided trips and the phone number.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Craig Mitchell.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Columbia River"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Columbia River is already on the listing.",
+        "Identity is supported by the WSGA website link; the home page does not name the guide."
+      ]
+    },
+    {
+      "guide_id": "wa-025",
+      "name": "Dan Myers",
+      "business": "Hunt-Fish PNW",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.hfpnw.com/",
+          "source_type": "operator_site",
+          "locator": "Hunt-Fish PNW site names Captain Dan and Edmonds charters.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Dan Myers / Hunt-Fish PNW and links the operator site.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://capscharters.com/find-a-charter/",
+          "source_type": "industry_directory",
+          "locator": "CAPS lists Dan Myers, Hunt-Fish PNW, Edmonds, and the same phone.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Chinook Salmon",
+          "Coho Salmon"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://www.hfpnw.com/",
+          "existing": null,
+          "confidence": 0.94,
+          "sources": [
+            {
+              "url": "https://www.hfpnw.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Hunt-Fish PNW.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "(206) 718-5177",
+          "existing": null,
+          "confidence": 0.95,
+          "sources": [
+            {
+              "url": "https://www.hfpnw.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists (206) 718-5177.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://capscharters.com/find-a-charter/",
+              "source_type": "industry_directory",
+              "locator": "CAPS Edmonds list shows Dan Myers Hunt-Fish PNW (206) 718-5177.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Chinook Salmon",
+            "Coho Salmon",
+            "Lingcod"
+          ],
+          "existing": [
+            "Chinook Salmon",
+            "Coho Salmon"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.hfpnw.com/",
+              "source_type": "operator_site",
+              "locator": "Home page mentions trophy king salmon, Puget Sound lingcod, and coho.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Proposed list keeps existing values and adds verified values.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Puget Sound"
+          ],
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://www.hfpnw.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says the charter fishes Puget Sound.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Edmonds, Washington"
+          ],
+          "existing": null,
+          "confidence": 0.94,
+          "sources": [
+            {
+              "url": "https://www.hfpnw.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists Edmonds Marina, Port of Edmonds.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://capscharters.com/find-a-charter/",
+              "source_type": "industry_directory",
+              "locator": "CAPS lists Hunt-Fish PNW under Edmonds.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Private charter"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.hfpnw.com/",
+              "source_type": "operator_site",
+              "locator": "Home page advertises private offshore charters.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Dan Myers operates Hunt-Fish PNW, a private fishing charter based at Edmonds Marina. The operator site describes Puget Sound trips and mentions king salmon, coho, and lingcod. The Charterboat Association of Puget Sound lists the same captain, business, and phone number.",
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://www.hfpnw.com/",
+              "source_type": "operator_site",
+              "locator": "Home page names Captain Dan, Edmonds, and Puget Sound trips.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://capscharters.com/find-a-charter/",
+              "source_type": "industry_directory",
+              "locator": "CAPS member list includes Dan Myers and Hunt-Fish PNW.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [],
+      "notes": []
+    },
+    {
+      "guide_id": "wa-026",
+      "name": "Darrell Johnson",
+      "business": "Far Corners Adventures",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://watuna.com/",
+          "source_type": "operator_site",
+          "locator": "Far Corners Adventures site describes Westport charters.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://watuna.com/contact-us/",
+          "source_type": "operator_site",
+          "locator": "Contact page lists Darrell's email and the business phone.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Darrell Johnson / Far Corners Adventures and links http://watuna.com/.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Halibut",
+          "Lingcod",
+          "Salmon",
+          "Albacore tuna"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://watuna.com/",
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://watuna.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Far Corners Adventures in Westport.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "253-606-5754",
+          "existing": null,
+          "confidence": 0.94,
+          "sources": [
+            {
+              "url": "https://watuna.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists 253-606-5754.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://watuna.com/contact-us/",
+              "source_type": "operator_site",
+              "locator": "Contact page lists the phone and Darrell's email.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Westport, Washington"
+          ],
+          "existing": null,
+          "confidence": 0.94,
+          "sources": [
+            {
+              "url": "https://watuna.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says the charters operate in Westport, Washington.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Offshore charter",
+            "Tuna trip",
+            "Halibut trip",
+            "Salmon trip",
+            "Lingcod trip"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://watuna.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists one-day tuna, halibut, lingcod, salmon, and bottom-fish charters.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Darrell Johnson is listed by the Washington State Guides Association as Far Corners Adventures. The operator site offers one-day charters from Westport for tuna, halibut, lingcod, salmon, and bottom fish. The contact page lists a business phone and an email for Darrell.",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://watuna.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes Westport trips and species.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://watuna.com/contact-us/",
+              "source_type": "operator_site",
+              "locator": "Contact page lists Darrell's email and the phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Halibut",
+            "Lingcod",
+            "Salmon",
+            "Albacore tuna"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Existing species already match the home page and were left unchanged.",
+        "No named ocean waterbody beyond the Westport departure port was added."
+      ]
+    },
+    {
+      "guide_id": "wa-036",
+      "name": "Ian Winder",
+      "business": "Big Foot Fishing",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "broken_or_dead",
+      "web_presence_sources": [
+        {
+          "url": "http://www.bigfootfishing.com/",
+          "source_type": "operator_site",
+          "locator": "Linked site returns a 404 page, with a remaining header for Bigfoot Fishing.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Ian Winder / Big Foot Fishing and links the site.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://wfoworms.com/washington-pro-staff/",
+          "source_type": "industry_directory",
+          "locator": "WFO lists Ian Winder and phone 206.293.2931.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Chinook Salmon",
+          "Coho Salmon",
+          "Salmon",
+          "Steelhead"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "(206) 293-2931",
+          "existing": null,
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "http://www.bigfootfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Remaining site header lists (206) 293-2931.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://wfoworms.com/washington-pro-staff/",
+              "source_type": "industry_directory",
+              "locator": "WFO Washington pro staff lists Ian Winder and 206.293.2931. The page footer shows 2017.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Humptulips River",
+            "Wynoochee River",
+            "Clearwater River"
+          ],
+          "existing": null,
+          "confidence": 0.68,
+          "sources": [
+            {
+              "url": "http://www.bigfootfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Remaining site menu lists Humptulips, Wynoochee, and Clearwater river trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Olympic Peninsula"
+          ],
+          "existing": null,
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "http://www.bigfootfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Remaining header says Olympic Peninsula, Washington.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Ian Winder is listed by the Washington State Guides Association as Big Foot Fishing. The linked website currently returns a not-found page, though the remaining header still names Bigfoot Fishing on the Olympic Peninsula and a phone number. Western Fishing Operations lists the same phone for Ian Winder.",
+          "existing": null,
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Ian Winder.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://www.bigfootfishing.com/",
+              "source_type": "operator_site",
+              "locator": "404 page still shows the business header, peninsula location, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://wfoworms.com/washington-pro-staff/",
+              "source_type": "industry_directory",
+              "locator": "WFO lists Ian Winder and the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Chinook Salmon",
+            "Coho Salmon",
+            "Salmon",
+            "Steelhead"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Website field left null because the linked pages return 404.",
+        "The remaining site shell does not name Ian Winder; identity rests on the WSGA link and the matching WFO phone.",
+        "River names come from the remaining menu on a broken site and should be reviewed before publication.",
+        "WFO page footer shows 2017."
+      ]
+    },
+    {
+      "guide_id": "wa-043",
+      "name": "John Petrisin-Connolly",
+      "business": "John Thomas Adventures",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.johnthomasadventures.com/",
+          "source_type": "operator_site",
+          "locator": "John Thomas Adventures site describes Neah Bay charters.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists John Petrisin-Connolly / John Thomas Adventures and links the site.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Chinook Salmon",
+          "Coho Salmon",
+          "Halibut",
+          "Lingcod",
+          "Rockfish"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://www.johnthomasadventures.com/",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.johnthomasadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies John Thomas Adventures.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "360-775-6569",
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://www.johnthomasadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists 360-775-6569.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Neah Bay, Washington"
+          ],
+          "existing": null,
+          "confidence": 0.94,
+          "sources": [
+            {
+              "url": "https://www.johnthomasadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says trips depart from Neah Bay and lists Big Salmon Resort.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Saltwater charter",
+            "Salmon trip",
+            "Halibut trip",
+            "Bottom fishing"
+          ],
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.johnthomasadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists Chinook and coho, halibut, and bottom-fishing trips from Neah Bay.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "John Petrisin-Connolly is listed by the Washington State Guides Association as John Thomas Adventures. The operator site describes Neah Bay charters for salmon, halibut, lingcod, and rockfish aboard the boat Point B, with Captain John Thomas named on the page. The site publishes a booking phone and a Neah Bay meeting dock.",
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.johnthomasadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes the Neah Bay charter, captain, species, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Chinook Salmon",
+            "Coho Salmon",
+            "Halibut",
+            "Lingcod",
+            "Rockfish"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "The operator site names Captain John Thomas, while the directory listing name is John Petrisin-Connolly. Identity should be reviewed.",
+        "Existing species already match the home page and were left unchanged."
+      ]
+    },
+    {
+      "guide_id": "wa-046",
+      "name": "Jon Blank",
+      "business": "Jon’s NW Outdoors",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "https://jonsnwoutdoors.com/",
+          "source_type": "operator_site",
+          "locator": "Jon's NW Outdoors site describes western Washington bass trips; footer copyright is 2016.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Jon Blank / Jon's NW Outdoors and links the site.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Smallmouth bass",
+          "Largemouth bass"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://jonsnwoutdoors.com/",
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://jonsnwoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Jon's NW Outdoors.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "425.760.2834",
+          "existing": null,
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://jonsnwoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Footer lists 425.760.2834 and Snohomish, Washington.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Snohomish, Washington",
+            "Western Washington"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://jonsnwoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Footer lists Snohomish, Washington, and the page describes western Washington lakes.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Bass boat trip"
+          ],
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://jonsnwoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes trips from a 21-foot Triton bass boat.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Jon Blank is listed by the Washington State Guides Association as Jon's NW Outdoors. The operator site describes bass fishing for smallmouth and largemouth on western Washington lakes and lists a Snohomish phone number. The site footer shows a 2016 copyright, so the page may be dated.",
+          "existing": null,
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://jonsnwoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes the bass service, location, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Smallmouth bass",
+            "Largemouth bass"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Specific lake names were not published on the home page.",
+        "Existing species already match and were left unchanged.",
+        "The home page names Jon but does not print the surname Blank."
+      ]
+    },
+    {
+      "guide_id": "wa-058",
+      "name": "Mike Zavadlov",
+      "business": "Mike Z Guide Service",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Mike Zavadlov / Mike Z Guide Service and links http://www.mikezsguideservice.com/.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://wfoworms.com/washington-pro-staff/",
+          "source_type": "industry_directory",
+          "locator": "WFO lists Mike Zavadlov, Forks, and phone 360.640.8109.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Salmon",
+          "Steelhead",
+          "Trout"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "360.640.8109",
+          "existing": null,
+          "confidence": 0.68,
+          "sources": [
+            {
+              "url": "https://wfoworms.com/washington-pro-staff/",
+              "source_type": "industry_directory",
+              "locator": "WFO Washington pro staff lists Mike Zavadlov and phone 360.640.8109. The page footer shows 2017.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Forks, Washington"
+          ],
+          "existing": null,
+          "confidence": 0.7,
+          "sources": [
+            {
+              "url": "https://wfoworms.com/washington-pro-staff/",
+              "source_type": "industry_directory",
+              "locator": "WFO page says Mike Zavadlov lives in Forks.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Mike Zavadlov is listed by the Washington State Guides Association as Mike Z Guide Service. Western Fishing Operations lists him in Forks, Washington, with a phone number. The association website link could not be loaded in this review, so trip waters were not verified from the operator site.",
+          "existing": null,
+          "confidence": 0.68,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Mike Zavadlov.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://wfoworms.com/washington-pro-staff/",
+              "source_type": "industry_directory",
+              "locator": "WFO page lists Mike Zavadlov, Forks, and the phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Salmon",
+            "Steelhead",
+            "Trout"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "mikezsguideservice.com returned an error and was not classified as dead. Website field left null.",
+        "Web presence is provisional because the linked operator site was not retrieved.",
+        "WFO page footer shows 2017, so the phone and Forks location should be reviewed."
+      ]
+    },
+    {
+      "guide_id": "wa-063",
+      "name": "Nic Norbeck",
+      "business": "Elite Guide Service",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "http://www.eliteguideservice.com/",
+          "source_type": "operator_site",
+          "locator": "Elite Guide Service home page names Nic Norbeck.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "http://www.eliteguideservice.com/contact/",
+          "source_type": "operator_site",
+          "locator": "Contact page lists phone, Olympia, and western Washington rivers.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Nic Norbeck / Elite Guide Service and links the site.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Chinook Salmon",
+          "Steelhead",
+          "Coho Salmon"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "http://www.eliteguideservice.com/",
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "http://www.eliteguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Nic Norbeck's Elite Guide Service.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "(360) 789-6147",
+          "existing": null,
+          "confidence": 0.94,
+          "sources": [
+            {
+              "url": "http://www.eliteguideservice.com/contact/",
+              "source_type": "operator_site",
+              "locator": "Contact page lists (360) 789-6147.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Olympia, Washington",
+            "Western Washington"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "http://www.eliteguideservice.com/contact/",
+              "source_type": "operator_site",
+              "locator": "Contact page says the service is near Olympia and fishes southwest Washington and coastal rivers.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Nic Norbeck operates Elite Guide Service, which books salmon and steelhead trips on western Washington rivers. The operator site lists spring Chinook, fall Chinook, coho, and winter steelhead, and the contact page places the business near Olympia. A booking phone number is published on the contact page.",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "http://www.eliteguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page names Nic Norbeck and the trip types.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://www.eliteguideservice.com/contact/",
+              "source_type": "operator_site",
+              "locator": "Contact page lists Olympia and the phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Chinook Salmon",
+            "Steelhead",
+            "Coho Salmon"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Specific river names were not listed on the pages reviewed.",
+        "Existing species already match and were left unchanged."
+      ]
+    },
+    {
+      "guide_id": "wa-069",
+      "name": "Rob Hyatt",
+      "business": "Another Adventure Outdoors",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://anotheradventureoutdoors.com/",
+          "source_type": "operator_site",
+          "locator": "Another Adventure Outdoors page describes guided salmon and steelhead trips and Hyatt Marine Services.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Rob Hyatt / Another Adventure Outdoors and links the site.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Salmon",
+          "Steelhead",
+          "Kokanee",
+          "Sturgeon"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://anotheradventureoutdoors.com/",
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://anotheradventureoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Another Adventure Outdoors.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "425-760-6185",
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://anotheradventureoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists 425-760-6185.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Cowlitz River",
+            "Columbia River"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://anotheradventureoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says trips fish the Cowlitz and Columbia rivers.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Tenino, Washington"
+          ],
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://anotheradventureoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists Tenino, Washington.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Rob Hyatt is listed by the Washington State Guides Association as Another Adventure Outdoors. The linked site describes guided salmon and steelhead trips on the Cowlitz, Columbia, and surrounding rivers, and lists a Tenino address and phone number. The home page also advertises Hyatt Marine Services and does not print the guide's full name.",
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://anotheradventureoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes the guided trips, waters, location, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Salmon",
+            "Steelhead",
+            "Kokanee",
+            "Sturgeon"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Existing species already include salmon and steelhead. Kokanee and sturgeon were not confirmed on the fetched page, so species were left unchanged.",
+        "Identity rests on the WSGA website link and the Hyatt business name on the page."
+      ]
+    },
+    {
+      "guide_id": "wa-073",
+      "name": "Steven Hammond",
+      "business": "Hammond Fishing Adventures",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "http://www.hammondsfishingadventures.com/",
+          "source_type": "operator_site",
+          "locator": "Hammond's Fishing home page names Steven Hammond and trip types.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Steven Hammond / Hammond Fishing Adventures and links the site.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Kokanee",
+          "Chinook Salmon",
+          "Steelhead",
+          "Sturgeon",
+          "Walleye"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://www.hammondsfishingadventures.com/",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "http://www.hammondsfishingadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Hammond's Fishing and Steven Hammond.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Steven Hammond is named on the Hammond's Fishing Adventures website as owner and operator. The site lists trips for kokanee, spring kings, sturgeon, walleye, steelhead, and fall salmon. No phone number was found on the home page reviewed here.",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "http://www.hammondsfishingadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page names Steven Hammond and the fishing opportunities.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "phone",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Kokanee",
+            "Chinook Salmon",
+            "Steelhead",
+            "Sturgeon",
+            "Walleye"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "No waters or towns were named on the fetched home page.",
+        "Existing species already match and were left unchanged.",
+        "The contact URL returned 404."
+      ]
+    },
+    {
+      "guide_id": "wa-078",
+      "name": "Todd Daniels",
+      "business": "Tall Tails Guide Service",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "http://talltailsguideservice.com/",
+          "source_type": "operator_site",
+          "locator": "Tall Tails site names Todd Daniels; footer years are 2015-2016.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Todd Daniels / Tall Tails Guide Service and links the site.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Steelhead",
+          "Bass",
+          "Chinook Salmon",
+          "Trout",
+          "Coho Salmon",
+          "Salmon",
+          "Walleye"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "http://talltailsguideservice.com/",
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "http://talltailsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Tall Tails Guide Service and Todd Daniels.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "206.437.8766",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "http://talltailsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists Todd Daniels and 206.437.8766.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://talltailsguideservice.com/contact/",
+              "source_type": "operator_site",
+              "locator": "Contact page lists 206.437.8766.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Skykomish River",
+            "Snoqualmie River",
+            "Snohomish River",
+            "Satsop River",
+            "Wynoochee River",
+            "Cowlitz River",
+            "Calawah River",
+            "Sol Duc River",
+            "Queets River",
+            "Clearwater River",
+            "Green River",
+            "Humptulips River",
+            "Grande Ronde River",
+            "Potholes Reservoir",
+            "Moses Lake",
+            "Lake Sammamish",
+            "Lake Washington",
+            "Columbia River"
+          ],
+          "existing": null,
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "http://talltailsguideservice.com/locations/",
+              "source_type": "operator_site",
+              "locator": "Locations page lists these waters, with Wynoochee spelled Wynoochie on the page.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Todd Daniels operates Tall Tails Guide Service, according to the operator website. The site says he guides small groups on Washington waters and publishes a phone number. The footer shows 2015-2016, so the site appears dated.",
+          "existing": null,
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "http://talltailsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page names Todd Daniels and the guide service.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://talltailsguideservice.com/locations/",
+              "source_type": "operator_site",
+              "locator": "Locations page lists Washington waters.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Steelhead",
+            "Bass",
+            "Chinook Salmon",
+            "Trout",
+            "Coho Salmon",
+            "Salmon",
+            "Walleye"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Bogey and Seep Lakes were listed on the locations page but were not added because the spelling or identity of those waters was unclear.",
+        "Existing species were not re-proposed.",
+        "Site is HTTP and the footer years are 2015-2016."
+      ]
+    },
+    {
+      "guide_id": "wa-093",
+      "name": "Lisa Cepa",
+      "business": "Why Knot Go Fish",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "https://www.whyknotgofish.com/whyknotgofish",
+          "source_type": "operator_site",
+          "locator": "About page names Captain Cepa and WhyKnotGoFish; copyright 2018.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://capscharters.com/find-a-charter/",
+          "source_type": "industry_directory",
+          "locator": "CAPS lists Lisa Cepa, Why Knot Go Fish, Edmonds, and a phone.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [
+          "Edmonds"
+        ],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://www.whyknotgofish.com/",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.whyknotgofish.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies WhyKnotGoFish.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "425-268-7704",
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://www.whyknotgofish.com/whyknotgofish",
+              "source_type": "operator_site",
+              "locator": "About page lists 425 268-7704.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://capscharters.com/find-a-charter/",
+              "source_type": "industry_directory",
+              "locator": "CAPS Edmonds list shows Lisa Cepa Why Knot Go Fish (425) 268-7704.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Lisa Cepa is listed by the Charterboat Association of Puget Sound as the Edmonds captain for Why Knot Go Fish. The operator about page names Captain Cepa as owner and operator and says she was raised in Edmonds. The site footer shows a 2018 copyright, so the pages may be dated.",
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://capscharters.com/find-a-charter/",
+              "source_type": "industry_directory",
+              "locator": "CAPS lists Lisa Cepa and Why Knot Go Fish in Edmonds.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.whyknotgofish.com/whyknotgofish",
+              "source_type": "operator_site",
+              "locator": "About page names Captain Cepa and Edmonds.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Edmonds"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Edmonds is already on the listing.",
+        "The site home title says Everett charter fishing; that town was not added because CAPS and the existing listing use Edmonds.",
+        "Species were not listed on the fetched pages."
+      ]
+    },
+    {
+      "guide_id": "wa-101",
+      "name": "Nathan Sperring",
+      "business": "The Fishing Fanatic's Guide Service",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://localfishingguides.com/the-fishing-fanatics-guide-service",
+          "source_type": "third_party_directory",
+          "locator": "Directory lists Nathan Sperring, a phone, a website link, and a Facebook page.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [
+          "Lake Tapps",
+          "Lake Merwin",
+          "Mayfield Lake",
+          "Alder Lake"
+        ],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "253-278-4080",
+          "existing": null,
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://localfishingguides.com/the-fishing-fanatics-guide-service",
+              "source_type": "third_party_directory",
+              "locator": "Directory contact block lists 253-278-4080 for Nathan Sperring.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Nathan Sperring is listed by a Washington guide directory as the captain of The Fishing Fanatic's Guide Service. That directory publishes a phone number and links a website and Facebook page. The operator website could not be loaded in this review, and the directory page did not list waters or species.",
+          "existing": null,
+          "confidence": 0.68,
+          "sources": [
+            {
+              "url": "https://localfishingguides.com/the-fishing-fanatics-guide-service",
+              "source_type": "third_party_directory",
+              "locator": "Directory page lists the captain and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Lake Tapps",
+            "Lake Merwin",
+            "Mayfield Lake",
+            "Alder Lake"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "fishingfanaticsguideservice.com could not be loaded, so the website field was left null.",
+        "Web presence is provisional because the linked operator site was not retrieved.",
+        "Existing waters were not reconfirmed on the fetched directory page."
+      ]
+    },
+    {
+      "guide_id": "wa-102",
+      "name": "Bruce Hewitt",
+      "business": "Going Fishing Guide Service",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://localfishingguides.com/going-fishing-guide-service",
+          "source_type": "third_party_directory",
+          "locator": "Directory lists Bruce Hewitt, Going Fishing Guide Service, phone, lakes, and a website link.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://pautzke.com/bruce-hewitt/",
+          "source_type": "industry_directory",
+          "locator": "Pautzke pro page says Bruce Hewitt owns Going Fishing Guide Service in Burbank.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [
+          "Moses Lake",
+          "Banks Lake"
+        ],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "509-430-6448",
+          "existing": null,
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://localfishingguides.com/going-fishing-guide-service",
+              "source_type": "third_party_directory",
+              "locator": "Directory lists 509-430-6448 for Bruce Hewitt.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Burbank, Washington"
+          ],
+          "existing": null,
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://pautzke.com/bruce-hewitt/",
+              "source_type": "industry_directory",
+              "locator": "Pautzke page says Hewitt operates Going Fishing Guide Service in Burbank, Washington.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Bruce Hewitt owns and operates Going Fishing Guide Service in Burbank, Washington, according to a Pautzke Bait pro page. A guide directory lists his phone number and the waters Moses Lake and Banks Lake. The website linked from that directory could not be loaded in this review.",
+          "existing": null,
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://pautzke.com/bruce-hewitt/",
+              "source_type": "industry_directory",
+              "locator": "Pautzke page names Bruce Hewitt and Burbank.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://localfishingguides.com/going-fishing-guide-service",
+              "source_type": "third_party_directory",
+              "locator": "Directory lists the phone and lakes.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Moses Lake",
+            "Banks Lake"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Moses Lake and Banks Lake are already on the listing.",
+        "catchingmorefish.com could not be loaded, so the website field was left null. Web presence is provisional.",
+        "The Pautzke bio describes Columbia and Snake river guiding and appears older than the current lake listing; those waters were not added."
+      ]
+    },
+    {
+      "guide_id": "wa-111",
+      "name": "Jeremy Wisdom",
+      "business": "Wisdom Guide Service",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://localfishingguides.com/wisdom-guide-service",
+          "source_type": "third_party_directory",
+          "locator": "Directory lists Capt. Jeremy Wisdom, Wisdom Guide Service, phone, Columbia River, and a website link.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [
+          "Columbia River"
+        ],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "509-899-2140",
+          "existing": null,
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://localfishingguides.com/wisdom-guide-service",
+              "source_type": "third_party_directory",
+              "locator": "Directory lists 509-899-2140 for Capt. Jeremy Wisdom.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Jeremy Wisdom is listed by a Washington guide directory as captain of Wisdom Guide Service. The directory lists the Columbia River and a phone number, and it links an operator website. That website could not be loaded in this review.",
+          "existing": null,
+          "confidence": 0.68,
+          "sources": [
+            {
+              "url": "https://localfishingguides.com/wisdom-guide-service",
+              "source_type": "third_party_directory",
+              "locator": "Directory page lists the captain, Columbia River, and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Columbia River"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Columbia River is already on the listing.",
+        "wisdomguideservice.com could not be loaded, so the website field was left null. Web presence is provisional."
+      ]
+    },
+    {
+      "guide_id": "wa-114",
+      "name": "Stuart Hurd",
+      "business": "Hurd's Guide Services",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "http://hurdsguideservice.com/",
+          "source_type": "operator_site",
+          "locator": "Hurd's Guide Service home page names Stuart Hurd and lists species and waters. HTTPS certificate did not match the host.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "http://hurdsguideservice.com/contact-us/",
+          "source_type": "operator_site",
+          "locator": "Contact page lists 509-679-1304.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://localfishingguides.com/hurds-guide-services",
+          "source_type": "third_party_directory",
+          "locator": "Directory lists Stuart Hurd and the same phone.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [
+          "Bass",
+          "Salmon",
+          "Steelhead",
+          "Sturgeon",
+          "Trout",
+          "Walleye"
+        ],
+        "advertised_waters": [],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "http://hurdsguideservice.com/",
+          "existing": null,
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "http://hurdsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Hurds Guide Service and Stuart Hurd.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://localfishingguides.com/hurds-guide-services",
+              "source_type": "third_party_directory",
+              "locator": "Directory website link is http://hurdsguideservice.com/.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "509-679-1304",
+          "existing": null,
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "http://hurdsguideservice.com/contact-us/",
+              "source_type": "operator_site",
+              "locator": "Contact page says to call 509-679-1304.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://localfishingguides.com/hurds-guide-services",
+              "source_type": "third_party_directory",
+              "locator": "Directory lists 509-679-1304 for Stuart Hurd.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Bass",
+            "Salmon",
+            "Steelhead",
+            "Sturgeon",
+            "Trout",
+            "Walleye",
+            "Chinook salmon",
+            "Sockeye salmon"
+          ],
+          "existing": [
+            "Bass",
+            "Salmon",
+            "Steelhead",
+            "Sturgeon",
+            "Trout",
+            "Walleye"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "http://hurdsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists Chinook, sockeye, steelhead, trout, bass, walleye, and sturgeon.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Proposed list keeps existing values and adds verified values.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Lower Columbia River",
+            "Snake River",
+            "Icicle River",
+            "Upper Columbia River",
+            "Lake Chelan",
+            "Rufus Woods",
+            "Columbia River"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "http://hurdsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists these waters next to the target species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Wenatchee, Washington",
+            "Leavenworth, Washington",
+            "Chelan, Washington",
+            "Tri-Cities, Washington",
+            "Vancouver, Washington",
+            "Brewster, Washington",
+            "Bridgeport, Washington"
+          ],
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "http://hurdsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Species list names these Washington towns next to the fisheries.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Jet boat"
+          ],
+          "existing": null,
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "http://hurdsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says trips use a 24-foot Alumaweld Super Vee Pro.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Stuart Hurd operates Hurd's Guide Service and describes himself as a full-time guide fishing across Washington. The operator site lists Chinook, sockeye, steelhead, trout, bass, walleye, and sturgeon on waters including the Columbia, Snake, and Icicle rivers and Lake Chelan. The site is served over HTTP, and a contact phone is published.",
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "http://hurdsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page names Stuart Hurd and the species and waters.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://hurdsguideservice.com/contact-us/",
+              "source_type": "operator_site",
+              "locator": "Contact page lists the phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [],
+      "notes": [
+        "HTTPS failed because the certificate did not match the host name.",
+        "Site imagery paths date from 2012, so some trip details may be dated."
+      ]
+    },
+    {
+      "guide_id": "wa-118",
+      "name": "Pete",
+      "business": "Pete's Fishing Guide Service",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://localfishingguides.com/petes-fishing-guide-service",
+          "source_type": "third_party_directory",
+          "locator": "Directory lists Captain Pete, Pete's Fishing Guide Service, phone, Snake River, and a website link.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [
+          "Snake River"
+        ],
+        "advertised_locations": [],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "509-386-0582",
+          "existing": null,
+          "confidence": 0.7,
+          "sources": [
+            {
+              "url": "https://localfishingguides.com/petes-fishing-guide-service",
+              "source_type": "third_party_directory",
+              "locator": "Directory lists 509-386-0582 for Captain Pete.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "A Washington guide directory lists Captain Pete as the operator of Pete's Fishing Guide Service. The directory lists the Snake River and a phone number, and it links a website and Facebook page. The linked website could not be loaded in this review, and no surname was confirmed.",
+          "existing": null,
+          "confidence": 0.66,
+          "sources": [
+            {
+              "url": "https://localfishingguides.com/petes-fishing-guide-service",
+              "source_type": "third_party_directory",
+              "locator": "Directory page lists the captain, Snake River, and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Snake River"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Snake River is already on the listing.",
+        "fishinghellscanyon.com could not be loaded, so the website field was left null. Web presence is provisional.",
+        "No current page confirmed a surname."
+      ]
+    },
+    {
+      "guide_id": "wa-123",
+      "name": "Derek Floyd",
+      "business": "Camano Island",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://anglerschoicefishing.com/",
+          "source_type": "operator_site",
+          "locator": "Anglers Choice home page names Derek Floyd and a phone.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://anglerschoicefishing.com/?page_id=29",
+          "source_type": "operator_site",
+          "locator": "Meet the Captain page names Derek Floyd and San Juan Islands trips.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [
+          "Camano Island"
+        ],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://anglerschoicefishing.com/",
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://anglerschoicefishing.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Anglers Choice Fishing Charters and Derek Floyd.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "425-239-5740",
+          "existing": null,
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://anglerschoicefishing.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists 425-239-5740.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Blackmouth salmon"
+          ],
+          "existing": null,
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://anglerschoicefishing.com/",
+              "source_type": "operator_site",
+              "locator": "Site menu includes Blackmouth Salmon.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "San Juan Islands",
+            "Puget Sound"
+          ],
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://anglerschoicefishing.com/?page_id=29",
+              "source_type": "operator_site",
+              "locator": "Captain page says the Washington business fishes the San Juan Islands and Puget Sound region.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "fill_empty",
+          "value": [
+            "Camano Island",
+            "Anacortes",
+            "Everett"
+          ],
+          "existing": [
+            "Camano Island"
+          ],
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://anglerschoicefishing.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says trips are offered from Area 7 Anacortes and Area 9 Seattle and Everett. Camano Island is kept because it is already on the published listing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Proposed list keeps existing values and adds verified values.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Saltwater charter"
+          ],
+          "existing": null,
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://anglerschoicefishing.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes saltwater fishing trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Derek Floyd is named on the Anglers Choice Fishing Charters site as the captain. The site describes saltwater trips in the San Juan Islands and Puget Sound region, including blackmouth salmon, and publishes a phone number. The captain page also says he operates Reel Class Charters in Sitka, Alaska, from May to mid-September.",
+          "existing": null,
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://anglerschoicefishing.com/",
+              "source_type": "operator_site",
+              "locator": "Home page names Derek Floyd and the phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://anglerschoicefishing.com/?page_id=29",
+              "source_type": "operator_site",
+              "locator": "Captain page describes the Washington and Alaska operations.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [],
+      "notes": [
+        "Camano Island is already on the listing.",
+        "The site does not show a copyright year, so current Washington operation should be reviewed.",
+        "NACO directory requests failed, so the NACO phone was not used as a second source."
+      ]
+    },
+    {
+      "guide_id": "wa-129",
+      "name": "Chris West",
+      "business": "Deep Sea",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.washingtonfishreports.com/charter_boats/angler(wa).php",
+          "source_type": "third_party_directory",
+          "locator": "Washington Fish Reports names Captain Chris West as skipper of Angler and lists a phone. No website is listed.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [
+          "Mackinaw"
+        ],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "phone",
+          "classification": "fill_empty",
+          "value": "(360) 268-1000",
+          "existing": null,
+          "confidence": 0.62,
+          "sources": [
+            {
+              "url": "https://www.washingtonfishreports.com/charter_boats/angler(wa).php",
+              "source_type": "third_party_directory",
+              "locator": "Boat page lists Captain Chris West and phone (360) 268-1000. The only fish count shown is from May 2019.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Halibut"
+          ],
+          "existing": null,
+          "confidence": 0.55,
+          "sources": [
+            {
+              "url": "https://www.washingtonfishreports.com/charter_boats/angler(wa).php",
+              "source_type": "third_party_directory",
+              "locator": "The May 2019 full-day trip count lists Pacific Halibut.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "fill_empty",
+          "value": [
+            "Full day trip"
+          ],
+          "existing": null,
+          "confidence": 0.55,
+          "sources": [
+            {
+              "url": "https://www.washingtonfishreports.com/charter_boats/angler(wa).php",
+              "source_type": "third_party_directory",
+              "locator": "The May 2019 record is labeled Full Day Trip.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Washington Fish Reports lists Captain Chris West as skipper of the charter boat Angler and publishes a phone number. The only trip count on that page is a May 2019 full-day trip that recorded Pacific halibut. No current operator website was found, and the landing city on the boat page is blank.",
+          "existing": null,
+          "confidence": 0.6,
+          "sources": [
+            {
+              "url": "https://www.washingtonfishreports.com/charter_boats/angler(wa).php",
+              "source_type": "third_party_directory",
+              "locator": "Boat page names Chris West, the phone, and the 2019 halibut trip.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Mackinaw"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Mackinaw is already on the listing and was not reconfirmed.",
+        "NACO directory requests failed. A second phone from search results was not used.",
+        "The 2019 trip record is dated; phone and species should be reviewed before publication."
+      ]
+    },
+    {
+      "guide_id": "wa-136",
+      "name": "Thomas Lines",
+      "business": "Tight Lines Sport Fishing",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://capscharters.com/find-a-charter/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CAPS member list does not name Thomas Lines.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "http://tightlinessportfishing.com/",
+          "source_type": "third_party_directory",
+          "locator": "This domain serves a Florida charter and does not name Thomas Lines.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [
+          "Tacoma"
+        ],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Thomas Lines is listed in the Washington directory file as Tight Lines Sport Fishing, with Tacoma as the stored location. The Charterboat Association of Puget Sound member list reviewed here does not name this captain. A similarly named domain serves a Florida charter, and no current Washington operator page was loaded.",
+          "existing": null,
+          "confidence": 0.58,
+          "sources": [
+            {
+              "url": "https://capscharters.com/find-a-charter/",
+              "source_type": "industry_directory",
+              "locator": "Fetched CAPS charter list does not include Thomas Lines or Tight Lines Sport Fishing.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://tightlinessportfishing.com/",
+              "source_type": "third_party_directory",
+              "locator": "The loaded page describes a Sarasota-area charter and does not name Thomas Lines.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "website",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "phone",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Tacoma"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "tightlinessportsfishing.com could not be loaded.",
+        "Aggregator phone numbers and addresses were not used.",
+        "NACO directory requests failed."
+      ]
+    },
+    {
+      "guide_id": "wa-147",
+      "name": "Lance Effrig",
+      "business": "Washington Guide Services",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://northwestfishingreports.com/Videos/Watch/377",
+          "source_type": "third_party_directory",
+          "locator": "2020 video page names Guide Lance Effrig of Washington Guide Services and cites washingtonguideservices.com.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://www.spokesman.com/stories/2020/feb/15/lake-roosevelt-commercial-fishing-fee-kerfuffle-re/",
+          "source_type": "third_party_directory",
+          "locator": "2020 article names Lance Effrig as owner of Washington Guide Services.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "before": {
+        "website": null,
+        "phone": null,
+        "advertised_species": [],
+        "advertised_waters": [],
+        "advertised_locations": [
+          "Washington"
+        ],
+        "advertised_trip_types": [],
+        "description": null
+      },
+      "proposed_additions": [
+        {
+          "field": "website",
+          "classification": "fill_empty",
+          "value": "https://www.washingtonguideservices.com/",
+          "existing": null,
+          "confidence": 0.62,
+          "sources": [
+            {
+              "url": "https://northwestfishingreports.com/Videos/Watch/377",
+              "source_type": "third_party_directory",
+              "locator": "September 2020 page cites https://www.washingtonguideservices.com/ for Washington Guide Services.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_species",
+          "classification": "fill_empty",
+          "value": [
+            "Kokanee",
+            "Chinook salmon"
+          ],
+          "existing": null,
+          "confidence": 0.64,
+          "sources": [
+            {
+              "url": "https://northwestfishingreports.com/Videos/Watch/377",
+              "source_type": "third_party_directory",
+              "locator": "2020 video page describes kokanee and king salmon on the Lake Chelan trip.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_waters",
+          "classification": "fill_empty",
+          "value": [
+            "Lake Chelan",
+            "Lake Roosevelt"
+          ],
+          "existing": null,
+          "confidence": 0.66,
+          "sources": [
+            {
+              "url": "https://northwestfishingreports.com/Videos/Watch/377",
+              "source_type": "third_party_directory",
+              "locator": "2020 page describes a Lake Chelan trip with Washington Guide Services.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.spokesman.com/stories/2020/feb/15/lake-roosevelt-commercial-fishing-fee-kerfuffle-re/",
+              "source_type": "third_party_directory",
+              "locator": "2020 article discusses Lake Roosevelt guiding and quotes Lance Effrig.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        },
+        {
+          "field": "description",
+          "classification": "fill_empty",
+          "value": "Lance Effrig was named in a 2020 Spokesman-Review article as the owner of Washington Guide Services. A 2020 Northwest Fishing Reports page describes a Lake Chelan kokanee trip with him and cites the business website. The operator site could not be loaded in this review, so current trips and a phone number were not verified.",
+          "existing": null,
+          "confidence": 0.64,
+          "sources": [
+            {
+              "url": "https://www.spokesman.com/stories/2020/feb/15/lake-roosevelt-commercial-fishing-fee-kerfuffle-re/",
+              "source_type": "third_party_directory",
+              "locator": "Article names Lance Effrig and Washington Guide Services.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://northwestfishingreports.com/Videos/Watch/377",
+              "source_type": "third_party_directory",
+              "locator": "Video page names Lance Effrig, Lake Chelan, and the business website.",
+              "reviewed_on": "2026-12-27"
+            }
+          ],
+          "reason": "Published listing has no value for this field.",
+          "publication_approved": false
+        }
+      ],
+      "conflicts": [],
+      "unchanged": [
+        {
+          "field": "phone",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_locations",
+          "classification": "unchanged",
+          "value": null,
+          "existing": [
+            "Washington"
+          ],
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        },
+        {
+          "field": "advertised_trip_types",
+          "classification": "unchanged",
+          "value": null,
+          "existing": null,
+          "confidence": null,
+          "sources": [],
+          "reason": "No verified value proposed.",
+          "publication_approved": false
+        }
+      ],
+      "notes": [
+        "Sources are from 2020. Current operation should be reviewed.",
+        "washingtonguideservices.com could not be loaded from this environment. Web presence is provisional.",
+        "No phone was verified.",
+        "Wenatchee was mentioned in search results but not on the fetched pages, so it was not added."
+      ]
+    }
+  ],
+  "counts": {
+    "records": 25,
+    "proposed_additions": 107,
+    "conflicts": 0,
+    "unchanged": 68,
+    "fields_filled": {
+      "website": 17,
+      "phone": 22,
+      "advertised_species": 7,
+      "advertised_waters": 9,
+      "advertised_locations": 15,
+      "advertised_trip_types": 12,
+      "description": 25
+    }
+  },
+  "limitations": [
+    "Review proposal only; no publication authorization or live database mapping.",
+    "Unverified fields remain null.",
+    "Business offerings do not establish individual expertise or current license status.",
+    "Descriptions are original summaries of cited public pages, not copied marketing copy."
+  ]
+}
