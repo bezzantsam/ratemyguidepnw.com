@@ -3,6 +3,7 @@ import type {LinkedReview} from '@/lib/moderation-link';
 import {useEffect,useRef,useState} from 'react';
 import {createClient} from '@supabase/supabase-js';
 import {BRAND_NAME,guideAuthRedirectPath,guideAuthRestoredPath} from '@/lib/canonical-share';
+import {websiteReturn} from '@/lib/website-plans/ad.mjs';
 import {rememberReviewSearch,takeReviewSearch} from '@/lib/review-search-return';
 import {beginEmailRequest,clearFailedRequest,emailRetryAfter,endEmailRequest,forgetRecentMailbox,mailboxAddress,recentEmailRequest,recentMailbox,rememberEmailRequest,type EmailRequestState} from '@/lib/auth-email-request';
 function emailNotice(state:EmailRequestState|undefined,mailbox:string) {
@@ -115,7 +116,7 @@ export default function AuthPanel({moderatorReview,onSignedIn,profilePath,return
   if(moderator)return origin+'/admin'+(moderatorReview?'?source='+encodeURIComponent(moderatorReview.source.sourceId)+'&review='+encodeURIComponent(moderatorReview.id):'');
   if(returnPath==='/suggest-guide')return origin+returnPath;
   // Auth appends its response as a fragment, so the return carries no fragment of its own.
-  if(returnPath==='/guide-websites')return origin+'/guide-websites?intent=website';
+  if(returnPath==='/guide-websites')return origin+websiteReturn(()=>window.sessionStorage); // /guide-websites?intent=website, plus the ad mark
   if(returnPath&&/^\/website-checkout\/[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}(?:\?checkout=return)?$/.test(returnPath))return origin+returnPath;
   if(claimIntent&&profilePath)return origin+guideAuthRedirectPath(`${profilePath}?intent=claim`,profilePath,true);
   const params=new URLSearchParams(search);

@@ -1,4 +1,5 @@
 import {publicPageMetadata} from '@/lib/canonical-share';
+import AdVisit from '@/components/AdVisit';
 import WebsitePlans from '@/components/WebsitePlans';
 
 // Read on every visit: the founding offer must disappear as soon as its spots are gone.
@@ -15,5 +16,6 @@ export default function GuideWebsites() {
     <p className="lead">We build it, host it and keep it updated. No setup fee.</p>
     <a className="website-offer-button" href="#website-request">Get my website</a>
     <WebsitePlans/>
+    <AdVisit/>
   </main>;
 }

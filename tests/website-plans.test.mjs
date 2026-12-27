@@ -103,7 +103,9 @@ test('sign-in return for the website form carries no fragment (auth appends its 
   const src = readFileSync(new URL('../components/AuthPanel.tsx', import.meta.url), 'utf8');
   const line = src.split('\n').find(l => l.includes("returnPath==='/guide-websites'"));
   assert.ok(line && !line.includes('#'), 'redirect for /guide-websites must not include #');
-  assert.match(line, /\/guide-websites\?intent=website/);
+  assert.match(line, /websiteReturn\(\(\)=>window\.sessionStorage\)/);
+  const {WEBSITE_RETURN, AD_RETURN} = await import('../lib/website-plans/ad.mjs');
+  for (const back of [WEBSITE_RETURN, AD_RETURN]) assert.ok(back.startsWith('?intent=website') && !back.includes('#'));
 });
 
 test('paused requests and bidi/control characters', async () => {

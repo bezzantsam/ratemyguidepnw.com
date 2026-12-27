@@ -2,7 +2,9 @@
 
 import {useEffect,useId,useRef,useState,type FormEvent} from 'react';
 import AuthPanel from './AuthPanel';
+import {countOffer} from './offerCount';
 import {useAccountScope,type AccountScope} from './useAccountScope';
+import {AD_RETURN,WEBSITE_RETURN,adRequest} from '@/lib/website-plans/ad.mjs';
 import {OPEN_WEBSITE_PLANS,US_STATES,isOpenPlan,isStateCode} from '@/lib/website-plans/plans.mjs';
 
 type Fields={plan:string;billing:string;businessName:string;state:string;currentWebsite:string;phone:string;notes:string};
@@ -28,7 +30,7 @@ export function previewPrefill(search:string):Partial<Fields>{
   return {businessName:business,...(isStateCode(state)?{state}:{}),notes:'I saw my website preview.'};
 }
 function restoreWebsiteReturn(){
-  if(window.location.pathname!=='/guide-websites'||window.location.search!=='?intent=website'||window.location.hash)return;
+  if(window.location.pathname!=='/guide-websites'||![WEBSITE_RETURN,AD_RETURN].includes(window.location.search)||window.location.hash)return;
   window.history.replaceState(window.history.state,'','/guide-websites#website-request');
   document.getElementById('website-request')?.scrollIntoView();
 }
@@ -127,6 +129,7 @@ function RequestDraft({account}:{account:AccountScope}){
       if(!account.current())return;
       if(typeof result?.id!=='string'||result.status!=='new')throw new Error();
       clear(draftKey);setSent(true);
+      try{if(adRequest(window.sessionStorage))countOffer('ad-request')}catch{/* Not counted. */}
     }catch{setError('We couldn’t confirm your request. Your details are still in this tab, so try again.')}
     finally{sending.current=false;setBusy(false)}
   }

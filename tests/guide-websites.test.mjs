@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {OFFER_PLACEMENTS, handleOfferClick, parseOfferClicks} from '../lib/website-plans/clicks.mjs';
+import {AD_LINK, AD_RETURN, WEBSITE_RETURN, adArrival, adRequest, websiteReturn} from '../lib/website-plans/ad.mjs';
 import {movedWebsiteUrl} from '../lib/website-plans/moved.mjs';
 import {handleAdminPulse} from '../lib/admin-pulse.mjs';
 
@@ -65,18 +66,18 @@ test('clicks: each placement is counted under its own id and nothing else is sen
   const calls = [];
   const fetcher = async (url, init) => { calls.push([url, JSON.parse(init.body)]); return new Response(null, {status: 204}); };
   for (const {id} of OFFER_PLACEMENTS) assert.equal((await handleOfferClick(click({from: id}), env, fetcher)).headers.get('x-click'), 'counted');
-  assert.deepEqual(calls, ['header', 'home', 'for-guides', 'claim'].map(id => ['https://db.example/rest/v1/rpc/rmg_website_offer_click_v1', {p_placement: id}]));
+  assert.deepEqual(calls, ['header', 'home', 'for-guides', 'claim', 'ad', 'ad-request'].map(id => ['https://db.example/rest/v1/rpc/rmg_website_offer_click_v1', {p_placement: id}]));
   for (const request of [click({from: 'footer'}), click({}), click('nope'), click('null'), click({from: 'home'}, {'user-agent': 'Googlebot/2.1'}),
     click({from: 'home'}, {'sec-fetch-site': 'cross-site'}), click({from: 'home'}, {'sec-purpose': 'prefetch'})]) await handleOfferClick(request, env, fetcher);
-  assert.equal(calls.length, 4);
+  assert.equal(calls.length, 6);
   const broken = await handleOfferClick(click({from: 'home'}), env, async () => { throw Error('down'); });
   assert.equal(broken.status, 204);
 });
 
-test('the link, the route and migration 71 agree on the placements', () => {
-  const ids = OFFER_PLACEMENTS.map(item => item.id), sql = read('supabase/review-candidates/71-website-offer-clicks.sql');
+test('the link, the route and migration 73 agree on the placements', () => {
+  const ids = OFFER_PLACEMENTS.map(item => item.id), sql = read('supabase/review-candidates/73-ad-counts.sql');
   assert.equal(sql.split(`'${ids.join("', '")}'`).length - 1, 3);
-  assert.ok(read('components/WebsiteOfferLink.tsx').includes(ids.map(id => `'${id}'`).join('|')));
+  assert.ok(read('components/offerCount.ts').includes(ids.map(id => `'${id}'`).join('|')));
   assert.match(sql, /GRANT EXECUTE ON FUNCTION public\.rmg_website_offer_click_v1\(text\) TO service_role;/);
 });
 
@@ -94,4 +95,35 @@ test('admin: click counts come with the Pulse, and their absence never hides the
   assert.equal(await ask(() => ({data: null, error: {code: 'PGRST202'}})), null);
   assert.equal(await ask(() => { throw Error('down'); }), null);
   assert.equal(parseOfferClicks({...good, home: undefined}), null);
+});
+
+const tab = () => { const kept = new Map(); return {getItem: key => kept.get(key) ?? null, setItem: (key, value) => { kept.set(key, value); }}; };
+
+test('ad: a visit from the ad link counts once per tab, and one request after it counts once', () => {
+  const storage = tab(), search = new URL(AD_LINK).search;
+  assert.equal(adArrival(storage, search), 'ad');
+  assert.equal(adArrival(storage, search), null, 'a reload is not a second visit');
+  assert.equal(websiteReturn(() => storage), '/guide-websites' + AD_RETURN);
+  assert.equal(adRequest(storage), 'ad-request');
+  assert.equal(adRequest(storage), null);
+});
+
+test('ad: the sign-in email opens a new tab, which remembers the ad without counting a second visit', () => {
+  const storage = tab();
+  assert.equal(adArrival(storage, AD_RETURN), null);
+  assert.equal(adRequest(storage), 'ad-request');
+});
+
+test('ad: other visits are never counted as the ad, and blocked storage never breaks sign-in', () => {
+  for (const search of ['', '?fbclid=x', '?utm_source=google', '?ad=1', WEBSITE_RETURN]) {
+    const storage = tab();
+    assert.equal(adArrival(storage, search), null);
+    assert.equal(adRequest(storage), null);
+    assert.equal(websiteReturn(() => storage), '/guide-websites' + WEBSITE_RETURN);
+  }
+  assert.equal(websiteReturn(() => { throw Error('blocked'); }), '/guide-websites' + WEBSITE_RETURN);
+  const blocked = {getItem() { throw Error('blocked'); }, setItem() { throw Error('blocked'); }};
+  assert.equal(adArrival(blocked, '?utm_source=meta'), null);
+  assert.match(read('app/guide-websites/page.tsx'), /<AdVisit\/>/);
+  assert.match(read('components/WebsiteRequestForm.tsx'), /setSent\(true\);\s+try\{if\(adRequest/);
 });
