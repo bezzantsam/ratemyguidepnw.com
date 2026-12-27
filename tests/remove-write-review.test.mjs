@@ -43,7 +43,7 @@ test('/write-review (and any path under it) redirects 308 directly to the final 
   const mw = load('middleware.ts', {
     'next/server': next, './lib/canonical-share': load('lib/canonical-share.ts'),
     './lib/national-profiles/redirects': {PROFILE_REDIRECT_STATUS: 301, profileRedirectTarget: () => null},
-    './lib/home-redirect': load('lib/home-redirect.ts'), './lib/retired-pages': retired,
+    './lib/home-redirect': load('lib/home-redirect.ts'), './lib/legacy-host-redirect': {LEGACY_HOST_REDIRECT_STATUS: 308, legacyHostRedirectUrl: () => undefined}, './lib/retired-pages': retired,
   });
   const request = (pathname, search = '') => ({nextUrl: {pathname, search}, url: `https://rateyourguide.com${pathname}${search}`, headers: {get: () => 'rateyourguide.com'}});
   for (const [path, search, to] of [

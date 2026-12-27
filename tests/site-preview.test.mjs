@@ -12,6 +12,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import * as model from '../lib/site-preview/model.mjs';
 import * as paths from '../lib/site-preview/paths.mjs';
 import * as evidence from '../lib/claim-evidence.mjs';
+import * as ad from '../lib/website-plans/ad.mjs';
 import * as plans from '../lib/website-plans/plans.mjs';
 
 const requireNode = createRequire(import.meta.url);
@@ -142,8 +143,8 @@ test('banner: the founding offer and prices come from the plans; the CTA opens t
   const markup = html(model.buildSitePreview(oregon));
   assert.match(markup, /Preview — this is what your site could look like\./);
   assert.match(markup, /Founding guides: first 90 days free, then \$19\/month\./);
-  assert.match(markup, /href="\/for-guides\?business=Reel\+Deal\+Guide\+Service&amp;state=OR#website-request"[^>]*>Get this website/);
-  assert.equal(paths.websiteRequestHref('X Y', 'oregon'), '/for-guides?business=X+Y#website-request');
+  assert.match(markup, /href="\/guide-websites\?business=Reel\+Deal\+Guide\+Service&amp;state=OR#website-request"[^>]*>Get this website/);
+  assert.equal(paths.websiteRequestHref('X Y', 'oregon'), '/guide-websites?business=X+Y#website-request');
   assert.ok(!markup.includes('Claim your free listing'), 'no claim link without claimHref');
   assert.match(markup, /<fieldset disabled="">/, 'the booking form is a disabled sample');
   assert.doesNotMatch(markup, /<script/i, 'no client script in the preview');
@@ -241,7 +242,7 @@ test('indexing: the middleware sends noindex for previews and the sitemap never 
   const share = load('lib/canonical-share.ts', {}, {process: {env: {VERCEL_ENV: 'production'}}});
   const {middleware} = load('middleware.ts', {'./lib/canonical-share': share, 'next/server': {NextResponse: {next: () => new Response()}},
     './lib/national-profiles/redirects': {PROFILE_REDIRECT_STATUS: 301, profileRedirectTarget: () => null},
-    './lib/home-redirect': {LEGACY_HOME_STATUS: 301, legacyHomeTarget: () => undefined}, './lib/retired-pages': {RETIRED_PAGE_STATUS: 308, retiredPageTarget: () => undefined}});
+    './lib/home-redirect': {LEGACY_HOME_STATUS: 301, legacyHomeTarget: () => undefined}, './lib/legacy-host-redirect': {LEGACY_HOST_REDIRECT_STATUS: 308, legacyHostRedirectUrl: () => undefined}, './lib/retired-pages': {RETIRED_PAGE_STATUS: 308, retiredPageTarget: () => undefined}});
   for (const path of ['/site-preview/or/og-0000410', '/site-preview/us/ks-flint-oak?theme=coast']) {
     const nextUrl = new URL(path, 'https://rateyourguide.com');
     assert.equal(middleware({nextUrl, headers: new Headers({host: 'rateyourguide.com'})}).headers.get('x-robots-tag'), 'noindex, nofollow', path);
@@ -313,7 +314,7 @@ test('owner area, admin claim cards and website requests link the preview', () =
 
 test('website request form: a preview prefills business and state, validated', () => {
   const form = load('components/WebsiteRequestForm.tsx', {react: {}, './useAccountScope': {}, './AuthPanel': {default: () => null, client: null},
-    '@/lib/website-plans/plans.mjs': plans});
+    './offerCount': {countOffer: () => {}}, '@/lib/website-plans/ad.mjs': ad, '@/lib/website-plans/plans.mjs': plans});
   assert.deepEqual({...form.previewPrefill('?business=Reel+Deal&state=OR')}, {businessName: 'Reel Deal', state: 'OR', notes: 'I saw my website preview.'});
   assert.deepEqual({...form.previewPrefill('?business=Reel+Deal&state=ZZ')}, {businessName: 'Reel Deal', notes: 'I saw my website preview.'});
   assert.deepEqual({...form.previewPrefill('?q=x')}, {});
@@ -387,12 +388,12 @@ test('banner: unclaimed listing leads with "Claim your free listing — then get
   let markup = await render();
   assert.deepEqual(cta(markup), ['/guides/og-0003138?intent=claim#claim-profile', model.CLAIM_FIRST_CTA]);
   assert.equal(model.CLAIM_FIRST_CTA, 'Claim your free listing — then get this site');
-  assert.match(markup, /<a class="bannerLink" href="\/for-guides\?business=Rova%27s\+Guide\+Service&amp;state=OR#website-request">Get this website<\/a>/,
+  assert.match(markup, /<a class="bannerLink" href="\/guide-websites\?business=Rova%27s\+Guide\+Service&amp;state=OR#website-request">Get this website<\/a>/,
     'the website request stays as the secondary link, named as the heading names the business');
 
   records = {...records, claimed: true};
   markup = await render();
-  assert.deepEqual(cta(markup), ['/for-guides?business=Rova%27s+Guide+Service&amp;state=OR#website-request', 'Get this website']);
+  assert.deepEqual(cta(markup), ['/guide-websites?business=Rova%27s+Guide+Service&amp;state=OR#website-request', 'Get this website']);
   assert.ok(!markup.includes('Claim your free listing'));
 
   records = {...records, claimed: null};

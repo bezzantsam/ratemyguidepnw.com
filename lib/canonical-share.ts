@@ -146,7 +146,7 @@ export const isStateAreaPath = (path: string) => STATE_AREA_PATH.test(path);
 
 // Only these public directory, information, and market pages opt out of the private layout default.
 export const PUBLIC_PAGES = [
-  '/', '/guides', '/washington', '/explore', '/reviews', '/for-guides',
+  '/', '/guides', '/washington', '/explore', '/reviews', '/for-guides', '/guide-websites',
   '/about', '/guides/verification', '/privacy', '/terms', '/states', '/oregon', ...LIVE_MARKET_PATHS,
 ] as const;
 

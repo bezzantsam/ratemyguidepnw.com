@@ -105,11 +105,15 @@ test('three steps with Next, one Submit at the end; empty steps pass; the intro 
   assert.match(text(find(tree, n => n.props?.className === 'claim-flow-step')), /Help anglers find you Optional/);
   assert.ok(find(tree, n => n.props?.id === 'intake'));
   assert.equal(submitButtons(tree).length, 0);
+  const nextKey = button(tree, 'Next').key;
   button(tree, 'Next').props.onClick();
   tree = render();
   assert.match(text(find(tree, n => n.props?.className === 'claim-flow-step')), /^Show it’s you/);
   assert.equal(submitButtons(tree).length, 1);
   assert.equal(text(submitButtons(tree)[0]), 'Submit claim request');
+  // Without its own key, Submit reuses Next's button while the click on Next is still running, and the browser then
+  // submits the form (tests/claim-form-browser.test.mjs shows it with real clicks).
+  assert.ok(submitButtons(tree)[0].key && nextKey && submitButtons(tree)[0].key !== nextKey, 'Next and Submit must be separate buttons');
   assert.ok(button(tree, 'Back'));
   // The name is the only required answer.
   await tree.props.onSubmit({preventDefault() {}});
@@ -165,7 +169,7 @@ test('"Not yet" shows the website offer, founding line only while spots are left
   tree = render();
   const offer = find(tree, n => n.props?.className === 'claim-website-offer');
   assert.equal(text(offer.props.children[0]), 'We build websites for guides. $19/month, and as one of our first 10 founding guides your first 90 days are free. Cancel before then and you pay nothing.');
-  assert.match(text(offer), /4 of 10 founding spots left\./);
+  assert.doesNotMatch(text(offer), /spots? left/, 'no countdown of founding spots');
   const box = find(offer, n => n.type === 'input' && n.props.type === 'checkbox');
   assert.equal(box.props.checked, false);
   assert.match(text(offer), /Yes, I’m interested — contact me about a website/);

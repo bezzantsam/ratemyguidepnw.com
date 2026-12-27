@@ -64,9 +64,10 @@ test('sitemap contains exactly the indexable paths and middleware leaves them al
  const next=modules({mocks:{'next/server':{NextResponse:{redirect:(url,status)=>({url,status}),next:()=>({headers:new Headers()})}}}});
  const mid=path=>{const nextUrl=new URL(path,PUBLIC_ORIGIN);return next('middleware').middleware({nextUrl,url:nextUrl.href,headers:new Headers({host:nextUrl.host})})};
  const site=await after('app/sitemap').default(),urls=new Set(site.map(s=>s.url));
- // The region pages are added; every other address is the one the sitemap had before them.
+ // The region pages and /guide-websites (patch 71) are added; every other address is the one the sitemap had before them.
  assert.deepEqual([...urls].map(u=>u.slice(PUBLIC_ORIGIN.length)).filter(p=>p.includes('/areas/')).sort(),[...areas.keys()].sort());
- assert.equal(digest([...urls].filter(u=>!u.includes('/areas/'))),'4fbfb9282131459d5f2eae51679cf113edccc12db8e42dbaa07c79a475c6cd4c');
+ assert.equal(digest([...urls].filter(u=>!u.includes('/areas/')&&u!==PUBLIC_ORIGIN+'/guide-websites')),'4fbfb9282131459d5f2eae51679cf113edccc12db8e42dbaa07c79a475c6cd4c');
+ assert.ok(urls.has(PUBLIC_ORIGIN+'/guide-websites'));
  assert.equal(urls.size,site.length);
  for(const url of urls){
   const u=new URL(url);

@@ -76,7 +76,7 @@ test('surface-glow: applied to the state hero, every profile header, the claim p
     assert.ok(glowIn(file, 'surface-glow'), `${file} uses .surface-glow`);
   }
   assert.match(read('components/StateParts.tsx'), /className="state-hero surface-glow"/);
-  assert.match(read('app/for-guides/page.tsx'), /className="captain-entry-premium surface-glow"/);
+  assert.match(read('components/launch/ClaimProfile.tsx'), /claim-pitch surface-glow/);
   assert.match(read('components/GuideFinder.tsx'), /className=\{`\$\{styles\.panel\} surface-glow`\}/);
 });
 

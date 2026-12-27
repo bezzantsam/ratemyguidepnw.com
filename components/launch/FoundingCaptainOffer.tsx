@@ -14,12 +14,3 @@ export function FoundingCaptainBenefits({repliesEnabled, searchEnabled}: Foundin
     {repliesEnabled && <li><strong>Reply publicly as the captain.</strong> Thank an angler or tell your side of a trip. Your reply appears alongside their review.</li>}
   </ul>;
 }
-
-export function FoundingCaptainClaimDetails(props:FoundingBenefits) {
-  return <details className="founding-claim-details">
-    <summary>What does Founding Captain Premium include?</summary>
-    <FoundingCaptainOffer/>
-    <FoundingCaptainBenefits {...props}/>
-    <p>Once we verify your claim, you can subscribe from this profile.</p>
-  </details>;
-}

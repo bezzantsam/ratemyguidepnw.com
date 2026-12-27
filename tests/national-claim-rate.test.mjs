@@ -62,6 +62,7 @@ const render = load('lib/national-profiles/render.tsx', {
   '../state-areas': load('lib/state-areas.ts', {'./canonical-share': share}),
   '../guide-finder/operator-facts': {profileWebsiteFacts: () => []}, '../guide-finder/pilot-operator-facts': {operatorFacts: () => undefined},
   '../breadcrumbs': load('lib/breadcrumbs.ts', {'./canonical-share': share}), 'react/jsx-runtime': jsx,
+  '@/lib/canonical-share': share,
   '@/components/launch/ClaimProfile': {ClaimProfile}, '@/components/launch/ClaimCallout': {ClaimCallout}, '@/components/launch/claim-callout-model': calloutModel, '@/components/launch/GuideEngagement': {GuideEngagement}, '@/components/launch/ProfileSharing': {ProfileSharing}, ...ownerExtras,
 });
 const engagement = env => render.ProfileEngagement({profile: seaHunter, path: seaHunterPath, env});
@@ -265,8 +266,8 @@ test('/for-guides finds a national card and leads to its claim section', async (
     '@/lib/national-profiles/search-server': searchServer, '@/lib/national-profiles/pending-engagement': pending,
     '@/lib/guide-premium/profile-controls': {premiumProfileControls: () => ({checkoutEnabled: false})},
     '@/lib/guide-premium/founding-offer.mjs': {FOUNDING_PREMIUM_OFFER: {priceLabel: '$0'}}, '@/lib/guide-claims': {claimAvailability: () => ({open: true, washington: false})},
-    '@/lib/guide-premium/flags': {premiumPilotEnabled: () => false}, '@/lib/guide-premium/stripe.mjs': {portalLoginUrl: () => null}, '@/components/WebsitePlans': {__esModule: true, default: () => null},
-    '@/lib/website-plans/plans.mjs': {GUIDE_SITE_DEMO_URL: 'https://sites.rateyourguide.com', OPEN_WEBSITE_PLANS: [{monthly: 19}]},
+    '@/lib/guide-premium/flags': {premiumPilotEnabled: () => false}, '@/lib/guide-premium/stripe.mjs': {portalLoginUrl: () => null}, '@/components/WebsiteOfferCard': {__esModule: true, default: () => null},
+    '@/components/WebsiteSectionRedirect': {__esModule: true, default: () => null},
     'react/jsx-runtime': jsx,
   }, {process: {env: {NEXT_PUBLIC_RMG_CLAIMS_ENABLED: 'true'}}});
   const nodes = collect(await page.default({searchParams: Promise.resolve({q: 'Homer Halibut Hunters'})}));
@@ -298,7 +299,7 @@ test('patch 23a: owner photos, Premium booking and the founding offer appear beh
   assert.deepEqual(plain(claim.props.photoEditor.props.source), source);
   assert.equal(claim.props.premiumEditor.type, PremiumBookingEditor);
   assert.deepEqual({jurisdiction: claim.props.premiumEditor.props.jurisdiction, sourceId: claim.props.premiumEditor.props.sourceId, repliesEnabled: claim.props.premiumEditor.props.repliesEnabled}, {...source, repliesEnabled: true});
-  assert.equal(claim.props.foundingOffer.type, FoundingCaptainClaimDetails);
+  assert.equal(claim.props.foundingOffer, undefined);
   assert.equal(claim.props.approvedEditor, undefined);
   const page = collect(render.ProfilePage({data: alabama, profile: seaHunter, env: on}));
   assert.deepEqual(plain(page.find(node => node.type === PublicBookingLink).props), source);
@@ -311,7 +312,7 @@ test('patch 23a: owner photos, Premium booking and the founding offer appear beh
   }
   const noPilot = {...on, RMG_PREMIUM_BOOKING_ENABLED: 'false'};
   assert.equal(engagement(noPilot).props.children.props.premiumEditor, undefined);
-  assert.equal(engagement(noPilot).props.children.props.foundingOffer, false);
+  assert.equal(engagement(noPilot).props.children.props.foundingOffer, undefined);
   assert.equal(collect(render.ProfilePage({data: alabama, profile: seaHunter, env: noPilot})).some(node => node.type === PublicBookingLink), false);
 });
 

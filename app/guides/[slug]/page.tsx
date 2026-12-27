@@ -1,7 +1,6 @@
 import ProfileConfirmationBadge from '@/components/launch/ProfileConfirmationBadge';
 import {PublicBookingLink,PremiumBookingEditor} from '@/components/launch/PremiumBooking';
 import {premiumProfileControls} from '@/lib/guide-premium/profile-controls';
-import {FoundingCaptainClaimDetails} from '@/components/launch/FoundingCaptainOffer';
 import {premiumPilotEnabled} from '@/lib/guide-premium/flags';
 import {GuidePhotos,GuidePhotoEditor} from '@/components/launch/GuidePhotos';
 import Link from 'next/link';
@@ -58,7 +57,6 @@ export default async function Page({params}: ProfileParams) {
   const photoSource={jurisdiction:'OR' as const,sourceId:guide.registration};
   const premiumControls=premiumProfileControls(enabled);
   const claim = claimsEnabled && <ClaimProfile key={guide.registration} sourceId={guide.registration} profilePath={path}
-    foundingOffer={premiumEnabled&&premiumControls.checkoutEnabled&&<FoundingCaptainClaimDetails {...premiumControls}/>}
     premiumEditor={premiumEnabled?<PremiumBookingEditor {...photoSource} {...premiumControls}/>:undefined}
     photoEditor={photosEnabled?<GuidePhotoEditor source={photoSource}/>:undefined}
     approvedEditor={tripEditor} amenitiesEnabled={amenitiesEnabled&&process.env.RMG_CLAIMS_ENABLED==='true'}

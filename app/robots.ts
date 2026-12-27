@@ -1,6 +1,7 @@
 import type {MetadataRoute} from 'next';
 import {headers} from 'next/headers';
-import {isProductionApex, PUBLIC_ORIGIN} from '@/lib/canonical-share';
+import {isProductionApex} from '@/lib/canonical-share';
+import {productionRobots} from '@/lib/robots-policy';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,5 +10,7 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     return {rules: {userAgent: '*', disallow: '/'}};
   }
   // Crawlers need access to the pages with noindex to discover the exclusion.
-  return {rules: {userAgent: '*', allow: '/', disallow: '/api/'}, sitemap: PUBLIC_ORIGIN + '/sitemap.xml'};
+  // Training scrapers and non-search harvesters are named and disallowed;
+  // Googlebot, Bingbot, and social preview crawlers keep the default allow.
+  return productionRobots();
 }

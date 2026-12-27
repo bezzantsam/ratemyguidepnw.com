@@ -2,6 +2,7 @@
 
 import {useCallback,useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import AuthPanel from '@/components/AuthPanel';
+import WebsiteOfferCard from '@/components/WebsiteOfferCard';
 import {useAccountScope,type AccountScope} from '../useAccountScope';
 import {createLaunchClient,LaunchClientError,type ClaimStatus,type GuideSource} from '@/lib/launch-client';
 import {ClaimForm,type ClaimFormDraft} from './ClaimForm';
@@ -42,6 +43,8 @@ function ClaimForAccount({account,jurisdiction='OR',sourceId,profilePath,approve
   const [foundingSpots,setFoundingSpots]=useState<FoundingSpots|null>(null);
   // Patch 38: the "contact me about a website" request sent after the claim; kept for a retry when it fails.
   const [websiteRequest,setWebsiteRequest]=useState<{request:ClaimWebsiteRequest;state:'sending'|'sent'|'failed'}|null>(null);
+  // Patch 71: the website offer on the confirmation, set when a claim is sent by a guide with no website on the listing or in the claim.
+  const [offerWebsite,setOfferWebsite]=useState(false);
   const [unsavedAmenities,setUnsavedAmenities]=useState<AmenityDraft|null>(null);
   const section=useRef<HTMLElement>(null);
   const epoch=useRef(0);
@@ -180,6 +183,8 @@ function ClaimForAccount({account,jurisdiction='OR',sourceId,profilePath,approve
             void sendWebsiteRequest({claimId:receipt.id,source,profilePath,
               businessName:Array.from(business).length>=2&&Array.from(business).length<=120?business:draft.claimantName});
           }
+          // Someone who just asked us to contact them about a website is not pitched the same thing again.
+          setOfferWebsite(!listing?.website&&draft.website.kind!=='yes'&&!(draft.website.kind==='none'&&draft.website.wantsWebsite));
           if(current===epoch.current)setStatus('pending');
           return receipt;
         }catch(error){if(current===epoch.current)void refresh();throw error}
@@ -189,9 +194,10 @@ function ClaimForAccount({account,jurisdiction='OR',sourceId,profilePath,approve
       {status==='denied'&&<p role="status">{washington?'Your application was not approved. Editing remains unavailable.':'Your claim was not approved. You do not have editing access.'}</p>}
       {(status==='pending'||status==='approved'||status==='denied')&&<button type="button" onClick={()=>void refresh()}>Check claim status</button>}
       {websiteRequest?.state==='sending'&&<p role="status">Sending your website request…</p>}
-      {websiteRequest?.state==='sent'&&<p role="status">Thanks. We’ll personally review your website request and email you a checkout link. Nothing is charged until you approve it. Founding 10 stays free for the trial period after checkout.</p>}
+      {websiteRequest?.state==='sent'&&<p role="status">Thanks. We’ll personally review your website request and email you a checkout link. Nothing is charged until you approve it.</p>}
       {websiteRequest?.state==='failed'&&<p role="status">Your claim was sent, but we couldn’t send your website request.{' '}
         <button type="button" onClick={()=>void sendWebsiteRequest(websiteRequest.request)}>Send website request again</button></p>}
+      {status==='pending'&&offerWebsite&&<WebsiteOfferCard from="claim"/>}
       {status==='pending'&&amenitiesEditor}
     </>}
     {status==='approved'&&amenitiesEditor}

@@ -23,13 +23,14 @@ function requestPolicy(host = apex, env = {VERCEL_ENV:'production'}) {
   const share = load('lib/canonical-share.ts', {}, env);
   const dependencies = {
     '@/lib/canonical-share': share,
+    '@/lib/robots-policy': load('lib/robots-policy.ts', {'./canonical-share': share}),
     'next/headers': {headers: async () => new Headers({host})},
     'next/navigation': {notFound: () => {throw Error('404');}},
   };
   const robots = load('app/robots.ts', dependencies).default;
   const {middleware} = load('middleware.ts', {
     './lib/canonical-share': share, 'next/server': {NextResponse: {next: () => new Response()}},
-    './lib/national-profiles/redirects': {PROFILE_REDIRECT_STATUS: 301, profileRedirectTarget: () => null}, './lib/home-redirect': {LEGACY_HOME_STATUS: 301, legacyHomeTarget: () => undefined}, './lib/retired-pages': {RETIRED_PAGE_STATUS: 308, retiredPageTarget: () => undefined}, // the redirects themselves are tested in tests/national-profiles.test.mjs
+    './lib/national-profiles/redirects': {PROFILE_REDIRECT_STATUS: 301, profileRedirectTarget: () => null}, './lib/home-redirect': {LEGACY_HOME_STATUS: 301, legacyHomeTarget: () => undefined}, './lib/legacy-host-redirect': {LEGACY_HOST_REDIRECT_STATUS: 308, legacyHostRedirectUrl: () => undefined}, './lib/retired-pages': {RETIRED_PAGE_STATUS: 308, retiredPageTarget: () => undefined}, // the redirects themselves are tested in tests/national-profiles.test.mjs
   });
   function header(path) {
     const nextUrl = new URL(path, 'https://' + host);
@@ -42,13 +43,22 @@ test('clean public pages and the sitemap are crawlable only on the production ap
   const {header, robots} = requestPolicy();
   for (const path of ['/', '/guides', '/california', '/states',
     ...['alabama','alaska','arizona','arkansas','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug),
-    '/explore', '/reviews', '/for-guides', '/washington', '/oregon', '/guides/verification',
+    '/explore', '/reviews', '/for-guides', '/guide-websites', '/washington', '/oregon', '/guides/verification',
     '/privacy', '/terms', '/about', '/explore/oregon-steelhead-guides', '/guides/og-0001225-f-f', '/washington/wa-144', '/kansas/ks-flint-oak', '/robots.txt', '/sitemap.xml']) {
     assert.equal(header(path), null, path);
   }
   const policy = await robots();
-  assert.equal(policy.rules.allow, '/');
+  const rules = Array.isArray(policy.rules) ? policy.rules : [policy.rules];
+  const fallback = rules.find(rule => rule.userAgent === '*');
+  assert.equal(fallback.allow, '/');
+  assert.equal(fallback.disallow, '/api/');
   assert.equal(policy.sitemap, 'https://rateyourguide.com/sitemap.xml');
+  for (const agent of ['GPTBot', 'ClaudeBot', 'Google-Extended', 'CCBot', 'Bytespider', 'AhrefsBot']) {
+    assert.equal(rules.find(rule => rule.userAgent === agent)?.disallow, '/', agent);
+  }
+  for (const agent of ['Googlebot', 'Bingbot', 'facebookexternalhit', 'Twitterbot', 'OAI-SearchBot']) {
+    assert.equal(rules.some(rule => rule.userAgent === agent), false, agent);
+  }
   for (const path of ['/admin', '/saved', '/claim/wa-144', '/suggest-guide', '/auth/callback',
     '/api/launch', '/explore/unknown-guides', '/explore/washington-walleye-guides?state=WA', '/claim/wa-144/checkout-return', '/intel/methodology', '/listings/anything', '/waterways',
     '/guides?state=Oregon', '/for-guides?q=example', '/california?utm_source=facebook', '/states?utm_source=facebook', '/oregon?utm_source=facebook',
@@ -99,7 +109,7 @@ test('the sitemap contains exactly the eligible registry profiles and public lan
     assert.equal(url.href, url.origin + url.pathname);
     return url.pathname;
   }));
-  const expected = ['/', '/guides', '/washington', '/explore', '/reviews', '/for-guides', '/about', '/guides/verification', '/privacy', '/terms', '/states', '/oregon',
+  const expected = ['/', '/guides', '/washington', '/explore', '/reviews', '/for-guides', '/guide-websites', '/about', '/guides/verification', '/privacy', '/terms', '/states', '/oregon',
     ...['alabama','alaska','arizona','arkansas','california','colorado','connecticut','delaware','florida','georgia','hawaii','idaho','illinois','indiana','iowa','kansas','kentucky','louisiana','maine','maryland','massachusetts','michigan','minnesota','mississippi','missouri','montana','nebraska','nevada','new-hampshire','new-jersey','new-mexico','new-york','north-carolina','north-dakota','ohio','oklahoma','pennsylvania','rhode-island','south-carolina','south-dakota','tennessee','texas','utah','vermont','virginia','west-virginia','wisconsin','wyoming'].map(slug => '/' + slug),
     ...['buoy-10-salmon-guides','umpqua-river-fishing-guides','oregon-steelhead-guides','washington-salmon-guides',
       'washington-walleye-guides','banks-lake-potholes-reservoir-guides'].map(slug => '/explore/' + slug),
@@ -153,7 +163,7 @@ test('optional Search Console ownership metadata appears on the production apex 
   const token = 'synthetic-verification';
   async function homeMetadata(host, environment, value) {
     const env = {VERCEL_ENV:environment, RMG_GOOGLE_SITE_VERIFICATION:value};
-    const deps = Object.fromEntries(['react/jsx-runtime','next/link','./home.module.css','@/lib/guide-finder/config','@/lib/guide-premium/profile-controls','@/lib/review-availability','@/components/HomeWaters','@/components/GuideFinder'].map(key=>[key,{}]));
+    const deps = Object.fromEntries(['react/jsx-runtime','next/link','./home.module.css','@/lib/guide-finder/config','@/lib/guide-premium/profile-controls','@/lib/review-availability','@/components/HomeWaters','@/components/WebsiteOfferBand','@/components/GuideFinder'].map(key=>[key,{}]));
     const share = load('lib/canonical-share.ts',{},env);
     const home = load('app/page.tsx', {...deps,
       'next/headers':{headers:async()=>new Headers({host})},

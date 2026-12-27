@@ -2,12 +2,14 @@
 
 import {useEffect,useState} from 'react';
 import {ADMIN_QUEUES,countText,type AdminCounts,type AdminQueue} from '@/lib/admin-attention';
+import {OFFER_PLACEMENTS,parseOfferClicks} from '@/lib/website-plans/clicks.mjs';
 import {changeText,parsePulse,shortDate,sparkPoints,visitStats} from '@/lib/admin-pulse.mjs';
 
 type QueueCount={pending:number;new:number};
 type Pulse={today:string;since:string|null;queues:Partial<Record<AdminQueue,QueueCount>>;
   reviews:{published:number;week:number;new:number}|null;visits:[string,number,number][];countingSince:string|null};
-type Phase={status:'loading'}|{status:'ready';pulse:Pulse}|{status:'unavailable';reason:'not_installed'|'error'};
+type OfferClicks=Record<string,{today:number;last7:number;last30:number}>;
+type Phase={status:'loading'}|{status:'ready';pulse:Pulse;clicks:OfferClicks|null}|{status:'unavailable';reason:'not_installed'|'error'};
 const n=(value:number)=>value.toLocaleString('en-US');
 
 /** "N items waiting" for the bar: the queue tabs' own counts (pending), with the database's count as a fallback. */
@@ -35,14 +37,15 @@ export default function AdminPulse({epoch,getAccessToken,counts,enabledQueues,on
         if(!token){if(live)setPhase({status:'unavailable',reason:'error'});return}
         const response=await fetch('/api/admin-pulse',{method:'POST',cache:'no-store',credentials:'same-origin',redirect:'error',
           headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify({markSeen:refresh===0})});
-        const body=await response.json().catch(()=>null) as {pulse?:unknown;error?:unknown}|null;
+        const body=await response.json().catch(()=>null) as {pulse?:unknown;websiteClicks?:unknown;error?:unknown}|null;
         const pulse=response.ok?parsePulse(body?.pulse) as Pulse|null:null;
-        if(live)setPhase(pulse?{status:'ready',pulse}:{status:'unavailable',reason:body?.error==='not_installed'?'not_installed':'error'});
+        if(live)setPhase(pulse?{status:'ready',pulse,clicks:parseOfferClicks(body?.websiteClicks) as OfferClicks|null}:{status:'unavailable',reason:body?.error==='not_installed'?'not_installed':'error'});
       }catch{if(live)setPhase({status:'unavailable',reason:'error'})}
     })();
     return()=>{live=false};
   },[epoch,getAccessToken,refresh]);
   const pulse=phase.status==='ready'?phase.pulse:null;
+  const clicks=phase.status==='ready'?phase.clicks:null;
   const queues=ADMIN_QUEUES.filter(queue=>enabledQueues.includes(queue.id));
   const pending=queues.map(queue=>pendingFor(queue.id,counts,pulse));
   const waiting=pending.every(value=>typeof value==='number')?(pending as number[]).reduce((a,b)=>a+b,0):null;
@@ -87,6 +90,14 @@ export default function AdminPulse({epoch,getAccessToken,counts,enabledQueues,on
           {pulse.countingSince&&<p className="admin-pulse-sub muted">Counting since {shortDate(pulse.countingSince)} · bots and admin pages excluded</p>}
         </>:<p className="admin-pulse-sub">{phase.status==='loading'?'Loading…':phase.status==='unavailable'&&phase.reason==='not_installed'
           ?'Visit counting starts once it is switched on (migration 49).':'Unavailable right now.'}</p>}
+      </div>
+      <div className="admin-pulse-stat">
+        <h3 className="admin-pulse-label">Guide website clicks</h3>
+        {clicks?<table className="admin-pulse-clicks">
+          <thead><tr><th scope="col">Link</th><th scope="col">Today</th><th scope="col">7 days</th><th scope="col">30 days</th></tr></thead>
+          <tbody>{OFFER_PLACEMENTS.map(({id,label})=><tr key={id}><th scope="row">{label}</th>
+            <td>{n(clicks[id].today)}</td><td>{n(clicks[id].last7)}</td><td>{n(clicks[id].last30)}</td></tr>)}</tbody>
+        </table>:<p className="admin-pulse-sub">{phase.status==='loading'?'Loading…':'Unavailable right now.'}</p>}
       </div>
     </div>
   </section>;
