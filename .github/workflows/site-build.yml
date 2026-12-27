@@ -9,6 +9,25 @@ permissions:
   contents: read
 
 jobs:
+  claim-form-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Install locked website dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Install Chromium
+        run: npx playwright-core install --with-deps chromium
+      - name: Click through the claim form in a real browser
+        shell: bash
+        run: |
+          export BROWSER_EXECUTABLE="$(node --input-type=module -e "import {chromium} from 'playwright-core'; console.log(chromium.executablePath())")"
+          node --test tests/claim-form-browser.test.mjs
   public-safe-chinook:
     runs-on: ubuntu-latest
     timeout-minutes: 15

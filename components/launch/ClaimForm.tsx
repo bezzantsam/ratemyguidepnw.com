@@ -154,9 +154,10 @@ export function ClaimForm({onSubmit,intake,businessName='',initialWebsite='',fou
     {error&&<p id={`${prefix}-error`} role="alert">{error}</p>}
     <p className="claim-flow-nav">
       {step>0&&<button type="button" className="claim-flow-back" disabled={busy} onClick={()=>go(step-1)}>Back</button>}
+      {/* Separate keys: without them React turns Next into Submit during the click, and the browser submits the form. */}
       {last
-        ?<button type="submit" disabled={busy}>{busy?'Submitting…':'Submit claim request'}</button>
-        :<button type="button" disabled={busy} onClick={next}>Next</button>}
+        ?<button key="submit" type="submit" disabled={busy}>{busy?'Submitting…':'Submit claim request'}</button>
+        :<button key="next" type="button" disabled={busy} onClick={next}>Next</button>}
     </p>
   </form>;
 }
