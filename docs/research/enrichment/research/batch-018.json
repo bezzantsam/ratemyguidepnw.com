@@ -1,0 +1,1031 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-27",
+  "publication_approved": false,
+  "batch_id": "batch-018",
+  "records": [
+    {
+      "guide_id": "OG.0003809",
+      "name": "Kaden Harwood",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+          "source_type": "tourism_directory",
+          "locator": "Fetched Experience Roseburg 2026 guide list names Kaden Harwood and leaves the website blank.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "541-670-7328",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "Experience Roseburg Fishing Guides 2026 list, updated Mar 1, 2026, prints Kaden Harwood, Harwood's Guide Service, and (541) 670-7328. Website column is blank.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Experience Roseburg lists Kaden Harwood as the contact for Harwood's Guide Service. The March 2026 Umpqua District guide list leaves the website column blank.",
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "Guide list names Kaden Harwood and Harwood's Guide Service and leaves the web address blank.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Email on the tourism list was not stored. Registry scrapes and Facebook scrape pages were not used. Species and waters were not assigned from general Umpqua text."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003810",
+      "name": "Shane Cazimero",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Shane Cazimero. Registry scrapes were not used. Shane Groshong of Fish-On Northwest is a different guide."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003811",
+      "name": "Mitchell Bell",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Mitchell Bell or MTB Guiding. Registry scrapes were not used. Mitchell Brooks Fishing is a different guide."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003813",
+      "name": "Austin Nale",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+          "source_type": "tourism_directory",
+          "locator": "Fetched Experience Roseburg 2026 guide list names Austin Nale and leaves the website blank.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "541-900-9123",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "Experience Roseburg Fishing Guides 2026 list prints Austin Nale, Austin Nale's Guide Service LLC, and (541) 900-9123.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Experience Roseburg lists Austin Nale as the contact for Austin Nale's Guide Service LLC. The March 2026 Umpqua District guide list leaves the website column blank.",
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "Guide list names Austin Nale and Austin Nale's Guide Service LLC.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Thriving Oregon lists Nales Guide Service in Creswell with the same phone, but the fetched page does not print Austin or Tyler Nale, so city, species, and the unnamed website button were not stored. Email on the tourism list was not stored."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003814",
+      "name": "Tyler Nale",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+          "source_type": "tourism_directory",
+          "locator": "Fetched Experience Roseburg 2026 guide list names Tyler Nale and leaves the website blank.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "541-430-5134",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "Experience Roseburg Fishing Guides 2026 list prints Tyler Nale, Tyler Nale's Guide Service LLC, and (541) 430-5134.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Experience Roseburg lists Tyler Nale as the contact for Tyler Nale's Guide Service LLC. The March 2026 Umpqua District guide list leaves the website column blank.",
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/roseburgor/Fishing_Guides_2026_33148df7-218a-4b1c-ba7d-d67ce0d55fb4.pdf",
+              "source_type": "tourism_directory",
+              "locator": "Guide list names Tyler Nale and Tyler Nale's Guide Service LLC.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Tyler Nale's phone on the tourism list differs from the Nales Guide Service phone on Thriving Oregon. That unnamed listing was not used for Tyler. Email was not stored."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003826",
+      "name": "Colt Powell",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "Search results pointed to registry scrapes, a Facebook scrape, and an AhoyLocal directory that was not fetched. Those were not used. No fetched page names Colt Powell."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003830",
+      "name": "Ross Morris",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "licensedoutfitters.com and registry scrapes were not used. Morrisons Rogue Wilderness Adventures is a different business."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003844",
+      "name": "Brett Daniels",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "licensedoutfitters.com and registry scrapes were not used. The Roseburg 2026 list names Jeffrey Daniels, not Brett Daniels."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003847",
+      "name": "Richard Coleman",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Richard Coleman or Coleman's Fishy Business. Registry scrapes were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003849",
+      "name": "Christopher Newton",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Christopher Newton or Leg Up Guide Service. Registry scrapes were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003852",
+      "name": "Bryan Royce",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Bryan Royce or Royce Guide Service. Registry scrapes and LinkedIn were not used. Bryan Huck is a different guide."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003853",
+      "name": "Aaron Poloni",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Aaron Poloni. Registry scrapes and LinkedIn were not used. Headwaters 2 Ocean Troutfitter in Yukon is a different business."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003869",
+      "name": "Talon Heuker",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.talonsguideservice.com/",
+          "source_type": "operator_site",
+          "locator": "Active HTTPS operator site. Copyright line prints 2035 and By Tide Fishing Charters, treated as a Wix template value because the trip text is current.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://www.talonsguideservice.com/",
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://www.talonsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Fetched Talons Guide Service homepage advertises Columbia River salmon trips and prints Mosier contact details. The surname Heuker is not printed.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "503-312-7265",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://www.talonsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints Tel: 503-312-7265.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.talonsguideservice.com/about",
+              "source_type": "operator_site",
+              "locator": "About page prints the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Salmon"
+          ],
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.talonsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided salmon fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Columbia River"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.talonsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises Columbia River salmon fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Mosier"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://www.talonsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints the location as Mosier, OR.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing"
+          ],
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.talonsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage offers half-day and full-day guided salmon trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Talon's Guide Service advertises half-day and full-day salmon trips on the Columbia River. The operator site lists Captain Talon, a Mosier address, and a maximum of four guests. The fetched pages do not print the surname Heuker.",
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://www.talonsguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Talon and Columbia River salmon trips.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.talonsguideservice.com/about",
+              "source_type": "operator_site",
+              "locator": "About page names Captain Talon and does not print Heuker.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Business-name match. Fetched homepage and about page print Talon and Talon's Guide Service but not the surname Heuker. Email was not stored. Warrendale appears only in the page title, while the printed address is Mosier, so Warrendale was not stored."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003872",
+      "name": "Lawrence Newell",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://tightlinesguideservicellc.com/",
+          "source_type": "operator_site",
+          "locator": "Active HTTPS operator site with copyright 2026.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://tightlinesguideservicellc.com/",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://tightlinesguideservicellc.com/",
+              "source_type": "operator_site",
+              "locator": "Fetched Tight Lines Guide Service homepage names Larry Newell, owner and operator, and prints copyright 2026.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "503-537-8643",
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://tightlinesguideservicellc.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage prints 503-537-8643.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Chinook salmon",
+            "Coho salmon",
+            "Steelhead",
+            "Sturgeon",
+            "Rockfish",
+            "Lingcod"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://tightlinesguideservicellc.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists king Chinook salmon, coho salmon, steelhead, catch-and-release sturgeon, rockfish, and lingcod.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Columbia River",
+            "Willamette River",
+            "Siletz River",
+            "Pacific Ocean"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://tightlinesguideservicellc.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage lists the Columbia River, Willamette River, Siletz River, and Oregon coast crabbing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Newberg",
+            "Astoria"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://tightlinesguideservicellc.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage says the business is based in Newberg and lists Astoria.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fishing",
+            "Crabbing"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://tightlinesguideservicellc.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage advertises guided fishing and coastal crabbing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Tight Lines Guide Service is operated by Larry Newell in Newberg. The site advertises Chinook, coho, steelhead, sturgeon, rockfish, lingcod, and crabbing on the Columbia, Willamette, Siletz, and Oregon coast. The listing name is Lawrence Newell.",
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://tightlinesguideservicellc.com/",
+              "source_type": "operator_site",
+              "locator": "Homepage names Larry Newell and lists the advertised trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Listing name is Lawrence Newell. The operator site prints Larry Newell. Email was not stored. Instagram is mentioned in page chrome and was not stored as the website."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003878",
+      "name": "Oren Rogers",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched guide page names Oren Rogers as an outfitter. A 2023 legislative testimony and a tennis-coach listing were not used as guide sources."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003880",
+      "name": "Zane Malefyt",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Zane Malefyt or A-Z River Outfitters. Registry scrapes were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003885",
+      "name": "David Scaggs",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched guide page names David Scaggs or Comfort Care Guide Service. Registry scrapes and medical directories were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003886",
+      "name": "Nathan Thompson",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched page names Nathan Thompson or Nate the Great Guide Service. Nate's Guide Service and Nate's Rogue Adventures name other people."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003892",
+      "name": "Brett Fitzgerald",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Brett Fitzgerald or FFNA LLC. Registry scrapes were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003896",
+      "name": "Michael Hoefer",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched guide page names Michael Hoefer. LinkedIn was not used. Michael Rischer and Michael Gorman are different guides."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003906",
+      "name": "Coby Cates",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "LinkedIn, medical directories, and registry scrapes were not used. No fetched tourism or operator page advertises FishPharm trips."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003912",
+      "name": "Wyatt Sebright",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "licensedoutfitters.com and registry scrapes were not used. A 2023 podcast page was not used as a current trip listing."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003921",
+      "name": "Perry Cross",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched guide page names Perry Cross or Cross Waters Guide Service. A real-estate page was not used. Larry Cross is a different guide."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003922",
+      "name": "Tyler Kraft",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://salmontroutsteelheader.com/blogs/nw-pro-guides/tyler-kraft-sportfishing-washington",
+          "source_type": "industry_directory",
+          "locator": "Fetched guide listing names Tyler Kraft Sportfishing and does not print an operator website URL. tkraftfishing.com failed to load and was not treated as dead.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "360-335-4664",
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://salmontroutsteelheader.com/blogs/nw-pro-guides/tyler-kraft-sportfishing-washington",
+              "source_type": "industry_directory",
+              "locator": "Salmon Trout Steelheader guide listing dated September 23, 2024 prints Tyler Kraft Sportfishing and 360-335-4664. The page copyright is 2026.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Salmon",
+            "Steelhead",
+            "Walleye",
+            "Sturgeon",
+            "Smallmouth bass"
+          ],
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://salmontroutsteelheader.com/blogs/nw-pro-guides/tyler-kraft-sportfishing-washington",
+              "source_type": "industry_directory",
+              "locator": "Listing says the guide specializes in salmon, steelhead, walleye, sturgeon, and small mouth bass.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Columbia River"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://salmontroutsteelheader.com/blogs/nw-pro-guides/tyler-kraft-sportfishing-washington",
+              "source_type": "industry_directory",
+              "locator": "Listing says the guide specializes in the Columbia River Gorge.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": null,
+        "advertised_trip_types": {
+          "value": [
+            "Fishing"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://salmontroutsteelheader.com/blogs/nw-pro-guides/tyler-kraft-sportfishing-washington",
+              "source_type": "industry_directory",
+              "locator": "Listing describes guided fishing for salmon, steelhead, walleye, sturgeon, and bass.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "A Salmon Trout Steelheader guide listing names Tyler Kraft Sportfishing. The listing says the guide specializes in salmon, steelhead, walleye, sturgeon, and smallmouth bass in the Columbia River Gorge. The operator website did not load during review.",
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://salmontroutsteelheader.com/blogs/nw-pro-guides/tyler-kraft-sportfishing-washington",
+              "source_type": "industry_directory",
+              "locator": "Fetched guide listing names Tyler Kraft Sportfishing and the Columbia River Gorge.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "tkraftfishing.com dropped the connection on WebFetch and failed with an SSL EOF on urllib. The site was not stored and was not classified as broken. Camas was not stored because the fetched listing does not print that city. The listing title says Washington."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "OG.0003932",
+      "name": "Matthew Martell",
+      "state": "OR",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://www.ccaoregon.org/cca-directory/",
+          "source_type": "industry_directory",
+          "locator": "Fetched CCA Oregon supporting-guide directory does not name this guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "No fetched tourism or operator page names Matthew Martell as the guide for Rip Tide LLC. Registry scrapes, LinkedIn, and a Coast Guard vessel record were not used."
+      ],
+      "research_status": "reviewed"
+    }
+  ]
+}
