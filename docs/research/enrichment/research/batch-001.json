@@ -1,0 +1,1843 @@
+{
+  "schema_version": 1,
+  "reviewed_on": "2026-12-27",
+  "publication_approved": false,
+  "batch_id": "batch-001",
+  "records": [
+    {
+      "guide_id": "wa-001",
+      "name": "Aaron Berg",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA member entry for Aaron Berg / Bergsandsons Guided Fishing links a Facebook profile.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://www.wetflyswing.com/fly-fishing-southwest-washington-and-alaska-with-aaron-berg/",
+          "source_type": "third_party_directory",
+          "locator": "September 2025 interview names Forest Road Outfitters and lists Facebook and Instagram, not a phone.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": {
+          "value": [
+            "Coho salmon",
+            "Steelhead"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://www.wetflyswing.com/fly-fishing-southwest-washington-and-alaska-with-aaron-berg/",
+              "source_type": "third_party_directory",
+              "locator": "Interview says he fishes the Chehalis system for coho, then winter steelhead.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Chehalis River",
+            "Humptulips River",
+            "Wynoochee River",
+            "Satsop River"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://www.wetflyswing.com/fly-fishing-southwest-washington-and-alaska-with-aaron-berg/",
+              "source_type": "third_party_directory",
+              "locator": "Show notes name the Chehalis system and the Humptulips, Wynoochee, and Satsop.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Southwest Washington"
+          ],
+          "confidence": 0.75,
+          "sources": [
+            {
+              "url": "https://www.wetflyswing.com/fly-fishing-southwest-washington-and-alaska-with-aaron-berg/",
+              "source_type": "third_party_directory",
+              "locator": "Episode describes drift-boat guiding in southwest Washington.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Drift boat"
+          ],
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://www.wetflyswing.com/fly-fishing-southwest-washington-and-alaska-with-aaron-berg/",
+              "source_type": "third_party_directory",
+              "locator": "Show notes say Wynoochee fishing is mostly drift boat.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Aaron Berg is listed by the Washington State Guides Association as Bergsandsons Guided Fishing, and a 2025 interview identifies his guiding business as Forest Road Outfitters. The interview describes fall coho and winter steelhead guiding on the Chehalis system, including the Humptulips, Wynoochee, and Satsop, mostly from a drift boat. No public phone number was verified.",
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA lists Aaron Berg and Bergsandsons Guided Fishing.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.wetflyswing.com/fly-fishing-southwest-washington-and-alaska-with-aaron-berg/",
+              "source_type": "third_party_directory",
+              "locator": "Interview describes Forest Road Outfitters and the Chehalis-system rivers.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "WSGA website link is a Facebook profile. forestroadoutfitters.com was named in the interview but could not be loaded from this environment, so the website field was left null.",
+        "Do not use Aaron's Angling Adventures pages; those describe a different operator."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-003",
+      "name": "Andrew Morton",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Andrew Morton / Rugged Country Outdoors with an email and no website.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://salishguide.com/guides/rugged-country-outdoors/",
+          "source_type": "third_party_directory",
+          "locator": "Salish Guide names Andrew Morton and says it has no phone or website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Andrew Morton is listed by the Washington State Guides Association under the business name Rugged Country Outdoors. The member directory publishes an email contact and does not list a website.",
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Andrew Morton / Rugged Country Outdoors.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Aggregator phone numbers from business-filing scrapes were not used.",
+        "NACO directory page returned an error and was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-006",
+      "name": "Anthony Marrese",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://highpeaksrep.com/",
+          "source_type": "operator_site",
+          "locator": "High Peaks Representation site names Anthony Marrese as owner and lists a current phone.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Anthony Marrese / High Peak and links http://highpeaksrep.com/.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://highpeaksrep.com/",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA Visit Website link for Anthony Marrese.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://highpeaksrep.com/",
+              "source_type": "operator_site",
+              "locator": "Site title and contact block identify High Peaks Representation and Anthony Marrese.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "(206) 963-8990",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://highpeaksrep.com/",
+              "source_type": "operator_site",
+              "locator": "Contact block lists Anthony (206) 963-8990.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Newcastle, WA"
+          ],
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://duckworthboats.com/ambassadors/anthony-marrese/",
+              "source_type": "official_business_listing",
+              "locator": "Duckworth ambassador page lists location Newcastle, WA.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Anthony Marrese is listed by the Washington State Guides Association as High Peak, and the linked site is High Peaks Representation, a tackle representation business he owns. A Duckworth Boats ambassador page says he previously guided on the Yakima, in the Columbia basin, and on the Klickitat, and that he now sells fishing tackle to retailers. No current guided-trip offerings were published on the pages reviewed.",
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://highpeaksrep.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes High Peaks Representation and names Anthony Marrese.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://duckworthboats.com/ambassadors/anthony-marrese/",
+              "source_type": "official_business_listing",
+              "locator": "Ambassador page describes past guiding and current tackle representation.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Past guiding waters were not copied into advertised_species or advertised_waters because the current public pages do not offer guide trips."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-011",
+      "name": "Brandon Powers",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Brandon Powers / Fins and Feathers Outdoors and links http://finsnfeathersoutdoors.com/.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "WSGA publishes a website URL, but the site could not be loaded from this environment. The URL was not treated as dead, and no trip facts were taken from search snippets.",
+        "Published URL is HTTP and the page could not be retrieved, so the website field stays null and the site was not classified as dead."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-012",
+      "name": "Brett Wedeking",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.tailoutanglers.com/",
+          "source_type": "operator_site",
+          "locator": "Tailout Anglers site is reachable and states the business is no longer guiding in Washington.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Brett Wedeking / Tailout Anglers and links https://tailoutanglers.com/.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://www.tailoutanglers.com/",
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://www.tailoutanglers.com/",
+              "source_type": "operator_site",
+              "locator": "Home page title is Tailout Anglers Fly Fishing.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link for Brett Wedeking.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Brett Wedeking is listed by the Washington State Guides Association as Tailout Anglers. The Tailout Anglers website says the business is no longer guiding in Washington and that Brett works in the shop at Lost Coast Outfitters for visitors to the Bay Area.",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.tailoutanglers.com/",
+              "source_type": "operator_site",
+              "locator": "Home page states the business is no longer guiding in Washington.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "No current Washington trip facts were proposed because the operator site says guiding in Washington has stopped.",
+        "WDFW advisory roster lists Brett Wedeking with Tailout Anglers LLC and an email; that roster was not used as a phone or trip source."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-014",
+      "name": "Brock Kelly",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.fishermansgold.com/",
+          "source_type": "operator_site",
+          "locator": "Fisherman's Gold site describes a tackle business in Everett, Washington.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Brock Kelly / Fishermans Gold and links https://www.fishermansgold.com/.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://www.fishermansgold.com/",
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link for Brock Kelly / Fishermans Gold.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.fishermansgold.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Fisherman's Gold.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Everett, WA"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://www.fishermansgold.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says products are handmade in Everett, Washington.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Brock Kelly is listed by the Washington State Guides Association as Fishermans Gold, and the linked website is Fisherman's Gold. That site describes a small tackle business that hand-pours weights, jigs, and plastics in Everett, Washington. The pages reviewed do not advertise guided fishing trips.",
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://www.fishermansgold.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes the Everett tackle business and does not list guide trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "The fetched site does not name Brock Kelly. Identity rests on the WSGA website link."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-015",
+      "name": "Bruce Gipple",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "http_or_dated",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Bruce Gipple / Horizon Guides and links http://www.horizonguides.com/, which is an unrelated travel site.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "http://horizonwestguides.com/",
+          "source_type": "operator_site",
+          "locator": "HTTP home page says Horizon West Guides and Outfitters no longer maintains the Sitka lodge and fleet.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "http://horizonwestguides.com/",
+          "confidence": 0.7,
+          "sources": [
+            {
+              "url": "http://horizonwestguides.com/horizon_west.php",
+              "source_type": "operator_site",
+              "locator": "Alaska page names Bruce Gipple as the Horizon West guide.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://horizonwestguides.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Horizon West Guides and Outfitters.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Bruce Gipple is listed by the Washington State Guides Association as Horizon Guides, but the directory website link opens an unrelated travel site. A dated HTTP site for Horizon West Guides and Outfitters names Bruce Gipple and says the business no longer maintains the primary lodge and fishing fleet in Sitka, Alaska.",
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link for Bruce Gipple points at horizonguides.com.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.horizonguides.com/",
+              "source_type": "third_party_directory",
+              "locator": "horizonguides.com is a travel-advice site and does not mention Bruce Gipple.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://horizonwestguides.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says Horizon West no longer maintains the Sitka lodge and fleet.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://horizonwestguides.com/horizon_west.php",
+              "source_type": "operator_site",
+              "locator": "Alaska page names Bruce Gipple.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Contact and other-fisheries pages on the dated HTTP site list phones and older Washington river trips. Those facts were not proposed because the home page says the Sitka operation has ended and the pages appear dated.",
+        "HTTPS to horizonwestguides.com failed; HTTP succeeded."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-019",
+      "name": "Caylen Phegley",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Caylen Phegley / River Journey Guide Service with an email and no website.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://troutbeads.com/guide-page/",
+          "source_type": "industry_directory",
+          "locator": "TroutBeads lists Caylen Phegley, River Journey Guide Service, Forks, WA, and a phone, with no website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "360-477-2133",
+          "confidence": 0.84,
+          "sources": [
+            {
+              "url": "https://troutbeads.com/guide-page/",
+              "source_type": "industry_directory",
+              "locator": "Washington section lists Caylen Phegley, River Journey Guide Service, 360-477-2133, Forks, WA.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://wfoworms.com/washington-pro-staff/",
+              "source_type": "industry_directory",
+              "locator": "WFO Washington pro staff lists Caylen Phegley and phone 360.477.2133.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Forks, WA",
+            "Olympic Peninsula"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://troutbeads.com/guide-page/",
+              "source_type": "industry_directory",
+              "locator": "TroutBeads lists River Journey Guide Service on the Olympic Peninsula and Forks, WA.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Caylen Phegley is listed by the Washington State Guides Association as River Journey Guide Service. TroutBeads lists the service on the Olympic Peninsula in Forks, Washington, and both TroutBeads and Western Fishing Operations publish the same phone number. No current species or river list was verified from an operator website.",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Caylen Phegley.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://troutbeads.com/guide-page/",
+              "source_type": "industry_directory",
+              "locator": "TroutBeads guide page lists the business, location, and phone.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://wfoworms.com/washington-pro-staff/",
+              "source_type": "industry_directory",
+              "locator": "WFO page lists Caylen Phegley and the same phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "riverjourneyguideservice.com could not be loaded, so it was not proposed as a website and was not classified as dead.",
+        "Business-filing scrapes were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-020",
+      "name": "Chance Clymer",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://articulatedguideservice.com/",
+          "source_type": "operator_site",
+          "locator": "Articulated Guide Service home page names Chance Clymer and describes current trips.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Chance Clymer / Articulated Guide Service with an email.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://articulatedguideservice.com/",
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://articulatedguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page title is Articulated Guide Service and names Chance Clymer.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "360-393-1492",
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://articulatedguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says to call 360-393-1492.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Coho salmon",
+            "Pink salmon",
+            "Chum salmon",
+            "Steelhead"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://articulatedguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Services list coho, pinks, chum, and wild winter steelhead.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "North Puget Sound"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://articulatedguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says trips are in the North Puget Sound region and on North Puget Sound rivers.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Drift boat",
+            "Fly fishing"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://articulatedguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page advertises fall salmon drift boat trips and fly fishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Chance Clymer operates Articulated Guide Service, a guide-owned business that books drift-boat trips in the North Puget Sound region. The operator site describes fly fishing with articulated flies, winter steelhead trips, and fall salmon trips for coho, pink, and chum. The site lists a booking phone number and does not name specific rivers.",
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://articulatedguideservice.com/",
+              "source_type": "operator_site",
+              "locator": "Home page names Chance Clymer and describes the trip types and species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Specific river names were not published on the home page, so advertised_waters was left null."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-022",
+      "name": "Clayton Dietz",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.wetnetoutdoors.com/",
+          "source_type": "operator_site",
+          "locator": "Wet Net Outdoors home page names Clayton Dietz and offers guided trips.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Clayton Dietz / Wet Net Outdoors and links https://www.wetnetoutdoors.com/.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://www.wetnetoutdoors.com/",
+          "confidence": 0.93,
+          "sources": [
+            {
+              "url": "https://www.wetnetoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Wet Net Outdoors and Clayton Dietz.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link for Clayton Dietz.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": null,
+        "advertised_species": {
+          "value": [
+            "Chinook salmon",
+            "Coho salmon",
+            "Steelhead",
+            "Kokanee",
+            "Sturgeon",
+            "Walleye"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.wetnetoutdoors.com/pages/booking",
+              "source_type": "operator_site",
+              "locator": "Booking page lists spring Chinook, summer steelhead, fall Chinook and coho, kokanee, sturgeon, and walleye.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Columbia River",
+            "Lower Columbia River",
+            "Drano Lake",
+            "Wind River"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://www.wetnetoutdoors.com/pages/booking",
+              "source_type": "operator_site",
+              "locator": "Booking page names Columbia River above Longview Bridge, Lower Columbia River, and Drano Lake-Wind River.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": null,
+        "advertised_trip_types": {
+          "value": [
+            "Guided boat trip"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://www.wetnetoutdoors.com/pages/booking",
+              "source_type": "operator_site",
+              "locator": "Booking page describes guided fishing trips from a Fish Rite sled boat.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Clayton Dietz hosts the Wet Net Outdoors podcast and, according to the operator booking page, began offering licensed guided fishing trips in spring 2025. The booking page lists Columbia River trips for Chinook, coho, and steelhead, plus kokanee, catch-and-release sturgeon, and walleye, including water at Drano Lake and the Wind River. No phone number was published on the pages reviewed.",
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://www.wetnetoutdoors.com/",
+              "source_type": "operator_site",
+              "locator": "Home page names Clayton Dietz and the guided-trip offer.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.wetnetoutdoors.com/pages/booking",
+              "source_type": "operator_site",
+              "locator": "Booking page lists fisheries, waters, and species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "A phone number appeared only on a third-party Facebook scrape and was not used.",
+        "Longview was not named on the operator pages reviewed, so it was not added as a location."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-023",
+      "name": "Clinton Fretz",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Clinton Fretz / Clints Custom Fishing Trips with an email and no website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Clinton Fretz is listed by the Washington State Guides Association under the business name Clints Custom Fishing Trips. The member directory publishes an email contact and does not list a website.",
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Clinton Fretz.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "A Blogger profile for Clint F. was not treated as this guide. No trip facts were verified."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-032",
+      "name": "Eamon Hoffman",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://theeveninghatch.com/eamon-hoffman",
+          "source_type": "operator_site",
+          "locator": "Evening Hatch guide page names Eamon Hoffman and the waters he is associated with.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Eamon Hoffman with an email and no personal website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": {
+          "value": [
+            "Upper Columbia River",
+            "Klickitat River",
+            "Yakima River"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://theeveninghatch.com/eamon-hoffman",
+              "source_type": "operator_site",
+              "locator": "Guide page links Upper Columbia, Klickitat, and Yakima trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Olympic Peninsula"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://theeveninghatch.com/eamon-hoffman",
+              "source_type": "operator_site",
+              "locator": "Guide page links Olympic Peninsula Washington river trips.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://theeveninghatch.com/staff",
+              "source_type": "operator_site",
+              "locator": "Staff page lists Eamon Hoffman on the Olympic Peninsula crew.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Fly fishing"
+          ],
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://theeveninghatch.com/staff",
+              "source_type": "operator_site",
+              "locator": "Staff page describes the crew as fly fishing guides and lists Eamon Hoffman.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Eamon Hoffman is listed by the Washington State Guides Association and has a guide profile on The Evening Hatch website. That profile says he has guided in Washington and Alaska, and it links Upper Columbia, Klickitat, Olympic Peninsula, and Yakima trips. The shop phone numbers on that site were not treated as his personal number.",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://theeveninghatch.com/eamon-hoffman",
+              "source_type": "operator_site",
+              "locator": "Guide profile describes Eamon Hoffman and links the trip areas.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Eamon Hoffman.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Species were not filled from the shop home page because Hoffman's own profile does not name target species.",
+        "No personal website was published."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-033",
+      "name": "Eric Linde",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "broken_or_dead",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Eric Linde / Linde's Sportfishing and links http://www.lindesportfishing.com/.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://www.lindesportfishing.com/",
+          "source_type": "operator_site",
+          "locator": "The listed domain currently serves a casino page titled in Turkish, not a fishing business.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Eric Linde is listed by the Washington State Guides Association as Linde's Sportfishing. The website linked from that directory currently shows unrelated casino content rather than a fishing guide site. No current trip facts or phone number were verified.",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry and website link for Eric Linde.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.lindesportfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Fetched page title and schema name are casino content, not Linde's Sportfishing.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "The former guide domain appears hijacked or replaced. No replacement site was verified."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-035",
+      "name": "Greg Kain",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://kainsfishingadventures.com/",
+          "source_type": "operator_site",
+          "locator": "Kain's Fishing Adventures site describes the Sitka lodge and charter operation.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Greg Kain / Kains Fishing Adventures and links http://www.kainsfishingadventures.com/.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://kainsfishingadventures.com/",
+          "confidence": 0.93,
+          "sources": [
+            {
+              "url": "https://kainsfishingadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Kain's Fishing Adventures in Sitka.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link for Greg Kain.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "800-926-7932",
+          "confidence": 0.93,
+          "sources": [
+            {
+              "url": "https://kainsfishingadventures.com/about/",
+              "source_type": "operator_site",
+              "locator": "About page lists 800-926-7932.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://kainsfishingadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page lists 800-926-7932.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Chinook salmon",
+            "Coho salmon",
+            "Halibut",
+            "Rockfish"
+          ],
+          "confidence": 0.9,
+          "sources": [
+            {
+              "url": "https://kainsfishingadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says guests fish for king salmon, silver salmon, halibut, and rockfish.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": {
+          "value": [
+            "Sitka Sound"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://kainsfishingadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes the lodge view over Sitka Sound and saltwater fishing from Sitka.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_locations": {
+          "value": [
+            "Sitka, AK"
+          ],
+          "confidence": 0.92,
+          "sources": [
+            {
+              "url": "https://kainsfishingadventures.com/about/",
+              "source_type": "operator_site",
+              "locator": "About page lists 4506 Halibut Point Rd, Sitka, AK.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Saltwater charter",
+            "Fishing lodge"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://kainsfishingadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes charter boats and an all-inclusive lodge stay.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "Greg Kain owns and operates Kain's Fishing Adventures, a saltwater charter and lodge business in Sitka, Alaska. The operator site says the current trips target king salmon, silver salmon, halibut, and rockfish from Sitka. The about page says he previously guided steelhead trips on Washington rivers, including the Cowlitz, and those Washington trips are not presented as the current offering.",
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://kainsfishingadventures.com/about/",
+              "source_type": "operator_site",
+              "locator": "About page names Greg Kain as owner and describes his Washington background and Sitka operation.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://kainsfishingadventures.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes current Sitka species and lodge trips.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Current advertised waters and locations are in Alaska even though the directory listing is in the Washington file.",
+        "Cowlitz River was not added as a current advertised water."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-038",
+      "name": "Jackson Phillip",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://www.misspenny.com/contact/",
+          "source_type": "operator_site",
+          "locator": "Miss Penny contact page names owner Jack Philip and a Florida marina address.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Jackson Phillip / Miss Penny Sportfishing and links http://www.misspenny.com/.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://www.misspenny.com/",
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link for Jackson Phillip / Miss Penny Sportfishing.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.misspenny.com/contact/",
+              "source_type": "operator_site",
+              "locator": "Contact page identifies Miss Penny Sportfishing and owner Jack Philip.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "305-290-1404",
+          "confidence": 0.7,
+          "sources": [
+            {
+              "url": "https://www.misspenny.com/contact/",
+              "source_type": "operator_site",
+              "locator": "Contact page lists Jack Philip (Owner): 305-290-1404.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Jackson Phillip is listed by the Washington State Guides Association as Miss Penny Sportfishing, and the linked site is a charter business in Islamorada, Florida. The contact page names the owner as Jack Philip and lists a Florida phone number. A Washington page on that site refers visitors to a different outfitter and does not describe trips run by this listing.",
+          "confidence": 0.7,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Jackson Phillip.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.misspenny.com/contact/",
+              "source_type": "operator_site",
+              "locator": "Contact page names Jack Philip and the Islamorada location.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://www.misspenny.com/fish-washington/",
+              "source_type": "operator_site",
+              "locator": "Fish Washington page refers visitors to Up River Outfitter, owned by Kevin Witte.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Identity needs review: the directory spelling is Jackson Phillip and the operator site says Jack Philip.",
+        "Florida species, waters, and Islamorada were not copied onto this Washington listing as advertised trip facts.",
+        "The charter site says the boat and business are for sale."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-045",
+      "name": "John Thiel",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://troutbeads.com/guide-page/",
+          "source_type": "industry_directory",
+          "locator": "TroutBeads lists John Thiel, Alpha Angler Charters, Forks, WA, a website, and a phone.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists John Thiel / Alpha Angler Charters with a Visit Website label but the saved member HTML had no URL.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "253-881-6667",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://troutbeads.com/guide-page/",
+              "source_type": "industry_directory",
+              "locator": "Washington section lists John Thiel, Alpha Angler Charters, Forks, WA, www.alphaanglercharters.com, 253-881-6667.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Forks, WA"
+          ],
+          "confidence": 0.82,
+          "sources": [
+            {
+              "url": "https://troutbeads.com/guide-page/",
+              "source_type": "industry_directory",
+              "locator": "TroutBeads lists Alpha Angler Charters in Forks, WA.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "John Thiel is listed by the Washington State Guides Association as Alpha Angler Charters. TroutBeads lists that charter in Forks, Washington, with a website and phone number. The operator website could not be loaded in this review, so species and trip types were not filled from search snippets.",
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for John Thiel.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://troutbeads.com/guide-page/",
+              "source_type": "industry_directory",
+              "locator": "TroutBeads lists the Forks charter, website, and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "alphaanglercharters.com could not be loaded, so the website field was left null and the site was not classified as dead. Web presence is provisional because a website URL is published but the page was not retrieved.",
+        "A different phone number appeared only in search snippets and was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-048",
+      "name": "Kohl Baxter",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://kbcustomtackle.com/pages/about",
+          "source_type": "operator_site",
+          "locator": "KB Custom Tackle about page names Kohl Baxter as founder and a Northwest Washington fishing guide.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Kohl Baxter with an email and no website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://kbcustomtackle.com/",
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://kbcustomtackle.com/pages/about",
+              "source_type": "operator_site",
+              "locator": "About page identifies KB Custom Tackle and Kohl Baxter.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Northwest Washington"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://kbcustomtackle.com/pages/about",
+              "source_type": "operator_site",
+              "locator": "About page calls Kohl Baxter a Northwest Washington fishing guide.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Kohl Baxter is listed by the Washington State Guides Association and is named on the KB Custom Tackle about page as the founder of that tackle business. The same page describes him as a Northwest Washington fishing guide with more than ten years on the water. The pages reviewed do not publish a current trip list, rivers, or phone number.",
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://kbcustomtackle.com/pages/about",
+              "source_type": "operator_site",
+              "locator": "About page names Kohl Baxter and describes the tackle business.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Kohl Baxter.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Salmon and steelhead are mentioned as fish the tackle is tested on, not as a published current trip menu, so species were left null.",
+        "A personal resume page was not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-061",
+      "name": "Nate Hayes",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Nate Hayes / Hayes Outdoor Adventures with a Visit Instagram label. The saved HTML href points at topflyguides.com, which belongs to a different guide.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Nate Hayes is listed by the Washington State Guides Association under the business name Hayes Outdoor Adventures. The member directory labels the contact as Instagram and does not publish a phone number. No trip waters or species were verified from a page that names this guide.",
+          "confidence": 0.7,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Nate Hayes / Hayes Outdoor Adventures.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Do not use Top Fly Guides pages. Those describe Nathan Schepker, a different WSGA member.",
+        "The WSGA Instagram href appears to be a directory error and was not treated as Hayes's website."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-066",
+      "name": "Robert Fittro",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Robert Fittro with an email and no website or business name.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Robert Fittro is listed by the Washington State Guides Association as a member guide. The directory publishes an email contact and does not list a business website.",
+          "confidence": 0.7,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Robert Fittro.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Phone numbers and trip claims from Facebook scrapes and business-filing sites were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-072",
+      "name": "Sean Orr",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Sean Orr / RWA West Fishing Adventures and links a Facebook profile.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "http://washingtonwestfishing.blogspot.com/",
+          "source_type": "operator_site",
+          "locator": "Blog posts by Sean Orr for Washington West Fishing Adventures; latest visible post is November 2013.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Sean Orr is listed by the Washington State Guides Association as RWA West Fishing Adventures, and the directory link is a Facebook profile. A blog posted under the name Washington West Fishing Adventures and signed by Sean Orr last shows posts from 2013. Those old posts were not used as current trip offerings.",
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Sean Orr.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "http://washingtonwestfishing.blogspot.com/",
+              "source_type": "operator_site",
+              "locator": "Blog identifies Sean Orr and shows 2012-2013 posts.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "The 2013 blog is dated and was not treated as a current website.",
+        "Facebook-scrape phones and species lists were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-074",
+      "name": "Thomas Browning",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://kastking.com/pages/pro-guide",
+          "source_type": "industry_directory",
+          "locator": "KastKing pro guide page lists Tom Browning, Browning's Sportfishing, a website, species, Washington State, and a phone.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Thomas Browning / Browning's Sportfishing with an email.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": {
+          "value": "509-480-3918",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://kastking.com/pages/pro-guide",
+              "source_type": "industry_directory",
+              "locator": "Tom Browning block lists phone 509-480-3918.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Salmon",
+            "Steelhead"
+          ],
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://kastking.com/pages/pro-guide",
+              "source_type": "industry_directory",
+              "locator": "Tom Browning block lists target species Salmon/Steelhead.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Washington State"
+          ],
+          "confidence": 0.74,
+          "sources": [
+            {
+              "url": "https://kastking.com/pages/pro-guide",
+              "source_type": "industry_directory",
+              "locator": "Tom Browning block lists location Washington State.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Thomas Browning is listed by the Washington State Guides Association as Browning's Sportfishing. KastKing's pro-guide page lists that business in Washington State, with salmon and steelhead as target species and a published phone number. The operator website could not be loaded in this review, so rivers and trip types were not filled.",
+          "confidence": 0.76,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Thomas Browning.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://kastking.com/pages/pro-guide",
+              "source_type": "industry_directory",
+              "locator": "KastKing lists Browning's Sportfishing contact and species.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "browningssportfishing.com returned 403 or dropped the connection, so the website field was left null and the site was not classified as dead. Web presence is provisional because a website URL is published but the page was not retrieved.",
+        "A 2020 KastKing news post names Tom Browning with Browning's Sportfishing but does not add trip waters."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-077",
+      "name": "Todd Stoffel",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Todd Stoffel / Stoffel Sportfishing and links https://stoffelsportfishing.com/.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": null
+      },
+      "notes": [
+        "The WSGA website could not be loaded from this environment. It was not classified as dead, and no trip facts were taken from snippets.",
+        "Website field left null because the page was not retrieved. Web presence is provisional because a website URL is published but the page was not retrieved."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-080",
+      "name": "Tyler Jackson",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "social_only",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Tyler Jackson / Jackson Outdoors and links a Facebook page.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Tyler Jackson is listed by the Washington State Guides Association as Jackson Outdoors. The member directory links a Facebook page rather than a guide website. No phone, species, or waters were verified from a page that names this guide.",
+          "confidence": 0.7,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Tyler Jackson / Jackson Outdoors.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "jackson-outdoors.square.site returned a page titled Jackson Outdoors, but the retrieved HTML did not name Tyler Jackson or publish trip facts, so it was not used.",
+        "Business-filing phone numbers were not used."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-081",
+      "name": "Verdie Goodner",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "no_website",
+      "web_presence_sources": [
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists Verdie Goodner / Goodner's Guide Service with an email and no website.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://salishguide.com/guides/goodners-guide-service/",
+          "source_type": "third_party_directory",
+          "locator": "Salish Guide names Verdie Goodner and says it has no phone or website.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": null,
+        "phone": null,
+        "advertised_species": null,
+        "advertised_waters": null,
+        "advertised_locations": null,
+        "advertised_trip_types": null,
+        "description": {
+          "value": "Verdie Goodner is listed by the Washington State Guides Association as Goodner's Guide Service. The member directory publishes an email contact and does not list a website.",
+          "confidence": 0.72,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA member entry for Verdie Goodner.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "Business-filing scrapes disagree on status and were not used for phone or location."
+      ],
+      "research_status": "reviewed"
+    },
+    {
+      "guide_id": "wa-085",
+      "name": "William Stoll",
+      "state": "WA",
+      "publication_approved": false,
+      "web_presence": "solid_site",
+      "web_presence_sources": [
+        {
+          "url": "https://miracleadventuresfishing.com/",
+          "source_type": "operator_site",
+          "locator": "Miracle Adventures Guide Service home page lists trips, western Washington, and a phone.",
+          "reviewed_on": "2026-12-27"
+        },
+        {
+          "url": "https://waguidesassociation.org/our-members/",
+          "source_type": "industry_directory",
+          "locator": "WSGA lists William Stoll / Miracle Lead Adventures and links https://miracleadventuresfishing.com/.",
+          "reviewed_on": "2026-12-27"
+        }
+      ],
+      "fields": {
+        "website": {
+          "value": "https://miracleadventuresfishing.com/",
+          "confidence": 0.8,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA website link for William Stoll.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://miracleadventuresfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Home page identifies Miracle Adventures Guide Service.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "phone": {
+          "value": "253-250-3867",
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://miracleadventuresfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Home page says to text or call 253-250-3867.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_species": {
+          "value": [
+            "Steelhead",
+            "Chinook salmon",
+            "Coho salmon"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://miracleadventuresfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Trip blocks list hatchery winter steelhead, spring Chinook, trophy wild steelhead, and fall coho.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_waters": null,
+        "advertised_locations": {
+          "value": [
+            "Western Washington"
+          ],
+          "confidence": 0.86,
+          "sources": [
+            {
+              "url": "https://miracleadventuresfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Each trip block lists location as Western Washington.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "advertised_trip_types": {
+          "value": [
+            "Drift boat"
+          ],
+          "confidence": 0.88,
+          "sources": [
+            {
+              "url": "https://miracleadventuresfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Trip blocks list boat type as drift.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        },
+        "description": {
+          "value": "William Stoll is listed by the Washington State Guides Association as Miracle Lead Adventures, and the directory links Miracle Adventures Guide Service. That site advertises drift-boat trips in western Washington for hatchery winter steelhead, wild steelhead, spring Chinook, and fall coho. The site does not name Stoll, so the identity match rests on the association website link.",
+          "confidence": 0.78,
+          "sources": [
+            {
+              "url": "https://waguidesassociation.org/our-members/",
+              "source_type": "industry_directory",
+              "locator": "WSGA links William Stoll to miracleadventuresfishing.com.",
+              "reviewed_on": "2026-12-27"
+            },
+            {
+              "url": "https://miracleadventuresfishing.com/",
+              "source_type": "operator_site",
+              "locator": "Home page describes the drift trips, species, region, and phone.",
+              "reviewed_on": "2026-12-27"
+            }
+          ]
+        }
+      },
+      "notes": [
+        "No specific rivers were named on the operator home page.",
+        "Business-filing scrapes were not used for location."
+      ],
+      "research_status": "reviewed"
+    }
+  ]
+}
