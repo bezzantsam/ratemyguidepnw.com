@@ -8,3 +8,6 @@ node_modules/
 
 outputs/editorial-review/
 outputs/editorial-preview/
+docs/research/enrichment/private/
+__pycache__/
+*.pyc

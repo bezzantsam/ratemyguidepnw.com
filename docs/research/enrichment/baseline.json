@@ -1,0 +1,1242 @@
+{
+  "schema_version": 1,
+  "publication_approved": false,
+  "listing_count": 9152,
+  "fields": [
+    "website",
+    "phone",
+    "advertised_species",
+    "advertised_waters",
+    "advertised_locations",
+    "advertised_trip_types",
+    "description"
+  ],
+  "missing_totals": {
+    "website": 2714,
+    "phone": 9152,
+    "advertised_species": 1915,
+    "advertised_waters": 5820,
+    "advertised_locations": 1132,
+    "advertised_trip_types": 9133,
+    "description": 9152
+  },
+  "missing_pct_totals": {
+    "website": 29.7,
+    "phone": 100.0,
+    "advertised_species": 20.9,
+    "advertised_waters": 63.6,
+    "advertised_locations": 12.4,
+    "advertised_trip_types": 99.8,
+    "description": 100.0
+  },
+  "states": [
+    {
+      "state": "WA",
+      "state_name": "Washington",
+      "listings": 158,
+      "held": 0,
+      "missing": {
+        "website": 158,
+        "phone": 158,
+        "advertised_species": 39,
+        "advertised_waters": 56,
+        "advertised_locations": 106,
+        "advertised_trip_types": 155,
+        "description": 158
+      },
+      "missing_pct": {
+        "website": 100.0,
+        "phone": 100.0,
+        "advertised_species": 24.7,
+        "advertised_waters": 35.4,
+        "advertised_locations": 67.1,
+        "advertised_trip_types": 98.1,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "OR",
+      "state_name": "Oregon",
+      "listings": 1027,
+      "held": 3,
+      "missing": {
+        "website": 436,
+        "phone": 1027,
+        "advertised_species": 555,
+        "advertised_waters": 609,
+        "advertised_locations": 1026,
+        "advertised_trip_types": 1011,
+        "description": 1027
+      },
+      "missing_pct": {
+        "website": 42.5,
+        "phone": 100.0,
+        "advertised_species": 54.0,
+        "advertised_waters": 59.3,
+        "advertised_locations": 99.9,
+        "advertised_trip_types": 98.4,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "ID",
+      "state_name": "Idaho",
+      "listings": 72,
+      "held": 0,
+      "missing": {
+        "website": 2,
+        "phone": 72,
+        "advertised_species": 1,
+        "advertised_waters": 27,
+        "advertised_locations": 0,
+        "advertised_trip_types": 72,
+        "description": 72
+      },
+      "missing_pct": {
+        "website": 2.8,
+        "phone": 100.0,
+        "advertised_species": 1.4,
+        "advertised_waters": 37.5,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "AK",
+      "state_name": "Alaska",
+      "listings": 300,
+      "held": 0,
+      "missing": {
+        "website": 9,
+        "phone": 300,
+        "advertised_species": 6,
+        "advertised_waters": 206,
+        "advertised_locations": 0,
+        "advertised_trip_types": 300,
+        "description": 300
+      },
+      "missing_pct": {
+        "website": 3.0,
+        "phone": 100.0,
+        "advertised_species": 2.0,
+        "advertised_waters": 68.7,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "CA",
+      "state_name": "California",
+      "listings": 281,
+      "held": 0,
+      "missing": {
+        "website": 11,
+        "phone": 281,
+        "advertised_species": 11,
+        "advertised_waters": 149,
+        "advertised_locations": 0,
+        "advertised_trip_types": 281,
+        "description": 281
+      },
+      "missing_pct": {
+        "website": 3.9,
+        "phone": 100.0,
+        "advertised_species": 3.9,
+        "advertised_waters": 53.0,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "MT",
+      "state_name": "Montana",
+      "listings": 179,
+      "held": 0,
+      "missing": {
+        "website": 10,
+        "phone": 179,
+        "advertised_species": 6,
+        "advertised_waters": 118,
+        "advertised_locations": 0,
+        "advertised_trip_types": 179,
+        "description": 179
+      },
+      "missing_pct": {
+        "website": 5.6,
+        "phone": 100.0,
+        "advertised_species": 3.4,
+        "advertised_waters": 65.9,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "AL",
+      "state_name": "Alabama",
+      "listings": 238,
+      "held": 0,
+      "missing": {
+        "website": 91,
+        "phone": 238,
+        "advertised_species": 16,
+        "advertised_waters": 161,
+        "advertised_locations": 0,
+        "advertised_trip_types": 238,
+        "description": 238
+      },
+      "missing_pct": {
+        "website": 38.2,
+        "phone": 100.0,
+        "advertised_species": 6.7,
+        "advertised_waters": 67.6,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "AR",
+      "state_name": "Arkansas",
+      "listings": 98,
+      "held": 0,
+      "missing": {
+        "website": 18,
+        "phone": 98,
+        "advertised_species": 5,
+        "advertised_waters": 51,
+        "advertised_locations": 0,
+        "advertised_trip_types": 98,
+        "description": 98
+      },
+      "missing_pct": {
+        "website": 18.4,
+        "phone": 100.0,
+        "advertised_species": 5.1,
+        "advertised_waters": 52.0,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "AZ",
+      "state_name": "Arizona",
+      "listings": 50,
+      "held": 0,
+      "missing": {
+        "website": 13,
+        "phone": 50,
+        "advertised_species": 4,
+        "advertised_waters": 30,
+        "advertised_locations": 0,
+        "advertised_trip_types": 50,
+        "description": 50
+      },
+      "missing_pct": {
+        "website": 26.0,
+        "phone": 100.0,
+        "advertised_species": 8.0,
+        "advertised_waters": 60.0,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "CO",
+      "state_name": "Colorado",
+      "listings": 133,
+      "held": 0,
+      "missing": {
+        "website": 10,
+        "phone": 133,
+        "advertised_species": 5,
+        "advertised_waters": 95,
+        "advertised_locations": 0,
+        "advertised_trip_types": 133,
+        "description": 133
+      },
+      "missing_pct": {
+        "website": 7.5,
+        "phone": 100.0,
+        "advertised_species": 3.8,
+        "advertised_waters": 71.4,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "CT",
+      "state_name": "Connecticut",
+      "listings": 99,
+      "held": 0,
+      "missing": {
+        "website": 24,
+        "phone": 99,
+        "advertised_species": 18,
+        "advertised_waters": 72,
+        "advertised_locations": 0,
+        "advertised_trip_types": 99,
+        "description": 99
+      },
+      "missing_pct": {
+        "website": 24.2,
+        "phone": 100.0,
+        "advertised_species": 18.2,
+        "advertised_waters": 72.7,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "DE",
+      "state_name": "Delaware",
+      "listings": 44,
+      "held": 0,
+      "missing": {
+        "website": 10,
+        "phone": 44,
+        "advertised_species": 4,
+        "advertised_waters": 30,
+        "advertised_locations": 0,
+        "advertised_trip_types": 44,
+        "description": 44
+      },
+      "missing_pct": {
+        "website": 22.7,
+        "phone": 100.0,
+        "advertised_species": 9.1,
+        "advertised_waters": 68.2,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "FL",
+      "state_name": "Florida",
+      "listings": 966,
+      "held": 0,
+      "missing": {
+        "website": 425,
+        "phone": 966,
+        "advertised_species": 95,
+        "advertised_waters": 850,
+        "advertised_locations": 0,
+        "advertised_trip_types": 966,
+        "description": 966
+      },
+      "missing_pct": {
+        "website": 44.0,
+        "phone": 100.0,
+        "advertised_species": 9.8,
+        "advertised_waters": 88.0,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "GA",
+      "state_name": "Georgia",
+      "listings": 102,
+      "held": 0,
+      "missing": {
+        "website": 4,
+        "phone": 102,
+        "advertised_species": 2,
+        "advertised_waters": 63,
+        "advertised_locations": 0,
+        "advertised_trip_types": 102,
+        "description": 102
+      },
+      "missing_pct": {
+        "website": 3.9,
+        "phone": 100.0,
+        "advertised_species": 2.0,
+        "advertised_waters": 61.8,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "HI",
+      "state_name": "Hawaii",
+      "listings": 121,
+      "held": 0,
+      "missing": {
+        "website": 1,
+        "phone": 121,
+        "advertised_species": 9,
+        "advertised_waters": 92,
+        "advertised_locations": 0,
+        "advertised_trip_types": 121,
+        "description": 121
+      },
+      "missing_pct": {
+        "website": 0.8,
+        "phone": 100.0,
+        "advertised_species": 7.4,
+        "advertised_waters": 76.0,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "IA",
+      "state_name": "Iowa",
+      "listings": 37,
+      "held": 0,
+      "missing": {
+        "website": 8,
+        "phone": 37,
+        "advertised_species": 5,
+        "advertised_waters": 20,
+        "advertised_locations": 0,
+        "advertised_trip_types": 37,
+        "description": 37
+      },
+      "missing_pct": {
+        "website": 21.6,
+        "phone": 100.0,
+        "advertised_species": 13.5,
+        "advertised_waters": 54.1,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "IL",
+      "state_name": "Illinois",
+      "listings": 82,
+      "held": 0,
+      "missing": {
+        "website": 18,
+        "phone": 82,
+        "advertised_species": 1,
+        "advertised_waters": 37,
+        "advertised_locations": 0,
+        "advertised_trip_types": 82,
+        "description": 82
+      },
+      "missing_pct": {
+        "website": 22.0,
+        "phone": 100.0,
+        "advertised_species": 1.2,
+        "advertised_waters": 45.1,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "IN",
+      "state_name": "Indiana",
+      "listings": 38,
+      "held": 0,
+      "missing": {
+        "website": 10,
+        "phone": 38,
+        "advertised_species": 6,
+        "advertised_waters": 25,
+        "advertised_locations": 0,
+        "advertised_trip_types": 38,
+        "description": 38
+      },
+      "missing_pct": {
+        "website": 26.3,
+        "phone": 100.0,
+        "advertised_species": 15.8,
+        "advertised_waters": 65.8,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "KS",
+      "state_name": "Kansas",
+      "listings": 42,
+      "held": 0,
+      "missing": {
+        "website": 16,
+        "phone": 42,
+        "advertised_species": 17,
+        "advertised_waters": 24,
+        "advertised_locations": 0,
+        "advertised_trip_types": 42,
+        "description": 42
+      },
+      "missing_pct": {
+        "website": 38.1,
+        "phone": 100.0,
+        "advertised_species": 40.5,
+        "advertised_waters": 57.1,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "KY",
+      "state_name": "Kentucky",
+      "listings": 107,
+      "held": 0,
+      "missing": {
+        "website": 68,
+        "phone": 107,
+        "advertised_species": 51,
+        "advertised_waters": 81,
+        "advertised_locations": 0,
+        "advertised_trip_types": 107,
+        "description": 107
+      },
+      "missing_pct": {
+        "website": 63.6,
+        "phone": 100.0,
+        "advertised_species": 47.7,
+        "advertised_waters": 75.7,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "LA",
+      "state_name": "Louisiana",
+      "listings": 189,
+      "held": 0,
+      "missing": {
+        "website": 36,
+        "phone": 189,
+        "advertised_species": 9,
+        "advertised_waters": 169,
+        "advertised_locations": 0,
+        "advertised_trip_types": 189,
+        "description": 189
+      },
+      "missing_pct": {
+        "website": 19.0,
+        "phone": 100.0,
+        "advertised_species": 4.8,
+        "advertised_waters": 89.4,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "MA",
+      "state_name": "Massachusetts",
+      "listings": 154,
+      "held": 0,
+      "missing": {
+        "website": 2,
+        "phone": 154,
+        "advertised_species": 6,
+        "advertised_waters": 106,
+        "advertised_locations": 0,
+        "advertised_trip_types": 154,
+        "description": 154
+      },
+      "missing_pct": {
+        "website": 1.3,
+        "phone": 100.0,
+        "advertised_species": 3.9,
+        "advertised_waters": 68.8,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "MD",
+      "state_name": "Maryland",
+      "listings": 182,
+      "held": 0,
+      "missing": {
+        "website": 55,
+        "phone": 182,
+        "advertised_species": 47,
+        "advertised_waters": 100,
+        "advertised_locations": 0,
+        "advertised_trip_types": 182,
+        "description": 182
+      },
+      "missing_pct": {
+        "website": 30.2,
+        "phone": 100.0,
+        "advertised_species": 25.8,
+        "advertised_waters": 54.9,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "ME",
+      "state_name": "Maine",
+      "listings": 125,
+      "held": 0,
+      "missing": {
+        "website": 16,
+        "phone": 125,
+        "advertised_species": 4,
+        "advertised_waters": 88,
+        "advertised_locations": 0,
+        "advertised_trip_types": 125,
+        "description": 125
+      },
+      "missing_pct": {
+        "website": 12.8,
+        "phone": 100.0,
+        "advertised_species": 3.2,
+        "advertised_waters": 70.4,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "MI",
+      "state_name": "Michigan",
+      "listings": 272,
+      "held": 0,
+      "missing": {
+        "website": 35,
+        "phone": 272,
+        "advertised_species": 20,
+        "advertised_waters": 204,
+        "advertised_locations": 0,
+        "advertised_trip_types": 272,
+        "description": 272
+      },
+      "missing_pct": {
+        "website": 12.9,
+        "phone": 100.0,
+        "advertised_species": 7.4,
+        "advertised_waters": 75.0,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "MN",
+      "state_name": "Minnesota",
+      "listings": 192,
+      "held": 0,
+      "missing": {
+        "website": 26,
+        "phone": 192,
+        "advertised_species": 5,
+        "advertised_waters": 104,
+        "advertised_locations": 0,
+        "advertised_trip_types": 192,
+        "description": 192
+      },
+      "missing_pct": {
+        "website": 13.5,
+        "phone": 100.0,
+        "advertised_species": 2.6,
+        "advertised_waters": 54.2,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "MO",
+      "state_name": "Missouri",
+      "listings": 100,
+      "held": 0,
+      "missing": {
+        "website": 30,
+        "phone": 100,
+        "advertised_species": 1,
+        "advertised_waters": 78,
+        "advertised_locations": 0,
+        "advertised_trip_types": 100,
+        "description": 100
+      },
+      "missing_pct": {
+        "website": 30.0,
+        "phone": 100.0,
+        "advertised_species": 1.0,
+        "advertised_waters": 78.0,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "MS",
+      "state_name": "Mississippi",
+      "listings": 116,
+      "held": 0,
+      "missing": {
+        "website": 55,
+        "phone": 116,
+        "advertised_species": 8,
+        "advertised_waters": 60,
+        "advertised_locations": 0,
+        "advertised_trip_types": 116,
+        "description": 116
+      },
+      "missing_pct": {
+        "website": 47.4,
+        "phone": 100.0,
+        "advertised_species": 6.9,
+        "advertised_waters": 51.7,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "NC",
+      "state_name": "North Carolina",
+      "listings": 225,
+      "held": 0,
+      "missing": {
+        "website": 23,
+        "phone": 225,
+        "advertised_species": 7,
+        "advertised_waters": 180,
+        "advertised_locations": 0,
+        "advertised_trip_types": 225,
+        "description": 225
+      },
+      "missing_pct": {
+        "website": 10.2,
+        "phone": 100.0,
+        "advertised_species": 3.1,
+        "advertised_waters": 80.0,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "ND",
+      "state_name": "North Dakota",
+      "listings": 47,
+      "held": 0,
+      "missing": {
+        "website": 8,
+        "phone": 47,
+        "advertised_species": 9,
+        "advertised_waters": 10,
+        "advertised_locations": 0,
+        "advertised_trip_types": 47,
+        "description": 47
+      },
+      "missing_pct": {
+        "website": 17.0,
+        "phone": 100.0,
+        "advertised_species": 19.1,
+        "advertised_waters": 21.3,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "NE",
+      "state_name": "Nebraska",
+      "listings": 25,
+      "held": 0,
+      "missing": {
+        "website": 7,
+        "phone": 25,
+        "advertised_species": 10,
+        "advertised_waters": 14,
+        "advertised_locations": 0,
+        "advertised_trip_types": 25,
+        "description": 25
+      },
+      "missing_pct": {
+        "website": 28.0,
+        "phone": 100.0,
+        "advertised_species": 40.0,
+        "advertised_waters": 56.0,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "NH",
+      "state_name": "New Hampshire",
+      "listings": 63,
+      "held": 0,
+      "missing": {
+        "website": 1,
+        "phone": 63,
+        "advertised_species": 2,
+        "advertised_waters": 35,
+        "advertised_locations": 0,
+        "advertised_trip_types": 63,
+        "description": 63
+      },
+      "missing_pct": {
+        "website": 1.6,
+        "phone": 100.0,
+        "advertised_species": 3.2,
+        "advertised_waters": 55.6,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "NJ",
+      "state_name": "New Jersey",
+      "listings": 150,
+      "held": 0,
+      "missing": {
+        "website": 7,
+        "phone": 150,
+        "advertised_species": 9,
+        "advertised_waters": 113,
+        "advertised_locations": 0,
+        "advertised_trip_types": 150,
+        "description": 150
+      },
+      "missing_pct": {
+        "website": 4.7,
+        "phone": 100.0,
+        "advertised_species": 6.0,
+        "advertised_waters": 75.3,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "NM",
+      "state_name": "New Mexico",
+      "listings": 93,
+      "held": 0,
+      "missing": {
+        "website": 37,
+        "phone": 93,
+        "advertised_species": 46,
+        "advertised_waters": 25,
+        "advertised_locations": 0,
+        "advertised_trip_types": 93,
+        "description": 93
+      },
+      "missing_pct": {
+        "website": 39.8,
+        "phone": 100.0,
+        "advertised_species": 49.5,
+        "advertised_waters": 26.9,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "NV",
+      "state_name": "Nevada",
+      "listings": 45,
+      "held": 0,
+      "missing": {
+        "website": 2,
+        "phone": 45,
+        "advertised_species": 4,
+        "advertised_waters": 11,
+        "advertised_locations": 0,
+        "advertised_trip_types": 45,
+        "description": 45
+      },
+      "missing_pct": {
+        "website": 4.4,
+        "phone": 100.0,
+        "advertised_species": 8.9,
+        "advertised_waters": 24.4,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "NY",
+      "state_name": "New York",
+      "listings": 577,
+      "held": 0,
+      "missing": {
+        "website": 245,
+        "phone": 577,
+        "advertised_species": 228,
+        "advertised_waters": 394,
+        "advertised_locations": 0,
+        "advertised_trip_types": 577,
+        "description": 577
+      },
+      "missing_pct": {
+        "website": 42.5,
+        "phone": 100.0,
+        "advertised_species": 39.5,
+        "advertised_waters": 68.3,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "OH",
+      "state_name": "Ohio",
+      "listings": 452,
+      "held": 0,
+      "missing": {
+        "website": 246,
+        "phone": 452,
+        "advertised_species": 229,
+        "advertised_waters": 68,
+        "advertised_locations": 0,
+        "advertised_trip_types": 452,
+        "description": 452
+      },
+      "missing_pct": {
+        "website": 54.4,
+        "phone": 100.0,
+        "advertised_species": 50.7,
+        "advertised_waters": 15.0,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "OK",
+      "state_name": "Oklahoma",
+      "listings": 256,
+      "held": 0,
+      "missing": {
+        "website": 181,
+        "phone": 256,
+        "advertised_species": 145,
+        "advertised_waters": 56,
+        "advertised_locations": 0,
+        "advertised_trip_types": 256,
+        "description": 256
+      },
+      "missing_pct": {
+        "website": 70.7,
+        "phone": 100.0,
+        "advertised_species": 56.6,
+        "advertised_waters": 21.9,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "PA",
+      "state_name": "Pennsylvania",
+      "listings": 327,
+      "held": 0,
+      "missing": {
+        "website": 156,
+        "phone": 327,
+        "advertised_species": 172,
+        "advertised_waters": 253,
+        "advertised_locations": 0,
+        "advertised_trip_types": 327,
+        "description": 327
+      },
+      "missing_pct": {
+        "website": 47.7,
+        "phone": 100.0,
+        "advertised_species": 52.6,
+        "advertised_waters": 77.4,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "RI",
+      "state_name": "Rhode Island",
+      "listings": 76,
+      "held": 0,
+      "missing": {
+        "website": 13,
+        "phone": 76,
+        "advertised_species": 6,
+        "advertised_waters": 64,
+        "advertised_locations": 0,
+        "advertised_trip_types": 76,
+        "description": 76
+      },
+      "missing_pct": {
+        "website": 17.1,
+        "phone": 100.0,
+        "advertised_species": 7.9,
+        "advertised_waters": 84.2,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "SC",
+      "state_name": "South Carolina",
+      "listings": 146,
+      "held": 0,
+      "missing": {
+        "website": 3,
+        "phone": 146,
+        "advertised_species": 12,
+        "advertised_waters": 87,
+        "advertised_locations": 0,
+        "advertised_trip_types": 146,
+        "description": 146
+      },
+      "missing_pct": {
+        "website": 2.1,
+        "phone": 100.0,
+        "advertised_species": 8.2,
+        "advertised_waters": 59.6,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "SD",
+      "state_name": "South Dakota",
+      "listings": 58,
+      "held": 0,
+      "missing": {
+        "website": 4,
+        "phone": 58,
+        "advertised_species": 5,
+        "advertised_waters": 32,
+        "advertised_locations": 0,
+        "advertised_trip_types": 58,
+        "description": 58
+      },
+      "missing_pct": {
+        "website": 6.9,
+        "phone": 100.0,
+        "advertised_species": 8.6,
+        "advertised_waters": 55.2,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "TN",
+      "state_name": "Tennessee",
+      "listings": 94,
+      "held": 0,
+      "missing": {
+        "website": 6,
+        "phone": 94,
+        "advertised_species": 5,
+        "advertised_waters": 63,
+        "advertised_locations": 0,
+        "advertised_trip_types": 94,
+        "description": 94
+      },
+      "missing_pct": {
+        "website": 6.4,
+        "phone": 100.0,
+        "advertised_species": 5.3,
+        "advertised_waters": 67.0,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "TX",
+      "state_name": "Texas",
+      "listings": 447,
+      "held": 0,
+      "missing": {
+        "website": 100,
+        "phone": 447,
+        "advertised_species": 33,
+        "advertised_waters": 346,
+        "advertised_locations": 0,
+        "advertised_trip_types": 447,
+        "description": 447
+      },
+      "missing_pct": {
+        "website": 22.4,
+        "phone": 100.0,
+        "advertised_species": 7.4,
+        "advertised_waters": 77.4,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "UT",
+      "state_name": "Utah",
+      "listings": 64,
+      "held": 0,
+      "missing": {
+        "website": 1,
+        "phone": 64,
+        "advertised_species": 1,
+        "advertised_waters": 24,
+        "advertised_locations": 0,
+        "advertised_trip_types": 64,
+        "description": 64
+      },
+      "missing_pct": {
+        "website": 1.6,
+        "phone": 100.0,
+        "advertised_species": 1.6,
+        "advertised_waters": 37.5,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "VA",
+      "state_name": "Virginia",
+      "listings": 152,
+      "held": 0,
+      "missing": {
+        "website": 43,
+        "phone": 152,
+        "advertised_species": 6,
+        "advertised_waters": 112,
+        "advertised_locations": 0,
+        "advertised_trip_types": 152,
+        "description": 152
+      },
+      "missing_pct": {
+        "website": 28.3,
+        "phone": 100.0,
+        "advertised_species": 3.9,
+        "advertised_waters": 73.7,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "VT",
+      "state_name": "Vermont",
+      "listings": 44,
+      "held": 0,
+      "missing": {
+        "website": 2,
+        "phone": 44,
+        "advertised_species": 3,
+        "advertised_waters": 36,
+        "advertised_locations": 0,
+        "advertised_trip_types": 44,
+        "description": 44
+      },
+      "missing_pct": {
+        "website": 4.5,
+        "phone": 100.0,
+        "advertised_species": 6.8,
+        "advertised_waters": 81.8,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "WI",
+      "state_name": "Wisconsin",
+      "listings": 174,
+      "held": 0,
+      "missing": {
+        "website": 20,
+        "phone": 174,
+        "advertised_species": 5,
+        "advertised_waters": 106,
+        "advertised_locations": 0,
+        "advertised_trip_types": 174,
+        "description": 174
+      },
+      "missing_pct": {
+        "website": 11.5,
+        "phone": 100.0,
+        "advertised_species": 2.9,
+        "advertised_waters": 60.9,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "WV",
+      "state_name": "West Virginia",
+      "listings": 44,
+      "held": 0,
+      "missing": {
+        "website": 12,
+        "phone": 44,
+        "advertised_species": 5,
+        "advertised_waters": 28,
+        "advertised_locations": 0,
+        "advertised_trip_types": 44,
+        "description": 44
+      },
+      "missing_pct": {
+        "website": 27.3,
+        "phone": 100.0,
+        "advertised_species": 11.4,
+        "advertised_waters": 63.6,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    },
+    {
+      "state": "WY",
+      "state_name": "Wyoming",
+      "listings": 89,
+      "held": 0,
+      "missing": {
+        "website": 0,
+        "phone": 89,
+        "advertised_species": 17,
+        "advertised_waters": 58,
+        "advertised_locations": 0,
+        "advertised_trip_types": 89,
+        "description": 89
+      },
+      "missing_pct": {
+        "website": 0.0,
+        "phone": 100.0,
+        "advertised_species": 19.1,
+        "advertised_waters": 65.2,
+        "advertised_locations": 0.0,
+        "advertised_trip_types": 100.0,
+        "description": 100.0
+      }
+    }
+  ],
+  "notes": [
+    "Counts use published repository snapshots only; no database was queried.",
+    "Washington and Oregon directory rows are separate from the 48-state national profile files.",
+    "Phone and description are unpublished on current listings, so those fields start fully missing.",
+    "Public-page claims and approved attributes count as existing species, waters, and trip types.",
+    "Oregon registry websites count as existing website values even when the stored value lacks a scheme.",
+    "National profile locations count as ports or towns; location text that names a waterbody also counts as waters."
+  ]
+}
