@@ -30,7 +30,7 @@ test('ordinary production data contains no synthetic discovery or unapproved con
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'home does not overflow');
   await page.setViewportSize({width:1280,height:800});
   await page.goto(`${origin}/guides`,{waitUntil:'networkidle'});
-  await page.getByRole('heading',{name:'Find a fishing guide',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Find your fishing guide.',exact:true}).waitFor();
   const introduction=await page.locator('main > p.lead').innerText();
   assert.match(introduction,/Browse [\d,]+ Oregon and Washington guide listings\./);
   assert.doesNotMatch(introduction,/shared captains appear once/i);
