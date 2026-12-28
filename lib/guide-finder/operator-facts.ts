@@ -2,6 +2,8 @@ import geography from '../national-profiles/macro-regions.json';
 import { resolveScope } from '../scoped-search/core';
 import { asksForAction } from './names';
 import type { Card, FinderLink, ReviewQuote } from './types';
+import type { Env } from './config';
+import { fisheryEnabled } from './fishery-knowledge';
 import type { DirectoryAdapter } from './directory-adapter';
 import type { CatalogSearch } from './search';
 import { ASKS_NATIONAL, cardForProfile, profileHrefOf } from './reviews';
@@ -17,9 +19,33 @@ export interface OperatorIndex {
   names?: Record<string, string[]>;
 }
 // Data is validated by the offline index builder. Keep TypeScript from inferring one enormous union of guide objects.
-export function getOperatorIndex(): OperatorIndex {
+export function getOperatorIndex(env: Env = process.env): OperatorIndex {
   // The server module loader caches this large asset after its first real question.
-  return require('./operator-index.json') as OperatorIndex;
+  const base = require('./operator-index.json') as OperatorIndex;
+  if (!fisheryEnabled(env)) return base;
+  return withOverlay ??= mergeOverlay(base, require('./operator-overlay.json') as OperatorOverlay);
+}
+
+/** Facts, waters and words added to the index by the offline builder (operator-overlay.json). Additive only. */
+export interface OperatorOverlay { guides: Omit<FactGuide, 'summary' | 'e'>[]; urls: string[]; facts: Record<string, Record<string, [number, number]>>; words: Record<string, string[]> }
+let withOverlay: OperatorIndex | undefined;
+/** A new index with the overlay's rows; the base is never changed, and a fact it already has keeps its own evidence. */
+export function mergeOverlay(base: OperatorIndex, overlay: OperatorOverlay): OperatorIndex {
+  const guide = [...base.guide];
+  const at = new Map(guide.map((row, position) => [row.id, position]));
+  for (const row of overlay.guides) if (!at.has(row.id)) { at.set(row.id, guide.length); guide.push({ ...row, summary: '', e: {} }); }
+  const index: Record<string, number[]> = { ...base.index };
+  for (const [id, facts] of Object.entries(overlay.facts)) {
+    const position = at.get(id);
+    if (position === undefined) continue;
+    const current = guide[position]!;
+    const fresh = Object.entries(facts).filter(([key]) => !current.e[key]);
+    guide[position] = { ...current, e: { ...current.e, ...Object.fromEntries(fresh.map(([key, [url, day]]) => [key, [base.urls.length + url, day]])) } };
+    for (const [key] of fresh) index[key] = [...(index[key] ?? []), position];
+  }
+  const merged = { ...base.words };
+  for (const [word, keys] of Object.entries(overlay.words)) merged[word] = [...new Set([...(merged[word] ?? []), ...keys])];
+  return { ...base, guide, urls: [...base.urls, ...overlay.urls], index, words: merged };
 }
 const words = (text: string) => text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const phrase = (hay: string, needle: string) => (' ' + hay + ' ').includes(' ' + needle + ' ');

@@ -24,6 +24,7 @@ import { buildExtras } from './extras';
 import type { DirectoryAdapter } from './directory-adapter';
 import type { ReviewSource } from './reviews';
 import type { ConditionsLookup } from './conditions';
+import type { FisheryIndex } from './fishery-knowledge';
 import type { ScopedSource } from './scoped';
 import { NoAnswerError, runAssistant, searchAnswer, speciesShown } from './engine';
 import type { ChatTurn, Provider } from './provider';
@@ -65,6 +66,8 @@ export interface HandlerDeps {
   reviews?: ReviewSource;
   /** Patch 56: live conditions (lib/conditions). Absent: no conditions answers and no get_conditions data. */
   conditions?: ConditionsLookup;
+  /** GUIDE_FINDER_FISHERY: fish and months by water (fishery-knowledge.ts), read per request. Absent: nothing changes. */
+  fishery?: () => FisheryIndex | undefined;
   /**
    * Trip requests (migration 69): the listings whose approved owner accepts them, as "J:sourceId". Absent, empty or
    * failing: no card offers a trip request and the assistant is told nothing about them.
@@ -172,6 +175,7 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
     if (body.context !== undefined && (typeof body.context !== 'object' || body.context === null || Array.isArray(body.context))) return json(400, { error: 'bad_request' });
     const pagePath = cleanPagePath((body.context as { path?: unknown } | undefined)?.path);
     const site = deps.site?.() ?? [];
+    const fishery = deps.fishery?.();
 
     const ip = clientIp(request.headers);
     const limiter = deps.limiter(config);
@@ -275,7 +279,7 @@ export function createHandler(deps: HandlerDeps): (request: Request) => Promise<
           if (refs.length > 0) send({ type: 'trip', refs, draft: tripDraft(question, history, deps.catalog), open: wantsTrip(question, history) });
         };
         const answerOptions = {
-          ...(trip ? { trip } : {}), ...(deps.operatorFacts ? { operatorFacts:deps.operatorFacts } : {}), ...(page ? { context: page } : {}), ...(site.length > 0 ? { site } : {}), ...(deps.reviews ? { reviews: deps.reviews } : {}), ...(deps.conditions ? { conditions: deps.conditions } : {}) };
+          ...(trip ? { trip } : {}), ...(deps.operatorFacts ? { operatorFacts:deps.operatorFacts } : {}), ...(page ? { context: page } : {}), ...(site.length > 0 ? { site } : {}), ...(deps.reviews ? { reviews: deps.reviews } : {}), ...(deps.conditions ? { conditions: deps.conditions } : {}), ...(fishery ? { fishery } : {}) };
         let siteAnswer = false;
         const runSearch = async (): Promise<void> => {
           const answer = await searchAnswer(deps.catalog, deps.directory, question, undefined, deps.scoped, answerOptions);

@@ -155,6 +155,8 @@ export interface FinderResult {
   links: FinderLink[];
   speciesShown: boolean;
   operatorMatched?: boolean;
+  /** The answer came from agency pages (fishery-knowledge.ts): show its links, which include the regulations page. */
+  fisheryMatched?: boolean;
   notice?: string;
   searchLink?: FinderLink;
   followups?: FollowupChip[];

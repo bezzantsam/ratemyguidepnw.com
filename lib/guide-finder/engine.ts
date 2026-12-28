@@ -41,6 +41,7 @@ import type { ConditionsLookup } from './conditions';
 import { CONDITIONS_RULES, conditionsAnswer } from './conditions';
 import type { PlaceConditions } from '../conditions';
 import { conditionsSources } from '../conditions/ask';
+import { FISHERY_RULES, fisheryAnswer, fisheryLinks, matchFishery, renderFishery, type FisheryIndex } from './fishery-knowledge';
 
 export type { CitedCard } from './types';
 
@@ -92,6 +93,8 @@ export interface AssistantOptions {
   conditions?: ConditionsLookup;
   /** Trip requests (migration 69). Absent: no trip rules in the prompt and no <trip_request> block. */
   trip?: TripContext;
+  /** GUIDE_FINDER_FISHERY: fish and months by water, from agency pages (fishery-knowledge.ts). Absent: answers and prompt as before. */
+  fishery?: FisheryIndex;
 }
 
 /** Patch 53: what the help bot adds to a search-mode answer. */
@@ -111,6 +114,8 @@ export interface AnswerOptions {
   conditions?: ConditionsLookup;
   /** Trip requests (migration 69): a booking request that matches a guide who takes them is pointed at the form on its card. */
   trip?: TripContext;
+  /** GUIDE_FINDER_FISHERY: fish and months by water, from agency pages (fishery-knowledge.ts). Absent: answers and prompt as before. */
+  fishery?: FisheryIndex;
 }
 
 /**
@@ -365,6 +370,22 @@ export async function searchAnswer(catalog: CatalogSearch, directory: DirectoryA
       };
     }
   }
+  // Fish and months at a water, from agency pages; then the listings that name that water themselves.
+  if (options.fishery) {
+    const match = matchFishery(asked, options.fishery, (text) => catalog.parseQuery(text).state, options.context?.state);
+    const text = fisheryAnswer(asked, match, options.fishery);
+    if (match && text) {
+      const water = match.via === 'water' && match.waters.length === 1 ? match.waters[0]!.n : undefined;
+      const named = water && scoped ? await scopedSearch({ scope: match.state!, text: water, limit: MAX_LIMIT }, scoped, catalog, directory).catch(() => undefined) : undefined;
+      const cards = (named?.result.rows ?? []).slice(0, SEARCH_CARDS).map((card, position): CitedCard => ({ ...withPilotEvidence(card), ref: `L${position + 1}` }));
+      const links = [...fisheryLinks(match, options.fishery), ...(cards.length > 0 && named?.result.scopedLink ? [named.result.scopedLink] : []), ...linksFor(cards)]
+        .filter((link, at, all) => all.findIndex((other) => other.href === link.href) === at);
+      return {
+        question: asked, mode: 'search', text: cards.length > 0 ? `${text}\nListings that name ${water} in their own details:` : text,
+        cards, total: cards.length > 0 ? named!.result.total : 0, links, speciesShown: hasSpeciesLines(cards), fisheryMatched: true, ...(notice ? { notice } : {}),
+      };
+    }
+  }
   const scope = ASKS_NATIONAL.test(asked) ? undefined : askScope(catalog, asked, options);
   const operator = profileEvidence ?? (options.operatorFacts && lookupOperatorFacts(asked, scope?.length === 1 ? scope[0] : undefined,undefined,options.operatorFacts));
   let named: SearchResult | undefined;
@@ -489,11 +510,17 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
   // The deep link of the last scoped search that had results: built by the site from the validated query, never by the model.
   let deepLink: FinderLink | undefined;
 
+  // Follow-ups ("and in May?") are matched with the place carried over from the angler's earlier turns.
+  const stateOf = (text: string): string | undefined => catalog.parseQuery(text).state;
+  const fishery = options.fishery && siteMatched.length === 0
+    ? matchFishery(options.question, options.fishery, stateOf, options.context?.state) ?? matchFishery(conversation.question, options.fishery, stateOf, options.context?.state)
+    : undefined;
+
   // The first message of a conversation with no place in it gets the clarifying question, with no model call.
   // In a follow-up the earlier turns may hold the place, so the model answers.
   const found = !config.preRetrieve || siteMatched.length > 0 ? undefined
     : listing ? { status: 'ok' as const, message: 'The listing on the page the visitor is reading.', total: 1, rows: [listing] }
-      : await searchPastTripDetails(catalog, directory, withPageScope(catalog, conversation.question, options.context), { clarify: options.history.length === 0, ...(options.scoped ? { scoped: options.scoped } : {}) });
+      : await searchPastTripDetails(catalog, directory, withPageScope(catalog, conversation.question, options.context), { clarify: options.history.length === 0 && !fishery, ...(options.scoped ? { scoped: options.scoped } : {}) });
   if (found?.scopedLink) deepLink = found.scopedLink;
   if (found?.status === 'needs_place') {
     options.onText(found.message);
@@ -535,17 +562,18 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
 
   const session = provider.start({
     // Frozen prompt + the generated capabilities section: identical bytes on every request of a deployment, so it is served from the prompt cache.
-    system: composeSystemPrompt(await capabilitiesFor(catalog, directory, options.scoped), [OPERATOR_RULES, PILOT_OPERATOR_RULES, options.site ? siteRules(options.site) : '', options.reviews ? REVIEW_RULES : '', options.conditions ? CONDITIONS_RULES : '', options.trip ? TRIP_RULES : ''].filter(Boolean).join('\n\n') || undefined),
+    system: composeSystemPrompt(await capabilitiesFor(catalog, directory, options.scoped), [OPERATOR_RULES, PILOT_OPERATOR_RULES, options.site ? siteRules(options.site) : '', options.reviews ? REVIEW_RULES : '', options.conditions ? CONDITIONS_RULES : '', options.fishery ? FISHERY_RULES : '', options.trip ? TRIP_RULES : ''].filter(Boolean).join('\n\n') || undefined),
     tools: TOOL_DEFS,
     history: options.history,
     question: options.question,
     ...(retrieved ? { retrieved: JSON.stringify({ ...JSON.parse(withPilotOperatorFacts(retrieved, registry)), angler_preferences: conversation.preferences }) } : {}),
-    ...(options.context || siteMatched.length > 0 || reviewBlock || tripRefs.length > 0 ? {
+    ...(options.context || siteMatched.length > 0 || reviewBlock || tripRefs.length > 0 || fishery ? {
       blocks: {
         ...(tripRefs.length > 0 ? { trip: renderTripBlock(tripRefs, tripDraft(options.question, options.history, catalog)) } : {}),
         ...(options.context ? { page: renderPageContext(options.context, pageRef) } : {}),
         ...(siteMatched.length > 0 ? { site: renderSiteFacts(siteMatched) } : {}),
         ...(reviewBlock ? { reviews: reviewBlock } : {}),
+        ...(fishery ? { fishery: renderFishery(fishery, options.fishery!) } : {}),
       },
     } : {}),
     maxOutputTokens: config.maxOutputTokens,
@@ -600,7 +628,7 @@ export async function runAssistant(options: AssistantOptions): Promise<Assistant
     const card = registry.get(ref);
     return card ? [{ ...withPilotEvidence(card), ref }] : [];
   });
-  const links = [...cards.flatMap(card => card.operatorEvidence ? [{ href: card.operatorEvidence.url, label: card.name + ' · Operator website · checked ' + card.operatorEvidence.checked }] : []), ...operatorLinks(cards), ...[...shownConditions.values()].flatMap(conditionsSources), ...(deepLink ? [deepLink] : []), ...(cards.length > 0 ? linksFor(cards) : [])].filter((link, at, all) => all.findIndex((other) => other.href === link.href) === at);
+  const links = [...cards.flatMap(card => card.operatorEvidence ? [{ href: card.operatorEvidence.url, label: card.name + ' · Operator website · checked ' + card.operatorEvidence.checked }] : []), ...operatorLinks(cards), ...[...shownConditions.values()].flatMap(conditionsSources), ...(fishery ? fisheryLinks(fishery, options.fishery!) : []), ...(deepLink ? [deepLink] : []), ...(cards.length > 0 ? linksFor(cards) : [])].filter((link, at, all) => all.findIndex((other) => other.href === link.href) === at);
   // Patch 54: passages are shown only for guides the answer cites, in the order the cards are shown.
   const quotes = [...shownQuotes.values()].filter((quote) => quote.ref && allowed.includes(quote.ref))
     .sort((a, b) => allowed.indexOf(a.ref!) - allowed.indexOf(b.ref!)).slice(0, MAX_QUOTES);

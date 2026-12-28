@@ -34,6 +34,7 @@ import type { CounterStore } from './rate-limit';
 import { Limiter, MemoryCounterStore } from './rate-limit';
 import { SupabaseCounterStore } from './rate-limit-supabase';
 import { siteFacts } from './site-knowledge';
+import { fisheryAnswer, fisheryEnabled, getFisheryIndex, matchFishery, type FisheryIndex } from './fishery-knowledge';
 import type { SearchResult } from './search';
 import { DIRECTORY_STATES, getCatalog } from './search';
 import type { Card } from './types';
@@ -41,6 +42,7 @@ import type { FinderResult } from './types';
 import { MAX_QUESTION_CHARS } from './types';
 
 const liveEnv = (): Env => process.env;
+const fisheryFor = (env: Env): FisheryIndex | undefined => (fisheryEnabled(env) ? getFisheryIndex() : undefined);
 
 // One store object per server instance. The Supabase store holds no state of its own;
 // the memory store is the fallback for local development and tests.
@@ -139,7 +141,8 @@ export async function routePost(request: Request, env: () => Env = liveEnv): Pro
   const handler = createHandler({
     config: () => readConfig(env()),
     catalog: getCatalog(),
-    operatorFacts: getOperatorIndex(),
+    operatorFacts: getOperatorIndex(env()),
+    fishery: () => fisheryFor(env()),
     directory,
     scoped,
     limiter: (config) => new Limiter(storeFor(config), config),
@@ -180,7 +183,8 @@ export async function searchPage(query: string | undefined, headers: Pick<Header
     // Counter store down: plain search costs nothing, so it is still served.
   }
   const trip = await tripContext();
-  const result = withTrip(await searchAnswer(getCatalog(), directory, question, undefined, scoped, { site: siteFacts(env()), reviews, conditions, operatorFacts: getOperatorIndex(), ...(trip ? { trip } : {}) }), question, trip);
+  const fishery = fisheryFor(env());
+  const result = withTrip(await searchAnswer(getCatalog(), directory, question, undefined, scoped, { site: siteFacts(env()), reviews, conditions, operatorFacts: getOperatorIndex(env()), ...(fishery ? { fishery } : {}), ...(trip ? { trip } : {}) }), question, trip);
   // Patch 53: a question about the site itself gets no listing search link or listing follow-ups.
   const extras: Awaited<ReturnType<typeof buildExtras>> = result.facts?.length ? { followups: [] } : await buildExtras(question, scoped);
   return { status: 'ok', assistant: config.searchOnly === undefined && !result.operatorMatched, result: { ...result, ...(extras.searchLink ? { searchLink: extras.searchLink } : {}), followups: extras.followups } };
@@ -235,9 +239,12 @@ export async function askSearch(query: string, pageState: string | undefined, he
     } catch { /* no fallback scope */ }
   }
   const trip = await tripContext();
+  const fishery = fisheryFor(env());
+  // A question about a named water's fish is answered as asked, whatever state page it was typed on.
+  const asksFishery = fishery && fisheryAnswer(question, matchFishery(question, fishery, (text) => catalog.parseQuery(text).state, state), fishery) !== undefined;
   const options = {
     ...(trip ? { trip } : {}),
-    site: siteFacts(env()), reviews, conditions, operatorFacts: getOperatorIndex(), context, announceNoQuotes: true,
+    site: siteFacts(env()), reviews, conditions, operatorFacts: getOperatorIndex(env()), context, announceNoQuotes: true, ...(fishery ? { fishery } : {}),
     ...(reviewFallbackStates?.length ? { reviewFallbackStates } : {}), ...(placeState ? { placeStates: [placeState] } : {}),
   };
   // On a state page (or for a town's state) a question that names no state and does not ask for the whole country is asked about
@@ -245,7 +252,7 @@ export async function askSearch(query: string, pageState: string | undefined, he
   // there and is then answered as asked. A conditions question (patch 56) names its own water and is answered as asked.
   let result: FinderResult | undefined;
   const here = placeState ?? state;
-  if (here && !named && !national && !conditionsQuestion(question)) {
+  if (here && !named && !national && !conditionsQuestion(question) && !asksFishery) {
     const scopedHere = await searchAnswer(catalog, directory, `${question.replace(/[?.!\s]+$/, '')} in ${here}`, undefined, scoped, options);
     if (scopedHere.operatorMatched || scopedHere.cards.length > 0 || scopedHere.quotes?.length) result = { ...scopedHere, question };
   }

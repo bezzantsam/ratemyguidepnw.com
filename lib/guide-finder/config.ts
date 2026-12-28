@@ -8,6 +8,7 @@
 //   GUIDE_FINDER_ASSISTANT  model calls allowed. Default OFF: the panel is deterministic search ("search mode").
 //   GUIDE_FINDER_KILL       stops model calls whatever else is set. The panel keeps working in search mode.
 // A fourth, GUIDE_FINDER_ESCALATE (default OFF), lets clearly multi-step questions use a larger model (escalation.ts).
+// GUIDE_FINDER_FISHERY (default OFF) adds agency fishery knowledge and the operator overlay (fishery-knowledge.ts, operator-facts.ts).
 export type ProviderName = 'anthropic' | 'openai' | 'mock';
 
 /** Why the next request will be answered by plain search instead of the model, or undefined when the model may be called. */
