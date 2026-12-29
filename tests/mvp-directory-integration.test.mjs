@@ -215,7 +215,8 @@ test('editorial corrections preserve all original profiles, IDs, fields and unre
    delete updated.fishingTags;
   }
   if(original.id==='OG.0000359'){
-   assert.deepEqual(updated.advertisedSpecies,[...original.advertisedSpecies,'Striped bass']);
+   // Reviewed fish come before fish read from the guide's page, so compare the whole list without its order.
+   assert.deepEqual([...updated.advertisedSpecies].sort(),[...original.advertisedSpecies,'Striped bass'].sort());
    assert.deepEqual(updated.fishingTags,['Striped bass']);
    updated.advertisedSpecies=original.advertisedSpecies;
    delete updated.fishingTags;
