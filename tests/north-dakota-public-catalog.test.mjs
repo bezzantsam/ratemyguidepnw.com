@@ -21,14 +21,14 @@ function load(path, imports = {}) {
 
 const expectedIds = ["nd-dakota-dave-s-guide-service","nd-liebel-s-guide-service","nd-bloemendaal-guide-service-llc","nd-big-lake-guide-service","nd-latendresse-guide-service","nd-reel-sav-outdoors-guide-service-llc","nd-hall-em-in-guide-service","nd-rudland-s-guide-service","nd-fins-feathers-llc","nd-3a3-outdoors-guide-service-llc","nd-corbins-guide-services","nd-sakakawea-fishing-adventures","nd-fishing-nd-guide-service","nd-pike-x-fly","nd-fin-hunters-guide-service-llc","nd-legendary-outdoors","nd-baldhill-creek-adventures","nd-reel-fishing-guides-llc","nd-mike-peluso-outdoors","nd-open-country-outfitters","nd-gone-fishin-taxidermy-guide-service","nd-bry-s-guide-service","nd-nick-s-devils-lake-guide-service","nd-big-john-s-guide-service","nd-eastbay-guide-service-the-loft-on-eastbay","nd-dakota-sunset-resort","nd-k-m-bison-lodge-and-outfitters-llc","nd-devils-lake-snobear","nd-a-h-guide-service","nd-ancil-s-guide-service","nd-perch-eyes-guide-service","nd-lake-country-guide-services","nd-mcquoid-outdoors-lodging","nd-haybale-heights-campground-resort","nd-rush-valley-guide-service-lodging","nd-perch-patrol-guide-service","nd-devils-lake-guide-outfitters","nd-stringers-outfitters","nd-varileks-guide-service","nd-johnnie-candle-guide-service","nd-northern-flight-guide-service","nd-run-and-gun-guide-service","nd-eastbay-campground","nd-angling-quest-guide-service","nd-nodak-charters","nd-brad-durick-outdoors-llc","nd-devils-lake-fishing-report"];
 const expectedCount = 47;
-const expectedLinkCount = 60;
-const expectedDigest = "e24a4fd28171633bf023fcb79a706d1e295d6ec1e7d047f5821d9940e29d72ff";
+const expectedLinkCount = 61;
+const expectedDigest = "3bae2aa7069f6e9d208b8db14a3b2ab75b1b4f3fefc2be4178926b836970abeb";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["lake-sakakawea-and-garrison","Lake Sakakawea and Garrison"],["central-and-eastern-north-dakota","Central and Eastern North Dakota"],["devils-lake","Devils Lake"],["red-river-and-grand-forks","Red River and Grand Forks"],["other-north-dakota-waters","Other North Dakota waters"]];
 const expectedRegionCounts = {"lake-sakakawea-and-garrison":14,"central-and-eastern-north-dakota":7,"devils-lake":23,"red-river-and-grand-forks":2,"other-north-dakota-waters":1};
-const expectedKindCounts = {"base":15,"service-area":26,"locality":6};
-const expectedSourceCounts = {"official":39,"state-directory":20,"tourism-directory":1};
+const expectedKindCounts = {"base":15,"service-area":33,"locality":6};
+const expectedSourceCounts = {"official":40,"state-directory":20,"tourism-directory":1};
 const locationLabels = {"base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
 const sourceLabels = {"official":"Official website","tourism-directory":"Tourism directory listing","state-directory":"State directory listing"};
 const urlPrefixes = {};
@@ -39,10 +39,10 @@ const forbiddenUrl = [/@/, /[?&](?:utm_[a-z]+|fbclid|gclid|msclkid)=/i, /[\s\u00
 const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites, tourism directory listings and state directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
 const unusedLabels = /Trip departure:|Marketplace listing/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
-const speciesLabels = {"walleye":"Walleye","northern-pike":"Northern pike","perch":"Perch","white-bass":"White bass","x-bass":"Bass","x-catfish":"Catfish","x-channel-catfish":"Channel catfish","x-chinook-salmon-king-salmon":"Chinook salmon (king salmon)","x-crappie":"Crappie","x-muskellunge-muskie":"Muskellunge (muskie)","x-salmon":"Salmon","x-sauger":"Sauger","x-smallmouth-bass":"Smallmouth bass","x-trout":"Trout"};
+const speciesLabels = {"walleye":"Walleye","northern-pike":"Northern pike","perch":"Perch","white-bass":"White bass","x-bass":"Bass","x-catfish":"Catfish","x-channel-catfish":"Channel catfish","x-chinook-salmon-king-salmon":"Chinook salmon (king salmon)","x-crappie":"Crappie","x-muskellunge-muskie":"Muskellunge (muskie)","x-salmon":"Salmon","x-sauger":"Sauger","x-smallmouth-bass":"Smallmouth bass","x-trout":"Trout","x-largemouth-bass":"Largemouth bass","x-panfish":"Panfish"};
 const waterLabels = {"lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream"};
-const expectedSpeciesCards = 38;
-const expectedWaterCards = 27;
+const expectedSpeciesCards = 39;
+const expectedWaterCards = 39;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";
 const waterLine = "Water types listed on the linked page";

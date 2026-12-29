@@ -5,7 +5,7 @@ export type WestVirginiaLocationKind = 'departure' | 'base' | 'service-area' | '
 export type WestVirginiaLocation = Readonly<{ kind: WestVirginiaLocationKind; value: string }>;
 export type WestVirginiaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type WestVirginiaSource = Readonly<{ kind: WestVirginiaSourceKind; url: `https://${string}`; label?: string }>;
-export type WestVirginiaSpeciesId = 'smallmouth-bass' | 'trout-general' | 'musky' | 'rainbow-trout' | 'brown-trout' | 'walleye' | 'brook-trout' | 'catfish' | 'x-bass' | 'x-bluegill' | 'x-carp' | 'x-crappie' | 'x-largemouth-bass' | 'x-perch' | 'x-river-carpsucker';
+export type WestVirginiaSpeciesId = 'smallmouth-bass' | 'trout-general' | 'musky' | 'rainbow-trout' | 'brown-trout' | 'walleye' | 'brook-trout' | 'catfish' | 'x-bass' | 'x-bluegill' | 'x-carp' | 'x-crappie' | 'x-largemouth-bass' | 'x-perch' | 'x-river-carpsucker' | 'x-striped-bass' | 'x-panfish';
 export type WestVirginiaWaterTypeId = 'lake' | 'river-or-stream' | 'fly-and-wade-water';
 export type WestVirginiaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type WestVirginiaPublicListing = Readonly<{
@@ -38,6 +38,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "northern-west-virginia-rivers",
     locations: [{"kind":"service-area","value":"West Virginia lakes"}],
     sources: [{"kind":"official","url":"https://wvtrophyoutfitters.com/"}],
+    waterTypes: ["lake"],
   },
   {
     id: "wv-elk-springs-resort",
@@ -52,7 +53,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     id: "wv-blackwater-outdoor-adventures",
     name: "Blackwater Outdoor Adventures",
     region: "northern-west-virginia-rivers",
-    locations: [{"kind":"base","value":"Parsons, WV"}],
+    locations: [{"kind":"base","value":"Parsons, WV"},{"kind":"service-area","value":"Cheat River"}],
     sources: [{"kind":"official","url":"https://www.blackwateroutdooradventures.com/guided-fishing"}],
     species: ["smallmouth-bass","trout-general"],
     waterTypes: ["river-or-stream"],
@@ -68,27 +69,27 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     id: "wv-shallow-water-fishing-adventures",
     name: "Shallow Water Fishing Adventures",
     region: "potomac-highlands-and-eastern-panhandle",
-    locations: [{"kind":"service-area","value":"Harpers Ferry, WV"}],
+    locations: [{"kind":"service-area","value":"Harpers Ferry, WV; Potomac River"}],
     sources: [{"kind":"official","url":"https://swfabaittackle.com/fishing-guide-hf-1"}],
-    species: ["smallmouth-bass"],
+    species: ["smallmouth-bass","x-largemouth-bass"],
     waterTypes: ["river-or-stream"],
   },
   {
     id: "wv-cool-water-outfitters",
     name: "Cool Water Outfitters",
     region: "potomac-highlands-and-eastern-panhandle",
-    locations: [{"kind":"service-area","value":"Shavers Fork, WV"}],
+    locations: [{"kind":"service-area","value":"Shavers Fork, WV; Spring Creek"}],
     sources: [{"kind":"official","url":"https://www.coolwateroutfitters.com/rates"}],
-    species: ["rainbow-trout","brown-trout","brook-trout"],
+    species: ["rainbow-trout","brown-trout","brook-trout","smallmouth-bass"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
     id: "wv-king-fisher-guide-services",
     name: "King Fisher Guide Services",
     region: "potomac-highlands-and-eastern-panhandle",
-    locations: [{"kind":"service-area","value":"Harpers Ferry, WV"}],
+    locations: [{"kind":"service-area","value":"Harpers Ferry, WV; Flowing Springs Run, Potomac River"}],
     sources: [{"kind":"official","url":"https://www.kfguideservices.com/"}],
-    species: ["smallmouth-bass","musky","walleye","catfish","x-bluegill","x-river-carpsucker"],
+    species: ["smallmouth-bass","musky","walleye","catfish","x-bluegill","x-river-carpsucker","x-largemouth-bass","x-striped-bass"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -104,8 +105,9 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     id: "wv-breezewood-adventures",
     name: "Breezewood Adventures",
     region: "potomac-highlands-and-eastern-panhandle",
-    locations: [{"kind":"locality","value":"Moorefield, WV"}],
+    locations: [{"kind":"locality","value":"Moorefield, WV"},{"kind":"service-area","value":"South Branch Potomac River"}],
     sources: [{"kind":"official","url":"https://www.breezewoodadventures.com/"}],
+    waterTypes: ["river-or-stream"],
   },
   {
     id: "wv-elkfisher-s",
@@ -150,6 +152,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     locations: [{"kind":"service-area","value":"Potomac River near Harpers Ferry, WV"}],
     sources: [{"kind":"official","url":"https://ashbygapadventures.com/"}],
     species: ["smallmouth-bass","catfish","x-carp"],
+    waterTypes: ["river-or-stream"],
   },
   {
     id: "wv-harmans-luxury-log-cabins",
@@ -166,6 +169,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "potomac-highlands-and-eastern-panhandle",
     locations: [{"kind":"service-area","value":"Potomac River, WV"}],
     sources: [{"kind":"official","url":"https://www.whiteflyoutfitters.com/"}],
+    waterTypes: ["river-or-stream"],
   },
   {
     id: "wv-smoke-hole-outfitters",
@@ -174,6 +178,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     locations: [{"kind":"base","value":"Cabins, WV"}],
     sources: [{"kind":"official","url":"https://www.smokeholeoutfitters.com/"}],
     species: ["trout-general","rainbow-trout","brown-trout","brook-trout"],
+    waterTypes: ["river-or-stream"],
   },
   {
     id: "wv-otters-guide-service",
@@ -197,14 +202,15 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     id: "wv-outdoor-adventures-ltd",
     name: "Outdoor Adventures, Ltd",
     region: "greenbrier-valley-and-pocahontas-county",
-    locations: [{"kind":"base","value":"White Sulphur Springs, WV"}],
+    locations: [{"kind":"base","value":"White Sulphur Springs, WV"},{"kind":"service-area","value":"Greenbrier River, New River"}],
     sources: [{"kind":"official","url":"https://wvoutdooradventures.com/"}],
+    waterTypes: ["river-or-stream"],
   },
   {
     id: "wv-elk-river-inn-cabins",
     name: "Elk River Inn & Cabins",
     region: "greenbrier-valley-and-pocahontas-county",
-    locations: [{"kind":"service-area","value":"Pocahontas County"}],
+    locations: [{"kind":"service-area","value":"Pocahontas County, Cranberry River, Elk River, Greenbrier River, Old Field Fork, Williams River"}],
     sources: [{"kind":"official","url":"https://elkriverwv.com/fly-fishing/"}],
     species: ["musky","rainbow-trout","brown-trout","brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
@@ -213,16 +219,16 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     id: "wv-the-greenbrier",
     name: "The Greenbrier",
     region: "greenbrier-valley-and-pocahontas-county",
-    locations: [{"kind":"departure","value":"The Greenbrier north entrance, White Sulphur Springs, WV"}],
+    locations: [{"kind":"departure","value":"The Greenbrier north entrance, White Sulphur Springs, WV"},{"kind":"service-area","value":"Howards Creek"}],
     sources: [{"kind":"official","url":"https://www.greenbrier.com/activities/fishing/"}],
-    species: ["smallmouth-bass","trout-general"],
-    waterTypes: ["river-or-stream","fly-and-wade-water"],
+    species: ["smallmouth-bass","trout-general","x-carp","catfish","x-panfish"],
+    waterTypes: ["river-or-stream","fly-and-wade-water","lake"],
   },
   {
     id: "wv-knapps-creek-trout-lodge",
     name: "Knapps Creek Trout Lodge",
     region: "greenbrier-valley-and-pocahontas-county",
-    locations: [{"kind":"base","value":"Marlinton, WV"}],
+    locations: [{"kind":"base","value":"Marlinton, WV"},{"kind":"service-area","value":"Cranberry River, Greenbrier River, Knapps Creek"}],
     sources: [{"kind":"official","url":"https://www.knappscreektroutlodge.com/full-day-fly-fishing"}],
     species: ["brook-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
@@ -231,7 +237,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     id: "wv-mountain-water-adventures",
     name: "Mountain Water Adventures",
     region: "greenbrier-valley-and-pocahontas-county",
-    locations: [{"kind":"base","value":"White Sulphur Springs, WV"}],
+    locations: [{"kind":"base","value":"White Sulphur Springs, WV"},{"kind":"service-area","value":"New River, Second Creek"}],
     sources: [{"kind":"official","url":"https://mountainwateradventures.com/"}],
     species: ["smallmouth-bass","musky","rainbow-trout","brown-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
@@ -251,7 +257,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     region: "new-river-gorge-and-southern-west-virginia",
     locations: [{"kind":"service-area","value":"New River Gorge, WV"}],
     sources: [{"kind":"official","url":"https://www.gauley.com/adventures/fishing/"}],
-    species: ["smallmouth-bass","trout-general","musky","walleye","catfish","x-bluegill","x-crappie"],
+    species: ["smallmouth-bass","trout-general","musky","walleye","catfish","x-bluegill","x-crappie","x-largemouth-bass","x-striped-bass"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -267,9 +273,10 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     id: "wv-vandalia-outfitters",
     name: "Vandalia Outfitters",
     region: "new-river-gorge-and-southern-west-virginia",
-    locations: [{"kind":"base","value":"Hico, WV"}],
+    locations: [{"kind":"base","value":"Hico, WV"},{"kind":"service-area","value":"New River"}],
     sources: [{"kind":"official","url":"https://www.vandaliaoutfitters.com/"}],
     species: ["smallmouth-bass"],
+    waterTypes: ["river-or-stream"],
   },
   {
     id: "wv-premier-west-virginia-outdoors",
@@ -278,14 +285,16 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     locations: [{"kind":"service-area","value":"New River Gorge, WV"}],
     sources: [{"kind":"official","url":"https://premierwestvirginiaoutdoors.com/your-guides"}],
     species: ["smallmouth-bass"],
+    waterTypes: ["river-or-stream"],
   },
   {
     id: "wv-fish-and-hunt-wv",
     name: "Fish and Hunt WV",
     region: "new-river-gorge-and-southern-west-virginia",
-    locations: [{"kind":"service-area","value":"New River Gorge, WV"}],
+    locations: [{"kind":"service-area","value":"New River Gorge, WV; Elk River, Gauley River, Greenbrier River, Meadow River"}],
     sources: [{"kind":"official","url":"https://fishandhuntwv.com/"}],
     species: ["smallmouth-bass","rainbow-trout","brown-trout"],
+    waterTypes: ["river-or-stream"],
   },
   {
     id: "wv-nbd-fishing-inc",
@@ -311,6 +320,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     locations: [{"kind":"service-area","value":"New River Gorge, WV"}],
     sources: [{"kind":"official","url":"https://www.alpineministries.com/adventures/"}],
     species: ["smallmouth-bass"],
+    waterTypes: ["river-or-stream"],
   },
   {
     id: "wv-river-expeditions",
@@ -359,16 +369,16 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     id: "wv-outcast-fishing-outdoor-adventures",
     name: "Outcast Fishing & Outdoor Adventures",
     region: "new-river-gorge-and-southern-west-virginia",
-    locations: [{"kind":"service-area","value":"Summers County"}],
+    locations: [{"kind":"service-area","value":"Summers County, Bluestone Lake, Bluestone River, New River"}],
     sources: [{"kind":"official","url":"https://outcastfishingwv.com/"}],
-    species: ["smallmouth-bass"],
+    species: ["smallmouth-bass","x-crappie"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
     id: "wv-pro-fish-wv",
     name: "Pro Fish WV",
     region: "new-river-gorge-and-southern-west-virginia",
-    locations: [{"kind":"base","value":"Fayetteville, WV"}],
+    locations: [{"kind":"base","value":"Fayetteville, WV"},{"kind":"service-area","value":"Gauley River, Greenbrier River, New River, Summersville Lake"}],
     sources: [{"kind":"official","url":"https://www.profishwv.com/fishing-trips/"}],
     species: ["smallmouth-bass","musky","walleye"],
     waterTypes: ["lake","river-or-stream"],
@@ -377,7 +387,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     id: "wv-adventures-on-the-gorge",
     name: "Adventures on the Gorge",
     region: "new-river-gorge-and-southern-west-virginia",
-    locations: [{"kind":"base","value":"Lansing, WV"}],
+    locations: [{"kind":"base","value":"Lansing, WV"},{"kind":"service-area","value":"New River"}],
     sources: [{"kind":"official","url":"https://www.adventuresonthegorge.com/adventures/river/learn-to-fly-fish"}],
     species: ["smallmouth-bass"],
     waterTypes: ["river-or-stream"],
@@ -386,9 +396,9 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     id: "wv-new-river-trophy-outfitters",
     name: "New River Trophy Outfitters",
     region: "new-river-gorge-and-southern-west-virginia",
-    locations: [{"kind":"base","value":"Meadow Creek, WV"}],
+    locations: [{"kind":"base","value":"Meadow Creek, WV"},{"kind":"service-area","value":"New River"}],
     sources: [{"kind":"official","url":"https://www.newrivertrophyoutfitters.com/"}],
-    species: ["smallmouth-bass","musky"],
+    species: ["smallmouth-bass","musky","walleye"],
     waterTypes: ["river-or-stream"],
   },
   {
@@ -404,7 +414,7 @@ export const westVirginiaPublicListings: readonly WestVirginiaPublicListing[] = 
     id: "wv-new-river-gorge-outfitters",
     name: "New River Gorge Outfitters",
     region: "new-river-gorge-and-southern-west-virginia",
-    locations: [{"kind":"service-area","value":"Southern West Virginia"}],
+    locations: [{"kind":"service-area","value":"Southern West Virginia, Bluestone River, Gauley River, Greenbrier River, New River"}],
     sources: [{"kind":"official","url":"https://nrgowv.com/"}],
     species: ["smallmouth-bass","musky","walleye"],
     waterTypes: ["river-or-stream"],
@@ -429,6 +439,8 @@ export const westVirginiaSpeciesLabels: Readonly<Record<WestVirginiaSpeciesId, s
   'x-largemouth-bass': 'Largemouth bass',
   'x-perch': 'Perch',
   'x-river-carpsucker': 'River carpsucker',
+  'x-striped-bass': 'Striped bass',
+  'x-panfish': 'Panfish',
 };
 
 export const westVirginiaSpeciesOptions: readonly WestVirginiaFilterOption<WestVirginiaSpeciesId>[] = [
@@ -440,7 +452,7 @@ export const westVirginiaSpeciesOptions: readonly WestVirginiaFilterOption<WestV
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bluegill', 'x-carp', 'x-crappie', 'x-largemouth-bass', 'x-perch', 'x-river-carpsucker'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bluegill', 'x-carp', 'x-crappie', 'x-largemouth-bass', 'x-perch', 'x-river-carpsucker', 'x-striped-bass', 'x-panfish'] },
 ];
 
 export const westVirginiaWaterTypeLabels: Readonly<Record<WestVirginiaWaterTypeId, string>> = {

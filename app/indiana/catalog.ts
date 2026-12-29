@@ -5,7 +5,7 @@ export type IndianaLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type IndianaLocation = Readonly<{ kind: IndianaLocationKind; value: string }>;
 export type IndianaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type IndianaSource = Readonly<{ kind: IndianaSourceKind; url: `https://${string}`; label?: string }>;
-export type IndianaSpeciesId = 'coho-salmon' | 'lake-trout' | 'brown-trout' | 'chinook-salmon' | 'steelhead' | 'salmon-other' | 'smallmouth-bass' | 'crappie' | 'trout-general' | 'walleye' | 'musky' | 'panfish' | 'catfish' | 'largemouth-bass' | 'rainbow-trout' | 'hybrid-striped-bass' | 'striped-bass' | 'x-bass' | 'x-bowfin' | 'x-carp' | 'x-gar' | 'x-northern-pike' | 'x-perch' | 'x-sauger' | 'x-shad' | 'x-sucker';
+export type IndianaSpeciesId = 'coho-salmon' | 'lake-trout' | 'brown-trout' | 'chinook-salmon' | 'steelhead' | 'salmon-other' | 'smallmouth-bass' | 'crappie' | 'trout-general' | 'walleye' | 'musky' | 'panfish' | 'catfish' | 'largemouth-bass' | 'rainbow-trout' | 'hybrid-striped-bass' | 'striped-bass' | 'x-bass' | 'x-bowfin' | 'x-carp' | 'x-gar' | 'x-northern-pike' | 'x-perch' | 'x-sauger' | 'x-shad' | 'x-sucker' | 'x-white-bass';
 export type IndianaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type IndianaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type IndianaPublicListing = Readonly<{
@@ -50,7 +50,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     locations: [{"kind":"departure","value":"Michigan City, IN"}],
     sources: [{"kind":"official","url":"https://www.originatorsportfishingcharters.com/michigan_city__indiana_charter.html"}],
     species: ["coho-salmon","lake-trout","brown-trout","chinook-salmon","steelhead"],
-    waterTypes: ["lake"],
+    waterTypes: ["lake","river-or-stream"],
   },
   {
     id: "in-fowl-hooked-fishing-charters",
@@ -93,9 +93,9 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     id: "in-fin-addict-charter-fishing",
     name: "Fin Addict Charter Fishing",
     region: "lake-michigan",
-    locations: [{"kind":"base","value":"Portage, IN"}],
+    locations: [{"kind":"base","value":"Portage, IN"},{"kind":"service-area","value":"Lake Michigan"}],
     sources: [{"kind":"official","url":"https://finaddictcharterfi.wixsite.com/finaddictcharterfish"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/44677"}],
-    species: ["lake-trout","salmon-other","trout-general","rainbow-trout"],
+    species: ["lake-trout","salmon-other","trout-general","rainbow-trout","x-perch"],
     waterTypes: ["offshore","lake","river-or-stream"],
   },
   {
@@ -111,18 +111,18 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     id: "in-whitecap-outfitters-llc",
     name: "Whitecap Outfitters LLC",
     region: "lake-michigan",
-    locations: [{"kind":"locality","value":"East Chicago, IN"}],
+    locations: [{"kind":"locality","value":"East Chicago, IN"},{"kind":"service-area","value":"Lake Michigan"}],
     sources: [{"kind":"official","url":"https://www.whitecapoutfittersllc.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/44041"}],
-    species: ["coho-salmon","lake-trout","brown-trout","salmon-other","rainbow-trout"],
+    species: ["coho-salmon","lake-trout","brown-trout","salmon-other","rainbow-trout","chinook-salmon","x-perch","steelhead"],
     waterTypes: ["offshore","nearshore","lake"],
   },
   {
     id: "in-fish-on-llc",
     name: "Fish On LLC",
     region: "lake-michigan",
-    locations: [{"kind":"locality","value":"Portage, IN"}],
+    locations: [{"kind":"locality","value":"Portage, IN"},{"kind":"service-area","value":"Lake Michigan"}],
     sources: [{"kind":"official","url":"https://www.fishonllcin.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/47128"}],
-    species: ["coho-salmon","lake-trout","chinook-salmon","salmon-other"],
+    species: ["coho-salmon","lake-trout","chinook-salmon","salmon-other","brown-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -145,7 +145,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     id: "in-schellfish-charters",
     name: "Schell Fishing Charters",
     region: "lake-michigan",
-    locations: [{"kind":"service-area","value":"East Chicago, Indiana"}],
+    locations: [{"kind":"service-area","value":"East Chicago, Indiana; Lake Michigan"}],
     sources: [{"kind":"official","url":"https://www.schellfishcharters.com/about-us.html"}],
     species: ["coho-salmon","lake-trout","brown-trout","chinook-salmon","steelhead","x-perch"],
     waterTypes: ["lake"],
@@ -154,15 +154,16 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     id: "in-spoonfed-charters",
     name: "Spoonfed Charters",
     region: "lake-michigan",
-    locations: [{"kind":"service-area","value":"Portage, IN"}],
+    locations: [{"kind":"service-area","value":"Portage, IN; Lake Michigan"}],
     sources: [{"kind":"official","url":"https://www.spoonfedcharters.com/"}],
-    species: ["coho-salmon","lake-trout","brown-trout","steelhead"],
+    species: ["coho-salmon","lake-trout","brown-trout","steelhead","chinook-salmon"],
+    waterTypes: ["lake"],
   },
   {
     id: "in-fish-master-guide",
     name: "Fish Master Guide",
     region: "lake-michigan",
-    locations: [{"kind":"base","value":"Portage, IN"}],
+    locations: [{"kind":"base","value":"Portage, IN"},{"kind":"service-area","value":"Lake Michigan"}],
     sources: [{"kind":"official","url":"https://fishmasterguide.net/"}],
     species: ["coho-salmon","lake-trout","brown-trout","chinook-salmon","steelhead"],
     waterTypes: ["lake"],
@@ -189,9 +190,9 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     id: "in-webster-lake-guide-service",
     name: "Webster Lake Guide Service",
     region: "northern-indiana-lakes-and-rivers",
-    locations: [{"kind":"base","value":"North Webster, IN"}],
+    locations: [{"kind":"base","value":"North Webster, IN"},{"kind":"service-area","value":"James Lake, Lake Tippecanoe"}],
     sources: [{"kind":"official","url":"https://www.websterlakeguideservice.com/"}],
-    species: ["musky"],
+    species: ["musky","crappie","x-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -215,7 +216,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     id: "in-indiana-steelhead-guide",
     name: "Indiana Steelhead Guide",
     region: "northern-indiana-lakes-and-rivers",
-    locations: [{"kind":"service-area","value":"Northern Indiana tributaries"}],
+    locations: [{"kind":"service-area","value":"Northern Indiana tributaries, Little Calumet River, Salt Creek, Trail Creek"}],
     sources: [{"kind":"official","url":"https://mitchtaebel.wixsite.com/indianasteelhead/about"}],
     species: ["coho-salmon","brown-trout","chinook-salmon","steelhead"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
@@ -247,7 +248,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     id: "in-moving-water-outfitters",
     name: "Moving Water Outfitters",
     region: "central-indiana-rivers",
-    locations: [{"kind":"service-area","value":"Sugar Creek and Tippecanoe River, Indiana"}],
+    locations: [{"kind":"service-area","value":"Sugar Creek and Tippecanoe River, Indiana; White River"}],
     sources: [{"kind":"official","url":"https://www.mwoutfitters.com/service/guide-services/"}],
     species: ["smallmouth-bass"],
     waterTypes: ["river-or-stream"],
@@ -256,7 +257,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     id: "in-indiana-fly-fishing-guides",
     name: "Indiana Fly Fishing Guides",
     region: "central-indiana-rivers",
-    locations: [{"kind":"service-area","value":"Sugar Creek near Crawfordsville, Indiana"}],
+    locations: [{"kind":"service-area","value":"Sugar Creek near Crawfordsville, Indiana; Eagle Creek, East Fork Whitewater River, Tippecanoe River, White River"}],
     sources: [{"kind":"official","url":"https://www.indiana-flyfishing.com/sugar-creek.html"}],
     species: ["smallmouth-bass","trout-general","musky","x-northern-pike"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
@@ -283,6 +284,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "central-indiana-rivers",
     locations: [{"kind":"service-area","value":"Central Indiana"}],
     sources: [{"kind":"official","url":"https://gofishinwithclint.com/"}],
+    waterTypes: ["lake","river-or-stream"],
   },
   {
     id: "in-two-forks-guide-service",
@@ -308,7 +310,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     region: "brookville-lake-and-whitewater-river",
     locations: [{"kind":"service-area","value":"Brookville Lake, Indiana"}],
     sources: [{"kind":"official","url":"https://www.brookvillelakeguideservice.com/"}],
-    species: ["crappie","walleye","musky","panfish","largemouth-bass","striped-bass"],
+    species: ["crappie","walleye","musky","panfish","largemouth-bass","striped-bass","catfish","smallmouth-bass","x-white-bass"],
     waterTypes: ["lake"],
   },
   {
@@ -349,7 +351,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     id: "in-wiper-sniper-fishing",
     name: "Wiper Sniper Fishing",
     region: "southern-indiana-lakes",
-    locations: [{"kind":"service-area","value":"Patoka Lake, Indiana"}],
+    locations: [{"kind":"service-area","value":"Patoka Lake, Indiana; Lake Monroe"}],
     sources: [{"kind":"official","url":"https://wipersniperfishing.com/"}],
     species: ["hybrid-striped-bass","striped-bass"],
     waterTypes: ["lake"],
@@ -358,9 +360,10 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     id: "in-crappie-cat-charter-service",
     name: "Crappie Cat Charter Service",
     region: "southern-indiana-lakes",
-    locations: [{"kind":"base","value":"Bloomington, IN"}],
+    locations: [{"kind":"base","value":"Bloomington, IN"},{"kind":"service-area","value":"Lake Monroe"}],
     sources: [{"kind":"official","url":"https://crappiecatcharter.com/"}],
     species: ["crappie","catfish"],
+    waterTypes: ["lake"],
   },
   {
     id: "in-good-times-charter",
@@ -375,7 +378,7 @@ export const indianaPublicListings: readonly IndianaPublicListing[] = [
     id: "in-sweet-creek-fly-guides",
     name: "Sweet Creek Fly Guides",
     region: "other-indiana-waters",
-    locations: [{"kind":"base","value":"Crawfordsville, IN"}],
+    locations: [{"kind":"base","value":"Crawfordsville, IN"},{"kind":"service-area","value":"Sugar Creek, Tippecanoe River"}],
     sources: [{"kind":"official","url":"https://sweetcreekflyguides.com/"}],
     species: ["smallmouth-bass","musky","x-northern-pike"],
     waterTypes: ["river-or-stream"],
@@ -411,6 +414,7 @@ export const indianaSpeciesLabels: Readonly<Record<IndianaSpeciesId, string>> = 
   'x-sauger': 'Sauger',
   'x-shad': 'Shad',
   'x-sucker': 'Sucker',
+  'x-white-bass': 'White bass',
 };
 
 export const indianaSpeciesOptions: readonly IndianaFilterOption<IndianaSpeciesId>[] = [
@@ -431,7 +435,7 @@ export const indianaSpeciesOptions: readonly IndianaFilterOption<IndianaSpeciesI
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'hybrid-striped-bass', label: 'Hybrid striped bass', members: ['hybrid-striped-bass'] },
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bowfin', 'x-carp', 'x-gar', 'x-northern-pike', 'x-perch', 'x-sauger', 'x-shad', 'x-sucker'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bowfin', 'x-carp', 'x-gar', 'x-northern-pike', 'x-perch', 'x-sauger', 'x-shad', 'x-sucker', 'x-white-bass'] },
 ];
 
 export const indianaWaterTypeLabels: Readonly<Record<IndianaWaterTypeId, string>> = {

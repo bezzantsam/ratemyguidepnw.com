@@ -5,7 +5,7 @@ export type NorthDakotaLocationKind = 'base' | 'service-area' | 'locality';
 export type NorthDakotaLocation = Readonly<{ kind: NorthDakotaLocationKind; value: string }>;
 export type NorthDakotaSourceKind = 'official' | 'tourism-directory' | 'state-directory';
 export type NorthDakotaSource = Readonly<{ kind: NorthDakotaSourceKind; url: `https://${string}`; label?: string }>;
-export type NorthDakotaSpeciesId = 'walleye' | 'northern-pike' | 'perch' | 'white-bass' | 'x-bass' | 'x-catfish' | 'x-channel-catfish' | 'x-chinook-salmon-king-salmon' | 'x-crappie' | 'x-muskellunge-muskie' | 'x-salmon' | 'x-sauger' | 'x-smallmouth-bass' | 'x-trout';
+export type NorthDakotaSpeciesId = 'walleye' | 'northern-pike' | 'perch' | 'white-bass' | 'x-bass' | 'x-catfish' | 'x-channel-catfish' | 'x-chinook-salmon-king-salmon' | 'x-crappie' | 'x-muskellunge-muskie' | 'x-salmon' | 'x-sauger' | 'x-smallmouth-bass' | 'x-trout' | 'x-largemouth-bass' | 'x-panfish';
 export type NorthDakotaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream';
 export type NorthDakotaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NorthDakotaPublicListing = Readonly<{
@@ -37,10 +37,10 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     id: "nd-dakota-dave-s-guide-service",
     name: "Dakota Dave's Guide Service",
     region: "lake-sakakawea-and-garrison",
-    locations: [{"kind":"base","value":"Parshall Bay/Van Hook area, ND"}],
+    locations: [{"kind":"base","value":"Parshall Bay/Van Hook area, ND"},{"kind":"service-area","value":"Devils Lake, Lake Sakakawea, Missouri River"}],
     sources: [{"kind":"official","url":"https://www.dakotadavesguideservice.com/"},{"kind":"state-directory","url":"https://www.ndtourism.com/minot/guides-outfitters/fishing-outfitters/dakota-daves-guide-service"}],
-    species: ["walleye","northern-pike","perch"],
-    waterTypes: ["lake"],
+    species: ["walleye","northern-pike","perch","x-smallmouth-bass"],
+    waterTypes: ["lake","river-or-stream"],
   },
   {
     id: "nd-liebel-s-guide-service",
@@ -48,13 +48,14 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     region: "lake-sakakawea-and-garrison",
     locations: [{"kind":"service-area","value":"New Town / Parshall area on Lake Sakakawea, ND"}],
     sources: [{"kind":"official","url":"https://www.liebelsguideservice.com/rates-and-services"}],
-    species: ["walleye","x-sauger","x-smallmouth-bass"],
+    species: ["walleye","x-sauger","x-smallmouth-bass","x-catfish","northern-pike","white-bass"],
+    waterTypes: ["lake"],
   },
   {
     id: "nd-bloemendaal-guide-service-llc",
     name: "Bloemendaal Guide Service LLC",
     region: "lake-sakakawea-and-garrison",
-    locations: [{"kind":"service-area","value":"Lake Sakakawea, ND"}],
+    locations: [{"kind":"service-area","value":"Lake Sakakawea, ND; Devils Lake"}],
     sources: [{"kind":"official","url":"https://www.bloemendaalfishing.com/"}],
     species: ["walleye"],
     waterTypes: ["lake","reservoir"],
@@ -63,7 +64,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     id: "nd-big-lake-guide-service",
     name: "Big Lake Guide Service",
     region: "lake-sakakawea-and-garrison",
-    locations: [{"kind":"base","value":"Riverdale, ND"}],
+    locations: [{"kind":"base","value":"Riverdale, ND"},{"kind":"service-area","value":"Lake Sakakawea"}],
     sources: [{"kind":"official","url":"https://www.biglakeguideservicend.com/"},{"kind":"state-directory","url":"https://www.ndtourism.com/riverdale/guides-outfitters/fishing-outfitters/big-lake-guide-service"}],
     species: ["walleye","northern-pike","x-catfish","x-salmon","x-smallmouth-bass"],
     waterTypes: ["lake"],
@@ -95,7 +96,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     id: "nd-rudland-s-guide-service",
     name: "Rudland's Guide Service",
     region: "lake-sakakawea-and-garrison",
-    locations: [{"kind":"service-area","value":"Lake Sakakawea / Beulah area"}],
+    locations: [{"kind":"service-area","value":"Lake Sakakawea / Beulah area, Devils Lake"}],
     sources: [{"kind":"official","url":"https://www.rudlandsguideservice.com/"}],
     species: ["walleye","northern-pike","perch","x-chinook-salmon-king-salmon","x-smallmouth-bass"],
     waterTypes: ["lake"],
@@ -104,26 +105,28 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     id: "nd-fins-feathers-llc",
     name: "Fins & Feathers LLC",
     region: "lake-sakakawea-and-garrison",
-    locations: [{"kind":"service-area","value":"Lake Sakakawea / Lake Audubon near Garrison"}],
+    locations: [{"kind":"service-area","value":"Lake Sakakawea / Lake Audubon near Garrison, Missouri River"}],
     sources: [{"kind":"official","url":"https://www.finsandfeathersguiding.com/"}],
     species: ["walleye","northern-pike","perch","x-bass","x-salmon","x-trout"],
+    waterTypes: ["lake","river-or-stream"],
   },
   {
     id: "nd-3a3-outdoors-guide-service-llc",
     name: "3A3 Outdoors Guide Service LLC",
     region: "lake-sakakawea-and-garrison",
-    locations: [{"kind":"service-area","value":"3A3 unit, including Van Hook Arm of Lake Sakakawea"}],
+    locations: [{"kind":"service-area","value":"3A3 unit, including Van Hook Arm of Lake Sakakawea; Lake Audubon"}],
     sources: [{"kind":"official","url":"https://3a3outdoors.com/"}],
-    species: ["walleye"],
+    species: ["walleye","northern-pike","perch"],
     waterTypes: ["lake"],
   },
   {
     id: "nd-corbins-guide-services",
     name: "Corbin's Guide Services",
     region: "lake-sakakawea-and-garrison",
-    locations: [{"kind":"base","value":"New Town, ND"}],
+    locations: [{"kind":"base","value":"New Town, ND"},{"kind":"service-area","value":"Lake Sakakawea"}],
     sources: [{"kind":"official","url":"https://www.corbinsguideservice.com/"}],
     species: ["walleye"],
+    waterTypes: ["lake"],
   },
   {
     id: "nd-sakakawea-fishing-adventures",
@@ -138,27 +141,28 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     id: "nd-fishing-nd-guide-service",
     name: "Fishing ND Guide Service",
     region: "lake-sakakawea-and-garrison",
-    locations: [{"kind":"service-area","value":"Lake Sakakawea, ND"}],
+    locations: [{"kind":"service-area","value":"Lake Sakakawea, ND; Devils Lake, Lake Oahe, Missouri River"}],
     sources: [{"kind":"official","url":"https://fishingnd.com/your-trip/"}],
     species: ["walleye","northern-pike","white-bass","x-smallmouth-bass"],
-    waterTypes: ["lake"],
+    waterTypes: ["lake","river-or-stream"],
   },
   {
     id: "nd-pike-x-fly",
     name: "Pike x Fly",
     region: "lake-sakakawea-and-garrison",
-    locations: [{"kind":"service-area","value":"Lake Audubon, ND"}],
+    locations: [{"kind":"service-area","value":"Lake Audubon, ND; Lake Sakakawea, Lake Tschida"}],
     sources: [{"kind":"official","url":"https://www.pikexfly.com/"}],
     species: ["northern-pike","x-muskellunge-muskie","x-smallmouth-bass"],
+    waterTypes: ["lake"],
   },
   {
     id: "nd-fin-hunters-guide-service-llc",
     name: "Fin-Hunters Guide Service, LLC",
     region: "central-and-eastern-north-dakota",
-    locations: [{"kind":"service-area","value":"Devils Lake, ND"}],
-    sources: [{"kind":"state-directory","url":"https://www.ndtourism.com/valley-city/guides-outfitters/fishing-outfitters/fin-hunters-guide-service-llc"}],
-    species: ["walleye","northern-pike","perch"],
-    waterTypes: ["lake"],
+    locations: [{"kind":"service-area","value":"Devils Lake, ND; Lake Audubon, Lake Sakakawea, Missouri River, Stump Lake"}],
+    sources: [{"kind":"official","url":"https://www.finhunters.com/"},{"kind":"state-directory","url":"https://www.ndtourism.com/valley-city/guides-outfitters/fishing-outfitters/fin-hunters-guide-service-llc"}],
+    species: ["walleye","northern-pike","perch","x-crappie","x-largemouth-bass","x-panfish","white-bass"],
+    waterTypes: ["lake","river-or-stream"],
   },
   {
     id: "nd-legendary-outdoors",
@@ -183,6 +187,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     locations: [{"kind":"service-area","value":"Lake Sakakawea and Missouri River (Lake Oahe), ND"}],
     sources: [{"kind":"official","url":"https://reelfishingguides.com/"},{"kind":"state-directory","url":"https://www.ndtourism.com/bismarck/guides-outfitters/fishing-outfitters/reel-fishing-guides-llc"}],
     species: ["walleye"],
+    waterTypes: ["lake","river-or-stream"],
   },
   {
     id: "nd-mike-peluso-outdoors",
@@ -200,6 +205,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     locations: [{"kind":"locality","value":"Spiritwood, ND"}],
     sources: [{"kind":"official","url":"https://www.opencountryoutfitters.com/"},{"kind":"state-directory","url":"https://www.ndtourism.com/spiritwood/guides-outfitters/fishing-outfitters/open-country-outfitters"}],
     species: ["walleye","northern-pike"],
+    waterTypes: ["lake"],
   },
   {
     id: "nd-gone-fishin-taxidermy-guide-service",
@@ -239,20 +245,23 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     region: "devils-lake",
     locations: [{"kind":"base","value":"Devils Lake, ND"}],
     sources: [{"kind":"official","url":"https://www.theloftoneastbay.com/fishing-guide-services"},{"kind":"state-directory","url":"https://www.ndtourism.com/warwick/guides-outfitters/fishing-outfitters/eastbay-guide-service-loft-eastbay"}],
+    species: ["northern-pike","perch","walleye","white-bass"],
+    waterTypes: ["lake"],
   },
   {
     id: "nd-dakota-sunset-resort",
     name: "Dakota Sunset Resort",
     region: "devils-lake",
-    locations: [{"kind":"base","value":"Minnewaukan, ND"}],
+    locations: [{"kind":"base","value":"Minnewaukan, ND"},{"kind":"service-area","value":"Devils Lake"}],
     sources: [{"kind":"official","url":"https://www.dakotasunsetresort.com/fishing-report/"},{"kind":"state-directory","url":"https://www.ndtourism.com/minnewaukan/guides-outfitters/fishing-outfitters/dakota-sunset-resort"}],
     species: ["walleye"],
+    waterTypes: ["lake"],
   },
   {
     id: "nd-k-m-bison-lodge-and-outfitters-llc",
     name: "K&M Bison Lodge and Outfitters LLC",
     region: "devils-lake",
-    locations: [{"kind":"base","value":"New Rockford, ND"}],
+    locations: [{"kind":"base","value":"New Rockford, ND"},{"kind":"service-area","value":"Devils Lake"}],
     sources: [{"kind":"official","url":"https://kmbisonlodge.com/fishing/"},{"kind":"state-directory","url":"https://www.ndtourism.com/new-rockford/attractions-entertainment/family-fun/km-bison-lodge-and-outfitters-llc"}],
     species: ["walleye","northern-pike","perch","white-bass","x-crappie"],
     waterTypes: ["lake"],
@@ -277,16 +286,16 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     region: "devils-lake",
     locations: [{"kind":"service-area","value":"Devils Lake, ND"}],
     sources: [{"kind":"official","url":"https://www.ancilsguideservice.com/openwaterfishingguide"}],
-    species: ["walleye","northern-pike","perch"],
+    species: ["walleye","northern-pike","perch","white-bass"],
     waterTypes: ["lake"],
   },
   {
     id: "nd-perch-eyes-guide-service",
     name: "Perch Eyes Guide Service",
     region: "devils-lake",
-    locations: [{"kind":"service-area","value":"Devils Lake, ND"}],
+    locations: [{"kind":"service-area","value":"Devils Lake, ND; Lake Sakakawea, Missouri River"}],
     sources: [{"kind":"official","url":"https://www.percheyes.com/"}],
-    species: ["walleye","northern-pike","perch","white-bass","x-sauger"],
+    species: ["walleye","northern-pike","perch","white-bass","x-sauger","x-smallmouth-bass","x-salmon"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -341,6 +350,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     locations: [{"kind":"service-area","value":"Devils Lake, ND"}],
     sources: [{"kind":"official","url":"https://devilslakeguide.com/"}],
     species: ["walleye","northern-pike","perch"],
+    waterTypes: ["lake"],
   },
   {
     id: "nd-stringers-outfitters",
@@ -349,6 +359,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     locations: [{"kind":"base","value":"Devils Lake, ND"}],
     sources: [{"kind":"official","url":"https://www.stringersoutfitters.com/"}],
     species: ["walleye","perch"],
+    waterTypes: ["lake"],
   },
   {
     id: "nd-varileks-guide-service",
@@ -363,8 +374,8 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     region: "devils-lake",
     locations: [{"kind":"service-area","value":"Devils Lake, ND"}],
     sources: [{"kind":"official","url":"https://johnniecandle.com/"}],
-    species: ["walleye","northern-pike","perch"],
-    waterTypes: ["lake"],
+    species: ["walleye","northern-pike","perch","white-bass"],
+    waterTypes: ["lake","river-or-stream"],
   },
   {
     id: "nd-northern-flight-guide-service",
@@ -382,12 +393,13 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     locations: [{"kind":"base","value":"Woodland Resort, Devils Lake, ND"}],
     sources: [{"kind":"official","url":"https://woodlandresort.com/ice-fishing/snobear-guides"}],
     species: ["walleye","northern-pike","perch","white-bass"],
+    waterTypes: ["lake"],
   },
   {
     id: "nd-eastbay-campground",
     name: "Eastbay Campground",
     region: "devils-lake",
-    locations: [{"kind":"base","value":"Warwick, ND"}],
+    locations: [{"kind":"base","value":"Warwick, ND"},{"kind":"service-area","value":"Devils Lake"}],
     sources: [{"kind":"official","url":"https://eastbaycampground.com/fishing/"}],
     species: ["walleye","northern-pike","perch","white-bass"],
     waterTypes: ["lake"],
@@ -414,7 +426,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     id: "nd-brad-durick-outdoors-llc",
     name: "Brad Durick Outdoors LLC",
     region: "red-river-and-grand-forks",
-    locations: [{"kind":"base","value":"Grand Forks, ND"}],
+    locations: [{"kind":"base","value":"Grand Forks, ND"},{"kind":"service-area","value":"Red River of the North"}],
     sources: [{"kind":"official","url":"https://redrivercatfish.com/"},{"kind":"state-directory","url":"https://www.ndtourism.com/grand-forks/guides-outfitters/fishing-outfitters/brad-durick-outdoors-llc"}],
     species: ["x-channel-catfish"],
     waterTypes: ["river-or-stream"],
@@ -426,6 +438,7 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     locations: [{"kind":"service-area","value":"Devils Lake, ND"}],
     sources: [{"kind":"official","url":"https://devilslakefishingreport.com/guided-open-water-fishing-2017/"}],
     species: ["walleye","perch"],
+    waterTypes: ["lake"],
   },
 ];
 
@@ -446,6 +459,8 @@ export const northDakotaSpeciesLabels: Readonly<Record<NorthDakotaSpeciesId, str
   'x-sauger': 'Sauger',
   'x-smallmouth-bass': 'Smallmouth bass',
   'x-trout': 'Trout',
+  'x-largemouth-bass': 'Largemouth bass',
+  'x-panfish': 'Panfish',
 };
 
 export const northDakotaSpeciesOptions: readonly NorthDakotaFilterOption<NorthDakotaSpeciesId>[] = [
@@ -453,7 +468,7 @@ export const northDakotaSpeciesOptions: readonly NorthDakotaFilterOption<NorthDa
   { id: 'northern-pike', label: 'Northern pike', members: ['northern-pike'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-catfish', 'x-channel-catfish', 'x-chinook-salmon-king-salmon', 'x-crappie', 'x-muskellunge-muskie', 'x-salmon', 'x-sauger', 'x-smallmouth-bass', 'x-trout'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-catfish', 'x-channel-catfish', 'x-chinook-salmon-king-salmon', 'x-crappie', 'x-muskellunge-muskie', 'x-salmon', 'x-sauger', 'x-smallmouth-bass', 'x-trout', 'x-largemouth-bass', 'x-panfish'] },
 ];
 
 export const northDakotaWaterTypeLabels: Readonly<Record<NorthDakotaWaterTypeId, string>> = {
