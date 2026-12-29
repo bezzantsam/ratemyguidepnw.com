@@ -22,12 +22,12 @@ function load(path, imports = {}) {
 const expectedIds = ["wv-west-virginia-trophy-outfitters","wv-elk-springs-resort","wv-blackwater-outdoor-adventures","wv-appalachian-fly-fishing-guide-services","wv-shallow-water-fishing-adventures","wv-cool-water-outfitters","wv-king-fisher-guide-services","wv-wv-fishbusters","wv-breezewood-adventures","wv-elkfisher-s","wv-three-rivers-guiding","wv-almost-heaven-guide-service-llc","wv-blackbeards-fishing-adventures","wv-ashby-gap-adventures","wv-harmans-luxury-log-cabins","wv-white-fly-outfitters","wv-smoke-hole-outfitters","wv-otters-guide-service","wv-pocahontas-fish-game-adventures-llc","wv-outdoor-adventures-ltd","wv-elk-river-inn-cabins","wv-the-greenbrier","wv-knapps-creek-trout-lodge","wv-mountain-water-adventures","wv-serenity-now-outfitters","wv-new-gauley-river-adventures","wv-eddyline-anglers","wv-vandalia-outfitters","wv-premier-west-virginia-outdoors","wv-fish-and-hunt-wv","wv-nbd-fishing-inc","wv-cantrell-ultimate-rafting","wv-alpine-ministries","wv-river-expeditions","wv-recon-nymphing-guide-outfitters","wv-new-river-outfitters-guide-service","wv-pipestem-resort-state-park","wv-the-west-virginia-experience","wv-outcast-fishing-outdoor-adventures","wv-pro-fish-wv","wv-adventures-on-the-gorge","wv-new-river-trophy-outfitters","wv-ace-adventure-resort","wv-new-river-gorge-outfitters"];
 const expectedCount = 44;
 const expectedLinkCount = 44;
-const expectedDigest = "f472b527851930e8dc1dc07f7e4846abe51168a868531ae3850102c9bdf099ae";
+const expectedDigest = "d7e6f7fbff29560498c2168f418129dbdc36feb31212693a51c00115fece75ad";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["northern-west-virginia-rivers","Northern West Virginia rivers"],["potomac-highlands-and-eastern-panhandle","Potomac Highlands and Eastern Panhandle"],["greenbrier-valley-and-pocahontas-county","Greenbrier Valley and Pocahontas County"],["new-river-gorge-and-southern-west-virginia","New River Gorge and southern West Virginia"]];
 const expectedRegionCounts = {"northern-west-virginia-rivers":3,"potomac-highlands-and-eastern-panhandle":14,"greenbrier-valley-and-pocahontas-county":8,"new-river-gorge-and-southern-west-virginia":19};
-const expectedKindCounts = {"service-area":23,"base":9,"locality":11,"departure":1};
+const expectedKindCounts = {"service-area":33,"base":9,"locality":11,"departure":1};
 const expectedSourceCounts = {"official":32,"tourism-directory":10,"marketplace":2};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
 const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","tourism-directory":"Tourism directory listing"};
@@ -39,10 +39,10 @@ const forbiddenUrl = [/@/, /[?&](?:utm_[a-z]+|fbclid|gclid|msclkid)=/i, /[\s\u00
 const footnotes = ["A listed service area or locality does not identify where a trip departs. It describes the linked listing and is not a confirmed launch point.","Listings link to operator official websites, public marketplace listings and tourism directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."];
 const unusedLabels = /State directory listing/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
-const speciesLabels = {"smallmouth-bass":"Smallmouth bass","trout-general":"Trout (general)","musky":"Musky","rainbow-trout":"Rainbow trout","brown-trout":"Brown trout","walleye":"Walleye","brook-trout":"Brook trout","catfish":"Catfish","x-bass":"Bass","x-bluegill":"Bluegill","x-carp":"Carp","x-crappie":"Crappie","x-largemouth-bass":"Largemouth bass","x-perch":"Perch","x-river-carpsucker":"River carpsucker"};
+const speciesLabels = {"smallmouth-bass":"Smallmouth bass","trout-general":"Trout (general)","musky":"Musky","rainbow-trout":"Rainbow trout","brown-trout":"Brown trout","walleye":"Walleye","brook-trout":"Brook trout","catfish":"Catfish","x-bass":"Bass","x-bluegill":"Bluegill","x-carp":"Carp","x-crappie":"Crappie","x-largemouth-bass":"Largemouth bass","x-perch":"Perch","x-river-carpsucker":"River carpsucker","x-striped-bass":"Striped bass","x-panfish":"Panfish"};
 const waterLabels = {"lake":"Lake","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
 const expectedSpeciesCards = 39;
-const expectedWaterCards = 30;
+const expectedWaterCards = 40;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";
 const waterLine = "Water types listed on the linked page";

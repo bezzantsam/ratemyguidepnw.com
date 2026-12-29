@@ -5,7 +5,7 @@ export type NevadaLocationKind = 'departure' | 'base' | 'service-area' | 'locali
 export type NevadaLocation = Readonly<{ kind: NevadaLocationKind; value: string }>;
 export type NevadaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type NevadaSource = Readonly<{ kind: NevadaSourceKind; url: `https://${string}`; label?: string }>;
-export type NevadaSpeciesId = 'cutthroat-trout' | 'brown-trout' | 'rainbow-trout' | 'trout-general' | 'lake-trout' | 'kokanee' | 'smallmouth-bass' | 'striped-bass' | 'x-bass' | 'x-bonefish' | 'x-brook-trout' | 'x-carp' | 'x-catfish' | 'x-largemouth-bass' | 'x-peacock-bass' | 'x-permit' | 'x-shad' | 'x-tarpon' | 'x-whitefish';
+export type NevadaSpeciesId = 'cutthroat-trout' | 'brown-trout' | 'rainbow-trout' | 'trout-general' | 'lake-trout' | 'kokanee' | 'smallmouth-bass' | 'striped-bass' | 'x-bass' | 'x-bonefish' | 'x-brook-trout' | 'x-carp' | 'x-catfish' | 'x-largemouth-bass' | 'x-peacock-bass' | 'x-permit' | 'x-shad' | 'x-tarpon' | 'x-whitefish' | 'x-steelhead' | 'x-perch' | 'x-salmon-other';
 export type NevadaWaterTypeId = 'inshore-and-flats' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NevadaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NevadaPublicListing = Readonly<{
@@ -37,7 +37,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-tahoe-sport-fishing",
     name: "Tahoe Sport Fishing",
     region: "lake-tahoe",
-    locations: [{"kind":"locality","value":"Zephyr Cove Marina, NV"}],
+    locations: [{"kind":"locality","value":"Zephyr Cove Marina, NV"},{"kind":"service-area","value":"Lake Tahoe"}],
     sources: [{"kind":"official","url":"https://tahoesportfishing.com/fishing-charters/"}],
     species: ["brown-trout","rainbow-trout","lake-trout","kokanee"],
     waterTypes: ["lake"],
@@ -64,7 +64,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-sierra-fin-addicts",
     name: "Sierra Fin Addicts",
     region: "lake-tahoe",
-    locations: [{"kind":"locality","value":"Incline Village, NV"}],
+    locations: [{"kind":"locality","value":"Incline Village, NV"},{"kind":"service-area","value":"Lake Tahoe"}],
     sources: [{"kind":"official","url":"https://sierrafinaddicts.com/"}],
     species: ["brown-trout","rainbow-trout","lake-trout"],
     waterTypes: ["lake"],
@@ -73,9 +73,9 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-nor-cal-charters",
     name: "Nor-Cal Charters",
     region: "lake-tahoe",
-    locations: [{"kind":"departure","value":"Roundhill Pines Resort, Zephyr Cove, NV"}],
+    locations: [{"kind":"departure","value":"Roundhill Pines Resort, Zephyr Cove, NV"},{"kind":"service-area","value":"Lake Tahoe"}],
     sources: [{"kind":"official","url":"https://fishingintahoe.com/faqs/"}],
-    species: ["lake-trout","kokanee"],
+    species: ["lake-trout","kokanee","brown-trout","rainbow-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -85,6 +85,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     locations: [{"kind":"service-area","value":"Lake Tahoe, NV"}],
     sources: [{"kind":"official","url":"https://www.tahoetrophytrout.com/"}],
     species: ["brown-trout","rainbow-trout","lake-trout","kokanee"],
+    waterTypes: ["lake"],
   },
   {
     id: "nv-tahoe-topliners-sportfishing",
@@ -92,7 +93,8 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "lake-tahoe",
     locations: [{"kind":"service-area","value":"Lake Tahoe, NV"}],
     sources: [{"kind":"official","url":"https://tahoetopliners.com/"},{"kind":"state-directory","url":"https://www.ndow.org/wp-content/uploads/2026/06/2026-Licensed-Masterguides.pdf","label":"Nevada’s guide directory"}],
-    species: ["rainbow-trout","lake-trout","kokanee"],
+    species: ["rainbow-trout","lake-trout","kokanee","brown-trout"],
+    waterTypes: ["lake"],
   },
   {
     id: "nv-great-basin-guide-service",
@@ -107,7 +109,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-arlos-fly-fishing",
     name: "Arlo’s Fly Fishing",
     region: "reno-carson-valley-and-the-east-walker-river",
-    locations: [{"kind":"service-area","value":"Reno, Nevada"}],
+    locations: [{"kind":"service-area","value":"Reno, Nevada; Pyramid Lake, Truckee River"}],
     sources: [{"kind":"official","url":"https://www.arlosflyfishing.com/"}],
     species: ["cutthroat-trout","brown-trout","rainbow-trout","smallmouth-bass","x-brook-trout","x-carp"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
@@ -145,8 +147,8 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "reno-carson-valley-and-the-east-walker-river",
     locations: [{"kind":"service-area","value":"Sceirine Ranch, East Walker River, Nevada"}],
     sources: [{"kind":"official","url":"https://www.walkerriveroutfitters.com/guides"}],
-    species: ["brown-trout","rainbow-trout","trout-general"],
-    waterTypes: ["river-or-stream","fly-and-wade-water"],
+    species: ["brown-trout","rainbow-trout","trout-general","x-carp","cutthroat-trout","x-steelhead"],
+    waterTypes: ["river-or-stream","fly-and-wade-water","lake"],
   },
   {
     id: "nv-the-anglers-edge",
@@ -160,7 +162,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-current-fly-fishing",
     name: "Current Fly Fishing",
     region: "reno-carson-valley-and-the-east-walker-river",
-    locations: [{"kind":"service-area","value":"Reno, NV"}],
+    locations: [{"kind":"service-area","value":"Reno, NV; Truckee River"}],
     sources: [{"kind":"official","url":"https://www.currentflyfishing.com/"}],
     species: ["brown-trout","rainbow-trout","trout-general"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
@@ -169,7 +171,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-reno-fly-shop",
     name: "Reno Fly Shop",
     region: "reno-carson-valley-and-the-east-walker-river",
-    locations: [{"kind":"service-area","value":"Truckee River, Nevada"}],
+    locations: [{"kind":"service-area","value":"Truckee River, Nevada; East Fork Carson River, East Walker River, Marlette Lake, Pyramid Lake"}],
     sources: [{"kind":"official","url":"https://renoflyshop.com/pages/guided-trips"}],
     species: ["cutthroat-trout","brown-trout","rainbow-trout"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
@@ -178,19 +180,19 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-bucking-trout-outfitters",
     name: "Bucking Trout Outfitters",
     region: "pyramid-lake",
-    locations: [{"kind":"service-area","value":"Pyramid Lake, Nevada"}],
+    locations: [{"kind":"service-area","value":"Pyramid Lake, Nevada; Truckee River"}],
     sources: [{"kind":"official","url":"https://buckingtrout.com/pyramid-lake-trips/"}],
-    species: ["cutthroat-trout","trout-general"],
-    waterTypes: ["lake","fly-and-wade-water"],
+    species: ["cutthroat-trout","trout-general","brown-trout","x-carp","rainbow-trout"],
+    waterTypes: ["lake","fly-and-wade-water","river-or-stream"],
   },
   {
     id: "nv-jd-richey-sportfishing",
     name: "JD Richey Sportfishing",
     region: "pyramid-lake",
-    locations: [{"kind":"service-area","value":"Pyramid Lake near Reno, Nevada"}],
+    locations: [{"kind":"service-area","value":"Pyramid Lake near Reno, Nevada; Lake Tahoe"}],
     sources: [{"kind":"official","url":"https://www.thesportfisher.com/pyramid-lake"}],
-    species: ["cutthroat-trout"],
-    waterTypes: ["lake"],
+    species: ["cutthroat-trout","brown-trout","kokanee","lake-trout","rainbow-trout","x-steelhead"],
+    waterTypes: ["lake","river-or-stream"],
   },
   {
     id: "nv-pyramid-fly-guy",
@@ -205,7 +207,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-trout-creek-outfitters",
     name: "Trout Creek Outfitters",
     region: "pyramid-lake",
-    locations: [{"kind":"service-area","value":"Pyramid Lake, Nevada"}],
+    locations: [{"kind":"service-area","value":"Pyramid Lake, Nevada; Truckee River"}],
     sources: [{"kind":"official","url":"https://www.troutcreekoutfitters.com/pages/pyramid-lake"}],
     species: ["cutthroat-trout","brown-trout","rainbow-trout"],
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
@@ -214,18 +216,18 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-sierra-drifters-guide-service",
     name: "Sierra Drifters Guide Service",
     region: "pyramid-lake",
-    locations: [{"kind":"service-area","value":"Pyramid Lake at Sutcliffe, Nevada"}],
+    locations: [{"kind":"service-area","value":"Pyramid Lake at Sutcliffe, Nevada; East Walker River"}],
     sources: [{"kind":"official","url":"https://sierradrifters.com/what-we-do/where-we-fish/pyramid-lake/"}],
-    species: ["cutthroat-trout"],
-    waterTypes: ["lake","fly-and-wade-water"],
+    species: ["cutthroat-trout","brown-trout","rainbow-trout","x-steelhead"],
+    waterTypes: ["lake","fly-and-wade-water","river-or-stream"],
   },
   {
     id: "nv-pyramid-lake-fishing-trips",
     name: "Pyramid Lake Fishing Trips",
     region: "pyramid-lake",
-    locations: [{"kind":"base","value":"Reno, NV"}],
+    locations: [{"kind":"base","value":"Reno, NV"},{"kind":"service-area","value":"Pyramid Lake"}],
     sources: [{"kind":"official","url":"https://www.pyramidlakefishingtrips.com/"}],
-    species: ["cutthroat-trout","rainbow-trout"],
+    species: ["cutthroat-trout","rainbow-trout","lake-trout","x-perch"],
     waterTypes: ["lake","fly-and-wade-water"],
   },
   {
@@ -252,7 +254,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "pyramid-lake",
     locations: [{"kind":"service-area","value":"Pyramid Lake"}],
     sources: [{"kind":"official","url":"https://pilotpeakguideservice.com/"}],
-    species: ["cutthroat-trout"],
+    species: ["cutthroat-trout","x-carp","x-perch"],
     waterTypes: ["lake"],
   },
   {
@@ -277,10 +279,10 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-off-the-hook-fly-fishing",
     name: "Off the Hook Fly Fishing",
     region: "pyramid-lake",
-    locations: [{"kind":"service-area","value":"Pyramid Lake"}],
+    locations: [{"kind":"service-area","value":"Pyramid Lake, Truckee River"}],
     sources: [{"kind":"official","url":"https://www.offthehookflyfishing.com/pyramid-lake-nevada-fly-fishing-guide"}],
-    species: ["cutthroat-trout","smallmouth-bass","striped-bass","x-shad"],
-    waterTypes: ["lake","fly-and-wade-water"],
+    species: ["cutthroat-trout","smallmouth-bass","striped-bass","x-shad","x-steelhead","x-salmon-other"],
+    waterTypes: ["lake","fly-and-wade-water","river-or-stream"],
   },
   {
     id: "nv-chrome-charters",
@@ -313,14 +315,14 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "pyramid-lake",
     locations: [{"kind":"service-area","value":"Pyramid Lake"}],
     sources: [{"kind":"official","url":"https://www.sierratroutdoorsman.com/our-guides"}],
-    species: ["cutthroat-trout"],
-    waterTypes: ["lake"],
+    species: ["cutthroat-trout","brown-trout"],
+    waterTypes: ["lake","river-or-stream"],
   },
   {
     id: "nv-lake-tahoe-fishing-trips",
     name: "Lake Tahoe Fishing Trips",
     region: "pyramid-lake",
-    locations: [{"kind":"service-area","value":"Pyramid Lake"}],
+    locations: [{"kind":"service-area","value":"Pyramid Lake, Lake Tahoe"}],
     sources: [{"kind":"official","url":"https://www.laketahoefishingtrips.com/"}],
     species: ["cutthroat-trout","brown-trout","rainbow-trout","lake-trout","kokanee"],
     waterTypes: ["lake"],
@@ -332,6 +334,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     locations: [{"kind":"service-area","value":"Alpine lakes in the Ruby Mountains, Nevada"}],
     sources: [{"kind":"official","url":"https://nhdo.com/summer_pack_trips.html"}],
     species: ["cutthroat-trout","rainbow-trout","x-brook-trout"],
+    waterTypes: ["lake"],
   },
   {
     id: "nv-jarbidge-wilderness-guide-and-packing",
@@ -346,6 +349,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "elko-the-ruby-mountains-and-northeast-nevada",
     locations: [{"kind":"service-area","value":"Ruby Mountains, Nevada"}],
     sources: [{"kind":"official","url":"https://www.hiddenlakeoutfitters.com/fishing-photography"}],
+    waterTypes: ["lake"],
   },
   {
     id: "nv-g-j-outdoors",
@@ -353,8 +357,8 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "elko-the-ruby-mountains-and-northeast-nevada",
     locations: [{"kind":"service-area","value":"Private reservoir near Austin, Nevada"}],
     sources: [{"kind":"official","url":"https://www.gandjoutdoors.com/"}],
-    species: ["trout-general"],
-    waterTypes: ["reservoir","fly-and-wade-water"],
+    species: ["trout-general","striped-bass"],
+    waterTypes: ["reservoir","fly-and-wade-water","river-or-stream"],
   },
   {
     id: "nv-elko-guide-service",
@@ -385,7 +389,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-steckel-fishing",
     name: "Steckel Fishing",
     region: "lake-mead-and-laughlin",
-    locations: [{"kind":"locality","value":"Callville Bay, NV"}],
+    locations: [{"kind":"locality","value":"Callville Bay, NV"},{"kind":"service-area","value":"Lake Mead, Lake Mohave"}],
     sources: [{"kind":"official","url":"https://www.steckelfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/39617"}],
     species: ["smallmouth-bass","striped-bass","x-largemouth-bass"],
     waterTypes: ["lake"],
@@ -403,7 +407,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-las-vegas-sportfishing",
     name: "Las Vegas Sportfishing",
     region: "lake-mead-and-laughlin",
-    locations: [{"kind":"locality","value":"Boulder City, NV"}],
+    locations: [{"kind":"locality","value":"Boulder City, NV"},{"kind":"service-area","value":"Colorado River, Lake Mead, Lake Mohave"}],
     sources: [{"kind":"official","url":"https://lasvegassportfishing.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/41456"}],
     species: ["smallmouth-bass","striped-bass","x-largemouth-bass"],
     waterTypes: ["lake","river-or-stream"],
@@ -412,9 +416,10 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     id: "nv-fishfinders-guide-service",
     name: "FishFinders Guide Service",
     region: "lake-mead-and-laughlin",
-    locations: [{"kind":"locality","value":"Las Vegas, NV"}],
+    locations: [{"kind":"locality","value":"Las Vegas, NV"},{"kind":"service-area","value":"Lake Mead, Lake Mohave"}],
     sources: [{"kind":"official","url":"https://www.lakemeadfishingguide.com/"}],
     species: ["smallmouth-bass","striped-bass","x-largemouth-bass"],
+    waterTypes: ["lake"],
   },
   {
     id: "nv-las-vegas-fishing-tours",
@@ -423,7 +428,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     locations: [{"kind":"service-area","value":"Lake Mead and Colorado River"}],
     sources: [{"kind":"official","url":"https://lasvegasfishingtours.com/"}],
     species: ["smallmouth-bass","striped-bass","x-largemouth-bass"],
-    waterTypes: ["lake"],
+    waterTypes: ["lake","river-or-stream"],
   },
 ];
 
@@ -449,6 +454,9 @@ export const nevadaSpeciesLabels: Readonly<Record<NevadaSpeciesId, string>> = {
   'x-shad': 'Shad',
   'x-tarpon': 'Tarpon',
   'x-whitefish': 'Whitefish',
+  'x-steelhead': 'Steelhead',
+  'x-perch': 'Perch',
+  'x-salmon-other': 'Salmon (other)',
 };
 
 export const nevadaSpeciesOptions: readonly NevadaFilterOption<NevadaSpeciesId>[] = [
@@ -460,7 +468,7 @@ export const nevadaSpeciesOptions: readonly NevadaFilterOption<NevadaSpeciesId>[
   { id: 'kokanee', label: 'Kokanee', members: ['kokanee'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bonefish', 'x-brook-trout', 'x-carp', 'x-catfish', 'x-largemouth-bass', 'x-peacock-bass', 'x-permit', 'x-shad', 'x-tarpon', 'x-whitefish'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bonefish', 'x-brook-trout', 'x-carp', 'x-catfish', 'x-largemouth-bass', 'x-peacock-bass', 'x-permit', 'x-shad', 'x-tarpon', 'x-whitefish', 'x-steelhead', 'x-perch', 'x-salmon-other'] },
 ];
 
 export const nevadaWaterTypeLabels: Readonly<Record<NevadaWaterTypeId, string>> = {

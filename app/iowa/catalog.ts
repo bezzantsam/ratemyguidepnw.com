@@ -5,7 +5,7 @@ export type IowaLocationKind = 'base' | 'service-area' | 'locality';
 export type IowaLocation = Readonly<{ kind: IowaLocationKind; value: string }>;
 export type IowaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type IowaSource = Readonly<{ kind: IowaSourceKind; url: `https://${string}`; label?: string }>;
-export type IowaSpeciesId = 'walleye' | 'crappie' | 'panfish' | 'bass-other' | 'musky' | 'trout-general' | 'largemouth-bass' | 'smallmouth-bass' | 'brown-trout' | 'catfish' | 'northern-pike' | 'brook-trout' | 'perch' | 'rainbow-trout' | 'white-bass' | 'x-carp' | 'x-hybrid-striped-bass' | 'x-yellow-bass';
+export type IowaSpeciesId = 'walleye' | 'crappie' | 'panfish' | 'bass-other' | 'musky' | 'trout-general' | 'largemouth-bass' | 'smallmouth-bass' | 'brown-trout' | 'catfish' | 'northern-pike' | 'brook-trout' | 'perch' | 'rainbow-trout' | 'white-bass' | 'x-carp' | 'x-hybrid-striped-bass' | 'x-yellow-bass' | 'x-gar';
 export type IowaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type IowaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type IowaPublicListing = Readonly<{
@@ -38,7 +38,7 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     id: "ia-great-lakes-guide-service",
     name: "Great Lakes Guide Service",
     region: "iowa-great-lakes-and-okoboji",
-    locations: [{"kind":"service-area","value":"Iowa Great Lakes / Okoboji region"}],
+    locations: [{"kind":"service-area","value":"Iowa Great Lakes / Okoboji region, Lost Island Lake, Silver Lake, Storm Lake"}],
     sources: [{"kind":"official","url":"https://bojiguide.com/"}],
     species: ["walleye","crappie","panfish","bass-other","musky","northern-pike","perch"],
     waterTypes: ["lake"],
@@ -63,9 +63,10 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     id: "ia-jtg-expeditions",
     name: "JTG Expeditions",
     region: "iowa-great-lakes-and-okoboji",
-    locations: [{"kind":"service-area","value":"Iowa Great Lakes / Okoboji region"}],
+    locations: [{"kind":"service-area","value":"Iowa Great Lakes / Okoboji region, Spirit Lake, West Lake Okoboji"}],
     sources: [{"kind":"official","url":"https://www.fishokoboji.com/"}],
     species: ["walleye","panfish","musky","largemouth-bass","smallmouth-bass","northern-pike","perch"],
+    waterTypes: ["lake"],
   },
   {
     id: "ia-iowa-angler-guide-service-llc",
@@ -74,32 +75,33 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     locations: [{"kind":"service-area","value":"Okoboji / Iowa Great Lakes area"}],
     sources: [{"kind":"official","url":"https://www.iaguideservicellc.com/"}],
     species: ["walleye","panfish","bass-other","largemouth-bass"],
+    waterTypes: ["lake"],
   },
   {
     id: "ia-the-iowa-guide-service",
     name: "The Iowa Guide Service",
     region: "iowa-great-lakes-and-okoboji",
-    locations: [{"kind":"service-area","value":"Okoboji and Spirit Lake"}],
+    locations: [{"kind":"service-area","value":"Okoboji and Spirit Lake, Iowa Great Lakes"}],
     sources: [{"kind":"official","url":"https://www.fishnfunokoboji.com/trips-and-rates"}],
-    species: ["walleye","crappie","panfish","bass-other","x-yellow-bass"],
+    species: ["walleye","crappie","panfish","bass-other","x-yellow-bass","largemouth-bass","musky","northern-pike","perch","smallmouth-bass","white-bass"],
     waterTypes: ["lake"],
   },
   {
     id: "ia-hookworx-guide-service",
     name: "Hookworx Guide Service",
     region: "iowa-great-lakes-and-okoboji",
-    locations: [{"kind":"service-area","value":"Spirit Lake and Okoboji, IA"}],
+    locations: [{"kind":"service-area","value":"Spirit Lake and Okoboji, IA; Iowa Great Lakes"}],
     sources: [{"kind":"official","url":"https://www.hookworxgs.com/"}],
-    species: ["walleye","panfish","bass-other","musky","northern-pike"],
+    species: ["walleye","panfish","bass-other","musky","northern-pike","crappie","smallmouth-bass"],
     waterTypes: ["lake"],
   },
   {
     id: "ia-blue-water-guide-service",
     name: "Blue Water Guide Service",
     region: "iowa-great-lakes-and-okoboji",
-    locations: [{"kind":"service-area","value":"Spirit Lake and Okoboji, IA"}],
+    locations: [{"kind":"service-area","value":"Spirit Lake and Okoboji, IA; East Okoboji Lake, Iowa Great Lakes, Silver Lake, West Lake Okoboji"}],
     sources: [{"kind":"official","url":"https://www.bluewaterguideservice.com/trips-rates"}],
-    species: ["walleye","panfish","bass-other"],
+    species: ["walleye","panfish","bass-other","crappie"],
     waterTypes: ["lake"],
   },
   {
@@ -131,7 +133,7 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     id: "ia-kevan-paul-s-guide-service",
     name: "Kevan Paul's Guide Service",
     region: "clear-lake",
-    locations: [{"kind":"service-area","value":"Clear Lake, Rice Lake, Silver Lake"}],
+    locations: [{"kind":"service-area","value":"Clear Lake, Rice Lake, Silver Lake; Cedar River, Crystal Lake"}],
     sources: [{"kind":"official","url":"https://paulsfishingguide.com/guide-services/"}],
     species: ["walleye","crappie","panfish","musky","largemouth-bass","smallmouth-bass","x-yellow-bass"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
@@ -187,8 +189,8 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "northeast-iowa-driftless",
     locations: [{"kind":"service-area","value":"Iowa Driftless Area"}],
     sources: [{"kind":"official","url":"https://www.xicanxfly.com/guided-trips"}],
-    species: ["trout-general"],
-    waterTypes: ["fly-and-wade-water"],
+    species: ["trout-general","smallmouth-bass"],
+    waterTypes: ["fly-and-wade-water","river-or-stream"],
   },
   {
     id: "ia-driftless-dreamers",
@@ -197,7 +199,7 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     locations: [{"kind":"service-area","value":"Northeast Iowa"}],
     sources: [{"kind":"official","url":"https://driftlessdreamers.com/"}],
     species: ["brown-trout","brook-trout","rainbow-trout"],
-    waterTypes: ["fly-and-wade-water"],
+    waterTypes: ["fly-and-wade-water","river-or-stream"],
   },
   {
     id: "ia-1guide-flyfishing",
@@ -205,8 +207,8 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "northeast-iowa-driftless",
     locations: [{"kind":"service-area","value":"Iowa trout waters"}],
     sources: [{"kind":"official","url":"https://www.1guideflyfishing.com/"}],
-    species: ["brown-trout"],
-    waterTypes: ["fly-and-wade-water"],
+    species: ["brown-trout","musky","northern-pike","smallmouth-bass"],
+    waterTypes: ["fly-and-wade-water","lake","river-or-stream"],
   },
   {
     id: "ia-o-f-f-the-driftless-wellness-and-adventure-company",
@@ -214,6 +216,7 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "northeast-iowa-driftless",
     locations: [{"kind":"service-area","value":"Upper Iowa River"}],
     sources: [{"kind":"official","url":"https://offthedriftless.com/"}],
+    waterTypes: ["river-or-stream"],
   },
   {
     id: "ia-spirit-streams",
@@ -228,9 +231,9 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     id: "ia-woods-and-waters-project",
     name: "Woods and Waters Project",
     region: "northeast-iowa-driftless",
-    locations: [{"kind":"service-area","value":"Decorah, IA"}],
+    locations: [{"kind":"service-area","value":"Decorah, IA; Upper Iowa River"}],
     sources: [{"kind":"official","url":"https://woodsandwatersproject.com/events-1/bassfloatjuly"}],
-    species: ["trout-general","smallmouth-bass"],
+    species: ["trout-general","smallmouth-bass","x-carp","x-gar"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -239,8 +242,8 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "northeast-iowa-driftless",
     locations: [{"kind":"service-area","value":"Iowa Driftless Area"}],
     sources: [{"kind":"official","url":"https://www.jandjflyfishing.com/"}],
-    species: ["brown-trout","brook-trout","rainbow-trout"],
-    waterTypes: ["fly-and-wade-water"],
+    species: ["brown-trout","brook-trout","rainbow-trout","crappie","x-gar","walleye","white-bass"],
+    waterTypes: ["fly-and-wade-water","lake","river-or-stream"],
   },
   {
     id: "ia-james-garrison-s-guide-service-llc",
@@ -290,14 +293,14 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "central-and-southeast-iowa",
     locations: [{"kind":"service-area","value":"Des Moines area and statewide Iowa"}],
     sources: [{"kind":"official","url":"https://www.flyfishia.com/"}],
-    species: ["panfish","bass-other","trout-general","brown-trout","brook-trout","rainbow-trout","x-carp"],
-    waterTypes: ["fly-and-wade-water"],
+    species: ["panfish","bass-other","trout-general","brown-trout","brook-trout","rainbow-trout","x-carp","walleye"],
+    waterTypes: ["fly-and-wade-water","lake","river-or-stream"],
   },
   {
     id: "ia-chasin-cats-guide-service",
     name: "Chasin' Cats Guide Service",
     region: "central-and-southeast-iowa",
-    locations: [{"kind":"service-area","value":"Central Iowa"}],
+    locations: [{"kind":"service-area","value":"Central Iowa, Lake Red Rock, Saylorville Lake"}],
     sources: [{"kind":"official","url":"https://chasincats.com/"}],
     species: ["catfish"],
   },
@@ -316,16 +319,16 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "central-and-southeast-iowa",
     locations: [{"kind":"service-area","value":"Iowa public lakes, ponds and rivers"}],
     sources: [{"kind":"official","url":"https://www.515fishing.com/guided-trips"}],
-    species: ["walleye","crappie","smallmouth-bass","catfish","northern-pike","perch","white-bass","x-hybrid-striped-bass"],
+    species: ["walleye","crappie","smallmouth-bass","catfish","northern-pike","perch","white-bass","x-hybrid-striped-bass","panfish"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
     id: "ia-river-certified-outdoor-adventures",
     name: "River Certified Outdoor Adventures",
     region: "central-and-southeast-iowa",
-    locations: [{"kind":"service-area","value":"Central Iowa rivers and reservoirs"}],
+    locations: [{"kind":"service-area","value":"Central Iowa rivers and reservoirs, Missouri River"}],
     sources: [{"kind":"official","url":"https://rivercertified.com/"}],
-    species: ["catfish"],
+    species: ["catfish","crappie","x-hybrid-striped-bass","walleye","white-bass"],
     waterTypes: ["lake","reservoir","river-or-stream"],
   },
   {
@@ -334,6 +337,8 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     region: "central-and-southeast-iowa",
     locations: [{"kind":"service-area","value":"Mississippi River in southeast Iowa"}],
     sources: [{"kind":"official","url":"https://toddsfishingguide.com/"}],
+    species: ["catfish","crappie","panfish","walleye","bass-other"],
+    waterTypes: ["river-or-stream"],
   },
   {
     id: "ia-legends-guide-service",
@@ -374,6 +379,7 @@ export const iowaSpeciesLabels: Readonly<Record<IowaSpeciesId, string>> = {
   'x-carp': 'Carp',
   'x-hybrid-striped-bass': 'Hybrid striped bass',
   'x-yellow-bass': 'Yellow bass',
+  'x-gar': 'Gar',
 };
 
 export const iowaSpeciesOptions: readonly IowaFilterOption<IowaSpeciesId>[] = [
@@ -392,7 +398,7 @@ export const iowaSpeciesOptions: readonly IowaFilterOption<IowaSpeciesId>[] = [
   { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-carp', 'x-hybrid-striped-bass', 'x-yellow-bass'] },
+  { id: 'other-species', label: 'Other species', members: ['x-carp', 'x-hybrid-striped-bass', 'x-yellow-bass', 'x-gar'] },
 ];
 
 export const iowaWaterTypeLabels: Readonly<Record<IowaWaterTypeId, string>> = {
