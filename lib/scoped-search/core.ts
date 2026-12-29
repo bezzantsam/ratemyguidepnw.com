@@ -95,7 +95,8 @@ export function nameKey(text: string): string {
 
 export const SPECIES_GROUPS: readonly string[] = groupList as string[];
 const groupBySlug = new Map(SPECIES_GROUPS.map((label) => [slugify(label), label]));
-/** Labels a page prints that are not a group's own name. Anything not here and not a group is not a species choice (it stays out of the filter, never invented). */
+/** Labels a page prints that are not a group's own name. Anything not here and not a group is not a species choice (it stays out of the filter, never invented).
+ *  California sheephead is a wrasse, not a sheepshead, so it is left out on purpose. */
 const ALIAS: Readonly<Record<string, string>> = {
   chinook: 'Chinook salmon', coho: 'Coho salmon', sockeye: 'Sockeye salmon', rockfish: 'Rockfish & cabezon',
   trout: 'Trout (general)', bass: 'Bass (other)', 'black bass': 'Bass (other)', 'spotted bass': 'Bass (other)', 'florida bass': 'Largemouth bass',
@@ -107,10 +108,18 @@ const ALIAS: Readonly<Record<string, string>> = {
   'blue catfish': 'Catfish', 'flathead catfish': 'Catfish', 'white marlin': 'Marlin', 'blue marlin': 'Marlin', 'striped marlin': 'Marlin',
   'great barracuda': 'Barracuda', 'sablefish': 'Sablefish', 'american shad': 'Shad', 'atlantic spadefish': 'Spadefish', 'golden tilefish': 'Tilefish',
   'blueline tilefish': 'Tilefish', 'gray tilefish': 'Tilefish', 'african pompano': 'Pompano', 'mangrove snapper': 'Mangrove snapper',
-  'california sheephead': 'Sheepshead', 'sea bass': 'Black sea bass', 'lake sturgeon': 'Sturgeon', 'white sturgeon': 'Sturgeon', 'green sturgeon': 'Sturgeon',
+  'sea bass': 'Black sea bass', 'lake sturgeon': 'Sturgeon', 'white sturgeon': 'Sturgeon', 'green sturgeon': 'Sturgeon',
   'chinook salmon king salmon': 'Chinook salmon', 'coho salmon silver salmon': 'Coho salmon', 'bull trout': 'Trout (general)',
   'redband trout': 'Rainbow trout', 'sea run cutthroat': 'Cutthroat trout', 'kelp greenling': 'Rockfish & cabezon', cabezon: 'Rockfish & cabezon',
   greenling: 'Rockfish & cabezon', 'yellowtail rockfish': 'Rockfish & cabezon', 'black rockfish': 'Rockfish & cabezon', 'arctic char': 'Char', 'dolly varden': 'Char',
+  'spotted seatrout': 'Speckled trout', 'spotted sea trout': 'Speckled trout',
+  'alligator gar': 'Gar', 'longnose gar': 'Gar', 'shortnose gar': 'Gar', 'cero mackerel': 'Mackerel (other)', 'atlantic mackerel': 'Mackerel (other)',
+  'golden trout': 'Trout (general)', splake: 'Trout (general)', 'cutbow trout': 'Trout (general)', 'lahontan cutthroat trout': 'Cutthroat trout',
+  'gray triggerfish': 'Triggerfish', 'queen triggerfish': 'Triggerfish', 'gag grouper': 'Grouper', 'snowy grouper': 'Grouper', 'warsaw grouper': 'Grouper', 'goliath grouper': 'Grouper',
+  'vermilion snapper': 'Snapper (other)', 'mutton snapper': 'Snapper (other)', 'yellowtail snapper': 'Snapper (other)', 'redear sunfish': 'Panfish', pumpkinseed: 'Panfish',
+  'hickory shad': 'Shad', 'giant trevally': 'Trevally', 'grass carp': 'Carp', 'gafftopsail catfish': 'Catfish', 'white catfish': 'Catfish',
+  'starry flounder': 'Flounder', 'southern flounder': 'Flounder', 'winter flounder': 'Flounder', 'yellowtail amberjack': 'Yellowtail',
+  'narrow barred spanish mackerel': 'Spanish mackerel', 'black marlin': 'Marlin', 'redeye bass': 'Bass (other)', bocaccio: 'Rockfish & cabezon',
   smallies: 'Smallmouth bass', smallie: 'Smallmouth bass', stripers: 'Striped bass', striper: 'Striped bass', 'king salmon': 'Chinook salmon', kings: 'Chinook salmon',
   'silver salmon': 'Coho salmon', silvers: 'Coho salmon', steelies: 'Steelhead', 'arctic grayling': 'Grayling', 'pacific halibut': 'Halibut', 'atlantic halibut': 'Halibut',
 };
