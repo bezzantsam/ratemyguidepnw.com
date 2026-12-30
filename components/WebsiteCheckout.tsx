@@ -2,12 +2,11 @@
 
 import {useEffect,useState} from 'react';
 import AuthPanel,{client} from './AuthPanel';
-import {FOUNDING_OFFER,WEBSITE_PLANS} from '@/lib/website-plans/plans.mjs';
+import {WEBSITE_PLANS} from '@/lib/website-plans/plans.mjs';
 
 type Amounts={recurring:number;currency:string};
-type Founding={reserved:boolean;spotsLeft:number;cap:number;months:number};
 type View={requestId:string;businessName:string;
-  offer:{plan:string;billing:'monthly'|'annual';expiresAt:string;amounts:Amounts}|null;founding:Founding;
+  offer:{plan:string;billing:'monthly'|'annual';expiresAt:string;amounts:Amounts}|null;
   subscription:{plan:string;billing:'monthly'|'annual';status:string;active:boolean;currentPeriodEnd:string|null}|null;
   canPay:boolean;canManage:boolean};
 
@@ -143,10 +142,6 @@ export default function WebsiteCheckout({requestId,result}:{requestId:string;res
           <li>{dollars(view.offer.amounts.recurring)} per {view.offer.billing==='annual'?'year':'month'}</li>
           <li>No setup fee</li>
         </ul>
-        {view.canPay&&(view.founding.reserved||view.founding.spotsLeft>0)&&<p className="website-founding">
-          {view.founding.reserved?'A founding spot is held for this checkout.':`For the first ${view.founding.cap} guides.`}{' '}
-          If Stripe shows a trial, your first {FOUNDING_OFFER.trialDays} days are free. Your card is then charged automatically unless you cancel first.
-        </p>}
         <p>Check the amount due today and the renewal terms in Stripe before approving. Cancel any time from Manage billing.</p>
         <p>This offer is open until {new Date(view.offer.expiresAt).toLocaleDateString()}.</p>
         {view.canPay?<button type="button" disabled={ready.busy} onClick={()=>ready.go('checkout')}>{ready.busy?'Opening secure checkout…':'Approve and pay'}</button>:

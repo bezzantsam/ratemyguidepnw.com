@@ -205,7 +205,7 @@ test('the latest claim website answer replaces or removes the prefilled official
     const fixture=modules({},{
       react,'../useAccountScope':{useAccountScope:()=>account},'./AmenitiesChecklist':checklist,
       '@/lib/launch-client':{createLaunchClient:()=>({claimAvailability:async()=>true,claimStatus:async()=>'none',submitClaim:async()=>({id:'local'})})},
-      './website-request-client':{readFoundingSpots:async()=>null},
+      './website-request-client':{},
       './guide-amenities-client':{createAmenitiesClient:()=>({save:async(_,args)=>saved.push(args)})},
     },win);
     const owner=fixture('components/launch/ClaimProfile.tsx').ClaimProfile({jurisdiction:'US',profilePath:'/alabama/example',sourceId:'example',amenitiesEnabled:true,listing});

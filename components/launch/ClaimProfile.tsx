@@ -8,7 +8,7 @@ import {createLaunchClient,LaunchClientError,type ClaimStatus,type GuideSource} 
 import {ClaimForm,type ClaimFormDraft} from './ClaimForm';
 import {AmenitiesChecklist,amenitiesFromDraft,draftFromListing,type AmenityDraft,type ClaimListing} from './AmenitiesChecklist';
 import {quickPickRegion} from '@/lib/guide-amenities/quick-picks.mjs';
-import {readFoundingSpots,sendClaimWebsiteRequest,type ClaimWebsiteRequest,type FoundingSpots} from './website-request-client';
+import {sendClaimWebsiteRequest,type ClaimWebsiteRequest} from './website-request-client';
 import {GuideAmenitiesEditor} from './GuideAmenitiesEditor';
 import {TripRequestSettings} from './TripRequestSettings';
 import {sitePreviewPath} from '@/lib/site-preview/paths.mjs';
@@ -40,7 +40,6 @@ function ClaimForAccount({account,jurisdiction='OR',sourceId,profilePath,approve
   const [status,setStatus]=useState<ClaimStatus|'loading'|'signed_out'|'error'>('loading');
   // Answers volunteered in the claim form; kept here only until they are saved with the new claim.
   const [claimAmenities,setClaimAmenities]=useState<AmenityDraft>(()=>draftFromListing({...listing,jurisdiction}));
-  const [foundingSpots,setFoundingSpots]=useState<FoundingSpots|null>(null);
   // Patch 38: the "contact me about a website" request sent after the claim; kept for a retry when it fails.
   const [websiteRequest,setWebsiteRequest]=useState<{request:ClaimWebsiteRequest;state:'sending'|'sent'|'failed'}|null>(null);
   // Patch 71: the website offer on the confirmation, set when a claim is sent by a guide with no website on the listing or in the claim.
@@ -100,14 +99,6 @@ function ClaimForAccount({account,jurisdiction='OR',sourceId,profilePath,approve
     return release;
   },[enteringClaim,profilePath]);
 
-  const offerOpen=open&&status==='none';
-  useEffect(()=>{
-    if(!offerOpen)return;
-    const controller=new AbortController();
-    void readFoundingSpots(accessToken,controller.signal).then(spots=>{if(!controller.signal.aborted)setFoundingSpots(spots);});
-    return()=>controller.abort();
-  },[offerOpen,accessToken]);
-
   async function sendWebsiteRequest(request:ClaimWebsiteRequest){
     setWebsiteRequest({request,state:'sending'});
     const result=await sendClaimWebsiteRequest(accessToken,request);
@@ -162,7 +153,7 @@ function ClaimForAccount({account,jurisdiction='OR',sourceId,profilePath,approve
       {status==='signed_out'&&<p>{washington?'Sign in to submit a private claim application for this listing.':'Sign in to submit a private ownership request for this listing.'}</p>}
       {status!=='unavailable'&&status!=='loading'&&status!=='error'&&<AuthPanel claimIntent profilePath={profilePath}/>}
       {washington&&status==='none'&&<p>Applications are private. Editing opens after ownership is independently verified and a moderator approves your application.</p>}
-      {status==='none'&&<ClaimForm intake={amenitiesChecklist||undefined} foundingSpots={foundingSpots} previewHref={previewHref}
+      {status==='none'&&<ClaimForm intake={amenitiesChecklist||undefined} previewHref={previewHref}
         businessName={amenitiesEnabled?intakeBusiness:listing?.businessName??''}
         initialWebsite={typeof claimAmenities.website==='string'?claimAmenities.website:listing?.website??''}
         onSubmit={async(draft:ClaimFormDraft)=>{

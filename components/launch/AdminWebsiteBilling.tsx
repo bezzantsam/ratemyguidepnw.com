@@ -75,14 +75,9 @@ export default function AdminWebsiteBilling({epoch,getAccessToken,refresh=0}:{
     <h2 id="admin-billing-heading">Website billing <span className="admin-dock-talk-private">admin only</span></h2>
     <p className="admin-pulse-sub" role="status">{phase.status==='loading'?'Loading website billing…':
       phase.status==='unavailable'?(phase.reason==='not_installed'?'Turns on once migration 72 is applied.':'Website billing is unavailable right now.'):
-      `${billing!.founding.used} of ${billing!.founding.cap} founding spots used · ${billing!.founding.left} remaining · ${split!.active.length} active · ${split!.attention.length} need follow-up.`}</p>
+      `${split!.active.length} active · ${split!.attention.length} need follow-up.`}</p>
     {billing&&<>
       <div className="admin-billing-stats">
-        <div className="admin-pulse-stat">
-          <h3 className="admin-pulse-label">Founding spots</h3>
-          <p className="admin-pulse-big">{billing.founding.used} / {billing.founding.cap}</p>
-          <p className="admin-pulse-sub">{billing.founding.left} remaining</p>
-        </div>
         <div className="admin-pulse-stat">
           <h3 className="admin-pulse-label">Active subscriptions</h3>
           <p className="admin-pulse-big">{split!.active.length}</p>

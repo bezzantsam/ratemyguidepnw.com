@@ -14,7 +14,7 @@
 // The facts reach the browser as SiteFactCard rows built here, never from model output.
 import type { Env } from './config';
 import type { SiteFactCard } from './types';
-import { FOUNDING_OFFER, WEBSITE_PLANS, annualPrice } from '../website-plans/plans.mjs';
+import { WEBSITE_PLANS, annualPrice } from '../website-plans/plans.mjs';
 import { premiumProfileControls } from '../guide-premium/profile-controls';
 
 export const SITE_TOPICS = ['rate', 'moderation', 'claim', 'premium', 'websites', 'privacy', 'about'] as const;
@@ -97,7 +97,6 @@ export function siteFacts(env: Env): SiteFact[] {
       'A professional site for your guide business, built and hosted for you. Keep your Rate Your Guide listing free either way. Your plan never changes your rating or where you appear in search.',
       ...WEBSITE_PLANS.map((plan) => plan.comingSoon ? `${plan.name}: coming soon, not available yet. ${plan.summary}` : `${plan.name}: ${usd(plan.monthly)} per month, or ${usd(annualPrice(plan.monthly))} per year (two months free). ${plan.summary}`),
       'No setup fee. Monthly plans can be cancelled any time. If you already own a domain, it stays registered to you.',
-      `While founding spots remain, the plans section shows a founding guide offer: the first ${FOUNDING_OFFER.trialDays} days free, then the plan renews at its normal price.`,
       'Tell us about your business. We’ll reply by email with a plan for your site. You won’t be charged until you approve it.',
     ],
   });
