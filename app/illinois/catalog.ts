@@ -757,15 +757,6 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     waterTypes: ["lake","reservoir","river-or-stream"],
   },
   {
-    id: "il-3-pound-fishing",
-    name: "3 Pound Fishing",
-    region: "southern-illinois-lakes",
-    locations: [{"kind":"base","value":"Carterville, IL"},{"kind":"service-area","value":"Kinkaid Lake, Lake of Egypt, Rend Lake"}],
-    sources: [{"kind":"official","url":"https://www.3poundfishing.com/"}],
-    species: ["crappie"],
-    waterTypes: ["lake"],
-  },
-  {
     id: "il-peoria-carp-hunters",
     name: "Peoria Carp Hunters",
     region: "other-illinois-waters",

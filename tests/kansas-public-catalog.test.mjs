@@ -19,16 +19,16 @@ function load(path, imports = {}) {
   return exports;
 }
 
-const expectedIds = ["ks-paradise-adventures","ks-millers-guide-service","ks-lil-toledo-lodge","ks-flint-oak","ks-rivers-lodge-hunt-club","ks-resilient-pursuit-outdoors","ks-kansas-angling-experience-guide-service","ks-kc-flats-co","ks-middle-creek-outdoors","ks-crappie-kirby","ks-2-nolans-outfitting","ks-whiskers","ks-fish-n-tales-go","ks-scattered-acres-outfitting","ks-blue-catters-guide-service","ks-mr-gs-fish-on","ks-lakeside-ranch-kansas","ks-no-catch-no-fee","ks-reel-1-n-fishing-charter","ks-two-fishin-fools","ks-kansas-outdoor-sports","ks-livin-water-fishing","ks-rader-lodge","ks-fins-grins-guide-service","ks-all-american-fishing-tours","ks-dons-guide-service","ks-elite-guide-services","ks-don-cunningham-guide-service","ks-central-kansas-walleyes","ks-madd-jack-striper-guide","ks-flatslander-guide-service","ks-level-creek-outfitters","ks-guide-lines-guide-service","ks-old-school-guide-service","ks-cat-daddys-catfishin-adventures","ks-ark-river-anglers","ks-hookem-guide","ks-b-r-guide-service","ks-grandpa-boones-fishing-guides","ks-on-the-x-guide-service","ks-fishtech-guide-service","ks-fishers-guide-service"];
-const expectedCount = 42;
-const expectedLinkCount = 43;
-const expectedDigest = "a7daba940bbe069920e9df47f7b461dbe13fea8c846a494ff0eda5bdc419d6ba";
+const expectedIds = ["ks-paradise-adventures","ks-millers-guide-service","ks-lil-toledo-lodge","ks-flint-oak","ks-rivers-lodge-hunt-club","ks-resilient-pursuit-outdoors","ks-kansas-angling-experience-guide-service","ks-kc-flats-co","ks-middle-creek-outdoors","ks-crappie-kirby","ks-2-nolans-outfitting","ks-whiskers","ks-fish-n-tales-go","ks-scattered-acres-outfitting","ks-blue-catters-guide-service","ks-mr-gs-fish-on","ks-lakeside-ranch-kansas","ks-no-catch-no-fee","ks-reel-1-n-fishing-charter","ks-two-fishin-fools","ks-kansas-outdoor-sports","ks-livin-water-fishing","ks-rader-lodge","ks-fins-grins-guide-service","ks-all-american-fishing-tours","ks-dons-guide-service","ks-elite-guide-services","ks-don-cunningham-guide-service","ks-central-kansas-walleyes","ks-madd-jack-striper-guide","ks-flatslander-guide-service","ks-guide-lines-guide-service","ks-cat-daddys-catfishin-adventures","ks-ark-river-anglers","ks-hookem-guide","ks-grandpa-boones-fishing-guides","ks-on-the-x-guide-service","ks-fishtech-guide-service","ks-fishers-guide-service"];
+const expectedCount = 39;
+const expectedLinkCount = 40;
+const expectedDigest = "80effecec905817c86afda3fa6eae555dfc80f0ad3e0e1f6ec3f8cf5ebf97036";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["eastern-kansas","Eastern Kansas"],["milford-lake","Milford Lake"],["central-kansas-reservoirs","Central Kansas reservoirs"],["kansas-city-area","Kansas City area"],["central-kansas","Central Kansas"],["topeka-and-northeast-kansas","Topeka and Northeast Kansas"],["wichita-and-south-central-kansas","Wichita and South Central Kansas"],["other-kansas-waters","Other Kansas waters"]];
-const expectedRegionCounts = {"eastern-kansas":10,"milford-lake":5,"central-kansas-reservoirs":11,"kansas-city-area":2,"central-kansas":2,"topeka-and-northeast-kansas":5,"wichita-and-south-central-kansas":2,"other-kansas-waters":5};
-const expectedKindCounts = {"locality":18,"service-area":24,"base":3};
-const expectedSourceCounts = {"marketplace":17,"official":26};
+const expectedRegionCounts = {"eastern-kansas":10,"milford-lake":5,"central-kansas-reservoirs":11,"kansas-city-area":2,"central-kansas":2,"topeka-and-northeast-kansas":3,"wichita-and-south-central-kansas":2,"other-kansas-waters":4};
+const expectedKindCounts = {"locality":15,"service-area":24,"base":3};
+const expectedSourceCounts = {"marketplace":14,"official":26};
 const locationLabels = {"base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
 const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing"};
 const urlPrefixes = {};
@@ -149,7 +149,7 @@ test('Kansas route groups cards by region and labels location and source fields'
   assert.equal(metadata.robots.index, true);
   assert.equal(metadata.robots.follow, true);
   assert.equal(metadata.title, "Kansas fishing guides and charters | Rate Your Guide");
-  assert.equal(metadata.description, "Browse 42 Kansas fishing guide and charter listings across 8 regions, including 11 listed under Central Kansas reservoirs.");
+  assert.equal(metadata.description, "Browse 39 Kansas fishing guide and charter listings across 8 regions, including 11 listed under Central Kansas reservoirs.");
   assert.equal(metadata.openGraph.description, metadata.description);
   const collect = (root) => {
     const found = [];

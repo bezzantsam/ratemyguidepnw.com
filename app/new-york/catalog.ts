@@ -3358,13 +3358,6 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     waterTypes: ["inshore-and-flats"],
   },
   {
-    id: "ny-brent-azaert",
-    name: "Brent Azaert",
-    region: "other-new-york-waters",
-    locations: [{"kind":"locality","value":"Warrensburg, NY"}],
-    sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
-  },
-  {
     id: "ny-seajeannie",
     name: "Seajeannie",
     region: "other-new-york-waters",
@@ -4658,13 +4651,6 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
   },
   {
-    id: "ny-quality-adventures-inc",
-    name: "Quality Adventures Inc.",
-    region: "other-new-york-waters",
-    locations: [{"kind":"locality","value":"Hudson, NY"}],
-    sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
-  },
-  {
     id: "ny-rainbow-connection-charters",
     name: "Rainbow Connection Charters",
     region: "other-new-york-waters",
@@ -4711,13 +4697,6 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     name: "T Mason",
     region: "other-new-york-waters",
     locations: [{"kind":"locality","value":"Cropseyville, NY"}],
-    sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
-  },
-  {
-    id: "ny-the-catskill-angler",
-    name: "The Catskill Angler",
-    region: "other-new-york-waters",
-    locations: [{"kind":"locality","value":"Roscoe, NY"}],
     sources: [{"kind":"state-directory","url":"https://data.ny.gov/d/q9d5-zxbn","label":"New York State’s guide directory"}],
   },
   {

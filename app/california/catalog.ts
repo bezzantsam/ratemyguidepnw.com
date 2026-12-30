@@ -1820,9 +1820,9 @@ export const californiaPublicListings: readonly CaliforniaPublicListing[] = [
     id: "ca-bryant-smith-fishing",
     name: "Bryant Smith Fishing",
     region: "sacramento-delta",
-    locations: [{"kind":"service-area","value":"Northern California"}],
+    locations: [{"kind":"service-area","value":"Northern California, Camp Far West Reservoir, Clear Lake, Lake Oroville"}],
     sources: [{"kind":"official","url":"https://www.bryantsmithfishing.com/"}],
-    species: ["bass-other"],
+    species: ["bass-other","x-largemouth-bass"],
     waterTypes: ["lake","reservoir"],
   },
   {

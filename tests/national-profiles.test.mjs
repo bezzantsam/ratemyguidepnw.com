@@ -358,11 +358,12 @@ test('retired ids: every published id that became a held card is registered, and
   assert.equal(registry.version, 2);
   // 7 published profiles became held cards in assembly pass 11: four have a keeper, three have none. Release 63 removed hi-hawaii-sports-events-and-adventures (only link became a gambling site): no keeper, so a 404
   const publishedThenHeld = Object.entries(registry.retired).filter(([, r]) => /^(duplicate-of:|third audit hold)/.test(r.reason) && !/^was withheld/.test(r.reason));
-  assert.equal(publishedThenHeld.length, 7);
-  assert.equal(retiredWithKeeper.length, 4);
-  assert.deepEqual(retiredGone.filter(([, r]) => !/^was withheld/.test(r.reason)).map(([id]) => id).sort(), ['hi-hawaii-sports-events-and-adventures', 'ny-reel-easy-charters', 'sc-aquasafaris-inshore-offshore-fishing', 'wv-women-wine-waders']);
+  assert.equal(publishedThenHeld.length, 8);
+  assert.equal(retiredWithKeeper.length, 5);
+  assert.deepEqual(retiredGone.filter(([, r]) => !/^was withheld/.test(r.reason)).map(([id]) => id).sort(), ['ak-alaskan-nw-adventures', 'ak-fishing-with-larry', 'ak-outdoors-international', 'fl-gobblers-lodge', 'fl-kawtours', 'fl-osprey-charters', 'fl-reel-eazy-charter', 'fl-ripple-effect-ecotours-1275', 'fl-seahawk-yacht-charters', 'hi-hawaii-sports-events-and-adventures', 'ks-b-r-guide-service', 'ks-level-creek-outfitters', 'ks-old-school-guide-service', 'mi-first-class-excursions', 'ny-brent-azaert', 'ny-quality-adventures-inc', 'ny-reel-easy-charters', 'ny-the-catskill-angler', 'sc-aquasafaris-inshore-offshore-fishing', 'sc-pirates-of-port-royal-charters', 'ut-utah-fly-guides', 'wv-women-wine-waders']);
   assert.deepEqual(redirectsFile.redirects.map(r => r.from).sort(), retiredWithKeeper.map(([id, r]) => `/${r.state}/${id}`).sort());
   const expected = {
+    '/illinois/il-3-pound-fishing': '/illinois/il-3-pound-fishing-guide-service-lake-of-egypt',
     '/hawaii/hi-deep-sea-fishing-kauai': '/hawaii/hi-captain-js-deep-sea-fishing-kauai',
     '/idaho/id-boise-river-guides': '/guides/og-0000924',
     '/idaho/id-idaho-angler': '/guides/og-0000939',

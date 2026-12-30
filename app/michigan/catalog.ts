@@ -832,13 +832,6 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
-    id: "mi-first-class-excursions",
-    name: "First Class Excursions",
-    region: "southwest-michigan",
-    locations: [{"kind":"locality","value":"Holland, MI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.michigan.org/property/first-class-excursions"}],
-  },
-  {
     id: "mi-it-il-do-charters",
     name: "IT-IL-DO Charters",
     region: "southwest-michigan",

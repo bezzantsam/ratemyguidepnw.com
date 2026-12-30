@@ -49,7 +49,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     name: "Fish Hunter Guide Service",
     region: "glacial-lakes",
     locations: [{"kind":"service-area","value":"Lake City / northeastern Glacial Lakes region"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.sdglaciallakes.com/directory/fish-hunter-guide-service/"}],
+    sources: [{"kind":"official","url":"https://www.fishhunterguideservice.com/"},{"kind":"tourism-directory","url":"https://www.sdglaciallakes.com/directory/fish-hunter-guide-service/"}],
     species: ["walleye","northern-pike","smallmouth-bass","panfish"],
     waterTypes: ["lake"],
   },

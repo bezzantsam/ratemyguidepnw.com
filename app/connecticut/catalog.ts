@@ -864,9 +864,10 @@ export const connecticutPublicListings: readonly ConnecticutPublicListing[] = [
     id: "ct-cote-kosak",
     name: "Cote Kosak",
     region: "other-connecticut-waters",
-    locations: [{"kind":"service-area","value":"Connecticut River, CT"}],
+    locations: [{"kind":"service-area","value":"Connecticut River, CT; Long Island Sound"}],
     sources: [{"kind":"official","url":"https://www.tightenupcharterscc.com/"},{"kind":"state-directory","url":"https://portal.ct.gov/DEEP/Fishing/General-Information/Guide-Services","label":"Connecticut’s guide directory"}],
     species: ["striped-bass","bluefish","flounder","bluefin-tuna"],
+    waterTypes: ["river-or-stream"],
   },
   {
     id: "ct-nathan-camp",

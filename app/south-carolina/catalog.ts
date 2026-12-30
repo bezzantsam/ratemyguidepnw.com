@@ -849,13 +849,6 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
-    id: "sc-pirates-of-port-royal-charters",
-    name: "Pirates of Port Royal Charters",
-    region: "beaufort-and-port-royal",
-    locations: [{"kind":"locality","value":"Port Royal, SC"}],
-    sources: [{"kind":"official","url":"https://piratesofportroyal.com/"}],
-  },
-  {
     id: "sc-seas-so-shallow-fishing-guide-service",
     name: "Seas So Shallow Fishing Guide Service",
     region: "beaufort-and-port-royal",

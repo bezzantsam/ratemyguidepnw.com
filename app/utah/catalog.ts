@@ -168,15 +168,6 @@ export const utahPublicListings: readonly UtahPublicListing[] = [
     waterTypes: ["lake","reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
-    id: "ut-utah-fly-guides",
-    name: "Utah Fly Guides",
-    region: "wasatch-front-park-city-and-heber-valley",
-    locations: [{"kind":"service-area","value":"Provo River, Utah"}],
-    sources: [{"kind":"official","url":"https://utflyfishing.com/"}],
-    species: ["rainbow-trout","trout-general","brown-trout","cutthroat-trout"],
-    waterTypes: ["river-or-stream","fly-and-wade-water"],
-  },
-  {
     id: "ut-salt-lake-fly-fishing-company",
     name: "Salt Lake Fly Fishing Company",
     region: "wasatch-front-park-city-and-heber-valley",
