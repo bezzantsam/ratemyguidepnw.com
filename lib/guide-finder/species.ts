@@ -19,7 +19,11 @@ export interface SpeciesLookup { terms: Map<string, TermHit>; maxWords: number }
 
 export interface AskedTerm { asked: string; label: string; ids: string[] }
 export interface Asked { species: AskedTerm[]; waterTypes: AskedTerm[] }
-export interface Extracted extends Asked { rest: string }
+export interface Extracted extends Asked {
+  rest: string;
+  /** Positions (in the words of the text) that a species or water term took. */
+  used?: number[];
+}
 
 export const NOTHING_ASKED: Asked = { species: [], waterTypes: [] };
 
@@ -57,6 +61,7 @@ export function extractSpeciesTerms(normalized: string, lookup: SpeciesLookup, k
   const species: AskedTerm[] = [];
   const waterTypes: AskedTerm[] = [];
   const rest: string[] = [];
+  const used: number[] = [];
   for (let at = 0; at < tokens.length;) {
     let found: { size: number; phrase: string; hit: TermHit } | undefined;
     for (let size = Math.min(lookup.maxWords, tokens.length - at); size >= 1 && !found; size -= 1) {
@@ -73,9 +78,10 @@ export function extractSpeciesTerms(normalized: string, lookup: SpeciesLookup, k
     const list = found.hit.kind === 'species' ? species : waterTypes;
     const idKey = found.hit.ids.join(',');
     if (!list.some((term) => term.ids.join(',') === idKey)) list.push({ asked: found.phrase, label: found.hit.label, ids: found.hit.ids });
+    for (let taken = 0; taken < found.size; taken += 1) used.push(at + taken);
     at += found.size;
   }
-  return { species, waterTypes, rest: rest.join(' ') };
+  return { species, waterTypes, rest: rest.join(' '), used };
 }
 
 export function mergeAsked(...parts: readonly Asked[]): Asked {

@@ -12,7 +12,7 @@
 import type { CaptainFacts, Scope, ScopeGeo, ScopedQuery, ScopedRecord } from './core';
 import { ALL_US, SPECIES_GROUPS, matchingRecords, normalize, resolveScope, hasMatchingRecord, speciesMatchInText, statesOfRecord } from './core';
 import { fishingOptions } from '../captain-fishing/catalog.mjs';
-import { OUTSIDE_PLACES } from '../guide-finder/places';
+import { OUTSIDE_PLACES, PARTY_WORDS, partOfPlaceName, type KnownPlaces } from '../guide-finder/places';
 
 export interface Interpretation {
   /** The best search for the phrase. Page 1. */
@@ -67,6 +67,20 @@ function vocabularyOf(records: readonly ScopedRecord[]): Vocabulary {
     vocabularies.set(records, found);
   }
   return found;
+}
+
+/** What the listings say about a state's name inside a place name, for partOfPlaceName. */
+function knownPlacesOf(records: readonly ScopedRecord[]): KnownPlaces {
+  const having = (phrase: string): ScopedRecord[] => records.filter((record) => ` ${record.hay} `.includes(` ${phrase} `));
+  return {
+    has: (phrase) => having(phrase).length > 0,
+    // "Walker Lake Nevada": "walker lake" is a water of its own; "on lake" is not.
+    named: (phrase) => !STOP.has(phrase.split(' ')[0]!) && having(phrase).length > 0,
+    shared: (phrase, state) => {
+      const matches = having(phrase);
+      return matches.some((record) => statesOfRecord(record).includes(state)) && matches.some((record) => !statesOfRecord(record).includes(state));
+    },
+  };
 }
 
 /** Edit distance with swaps of neighbouring letters, capped: returns max+1 when it is larger than max. */
@@ -174,10 +188,24 @@ export function interpretPhrase(text: string, records: readonly ScopedRecord[], 
   const vocabulary = vocabularyOf(records);
   // Ignore the whole location request before parsing a postal suffix or a compound place.
   text = text.replace(/\bnear[\W_]+me\b/gi, ' ').replace(/[\s,!?]+$/, '');
+  // Group size is not a search word ("Homer for 6" must not match "Ramp 6"), unless captains' own answers say how many they take.
+  const leftOut: string[] = [];
+  text = text.replace(PARTY_WORDS, (match) => {
+    if (captain?.read(normalize(match)).terms.some((term) => term.facts.some((fact) => fact.startsWith('party-of:')))) return match;
+    leftOut.push(match.trim());
+    return ' ';
+  }).replace(/[\s,;!?]+$/, '');
+  // There is no "ice fishing" filter, and "ice" alone would match the letters inside "service".
+  if (!captain?.read(normalize(text)).terms.some((term) => term.words.includes('ice'))) {
+    text = text.replace(/\bice[\s-]+fishing\b/gi, () => { leftOut.push('ice fishing'); return ' '; });
+  }
   let words = normalize(text).split(' ').filter(Boolean);
-  if (words.length === 0) return { query: empty, clean: true };
   const notes: string[] = [];
-  let clean = true;
+  let clean = leftOut.length === 0;
+  const partySizes = leftOut.filter((item) => item !== 'ice fishing');
+  if (partySizes.length > 0) notes.push(`Group size is not a search filter, so “${partySizes.join(' ')}” was left out.`);
+  if (leftOut.includes('ice fishing')) notes.push('There is no filter for “ice fishing” yet, so it was left out.');
+  if (words.length === 0) return { query: empty, clean, ...(notes.length ? { note: notes.join(' ') } : {}) };
 
   // 1. Spelling: a word nothing knows, one or two letters away from a word something does.
   const fixed: string[] = [];
@@ -201,15 +229,27 @@ export function interpretPhrase(text: string, records: readonly ScopedRecord[], 
   let outside: { label: string; near: readonly string[]; kind: 'abroad' | 'city' } | undefined;
   let cityScope: Scope | undefined;
   const used = new Set<number>();
+  let listed: KnownPlaces | undefined;
+  // Places with a state's name in them that stayed search words ("kentucky lake").
+  const names: { name: string; state: string }[] = [];
   for (let at = 0; at < words.length && !scope && !outside; at += 1) {
     const size = longestAt(words, at, (phrase) => Boolean(REGION_ALIAS[phrase]) || (phrase.length > 3 && Boolean(resolveScope(phrase, geo))) || OUTSIDE_PLACES.has(phrase));
     if (size === 0) continue;
     const phrase = words.slice(at, at + size).join(' ');
     // Keep compound US place names intact even when one word also names a country or province.
-    if ((phrase === 'michigan' && words[at + 1] === 'city') ||
-      (phrase === 'delaware' && words[at + 1] === 'river') ||
-      (phrase === 'virginia' && words[at + 1] === 'beach') ||
-      (phrase === 'panama' && words[at + 1] === 'city') ||
+    // A state's name inside a longer place name ("Kentucky Lake", "Missouri River", "Port Washington") stays a search word.
+    const stateName = Object.keys(geo.stateRegion).find((name) => normalize(name) === phrase);
+    if (stateName) {
+      listed ??= knownPlacesOf(records);
+      const after = words[at + size];
+      const followed = (after === 'river' || after === 'city' || after === 'beach' || after === 'bay' || after === 'inlet') && listed.has(`${phrase} ${after}`);
+      if (followed || partOfPlaceName(words, at, size, stateName, listed)) {
+        const before = words[at - 1];
+        names.push({ name: followed || !['lake', 'port', 'mount', 'arroyo'].includes(before ?? '') || !listed.has(`${before} ${phrase}`) ? `${phrase} ${after}` : `${before} ${phrase}`, state: stateName });
+        continue;
+      }
+    }
+    if ((phrase === 'panama' && words[at + 1] === 'city') ||
       (words[at - 1] === 'lake' && ['ontario', 'michigan'].includes(phrase))) continue;
     const city = OUTSIDE_PLACES.get(phrase);
     if (city?.kind === 'city') {
@@ -252,7 +292,7 @@ export function interpretPhrase(text: string, records: readonly ScopedRecord[], 
   if (intent.length > 0) { clean = false; notes.push(`There is no filter for “${intent.join(' ')}” yet, so it was left out.`); }
 
   let chosen: Scope = scope ?? ALL_US;
-  const q = qWords.join(' ').slice(0, 80);
+  let q = qWords.join(' ').slice(0, 80);
 
   if (outside) {
     // Listings exist for no place named here. Offer the nearest covered states; never present them as matches.
@@ -261,6 +301,26 @@ export function interpretPhrase(text: string, records: readonly ScopedRecord[], 
     chosen = ALL_US;
     notes.push(`There are no guides in ${outside.label} on Rate Your Guide yet.${near.length ? ` The nearest places with listings are ${listJoin(near)}.` : ''}`);
     return finish({ scope: chosen, q: '', species: fish?.species ?? '', water: '', page: 1 }, false, notes, records, geo, captain, []);
+  }
+
+  // A place with a state's name in it whose other words match nothing keeps the place: first by that name alone,
+  // and when no guide there lists the fish either, by the state.
+  const named = names[0];
+  if (!scope && named) {
+    const found = (words: string): boolean => hasMatchingRecord(records, geo, { scope: ALL_US, q: words, species: fish?.species ?? '', water: '', page: 1 }, captain);
+    if (!found(q)) {
+      const others = removeRun(q.split(' '), named.name.split(' ')).join(' ');
+      clean = false;
+      if (q !== named.name && found(named.name)) {
+        notes.push(`No guide matched “${others}” there, so it was left out.`);
+        q = named.name;
+      } else {
+        notes.push(`No guide matched “${q}”, so this shows ${named.state}.`);
+        scope = resolveScope(named.state, geo);
+        chosen = scope ?? ALL_US;
+        q = '';
+      }
+    }
   }
 
   // 5. A town, a water, a name or a captain's phrase with no place named: search where the listings it matches are

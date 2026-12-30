@@ -78,14 +78,6 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     waterTypes: ["river-or-stream"],
   },
   {
-    id: "ar-hooked-on-fishing",
-    name: "Hooked On Fishing",
-    region: "beaver-lake-and-northwest-arkansas",
-    locations: [{"kind":"locality","value":"Rogers, AR"}],
-    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/44982"}],
-    species: ["crappie","striped-bass","walleye","hybrid-striped-bass"],
-  },
-  {
     id: "ar-tylers-beaver-lake-bass-charters",
     name: "Tyler's Beaver Lake Bass Charters",
     region: "beaver-lake-and-northwest-arkansas",
@@ -154,7 +146,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "beaver-lake-and-northwest-arkansas",
     locations: [{"kind":"service-area","value":"Beaver Lake, AR"}],
     sources: [{"kind":"official","url":"https://hookedonfishingguideservices.com/"}],
-    species: ["crappie","striped-bass","walleye","panfish"],
+    species: ["crappie","striped-bass","walleye","panfish","hybrid-striped-bass"],
     waterTypes: ["lake","reservoir"],
   },
   {

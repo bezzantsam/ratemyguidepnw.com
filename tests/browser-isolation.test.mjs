@@ -85,3 +85,18 @@ test('explicit Git tree snapshots exclude environment files, outputs and untrack
   assert.throws(()=>snapshotTree(repo,'HEAD',out),/explicit Git tree/);
  }finally{await rm(root,{recursive:true,force:true})}
 });
+
+test('an expected public read gets its fixed answer, and every other request is still counted',async()=>{
+ const path='/rest/v1/rpc/rmg_listings_claimed_v1',backend=await openMockBackend({publicReads:{[path]:{claimed:[]}}});
+ try{
+  const read=await fetch(backend.url+path,{method:'POST',body:'{}'});
+  assert.equal(read.status,200);assert.deepEqual(await read.json(),{claimed:[]});
+  assert.deepEqual([backend.requests(),backend.writes()],[0,0]);
+  assert.equal((await fetch(backend.url+path+'_other',{method:'POST',body:'{}'})).status,403);
+  assert.equal((await fetch(backend.url+path,{method:'DELETE'})).status,403);
+  assert.deepEqual([backend.requests(),backend.writes()],[2,2]);
+  for(const headers of [{origin:'http://127.0.0.1:1'},{'user-agent':'Mozilla/5.0 (X11) HeadlessChrome'}])
+   assert.equal((await fetch(backend.url+path,{method:'POST',headers,body:'{}'})).status,403,'a browser is refused even for a listed read');
+  assert.deepEqual([backend.requests(),backend.writes()],[4,4]);
+ }finally{await backend.close()}
+});

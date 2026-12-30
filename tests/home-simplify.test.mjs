@@ -295,7 +295,7 @@ test('full names keep species, dates, punctuation and trip terms without inventi
   }
   assert.equal(read1('Alaska salmon guides').query.species, core.findSpeciesInText('salmon'));
   assert.equal(read1('Florida fishing charters').query.q, '');
-  assert.equal(read1('"Alaska salmon guides"').query.q, 'alaska salmon guides');
+  assert.equal(read1('"Alaska salmon guide"').query.q, 'alaska salmon guide');
   assert.equal(phrase.exactListingName('Which guides near Cotter Trout Lodge?', records, geo), undefined);
 });
 

@@ -151,15 +151,6 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
-    id: "oh-east-point-ice-charters",
-    name: "East Point Ice Charters",
-    region: "lake-erie-islands-and-western-basin",
-    locations: [{"kind":"service-area","value":"Lake Erie at Put-in-Bay, OH"}],
-    sources: [{"kind":"official","url":"https://www.eastpointicecharters.com/"}],
-    species: ["walleye","perch"],
-    waterTypes: ["lake"],
-  },
-  {
     id: "oh-fish-on-charters",
     name: "Fish On Charters",
     region: "lake-erie-islands-and-western-basin",
@@ -1957,7 +1948,7 @@ export const ohioPublicListings: readonly OhioPublicListing[] = [
     name: "Double J Charters",
     region: "lake-erie-port-not-listed",
     locations: [{"kind":"service-area","value":"Lake Erie, OH"}],
-    sources: [{"kind":"official","url":"https://doublejwalleye.com/"},{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
+    sources: [{"kind":"state-directory","url":"https://dam.assets.ohio.gov/image/upload/ohiodnr.gov/documents/wildlife/fishing/Licensed%20Fishing%20Guides.pdf","label":"Ohio’s Lake Erie fishing guide directory"}],
     species: ["walleye","perch"],
   },
   {

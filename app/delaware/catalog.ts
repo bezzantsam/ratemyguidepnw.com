@@ -53,7 +53,7 @@ export const delawarePublicListings: readonly DelawarePublicListing[] = [
     name: "Shooter Dog Fishing Charters",
     region: "lewes-and-delaware-bay",
     locations: [{"kind":"locality","value":"Lewes, DE"}],
-    sources: [{"kind":"official","url":"https://shooterdogcharters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/20045"}],
+    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/20045"}],
     species: ["flounder","black-sea-bass","shark","striped-bass","tautog","tuna-other"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },

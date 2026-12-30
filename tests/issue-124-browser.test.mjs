@@ -28,6 +28,7 @@ test(`rating-first discovery and profile availability (${mode})`,{timeout:120000
    await context.route('**/*',async route=>{
     const request=route.request(),url=new URL(request.url());
     if(url.origin!==origin){blocked.push(url.origin);return route.abort()}
+    if(url.pathname==='/api/profile-verification')return route.fulfill({json:{confirmed:false}});
     if(mode==='enabled'&&url.pathname==='/api/launch'){
      const input=request.postDataJSON();let status=200,data;
      if(input.operation==='review_write_availability')data={available:input.jurisdiction==='OR'};
@@ -40,12 +41,14 @@ test(`rating-first discovery and profile availability (${mode})`,{timeout:120000
    });
    const page=await context.newPage();
    await page.goto(origin,{waitUntil:'networkidle'});
-   await page.getByRole('heading',{name:'Find a fishing guide.'}).waitFor();
-   assert.ok(await page.getByRole('heading',{name:'How was your trip?'}).count());
-   const entry=page.locator('main a[href="/for-guides"]');
-   assert.ok(await entry.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.directory-panel')) & Node.DOCUMENT_POSITION_FOLLOWING)));
-   assert.equal(await page.getByRole('navigation',{name:'Main navigation'}).locator('a[href="/for-guides"]').count(),1);
-   if(mode==='disabled')assert.ok(await page.getByText('Review submissions are not open yet.').count());
+   await page.getByRole('heading',{name:'Rate your fishing guide.',exact:true}).waitFor();
+   const home=page.getByRole('search',{name:'Search fishing guides'});
+   assert.equal(await home.getAttribute('action'),'/search');
+   assert.equal(await home.getByRole('searchbox',{name:'Guide name, river, town or fish'}).count(),1);
+   assert.equal(await page.locator('nav[aria-label="Main navigation"] a[href="/for-guides"]').count(),1);
+   // The home page only searches; the directory and its filters are on /guides.
+   await page.goto(`${origin}/guides`,{waitUntil:'networkidle'});
+   await page.getByRole('heading',{name:'Find your fishing guide.',exact:true}).waitFor();
    const q=page.getByRole('searchbox');
    for(const [query, name, slug] of [['Douglas Wolfe','Douglas Wolfe','og-0000359'],['Dre Menefee','Keondre Menefee','og-0003348']]){
     await q.fill(query);
@@ -54,15 +57,15 @@ test(`rating-first discovery and profile availability (${mode})`,{timeout:120000
     await page.waitForURL(url=>url.pathname===`/guides/${slug}`);
     await page.getByRole('heading',{name,exact:true}).waitFor();
     await page.getByRole('link',{name:'← Search guides'}).click();
-    await page.waitForURL(url=>url.pathname==='/'&&url.searchParams.get('q')===query);
+    await page.waitForURL(url=>url.pathname==='/guides'&&url.searchParams.get('q')===query);
    }
-   await q.fill('');
+   await q.fill('Walter Rowe');
    await page.getByLabel('Species').selectOption({label:'Halibut'});
    await page.locator('.guide-result').filter({hasText:'Walter Rowe'}).click();
    await page.waitForURL(url=>url.pathname==='/guides/og-0003297');
    await page.getByRole('heading',{name:'Walter Rowe',exact:true}).waitFor();
    await page.getByRole('link',{name:'← Search guides'}).click();
-   await page.waitForURL(url=>url.pathname==='/'&&url.searchParams.get('species')==='Halibut');
+   await page.waitForURL(url=>url.pathname==='/guides'&&url.searchParams.get('species')==='Halibut');
    await page.getByLabel('Species').selectOption({label:'All species'});
    await q.fill('Scott Wolfe');
    const match=page.locator('.guide-result').filter({hasText:'Douglas Wolfe'});
@@ -84,7 +87,7 @@ test(`rating-first discovery and profile availability (${mode})`,{timeout:120000
     assert.ok(await page.getByText('Review submissions are closed.').count());
    }
    await page.getByRole('link',{name:'← Search guides'}).click();
-   await page.waitForURL(url=>url.pathname==='/'&&url.searchParams.get('q')==='Scott Wolfe');
+   await page.waitForURL(url=>url.pathname==='/guides'&&url.searchParams.get('q')==='Scott Wolfe');
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
    await page.goto(`${origin}/washington`,{waitUntil:'domcontentloaded'});
    await page.locator('.guide-result').first().click();await page.waitForURL(/\/washington\//);
@@ -150,6 +153,7 @@ test(`rating-first discovery and profile availability (${mode})`,{timeout:120000
      }
     }
     if(url.origin!==origin){blocked.push(url.origin);return route.abort()}
+    if(url.pathname==='/api/profile-verification')return route.fulfill({json:{confirmed:false}});
     if(url.pathname==='/api/launch'){
      const input=request.postDataJSON();let data;
      if(input.operation==='review_write_availability'){

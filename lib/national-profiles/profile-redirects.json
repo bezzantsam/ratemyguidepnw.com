@@ -2,8 +2,83 @@
  "note": "Permanent (301) redirects from a retired profile id to the card it was merged into. Read by middleware.ts through lib/national-profiles/redirects.ts. A retired id that has no keeper is not listed here: it is a 404. To add one: move the id to retired in profile-ids.json and add the pair here.",
  "redirects": [
   {
+   "from": "/alabama/al-guntersville-fishing-guide",
+   "to": "/alabama/al-shane-ellis-guide-service",
+   "status": 301
+  },
+  {
+   "from": "/alabama/al-summer-hunter-charters",
+   "to": "/alabama/al-summer-hunter-offshore-fishing-charters",
+   "status": 301
+  },
+  {
+   "from": "/alaska/ak-alaska-salmon-guides",
+   "to": "/alaska/ak-alaska-salmon-guide",
+   "status": 301
+  },
+  {
+   "from": "/arkansas/ar-hooked-on-fishing",
+   "to": "/arkansas/ar-hooked-on-fishing-guide-services",
+   "status": 301
+  },
+  {
+   "from": "/california/ca-delta-striper-fishing",
+   "to": "/california/ca-championship-sportfishing-outfitters",
+   "status": 301
+  },
+  {
+   "from": "/colorado/co-blue-mesa-fishing",
+   "to": "/colorado/co-sport-fish-colorado",
+   "status": 301
+  },
+  {
+   "from": "/colorado/co-finesse-angler",
+   "to": "/colorado/co-finesse-angler-guide-service",
+   "status": 301
+  },
+  {
+   "from": "/florida/fl-daytona-beach-fishing-charter-3354",
+   "to": "/florida/fl-new-smyrna-beach-fishing-charter",
+   "status": 301
+  },
+  {
+   "from": "/florida/fl-mosquito-lagoon-fishing-charters",
+   "to": "/florida/fl-daytona-beach-fishing-charters-with-capt-billy-rotne",
+   "status": 301
+  },
+  {
+   "from": "/florida/fl-mosquito-lagoon-sight-fishing-charters",
+   "to": "/florida/fl-florida-inshore-fishing-charters",
+   "status": 301
+  },
+  {
+   "from": "/florida/fl-ponce-inlet-fishing-charters-3357",
+   "to": "/florida/fl-daytona-beach-fishing-charters-with-capt-billy-rotne",
+   "status": 301
+  },
+  {
+   "from": "/florida/hook-1-charters",
+   "to": "/florida/fly-fish-for-tarpon",
+   "status": 301
+  },
+  {
+   "from": "/georgia/ga-bait-shack-water-sports",
+   "to": "/georgia/ga-lake-lanier-fishing",
+   "status": 301
+  },
+  {
+   "from": "/georgia/ga-carters-lake-fishing-charters",
+   "to": "/georgia/ga-first-bite-guide-service",
+   "status": 301
+  },
+  {
    "from": "/hawaii/hi-deep-sea-fishing-kauai",
    "to": "/hawaii/hi-captain-js-deep-sea-fishing-kauai",
+   "status": 301
+  },
+  {
+   "from": "/hawaii/hi-kona-sea-adventures",
+   "to": "/hawaii/hi-kraken-fish",
    "status": 301
   },
   {
@@ -17,13 +92,98 @@
    "status": 301
   },
   {
+   "from": "/idaho/id-rubicon-s-s-river-outfitters",
+   "to": "/idaho/id-s-s-river-outfitters",
+   "status": 301
+  },
+  {
    "from": "/illinois/il-3-pound-fishing",
    "to": "/illinois/il-3-pound-fishing-guide-service-lake-of-egypt",
    "status": 301
   },
   {
+   "from": "/illinois/il-crappie-predator-guide-service",
+   "to": "/illinois/il-rend-lake-fishing-guides",
+   "status": 301
+  },
+  {
+   "from": "/illinois/il-jawz-on-charter-services",
+   "to": "/illinois/il-jawzon-fishing-charters",
+   "status": 301
+  },
+  {
+   "from": "/kentucky/ky-cumberland-trout-fishing-guide-service",
+   "to": "/kentucky/ky-cumberland-trout-guide",
+   "status": 301
+  },
+  {
+   "from": "/kentucky/ky-weakleys-guide-service",
+   "to": "/kentucky/ky-brad-weakleys-guide-service",
+   "status": 301
+  },
+  {
+   "from": "/louisiana/la-fishing-toms-guide-service",
+   "to": "/louisiana/la-calcasieu-rod-gun",
+   "status": 301
+  },
+  {
+   "from": "/michigan/mi-fish-frankfort",
+   "to": "/michigan/mi-chromeseekers",
+   "status": 301
+  },
+  {
+   "from": "/minnesota/mn-j-rev-outdoors-llc",
+   "to": "/minnesota/mn-j-rev-outdoors-guide-service",
+   "status": 301
+  },
+  {
+   "from": "/nevada/nv-pyramid-lake-fishing-trips",
+   "to": "/nevada/nv-lake-tahoe-fishing-trips",
+   "status": 301
+  },
+  {
+   "from": "/new-york/ny-justy-joe-charters-guide-service",
+   "to": "/new-york/ny-justy-joe-fishing-charters",
+   "status": 301
+  },
+  {
+   "from": "/new-york/ny-nyc-fishing-boat",
+   "to": "/new-york/ny-marilyn-jean-fishing",
+   "status": 301
+  },
+  {
    "from": "/oklahoma/ok-book-n-hook-fishing-guide-catfish",
    "to": "/missouri/mo-book-n-hook-fishing-guide-walleye",
+   "status": 301
+  },
+  {
+   "from": "/rhode-island/ri-captain-sheriff-s-fishing-charters",
+   "to": "/rhode-island/ri-fishing-charters-ri",
+   "status": 301
+  },
+  {
+   "from": "/tennessee/tn-south-holston-fly-fishing-company",
+   "to": "/tennessee/tn-river-run-angling",
+   "status": 301
+  },
+  {
+   "from": "/texas/tx-lake-buchanan-guide",
+   "to": "/texas/tx-captain-john-youngs-fishing-for-stripers-guide-service",
+   "status": 301
+  },
+  {
+   "from": "/texas/tx-neches-sabine-guide-services",
+   "to": "/texas/tx-captain-randys-guide-service",
+   "status": 301
+  },
+  {
+   "from": "/utah/ut-park-city-fly-fishing-company",
+   "to": "/utah/ut-utah-pro-fly-fishing",
+   "status": 301
+  },
+  {
+   "from": "/wisconsin/wi-hunter-charters-jedi-sportfishing",
+   "to": "/wisconsin/wi-hunters-charters",
    "status": 301
   }
  ]

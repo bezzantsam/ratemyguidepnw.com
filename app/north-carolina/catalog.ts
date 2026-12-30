@@ -3,7 +3,7 @@
 export type NorthCarolinaRegionId = 'outer-banks' | 'crystal-coast' | 'wilmington-and-carolina-beach' | 'brunswick-islands-and-cape-fear-coast' | 'new-bern-and-neuse-river' | 'topsail-island' | 'lake-norman' | 'other-north-carolina-waters';
 export type NorthCarolinaLocationKind = 'departure' | 'base' | 'service-area' | 'locality';
 export type NorthCarolinaLocation = Readonly<{ kind: NorthCarolinaLocationKind; value: string }>;
-export type NorthCarolinaSourceKind = 'official' | 'tourism-directory';
+export type NorthCarolinaSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type NorthCarolinaSource = Readonly<{ kind: NorthCarolinaSourceKind; url: `https://${string}`; label?: string }>;
 export type NorthCarolinaSpeciesId = 'redfish' | 'spanish-mackerel' | 'flounder' | 'king-mackerel' | 'mahi-mahi' | 'bluefish' | 'cobia' | 'wahoo' | 'speckled-trout' | 'tuna-other' | 'black-sea-bass' | 'amberjack' | 'grouper' | 'sailfish' | 'shark' | 'black-drum' | 'marlin' | 'striped-bass' | 'triggerfish' | 'snapper-other' | 'x-african-pompano' | 'x-albacore-tuna' | 'x-american-shad' | 'x-atlantic-spadefish' | 'x-barracuda' | 'x-bass' | 'x-billfish' | 'x-black-crappie' | 'x-blue-catfish' | 'x-bluefin-tuna' | 'x-bluegill' | 'x-bonito' | 'x-bowfin' | 'x-brook-trout' | 'x-brown-trout' | 'x-bullhead' | 'x-california-sheephead' | 'x-carp' | 'x-catfish' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-crappie' | 'x-crevalle-jack-jack-crevalle' | 'x-croaker' | 'x-dogfish' | 'x-drum' | 'x-flathead-catfish' | 'x-golden-tilefish' | 'x-gray-tilefish' | 'x-great-barracuda' | 'x-grunt' | 'x-hake' | 'x-hickory-shad' | 'x-hybrid-striped-bass' | 'x-jack' | 'x-king-mackerel-kingfish' | 'x-ladyfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-lookdown' | 'x-mackerel' | 'x-mahi-mahi' | 'x-mullet' | 'x-muskellunge-muskie' | 'x-panfish' | 'x-perch' | 'x-pigfish' | 'x-pinfish' | 'x-pompano-florida-pompano' | 'x-porgy' | 'x-pufferfish-blowfish' | 'x-rainbow-trout' | 'x-red-snapper' | 'x-ribbonfish-cutlassfish' | 'x-scup' | 'x-sea-bream' | 'x-shad' | 'x-sheepshead' | 'x-smallmouth-bass' | 'x-spot' | 'x-spotted-bass' | 'x-spotted-seatrout' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tarpon' | 'x-tautog-blackfish' | 'x-tilefish' | 'x-tripletail' | 'x-trout' | 'x-weakfish' | 'x-white-catfish' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-yellow-perch' | 'x-yellowfin-tuna' | 'x-white-bass' | 'x-gar';
 export type NorthCarolinaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
@@ -1088,7 +1088,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     name: "Flippin Out Guide Service",
     region: "crystal-coast",
     locations: [{"kind":"service-area","value":"Morehead City, NC"}],
-    sources: [{"kind":"official","url":"https://www.flippinoutguideservice.com/"}],
+    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/38124"}],
     species: ["redfish","spanish-mackerel","flounder","bluefish","x-spotted-seatrout","x-weakfish"],
   },
   {

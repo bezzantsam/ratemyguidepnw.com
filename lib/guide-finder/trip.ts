@@ -13,6 +13,7 @@
 import type { AnglerPreferences } from './conversation';
 import { conversationSearch } from './conversation';
 import { asksForAction } from './names';
+import { PARTY_WORDS } from './places';
 import type { ChatTurn } from './provider';
 import type { CatalogSearch } from './search';
 import { normalize } from './search';
@@ -55,7 +56,6 @@ function datesIn(text: string): string | undefined {
   }
   return clip(found, 120);
 }
-const PARTY_WORDS = /\b(?:for|party of|group of|take|accommodate|we are|we have|there are)\s+\d{1,2}\b(?![ -]*(?:hours?|days?|nights?))(?:\s+(?:people|persons?|passengers|anglers|guests|adults|kids|of us))?|\b\d{1,2}\s+(?:of us|people|passengers|anglers|guests)\b/gi;
 const EXPERIENCE_WORDS = /\b(?:first[ -]tim(?:e|ers?)(?: fishing| anglers?)?|never (?:been )?fish(?:ed|ing)?(?: before)?|beginners?|novices?|new to fishing|no experience|(?:some|a (?:little|bit of)) (?:fishing )?experience|experienced (?:angler|fisherm[ae]n)s?)\b/gi;
 /**
  * The question without the trip details in it (dates, group size, experience). Those are for the guide, not search

@@ -82,6 +82,8 @@ export function normalize(text: string): string {
   return text.normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/['’‘`]/g, '').replace(/&/g, ' and ').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 }
 export const slugify = (text: string): string => normalize(text).replace(/ /g, '-');
+/** A record's searched text. The "|" keeps a phrase from being read across two fields ("Kentucky" + "Lake Cumberland") or a comma ("Pyramid Lake, Nevada" has no "lake nevada"). */
+const hayOf = (fields: readonly string[]): string => fields.flatMap((field) => field.split(',')).map(normalize).filter(Boolean).join(' | ');
 
 /** Name as compared for identity: "D&H Sport Fishing" = "D and H Sport Fishing, LLC". Same rule as guide-finder/search.ts nameKey. */
 export function nameKey(text: string): string {
@@ -403,7 +405,11 @@ const planOf = (query: Pick<ScopedQuery, 'q'>, captain: CaptainFacts | undefined
 // Keep ordinary partial name searches loose. A captain can still confirm a named water directly.
 const PLACE_NAMES = new Set(['lake erie', 'lake michigan', 'lake ontario', 'lake superior', 'lake huron', 'cape cod',
   'michigan city', 'virginia beach', 'delaware river']);
+// A state's name inside a place name is one name: "Kentucky Lake" is not every lake in Kentucky.
+const STATE_WORD = '(?:alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming)';
+const STATE_PLACE = new RegExp(`\\b(?:${STATE_WORD} (?:lake|sound|harbor|springs|river|city|beach|bay|inlet)|(?:lake|port|mount|arroyo) ${STATE_WORD})\\b`, 'g');
 function matchesWords(hay: string, words: readonly string[]): boolean {
+  for (const [name] of words.join(' ').matchAll(STATE_PLACE)) if (!(` ${hay} `).includes(` ${name} `)) return false;
   if (words.length >= 2) {
     for (let at = 1; at < words.length; at++) {
       const pair = words[at - 1] + ' ' + words[at];
@@ -504,7 +510,7 @@ function matchingView(original: ScopedRecord, query: ScopedQuery, geo: ScopeGeo,
     const record = card === original ? original : {
       ...original, id: card.id, state: card.state, species: card.species, waterTypes: card.waterTypes,
       place: card.place, placeLabel: card.placeLabel,
-      hay: normalize([original.name, original.service, card.hay].join(' ')),
+      hay: [hayOf([original.name, original.service ?? '']), card.hay].join(' | '),
     };
     const match = matchRecord(record, query, plan, skip);
     if (match.ok) matches.push({ record, met: match.met });
@@ -677,7 +683,7 @@ export function nationalRecord(profile: IndexedProfile): ScopedRecord {
     id: profile.id, source: 'national', href: profile.path, name: profile.name, ...(service ? { service } : {}), state: profile.state,
     ...(place ? { place, placeLabel: profile.location_value ? profile.location_label ?? 'Listed locality' : 'Region' } : {}), species, waterTypes: [...(profile.water_types ?? [])],
     ...(aliases.length ? { aliases } : {}),
-    hay: normalize([profile.name, profile.service_name ?? '', ...aliases, ...(profile.locations ?? []).flatMap(location => location.value === place ? [] : [location.value]), profile.state, profile.region ?? '', profile.location_value ?? '', ...(profile.species ?? []), ...species, ...(profile.water_types ?? [])].join(' ')),
+    hay: hayOf([profile.name, profile.service_name ?? '', ...aliases, ...(profile.locations ?? []).flatMap(location => location.value === place ? [] : [location.value]), profile.state, profile.region ?? '', profile.location_value ?? '', ...(profile.species ?? []), ...species, ...(profile.water_types ?? [])]),
     hosts: [...(profile.hosts ?? [])], localities: localityOf(profile.location_value),
     ...(profile.claimed ? { claimed: true as const } : {}),
     ...(profile.reviews_summary ? { review: profile.reviews_summary } : {}),
@@ -695,8 +701,8 @@ export function directoryRecord(entry: DirectoryLike): ScopedRecord | undefined 
     id: entry.id, source: 'directory', href: entry.href, name: entry.name, ...(entry.business && nameKey(entry.business) !== nameKey(entry.name) ? { service: entry.business } : {}),
     state, ...(place ? { place, placeLabel: 'Registry area' } : {}), species, waterTypes: [],
     hosts: [...(entry.hosts ?? [])], localities: (entry.areas ?? []).map(normalize).filter(Boolean),
-    hay: normalize([entry.name, entry.business ?? '', ...(entry.searchAliases ?? []), ...entry.states, ...(entry.areas ?? []), ...(entry.advertisedWaters ?? []), ...(entry.advertisedSpecies ?? []), ...species,
-      ...(entry.advertisedMethods ?? []), ...(entry.advertisedTrips ?? [])].join(' ')),
+    hay: hayOf([entry.name, entry.business ?? '', ...(entry.searchAliases ?? []), ...entry.states, ...(entry.areas ?? []), ...(entry.advertisedWaters ?? []), ...(entry.advertisedSpecies ?? []), ...species,
+      ...(entry.advertisedMethods ?? []), ...(entry.advertisedTrips ?? [])]),
   };
 }
 

@@ -19,16 +19,16 @@ function load(path, imports = {}) {
   return exports;
 }
 
-const expectedIds = ["id-castcadia-outfitters","id-fins-feathers-tackle-shop-adventure-guide-service","id-coeur-d-alene-sportfishing-llc","id-castaway-fly-fishing-shop","id-northwest-outfitters","id-bearpaw-outfitting","id-row-adventure-center","id-go-fish-charters","id-pend-oreille-charters","id-eagle-charters-idaho","id-north-idaho-charter","id-north-star-charters","id-white-pine-outfitters","id-long-drift-outfitters","id-clearwater-river-outfitters","id-the-guide-shop-and-clearwater-drifters","id-reel-time-fishing","id-clearwater-river-company","id-flying-b-ranch","id-steel-dreams-fishing-guide-service","id-clearwater-steelhead-syndicate","id-hells-canyon-sport-fishing","id-jones-sport-fishing","id-rawhide-outfitters","id-rawhide-river-trips","id-sawtooth-adventure-company","id-idaho-river-adventures","id-wilderness-river-outfitters","id-idaho-river-journeys","id-kingfisher-river-company","id-mackay-wilderness-river-trips","id-headwaters-fly-fishing","id-middle-fork-wilderness-outfitters","id-rubicon-s-s-river-outfitters","id-salmon-river-anglers","id-salmon-river-steelhead","id-hammer-down-river-excursions","id-helfrich-river-outfitters","id-idaho-wilderness-company","id-wild-river-adventures","id-idaho-s-big-river-outfitters","id-salmon-river-drifters","id-whitewater-expeditions","id-rapid-river-outfitters","id-mile-high-outfitters","id-aggipah-river-trips","id-s-s-river-outfitters","id-river-adventures","id-middle-fork-adventures","id-shepp-ranch","id-white-otter-outdoor-adventures","id-fly-fish-mccall","id-cascade-ice-fishing-outfitters","id-vice-outdoors","id-payette-lake-fishing","id-fish-fur-outfitters","id-mccall-angler","id-lost-river-outfitters","id-picabo-angler","id-sun-valley-outfitters","id-henry-s-fork-anglers","id-the-lodge-at-palisades-creek","id-trouthunter","id-teton-valley-lodge","id-south-fork-lodge","id-bs-flies","id-worldcast-anglers","id-saddle-horn-outfitters","id-lazy-triple-creek-ranch","id-the-last-resort-outfitter-and-guides-llc","id-tamarack-resort","id-idaho-angling-services"];
-const expectedCount = 72;
+const expectedIds = ["id-castcadia-outfitters","id-fins-feathers-tackle-shop-adventure-guide-service","id-coeur-d-alene-sportfishing-llc","id-castaway-fly-fishing-shop","id-northwest-outfitters","id-bearpaw-outfitting","id-row-adventure-center","id-go-fish-charters","id-pend-oreille-charters","id-eagle-charters-idaho","id-north-idaho-charter","id-north-star-charters","id-white-pine-outfitters","id-long-drift-outfitters","id-clearwater-river-outfitters","id-the-guide-shop-and-clearwater-drifters","id-reel-time-fishing","id-clearwater-river-company","id-flying-b-ranch","id-steel-dreams-fishing-guide-service","id-clearwater-steelhead-syndicate","id-hells-canyon-sport-fishing","id-jones-sport-fishing","id-rawhide-outfitters","id-rawhide-river-trips","id-sawtooth-adventure-company","id-idaho-river-adventures","id-wilderness-river-outfitters","id-idaho-river-journeys","id-kingfisher-river-company","id-mackay-wilderness-river-trips","id-headwaters-fly-fishing","id-middle-fork-wilderness-outfitters","id-salmon-river-anglers","id-salmon-river-steelhead","id-hammer-down-river-excursions","id-helfrich-river-outfitters","id-idaho-wilderness-company","id-wild-river-adventures","id-idaho-s-big-river-outfitters","id-salmon-river-drifters","id-whitewater-expeditions","id-rapid-river-outfitters","id-mile-high-outfitters","id-aggipah-river-trips","id-s-s-river-outfitters","id-river-adventures","id-middle-fork-adventures","id-shepp-ranch","id-white-otter-outdoor-adventures","id-fly-fish-mccall","id-cascade-ice-fishing-outfitters","id-vice-outdoors","id-payette-lake-fishing","id-fish-fur-outfitters","id-mccall-angler","id-lost-river-outfitters","id-picabo-angler","id-sun-valley-outfitters","id-henry-s-fork-anglers","id-the-lodge-at-palisades-creek","id-trouthunter","id-teton-valley-lodge","id-south-fork-lodge","id-bs-flies","id-worldcast-anglers","id-saddle-horn-outfitters","id-lazy-triple-creek-ranch","id-the-last-resort-outfitter-and-guides-llc","id-tamarack-resort","id-idaho-angling-services"];
+const expectedCount = 71;
 const expectedLinkCount = 73;
-const expectedDigest = "cc9ffdf4ab0b88d6f40f74680af053c447ae7c4cc7697f9792b95894c0714720";
+const expectedDigest = "4a69c9950f6f08eab228c9a830fce69e934311dc03a8ab926820464d467a5d8e";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["coeur-dalene-and-north-idaho","Coeur d'Alene and North Idaho"],["clearwater-river-and-dworshak-reservoir","Clearwater River and Dworshak Reservoir"],["salmon-river","Salmon River"],["boise-and-southwest-idaho","Boise and Southwest Idaho"],["sun-valley-and-wood-river","Sun Valley and Wood River"],["eastern-idaho","Eastern Idaho"],["other-idaho-waters","Other Idaho waters"]];
-const expectedRegionCounts = {"coeur-dalene-and-north-idaho":14,"clearwater-river-and-dworshak-reservoir":9,"salmon-river":28,"boise-and-southwest-idaho":6,"sun-valley-and-wood-river":3,"eastern-idaho":9,"other-idaho-waters":3};
-const expectedKindCounts = {"locality":4,"service-area":70,"base":13,"departure":7};
-const expectedSourceCounts = {"official":71,"marketplace":1,"tourism-directory":1};
+const expectedRegionCounts = {"coeur-dalene-and-north-idaho":14,"clearwater-river-and-dworshak-reservoir":9,"salmon-river":27,"boise-and-southwest-idaho":6,"sun-valley-and-wood-river":3,"eastern-idaho":9,"other-idaho-waters":3};
+const expectedKindCounts = {"locality":4,"service-area":69,"base":13,"departure":7};
+const expectedSourceCounts = {"official":70,"marketplace":1,"tourism-directory":2};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
 const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing","tourism-directory":"Tourism directory listing"};
 const urlPrefixes = {"marketplace":"https://fishingbooker.com/charters/view/"};
@@ -41,8 +41,8 @@ const unusedLabels = /State directory listing/;
 // Species and water types: ids from the controlled vocabulary, as listed on each card's linked page.
 const speciesLabels = {"cutthroat-trout":"Cutthroat trout","steelhead":"Steelhead","rainbow-trout":"Rainbow trout","smallmouth-bass":"Smallmouth bass","trout-general":"Trout (general)","chinook-salmon":"Chinook salmon","brown-trout":"Brown trout","kokanee":"Kokanee","salmon-other":"Salmon (other)","sturgeon":"Sturgeon","northern-pike":"Northern pike","bass-other":"Bass (other)","x-brook-trout":"Brook trout","x-bull-trout":"Bull trout","x-carp":"Carp","x-catfish":"Catfish","x-coho-salmon-silver-salmon":"Coho salmon (silver salmon)","x-crappie":"Crappie","x-lake-trout":"Lake trout","x-largemouth-bass":"Largemouth bass","x-mountain-whitefish":"Mountain whitefish","x-perch":"Perch","x-sockeye-salmon":"Sockeye salmon","x-tiger-muskie":"Tiger muskie","x-walleye":"Walleye","x-whitefish":"Whitefish","x-yellow-perch":"Yellow perch","x-arctic-grayling":"Arctic grayling"};
 const waterLabels = {"lake":"Lake","reservoir":"Reservoir","river-or-stream":"River or stream","fly-and-wade-water":"Fly and wade water"};
-const expectedSpeciesCards = 71;
-const expectedWaterCards = 72;
+const expectedSpeciesCards = 70;
+const expectedWaterCards = 71;
 const speciesNote = "Species and water types come from each listing's linked page and are not verified by Rate Your Guide.";
 const speciesLine = "Species listed on the linked page";
 const waterLine = "Water types listed on the linked page";
@@ -149,7 +149,7 @@ test('Idaho route groups cards by region and labels location and source fields',
   assert.equal(metadata.robots.index, true);
   assert.equal(metadata.robots.follow, true);
   assert.equal(metadata.title, "Idaho fishing guides and charters | Rate Your Guide");
-  assert.equal(metadata.description, "Browse 72 Idaho fishing guide and charter listings across 7 regions, including 28 listed under Salmon River.");
+  assert.equal(metadata.description, "Browse 71 Idaho fishing guide and charter listings across 7 regions, including 27 listed under Salmon River.");
   assert.equal(metadata.openGraph.description, metadata.description);
   const collect = (root) => {
     const found = [];

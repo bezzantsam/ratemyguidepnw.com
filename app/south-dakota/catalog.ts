@@ -358,7 +358,7 @@ export const southDakotaPublicListings: readonly SouthDakotaPublicListing[] = [
     name: "Skipper Bros Guiding",
     region: "chamberlain-and-lake-francis-case",
     locations: [{"kind":"base","value":"Geddes, SD"}],
-    sources: [{"kind":"official","url":"https://www.skipperbrosguiding.com/services"}],
+    sources: [{"kind":"tourism-directory","url":"https://www.sdmissouririver.com/directory/view/skipper-bros-guiding/"}],
     species: ["walleye","northern-pike","smallmouth-bass"],
     waterTypes: ["reservoir","river-or-stream"],
   },

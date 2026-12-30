@@ -21,7 +21,7 @@ test('unapproved source-backed preview follows the actual directory journey',{ti
   await page.screenshot({path:join(shots,'ordinary-desktop.png'),fullPage:true});
   await page.goto(`${preview}/guides?q=Kelsey+Helfrich`,{waitUntil:'domcontentloaded'});await page.getByText('Unapproved editorial preview',{exact:false}).first().waitFor();
   const species=page.getByLabel('Species');
-  await species.selectOption({label:'Trout'});await page.getByRole('combobox',{name:/^Fishing methods\b/}).selectOption({label:'Fly fishing'});
+  await species.selectOption({label:'Trout'});await page.locator('main details').filter({hasText:'More filters and gear'}).first().locator('summary').first().click();await page.getByRole('combobox',{name:/^Fishing methods\b/}).selectOption({label:'Fly fishing'});
   await page.getByRole('combobox',{name:/^Fishing waters\b/}).selectOption({label:'McKenzie River'});
   const kelsey=page.getByRole('link',{name:/Kelsey Helfrich/}).first();
   await kelsey.waitFor();

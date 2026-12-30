@@ -358,11 +358,43 @@ test('retired ids: every published id that became a held card is registered, and
   assert.equal(registry.version, 2);
   // 7 published profiles became held cards in assembly pass 11: four have a keeper, three have none. Release 63 removed hi-hawaii-sports-events-and-adventures (only link became a gambling site): no keeper, so a 404
   const publishedThenHeld = Object.entries(registry.retired).filter(([, r]) => /^(duplicate-of:|third audit hold)/.test(r.reason) && !/^was withheld/.test(r.reason));
-  assert.equal(publishedThenHeld.length, 8);
-  assert.equal(retiredWithKeeper.length, 5);
-  assert.deepEqual(retiredGone.filter(([, r]) => !/^was withheld/.test(r.reason)).map(([id]) => id).sort(), ['ak-alaskan-nw-adventures', 'ak-fishing-with-larry', 'ak-outdoors-international', 'fl-gobblers-lodge', 'fl-kawtours', 'fl-osprey-charters', 'fl-reel-eazy-charter', 'fl-ripple-effect-ecotours-1275', 'fl-seahawk-yacht-charters', 'hi-hawaii-sports-events-and-adventures', 'ks-b-r-guide-service', 'ks-level-creek-outfitters', 'ks-old-school-guide-service', 'mi-first-class-excursions', 'ny-brent-azaert', 'ny-quality-adventures-inc', 'ny-reel-easy-charters', 'ny-the-catskill-angler', 'sc-aquasafaris-inshore-offshore-fishing', 'sc-pirates-of-port-royal-charters', 'ut-utah-fly-guides', 'wv-women-wine-waders']);
+  assert.equal(publishedThenHeld.length, 40);
+  assert.equal(retiredWithKeeper.length, 37);
+  assert.deepEqual(retiredGone.filter(([, r]) => !/^was withheld/.test(r.reason)).map(([id]) => id).sort(), ['ak-alaskan-nw-adventures', 'ak-fishing-with-larry', 'ak-outdoors-international', 'al-mobile-bay-charters', 'fl-gobblers-lodge', 'fl-kawtours', 'fl-osprey-charters', 'fl-reel-eazy-charter', 'fl-ripple-effect-ecotours-1275', 'fl-seahawk-yacht-charters', 'hi-hawaii-sports-events-and-adventures', 'ks-b-r-guide-service', 'ks-level-creek-outfitters', 'ks-old-school-guide-service', 'ky-salt-river-boys-guide-service', 'la-hopedale-delacroix-inshore-fishing-charters', 'mi-first-class-excursions', 'mn-hawthornes-guide-service', 'nd-nick-s-devils-lake-guide-service', 'nm-faithful-pursuits', 'ny-brent-azaert', 'ny-harders-charters', 'ny-no-time-charters', 'ny-quality-adventures-inc', 'ny-reel-easy-charters', 'ny-the-catskill-angler', 'oh-east-point-ice-charters', 'sc-aquasafaris-inshore-offshore-fishing', 'sc-pirates-of-port-royal-charters', 'sc-port-city-charters', 'sc-tide-ride-charters', 'tx-captain-hollis-forresters-guide-service', 'tx-riddles-guide-service', 'ut-epic-recreation', 'ut-utah-fly-guides', 'wv-women-wine-waders']);
   assert.deepEqual(redirectsFile.redirects.map(r => r.from).sort(), retiredWithKeeper.map(([id, r]) => `/${r.state}/${id}`).sort());
   const expected = {
+    '/alaska/ak-alaska-salmon-guides': '/alaska/ak-alaska-salmon-guide',
+    '/alabama/al-guntersville-fishing-guide': '/alabama/al-shane-ellis-guide-service',
+    '/alabama/al-summer-hunter-charters': '/alabama/al-summer-hunter-offshore-fishing-charters',
+    '/arkansas/ar-hooked-on-fishing': '/arkansas/ar-hooked-on-fishing-guide-services',
+    '/california/ca-delta-striper-fishing': '/california/ca-championship-sportfishing-outfitters',
+    '/colorado/co-blue-mesa-fishing': '/colorado/co-sport-fish-colorado',
+    '/colorado/co-finesse-angler': '/colorado/co-finesse-angler-guide-service',
+    '/florida/fl-daytona-beach-fishing-charter-3354': '/florida/fl-new-smyrna-beach-fishing-charter',
+    '/florida/fl-mosquito-lagoon-fishing-charters': '/florida/fl-daytona-beach-fishing-charters-with-capt-billy-rotne',
+    '/florida/fl-mosquito-lagoon-sight-fishing-charters': '/florida/fl-florida-inshore-fishing-charters',
+    '/florida/fl-ponce-inlet-fishing-charters-3357': '/florida/fl-daytona-beach-fishing-charters-with-capt-billy-rotne',
+    '/georgia/ga-bait-shack-water-sports': '/georgia/ga-lake-lanier-fishing',
+    '/georgia/ga-carters-lake-fishing-charters': '/georgia/ga-first-bite-guide-service',
+    '/hawaii/hi-kona-sea-adventures': '/hawaii/hi-kraken-fish',
+    '/florida/hook-1-charters': '/florida/fly-fish-for-tarpon',
+    '/idaho/id-rubicon-s-s-river-outfitters': '/idaho/id-s-s-river-outfitters',
+    '/illinois/il-crappie-predator-guide-service': '/illinois/il-rend-lake-fishing-guides',
+    '/illinois/il-jawz-on-charter-services': '/illinois/il-jawzon-fishing-charters',
+    '/kentucky/ky-cumberland-trout-fishing-guide-service': '/kentucky/ky-cumberland-trout-guide',
+    '/kentucky/ky-weakleys-guide-service': '/kentucky/ky-brad-weakleys-guide-service',
+    '/louisiana/la-fishing-toms-guide-service': '/louisiana/la-calcasieu-rod-gun',
+    '/michigan/mi-fish-frankfort': '/michigan/mi-chromeseekers',
+    '/minnesota/mn-j-rev-outdoors-llc': '/minnesota/mn-j-rev-outdoors-guide-service',
+    '/nevada/nv-pyramid-lake-fishing-trips': '/nevada/nv-lake-tahoe-fishing-trips',
+    '/new-york/ny-justy-joe-charters-guide-service': '/new-york/ny-justy-joe-fishing-charters',
+    '/new-york/ny-nyc-fishing-boat': '/new-york/ny-marilyn-jean-fishing',
+    '/rhode-island/ri-captain-sheriff-s-fishing-charters': '/rhode-island/ri-fishing-charters-ri',
+    '/tennessee/tn-south-holston-fly-fishing-company': '/tennessee/tn-river-run-angling',
+    '/texas/tx-lake-buchanan-guide': '/texas/tx-captain-john-youngs-fishing-for-stripers-guide-service',
+    '/texas/tx-neches-sabine-guide-services': '/texas/tx-captain-randys-guide-service',
+    '/utah/ut-park-city-fly-fishing-company': '/utah/ut-utah-pro-fly-fishing',
+    '/wisconsin/wi-hunter-charters-jedi-sportfishing': '/wisconsin/wi-hunters-charters',
     '/illinois/il-3-pound-fishing': '/illinois/il-3-pound-fishing-guide-service-lake-of-egypt',
     '/hawaii/hi-deep-sea-fishing-kauai': '/hawaii/hi-captain-js-deep-sea-fishing-kauai',
     '/idaho/id-boise-river-guides': '/guides/og-0000924',

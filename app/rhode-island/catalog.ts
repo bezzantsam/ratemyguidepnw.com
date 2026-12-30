@@ -141,13 +141,6 @@ export const rhodeIslandPublicListings: readonly RhodeIslandPublicListing[] = [
     waterTypes: ["nearshore","inshore-and-flats"],
   },
   {
-    id: "ri-captain-sheriff-s-fishing-charters",
-    name: "Captain Sheriff's Fishing Charters",
-    region: "south-county",
-    locations: [{"kind":"locality","value":"Narragansett, RI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.southcountyri.com/listing/captain-sheriffs-fishing-charters/367/"}],
-  },
-  {
     id: "ri-maridee-sportfishing-charters",
     name: "Maridee Sportfishing Charters",
     region: "south-county",

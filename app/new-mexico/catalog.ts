@@ -184,13 +184,6 @@ export const newMexicoPublicListings: readonly NewMexicoPublicListing[] = [
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
-    id: "nm-faithful-pursuits",
-    name: "Faithful Pursuits",
-    region: "san-juan-river-and-navajo-lake",
-    locations: [{"kind":"service-area","value":"Navajo Dam and Aztec, New Mexico"}],
-    sources: [{"kind":"official","url":"https://faithfulpursuits.net/fishing/"}],
-  },
-  {
     id: "nm-reel-deal",
     name: "Reel Deal",
     region: "san-juan-river-and-navajo-lake",

@@ -358,3 +358,65 @@ test('a matching business name appears separately from species-filtered results'
   assert.ok(!suggestion.includes('intent=review'));
   assert.ok(!html({species: 'Albacore'}).includes('Looking for'));
 });
+
+// ---- reading a phrase: which words are places -----------------------------------------------------
+const places = load('lib/guide-finder/places.ts');
+const phrase = load('lib/scoped-search/phrase.ts', {'../captain-fishing/catalog.mjs': await import('../lib/captain-fishing/catalog.mjs'), './core': core, '../guide-finder/places': places});
+const read_ = text => phrase.interpretPhrase(text, records, geo);
+const matching = query => core.matchingRecords(records, geo, query);
+
+test('phrase: "Kentucky Lake" means the lake, in Kentucky and Tennessee', () => {
+  for (const text of ['Kentucky Lake', 'crappie Kentucky Lake']) {
+    const {query} = read_(text);
+    assert.equal(query.q, 'kentucky lake', text);
+    assert.notEqual(query.scope.name, 'Kentucky', text);
+    const found = matching(query);
+    assert.deepEqual([...new Set(found.map(record => record.state))].sort(), ['Kentucky', 'Tennessee'], text);
+    for (const record of found) assert.match(record.hay, /\bkentucky lake\b/, record.name);
+  }
+  // A link with the state chosen is narrowed to the lake too, not to every lake in the state.
+  const inState = matching({...core.parseScopedQuery(new URLSearchParams('q=Kentucky Lake&scope=kentucky'), geo).query});
+  assert.ok(inState.length > 0);
+  for (const record of inState) assert.match(record.hay, /\bkentucky lake\b/, record.name);
+  assert.ok(!inState.some(record => /lake cumberland/i.test(record.name)));
+});
+
+test('phrase: general lake wording and a later state mention still set the state', () => {
+  for (const [text, state] of [['Colorado lake fishing', 'Colorado'], ['Texas lakes', 'Texas'], ['Ohio lake fishing', 'Ohio'], ['Kentucky Lake Kentucky', 'Kentucky'], ['Virginia Beach Virginia', 'Virginia'], ['ice fishing Devils Lake North Dakota', 'North Dakota']]) {
+    assert.equal(read_(text).query.scope.name, state, text);
+  }
+  assert.equal(read_('Port Washington fishing').query.q, 'port washington');
+});
+
+test('phrase: group size is left out, and said', () => {
+  const plain = read_('halibut Homer Alaska');
+  for (const text of ['halibut Homer Alaska for 6', 'halibut Homer Alaska, party of six']) {
+    const result = read_(text);
+    assert.deepEqual(result.query, plain.query, text);
+    assert.equal(result.clean, false);
+    assert.match(result.note, /group size/i);
+  }
+  assert.doesNotMatch(read_('fishing for 4 hours in Destin').note ?? '', /group size/i);
+});
+
+test('phrase: "ice fishing" does not match the word "service"', () => {
+  const lake = matching(read_('Devils Lake').query);
+  const ice = read_('Devils Lake ice fishing');
+  assert.equal(ice.query.q, 'devils lake');
+  assert.equal(matching(ice.query).length, lake.length);
+  assert.equal(ice.clean, false);
+  assert.match(ice.note, /ice fishing/);
+});
+
+test('phrase: a place with a state name in it is kept when the other words match nothing', () => {
+  const lake = read_('pontoon crappie Kentucky Lake in April');
+  assert.equal(lake.query.q, 'kentucky lake');
+  assert.ok(matching(lake.query).length > 0);
+  assert.equal(lake.clean, false);
+  // No catfish guide lists Kansas City: the state's catfish guides, not the whole country's.
+  const city = read_('Kansas City catfish');
+  assert.equal(city.query.scope.name, 'Kansas');
+  assert.ok(matching(city.query).length > 0);
+  // "Walker Lake" is its own water, so the state after it is the state.
+  assert.equal(read_('Walker Lake Nevada').query.scope.name, 'Nevada');
+});

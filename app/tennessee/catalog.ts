@@ -799,15 +799,6 @@ export const tennesseePublicListings: readonly TennesseePublicListing[] = [
     waterTypes: ["reservoir","river-or-stream","fly-and-wade-water"],
   },
   {
-    id: "tn-south-holston-fly-fishing-company",
-    name: "South Holston Fly Fishing Company",
-    region: "south-holston-and-watauga-rivers",
-    locations: [{"kind":"service-area","value":"East Tennessee"}],
-    sources: [{"kind":"official","url":"https://southholstonflyfishing.com/"}],
-    species: ["trout-general","brown-trout"],
-    waterTypes: ["river-or-stream","fly-and-wade-water"],
-  },
-  {
     id: "tn-eastern-fly-outfitters",
     name: "Eastern Fly Outfitters",
     region: "south-holston-and-watauga-rivers",

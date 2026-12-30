@@ -8,7 +8,7 @@
 // Server only: the index is 1.3 MB. The browser panel imports ./types instead.
 import rawIndex from '../guide-finder-index.json';
 import { cardHrefs, regionHref } from '../state-areas';
-import { OUTSIDE_MAX_WORDS, OUTSIDE_PLACES } from './places';
+import { OUTSIDE_MAX_WORDS, OUTSIDE_PLACES, partOfPlaceName, withoutPartySize, type KnownPlaces } from './places';
 import type { Asked, Extracted, SpeciesLookup, VocabularyEntry } from './species';
 import { NOTHING_ASKED, askedSpeciesNames, buildSpeciesLookup, extractSpeciesTerms, mergeAsked, speciesBonus, speciesMessage, waterMessage } from './species';
 import type { Card, FinderLink, LocationKind, SearchStatus, SourceKind } from './types';
@@ -241,6 +241,8 @@ export class CatalogSearch {
   private readonly bigrams = new Set<string>();
   /** The same, for place text only. Decides whether a fish word is part of a place name. */
   private readonly placeBigrams = new Set<string>();
+  /** Word pairs inside one comma-separated place ("kentucky lake", never "lake north" from "Devils Lake, North Dakota"), with the states of the listings that have each. */
+  private readonly segmentPairs = new Map<string, Set<string>>();
   /** Every place segment in the catalog, joined ("chicago", "east chicago", "lake michigan"). */
   private readonly knownPlaces = new Set<string>();
   private readonly stateWords = new Set<string>();
@@ -301,7 +303,18 @@ export class CatalogSearch {
           if (place) this.placeBigrams.add(bigram);
         }
       }
-      for (const segment of prepared.segments) this.knownPlaces.add(segment.words.join(' '));
+      for (const segment of prepared.segments) {
+        this.knownPlaces.add(segment.words.join(' '));
+        // Pairs and, for two-word states ("new york harbor", "lake north dakota"), runs of three.
+        for (const size of [2, 3]) {
+          for (let at = 0; at + size <= segment.words.length; at += 1) {
+            const pair = segment.words.slice(at, at + size).join(' ');
+            const states = this.segmentPairs.get(pair) ?? new Set<string>();
+            for (const state of market.state.split(' and ')) states.add(state);
+            this.segmentPairs.set(pair, states);
+          }
+        }
+      }
       for (const key of new Set([nameKey(listing.name), ...(listing.vessel ? [nameKey(listing.vessel)] : [])])) {
         if (key) this.byName.set(key, [...(this.byName.get(key) ?? []), prepared]);
       }
@@ -378,8 +391,13 @@ export class CatalogSearch {
       if (EVERYDAY_TERMS.has(phrase)) return true;
       const before = tokens[at - 1];
       const after = tokens[at + size];
+      // "bass guide on Lake Lanier" reaches here as "bass lake lanier": that lake belongs to the word after it, so this is
+      // the fish on Lake Lanier and not Bass Lake.
+      // "Trout Lake Washington" is a town and its state; Lake Michigan is always the lake.
+      const next = tokens[at + size + 1] ?? '';
+      const lakeAhead = after === 'lake' && this.segmentPairs.has(`lake ${next}`) && (next === 'michigan' || !this.stateLookup.has(next));
       return (before !== undefined && this.placeBigrams.has(`${before} ${tokens[at]}`)) ||
-        (after !== undefined && this.placeBigrams.has(`${tokens[at + size - 1]} ${after}`));
+        (after !== undefined && !lakeAhead && this.placeBigrams.has(`${tokens[at + size - 1]} ${after}`));
     });
   }
 
@@ -436,8 +454,8 @@ export class CatalogSearch {
     }
 
     // Species and water types never constrain a search. They are taken out of the text here and only reorder.
-    const fromText = this.extract(args.text ?? '');
-    const fromPlace = this.extract(args.place ?? '');
+    const fromText = this.extract(withoutPartySize(args.text ?? ''));
+    const fromPlace = this.extract(withoutPartySize(args.place ?? ''));
     const asked: Asked = mergeAsked(this.extract(args.species ?? '', false), this.extract(args.waterType ?? '', false), fromPlace, fromText);
     const askedSpecies = asked.species.length > 0;
 
@@ -692,26 +710,38 @@ export class CatalogSearch {
    * words stay in `text`; search() takes them out.
    */
   parseQuery(question: string): SearchArgs {
-    const normalized = ` ${normalize(question)} `;
+    // Group size is for the guide, not a search word: "Homer for 6" must not match "Ramp 6".
+    const asked = withoutPartySize(question);
+    const normalized = ` ${normalize(asked)} `;
     let state: string | undefined;
     let rest = normalized;
+    const known: KnownPlaces = {
+      has: (phrase) => this.segmentPairs.has(phrase),
+      named: (phrase) => this.knownPlaces.has(phrase),
+      shared: (phrase, name) => {
+        const states = this.segmentPairs.get(phrase);
+        return Boolean(states?.has(name) && states.size > 1);
+      },
+    };
+    const tokens = normalize(asked).split(' ');
     // Longest names first so "West Virginia" wins over "Virginia".
     const names = US_STATES.map(([name]) => name).sort((a, b) => b.length - a.length);
-    for (const name of names) {
-      const needle = ` ${normalize(name)} `;
-      const at = rest.indexOf(needle);
-      if (at === -1) continue;
-      // "Missouri River", "Kansas City", "Virginia Beach", "Delaware Bay", "Oregon Inlet", "Lake Michigan": the state word is part of a place name.
-      const after = rest.slice(at + needle.length).split(' ')[0];
-      const before = rest.slice(0, at).split(' ').pop();
-      if (after === 'river' || after === 'city' || after === 'beach' || after === 'bay' || after === 'inlet' || before === 'lake') continue;
-      state = name;
-      rest = `${rest.slice(0, at)} ${rest.slice(at + needle.length)}`;
-      break;
+    search: for (const name of names) {
+      const parts = normalize(name).split(' ');
+      // Every mention: in "Kentucky Lake in Kentucky" the second one is the state.
+      for (let at = 0; at + parts.length <= tokens.length; at += 1) {
+        if (!parts.every((part, offset) => tokens[at + offset] === part)) continue;
+        // "Missouri River", "Kansas City", "Virginia Beach", "Delaware Bay", "Oregon Inlet", "Kentucky Lake": the state word is part of a place name.
+        const after = tokens[at + parts.length];
+        if (after === 'river' || after === 'city' || after === 'beach' || after === 'bay' || after === 'inlet' || partOfPlaceName(tokens, at, parts.length, name, known)) continue;
+        state = name;
+        rest = ` ${[...tokens.slice(0, at), ...tokens.slice(at + parts.length)].join(' ')} `;
+        break search;
+      }
     }
     if (!state) {
       // Two-letter abbreviations only when written in capitals ("Destin, FL"), never "in" / "or" / "me".
-      for (const match of question.matchAll(/\b([A-Z]{2})\b/g)) {
+      for (const match of asked.matchAll(/\b([A-Z]{2})\b/g)) {
         const resolved = match[1] ? this.stateLookup.get(match[1].toLowerCase()) : undefined;
         if (resolved) {
           state = resolved;
@@ -730,7 +760,11 @@ export class CatalogSearch {
     const locationKind: LocationKind | undefined =
       /\b(depart|departs|departing|departure|departures|leave|leaves|leaving|launch|launches)\b/.test(lowered) ? 'departure' : undefined;
     const filterWords = new Set(words('official own website web site page marketplace tourism directory state depart departs departing departure departures leave leaves leaving launch launches only links link'));
-    const text = rest.split(' ').filter((token) => token && !STOPWORDS.has(token) && !filterWords.has(token)).join(' ');
+    // Fish and water phrases are recognised before filler words go: "deep sea", "striped bass" and "yellowtail" are
+    // filler only when they are not part of one.
+    const kept = rest.split(' ').filter(Boolean);
+    const termWords = new Set(this.extract(kept.join(' ')).used);
+    const text = kept.filter((token, at) => !filterWords.has(token) && (termWords.has(at) || !STOPWORDS.has(token))).join(' ');
     return {
       ...(state ? { state } : {}),
       ...(text ? { text } : {}),
