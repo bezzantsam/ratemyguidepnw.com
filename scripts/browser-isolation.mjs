@@ -10,9 +10,14 @@ export async function withIsolatedWorkspace(work,{tempRoot=tmpdir()}={}){
  const dir=await mkdtemp(join(tempRoot,'ratemyguide-browser-'));
  try{return await work(dir)}finally{await rm(dir,{recursive:true,force:true})}
 }
-export async function openMockBackend(){
+/** publicReads: exact paths of public read functions the site's server calls, each with its fixed answer. Anything else is refused and counted,
+ *  including a browser asking for one of those paths itself (it sends an Origin or a browser user agent, which the server's own calls do not). */
+export async function openMockBackend({publicReads={}}={}){
  let writes=0,requests=0;const requestSummary=[];
- const server=createServer((req,res)=>{requests++;if(requestSummary.length<20)requestSummary.push({method:req.method,path:(req.url||'').split('?')[0]});if(req.method!=='GET'){writes++;res.writeHead(403);res.end('writes forbidden');return}res.writeHead(503,{'content-type':'application/json'});res.end('{"error":"backend unavailable"}')});
+ const server=createServer((req,res)=>{
+  const fromBrowser=req.headers.origin!==undefined||/Mozilla/i.test(req.headers['user-agent']||'');
+  if(!fromBrowser&&req.method==='POST'&&Object.hasOwn(publicReads,req.url)){req.resume();res.writeHead(200,{'content-type':'application/json'});res.end(JSON.stringify(publicReads[req.url]));return}
+  requests++;if(requestSummary.length<20)requestSummary.push({method:req.method,path:(req.url||'').split('?')[0]});if(req.method!=='GET'){writes++;res.writeHead(403);res.end('writes forbidden');return}res.writeHead(503,{'content-type':'application/json'});res.end('{"error":"backend unavailable"}')});
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve)});
  return {url:`http://127.0.0.1:${server.address().port}`,writes:()=>writes,requests:()=>requests,requestSummary:()=>requestSummary,close:()=>new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()))};
 }

@@ -53,13 +53,19 @@ test('reviews and edits publish automatically, while flags wait for an authorize
     }
     state.blocked.push(`auth:${url.pathname}`);return route.abort();
    }
+   if(url.origin===origin&&url.pathname==='/api/profile-verification')return route.fulfill({json:{confirmed:false}});
+   // Website sales are not part of this journey: the claim form's offer and the console's request count may be unavailable.
+   if(url.origin===origin&&url.pathname==='/api/website-requests')return route.fulfill({status:503});
+   // The console's own panels (visits, trip requests, billing) are not part of this journey and may be unavailable.
+   if(url.origin===origin&&url.pathname.startsWith('/api/admin-')){assert.equal(actor,operator,'only an operator opens the console panels');return route.fulfill({status:503})}
    if(url.origin===origin&&url.pathname==='/api/launch'){
     const input=req.postDataJSON(),headers=req.headers();state.requests.push({actor,operation:input.operation,input});
-    if(!['public_reviews','profile_details','review_detail','review_write_availability','claim_availability'].includes(input.operation)&&headers.authorization!==`Bearer ${tokens[actor]}`)return route.fulfill({status:401,json:{error:'sign_in_required'}});
+    if(!['public_reviews','profile_details','review_detail','review_write_availability','review_helpful_read','claim_availability'].includes(input.operation)&&headers.authorization!==`Bearer ${tokens[actor]}`)return route.fulfill({status:401,json:{error:'sign_in_required'}});
     let data;
     switch(input.operation){
      case 'public_reviews':data={summary:{count:state.review?.status==='published'?1:0,averageQuality:state.review?.status==='published'?state.review.quality:null},reviews:state.review?.status==='published'?[publicReview()]:[],limit:100};break;
      case 'review_write_availability':data={available:true};break;
+     case 'review_helpful_read':data={items:input.reviewIds.map(id=>({id,count:0,voted:false,own:actor===reviewer}))};break;
      case 'own_review_for_guide':data={review:actor===reviewer&&state.review?{id:reviewId,status:state.review.status}:null};break;
      case 'profile_details':data={details:null,attribution:'captain_declared'};break;
      case 'review_detail':if(state.review?.status!=='published'||input.id!==reviewId)return route.fulfill({status:404,json:{error:'not_found'}});data={review:publicReview()};break;
@@ -119,7 +125,11 @@ test('reviews and edits publish automatically, while flags wait for an authorize
   const reviewStatus=page.getByRole('link',{name:'View your review status'});await reviewStatus.waitFor();assert.equal(await reviewStatus.getAttribute('href'),'#your-submissions');
   assert.equal(state.review.intensity,null);assert.equal(state.review.wouldBookAgain,true);assert.equal(state.review.ratingVersion,1);assert.deepEqual(state.review.ratings,{communication:4,value:3});
   assert.equal(state.review.sourceId,'OG.0002254');assert.equal(state.review.tripMonth,'2026-07');
-  await page.getByRole('link',{name:'Claim this profile'}).click();const claimSection=page.locator('#claim-profile');await claimSection.getByLabel('Your name').fill('Fixture Captain');await claimSection.getByLabel('Your connection to this listing').fill('I operate the guide business shown on this listing.');await claimSection.getByRole('button',{name:'Submit claim request'}).click();await claimSection.getByText('Your claim request is pending review. Your evidence is private.').waitFor();
+  const claimSection=page.locator('#claim-profile');await claimSection.getByRole('link',{name:'Claim this profile',exact:true}).click();
+  await claimSection.getByRole('heading',{name:'Do you have a website?'}).waitFor();await claimSection.getByRole('button',{name:'Next',exact:true}).click();
+  await claimSection.getByLabel('Your name').fill('Fixture Captain');assert.equal(state.claim,null,'the first step must not send the claim');
+  await claimSection.getByLabel('Anything else that shows it’s you').fill('I operate the guide business shown on this listing.');
+  await claimSection.getByRole('button',{name:'Submit claim request'}).click();await claimSection.getByText('Your claim request is pending review. Your evidence is private.').waitFor();
   assert.equal(state.claim!==null,true,'claim requests retain their existing separate approval flow');
   await page.getByText('Sharing options',{exact:true}).click();await page.getByRole('button',{name:'Copy review request link'}).click();assert.equal(await page.evaluate(()=>window.__fixtureCopied),'https://rateyourguide.com/guides/og-0002254?intent=review#write-review');
 
@@ -138,7 +148,8 @@ test('reviews and edits publish automatically, while flags wait for an authorize
   assert.equal(state.review.status,'published','a flag alone must not hide a review or change its score');
   await reportPage.locator('#reviews').getByText('A good firsthand trip.',{exact:true}).waitFor();
   const admin=await contextFor(operator,{width:1280,height:800}),queue=await admin.newPage();queue.on('pageerror',e=>state.errors.push(e.message));await queue.goto(`${origin}/admin`,{waitUntil:'domcontentloaded'});
-  assert.equal(await queue.getByLabel('Submission type').inputValue(),'report','admin opens directly on flags');
+  await queue.getByRole('heading',{name:'Flagged reviews',exact:true}).waitFor();
+  assert.equal(await queue.locator('#queue-flagged-reviews').getAttribute('aria-pressed'),'true','admin opens directly on flags');
   await queue.getByText('Review report · Fixture Guide').waitFor();
   await queue.getByLabel('Private decision note').fill('The flag does not identify a reason to remove this review.');
   await queue.getByRole('button',{name:'Keep review and dismiss flag',exact:true}).click();
@@ -216,6 +227,7 @@ test('phone review drafts survive interruption, reload and auth refresh without 
     return route.fulfill({status:200,headers,json:{status:'listed',items:[]}});
    }
   }
+  if(url.origin===origin&&url.pathname==='/api/profile-verification')return json(route,{confirmed:false});
   if(url.origin===origin && url.pathname==='/api/launch'){
    const input=request.postDataJSON();
    const key=`${actor}:${input.sourceId}`;

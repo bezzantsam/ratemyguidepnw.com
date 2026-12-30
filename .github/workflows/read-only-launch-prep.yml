@@ -32,5 +32,7 @@ jobs:
           node-version-file: .nvmrc
       - name: Verify frozen dependency contract without network access
         run: npm run test:dependencies
+      - name: Install locked website dependencies
+        run: npm ci --no-audit --no-fund
       - name: Test GET-only smoke runner and public scope boundaries
         run: npm run test:launch
