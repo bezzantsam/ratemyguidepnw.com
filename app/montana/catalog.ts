@@ -1581,7 +1581,7 @@ export const montanaPublicListings: readonly MontanaPublicListing[] = [
     name: "Sweetwater Fly Shop",
     region: "other-montana-waters",
     locations: [{"kind":"departure","value":"Livingston, MT"}],
-    sources: [{"kind":"official","url":"https://www.sweetwaterflyshop.com/"}],
+    sources: [{"kind":"tourism-directory","url":"https://www.visitmt.com/listings/sweetwater-fly-shop"}],
     species: ["rainbow-trout","brown-trout","trout-general","cutthroat-trout"],
   },
   {

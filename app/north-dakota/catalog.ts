@@ -224,13 +224,6 @@ export const northDakotaPublicListings: readonly NorthDakotaPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
-    id: "nd-nick-s-devils-lake-guide-service",
-    name: "Nick's Devils Lake Guide Service",
-    region: "devils-lake",
-    locations: [{"kind":"locality","value":"Devils Lake, ND"}],
-    sources: [{"kind":"official","url":"https://nicksdevilslakeguide.com/"},{"kind":"state-directory","url":"https://www.ndtourism.com/minnewaukan/guides-outfitters/fishing-outfitters/nicks-devils-lake-guide-service"}],
-  },
-  {
     id: "nd-big-john-s-guide-service",
     name: "Big John's Guide Service",
     region: "devils-lake",

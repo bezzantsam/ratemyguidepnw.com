@@ -222,15 +222,6 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     waterTypes: ["lake","fly-and-wade-water","river-or-stream"],
   },
   {
-    id: "nv-pyramid-lake-fishing-trips",
-    name: "Pyramid Lake Fishing Trips",
-    region: "pyramid-lake",
-    locations: [{"kind":"base","value":"Reno, NV"},{"kind":"service-area","value":"Pyramid Lake"}],
-    sources: [{"kind":"official","url":"https://www.pyramidlakefishingtrips.com/"}],
-    species: ["cutthroat-trout","rainbow-trout","lake-trout","x-perch"],
-    waterTypes: ["lake","fly-and-wade-water"],
-  },
-  {
     id: "nv-pyramid-lake-fly-fishing",
     name: "Pyramid Lake Fly Fishing",
     region: "pyramid-lake",
@@ -323,9 +314,9 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     name: "Lake Tahoe Fishing Trips",
     region: "pyramid-lake",
     locations: [{"kind":"service-area","value":"Pyramid Lake, Lake Tahoe"}],
-    sources: [{"kind":"official","url":"https://www.laketahoefishingtrips.com/"}],
-    species: ["cutthroat-trout","brown-trout","rainbow-trout","lake-trout","kokanee"],
-    waterTypes: ["lake"],
+    sources: [{"kind":"official","url":"https://www.laketahoefishingtrips.com/","label":"Lake Tahoe Fishing Trips"},{"kind":"official","url":"https://www.pyramidlakefishingtrips.com/","label":"Pyramid Lake Fishing Trips"}],
+    species: ["cutthroat-trout","brown-trout","rainbow-trout","lake-trout","kokanee","x-perch"],
+    waterTypes: ["lake","fly-and-wade-water"],
   },
   {
     id: "nv-nevada-high-desert-outfitters",

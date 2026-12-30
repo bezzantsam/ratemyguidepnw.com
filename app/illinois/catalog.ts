@@ -89,15 +89,6 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
-    id: "il-jawz-on-charter-services",
-    name: "Jawz-on Charter Services",
-    region: "waukegan-and-winthrop-harbor",
-    locations: [{"kind":"locality","value":"Waukegan, IL"}],
-    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/33854"}],
-    species: ["lake-trout","brown-trout","chinook-salmon","rainbow-trout"],
-    waterTypes: ["lake"],
-  },
-  {
     id: "il-lake-michigan-sport-fishing-charter",
     name: "Lake Michigan Sport Fishing Charter",
     region: "waukegan-and-winthrop-harbor",
@@ -180,7 +171,7 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     region: "waukegan-and-winthrop-harbor",
     locations: [{"kind":"departure","value":"Waukegan Harbor, Waukegan, IL"},{"kind":"service-area","value":"Lake Michigan"}],
     sources: [{"kind":"official","url":"https://jawzonfishingcharters.com/"}],
-    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","steelhead"],
+    species: ["lake-trout","brown-trout","chinook-salmon","coho-salmon","steelhead","rainbow-trout"],
     waterTypes: ["lake"],
   },
   {
@@ -680,8 +671,8 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     name: "Rend Lake Fishing Guides",
     region: "rend-lake",
     locations: [{"kind":"service-area","value":"Southern Illinois, IL; Kinkaid Lake, Lake of Egypt, Rend Lake"}],
-    sources: [{"kind":"official","url":"https://rendlakefishingguides.com/"}],
-    species: ["crappie","catfish","bass-other"],
+    sources: [{"kind":"official","url":"https://rendlakefishingguides.com/","label":"Rend Lake Fishing Guides"},{"kind":"official","url":"https://crappiepredator.com/","label":"Crappie Predator Guide Service"}],
+    species: ["crappie","catfish","bass-other","white-bass"],
     waterTypes: ["lake","reservoir"],
   },
   {
@@ -727,15 +718,6 @@ export const illinoisPublicListings: readonly IllinoisPublicListing[] = [
     locations: [{"kind":"service-area","value":"Rend Lake, Lake of Egypt, and Carlyle Lake"}],
     sources: [{"kind":"official","url":"https://boneyardfishing.com/"}],
     species: ["crappie","catfish","panfish","bass-other","largemouth-bass"],
-    waterTypes: ["lake"],
-  },
-  {
-    id: "il-crappie-predator-guide-service",
-    name: "Crappie Predator Guide Service",
-    region: "southern-illinois-lakes",
-    locations: [{"kind":"base","value":"Benton, IL"},{"kind":"service-area","value":"Kinkaid Lake, Lake of Egypt, Rend Lake"}],
-    sources: [{"kind":"official","url":"https://crappiepredator.com/"}],
-    species: ["crappie","catfish","white-bass","bass-other"],
     waterTypes: ["lake"],
   },
   {

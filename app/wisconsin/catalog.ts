@@ -128,13 +128,6 @@ export const wisconsinPublicListings: readonly WisconsinPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
-    id: "wi-hunter-charters-jedi-sportfishing",
-    name: "Hunter Charters/JEDI Sportfishing",
-    region: "kenosha-and-racine",
-    locations: [{"kind":"locality","value":"Kenosha, WI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.travelwisconsin.com/outdoors/fishing/hunter-charters-jedi-sportfishing"}],
-  },
-  {
     id: "wi-first-in-fishing-charters",
     name: "First In Fishing Charters",
     region: "kenosha-and-racine",

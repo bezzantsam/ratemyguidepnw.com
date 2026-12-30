@@ -302,12 +302,12 @@ test('bare names, broad requests and explicit filters take the correct public se
   await assert.rejects(route({q: ''}), /^Error: redirect \/search$/);
   await assert.rejects(route({q: 'Around The Bend Fly Fishing'}),
     /^Error: redirect \/search\?scope=new-york&q=around\+the\+bend\+fly\+fishing$/);
-  const broad = await route({q: 'Alaska Salmon Guides'});
+  const broad = await route({q: 'Alaska Salmon Guide'});
   assert.equal(broad.props.result.query.scope.slug, 'alaska');
   assert.match(broad.props.result.query.species, /salmon/i);
   assert.ok(broad.props.result.total > 1);
-  assert.match(renderToStaticMarkup(broad), /Looking for <a href="\/alaska\/ak-alaska-salmon-guides"/);
-  const scoped = await route({scope: 'florida', q: 'Alaska Salmon Guides'});
+  assert.match(renderToStaticMarkup(broad), /Looking for <a href="\/alaska\/ak-alaska-salmon-guide"/);
+  const scoped = await route({scope: 'florida', q: 'Alaska Salmon Guide'});
   assert.equal(scoped.props.result.total, 0);
   assert.equal(scoped.props.namesakes, undefined);
 });

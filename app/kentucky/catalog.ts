@@ -59,15 +59,6 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
-    id: "ky-weakleys-guide-service",
-    name: "Weakley's Guide Service",
-    region: "western-kentucky-lakes-and-the-ohio-river",
-    locations: [{"kind":"locality","value":"Benton, KY"}],
-    sources: [{"kind":"tourism-directory","url":"https://kentuckylake.com/go/weakleys-guide-service/"}],
-    species: ["crappie","catfish","smallmouth-bass","largemouth-bass","panfish","white-bass"],
-    waterTypes: ["lake"],
-  },
-  {
     id: "ky-captain-kirks-guide-service",
     name: "Captain Kirk's Guide Service",
     region: "western-kentucky-lakes-and-the-ohio-river",
@@ -113,14 +104,6 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     waterTypes: ["river-or-stream"],
   },
   {
-    id: "ky-salt-river-boys-guide-service",
-    name: "Salt River Boys Guide Service",
-    region: "western-kentucky-lakes-and-the-ohio-river",
-    locations: [{"kind":"locality","value":"Falls of Rough, KY"}],
-    sources: [{"kind":"official","url":"https://www.saltriverboys.com/charters"}],
-    species: ["crappie","catfish","smallmouth-bass","largemouth-bass","white-bass","x-hybrid-striped-bass"],
-  },
-  {
     id: "ky-mitchell-fort-fishing",
     name: "Mitchell Fort Fishing",
     region: "western-kentucky-lakes-and-the-ohio-river",
@@ -145,7 +128,7 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     locations: [{"kind":"base","value":"Hardin, KY"},{"kind":"service-area","value":"Kentucky Lake"}],
     sources: [{"kind":"official","url":"https://www.bradweakley.com/"}],
     species: ["crappie","catfish","smallmouth-bass","largemouth-bass","panfish","white-bass"],
-    waterTypes: ["reservoir"],
+    waterTypes: ["reservoir","lake"],
   },
   {
     id: "ky-rodney-hairgrove-guide-service",
@@ -224,15 +207,6 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     sources: [{"kind":"tourism-directory","url":"https://lakecumberlandvacation.com/fishing-guides/cumberland-bottom-ticklers/"}],
     species: ["trout-general"],
     waterTypes: ["river-or-stream"],
-  },
-  {
-    id: "ky-cumberland-trout-fishing-guide-service",
-    name: "Cumberland Trout Fishing Guide Service",
-    region: "lake-cumberland-and-the-cumberland-river",
-    locations: [{"kind":"locality","value":"Jamestown, KY"}],
-    sources: [{"kind":"tourism-directory","url":"https://lakecumberlandvacation.com/fishing-guides/cumberland-trout-fishing-guide-service/"}],
-    species: ["trout-general"],
-    waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
     id: "ky-fish-on-guide-service",

@@ -31,7 +31,7 @@ async function route(load,file,params){
   heading:list.filter(n=>n.type==='h1').map(n=>n.props.children),links:list.map(n=>n.props.href).filter(h=>typeof h==='string')};
 }
 test('published profile URLs, exact titles and H1s survive the release',async t=>{
- assert.equal(profiles.size,9133); // release 84 retired 19 listings; release 63 removed hi-hawaii-sports-events-and-adventures
+ assert.equal(profiles.size,9087); // release 85 retired 46 (32 duplicates, 14 with a dead website); release 84 retired 19 listings; release 63 removed hi-hawaii-sports-events-and-adventures
  const groups={national:[],OR:[],WA:[]};
  const other=new Set();let external=0;
  for(const [path,[file,params]] of profiles){
@@ -55,7 +55,7 @@ test('published profile URLs, exact titles and H1s survive the release',async t=
  }
  const hashes=Object.fromEntries(Object.entries(groups).map(([k,v])=>[k,digest(v)]));
  assert.deepEqual(hashes,{
-  "national": "dffcf262ac3fad079666013d4b661da7891db32c5bc7bc924192ce78108198b3",
+  "national": "f28f14ccedd240b5cafd143d6df28792d6c31edd596f6d09345a11f3d17e9a22",
   "OR": "7b0ed3067d32648b13a4e3672c0006609c8958c7e3036dda4c822826c22aa2d6",
   "WA": "52ca19cd12d39cc16ed796c729d73c459199ec1f52b23aafcc519ccc5da4cb53"
  });
@@ -66,7 +66,7 @@ test('sitemap contains exactly the indexable paths and middleware leaves them al
  const site=await after('app/sitemap').default(),urls=new Set(site.map(s=>s.url));
  // The region pages and /guide-websites (patch 71) are added; every other address is the one the sitemap had before them.
  assert.deepEqual([...urls].map(u=>u.slice(PUBLIC_ORIGIN.length)).filter(p=>p.includes('/areas/')).sort(),[...areas.keys()].sort());
- assert.equal(digest([...urls].filter(u=>!u.includes('/areas/')&&u!==PUBLIC_ORIGIN+'/guide-websites')),'52feedd74a66fa42673f254c47d7a4156f32cdc84b0bb09afa4825de9d92710d');
+ assert.equal(digest([...urls].filter(u=>!u.includes('/areas/')&&u!==PUBLIC_ORIGIN+'/guide-websites')),'f564393134cc5e34819eea551ce2d92208d671ab7d6819a561849d96e72ed9ee');
  assert.ok(urls.has(PUBLIC_ORIGIN+'/guide-websites'));
  assert.equal(urls.size,site.length);
  for(const url of urls){
@@ -102,7 +102,7 @@ test('real /search route after redirects, without live updates',async t=>{
   t.diagnostic(JSON.stringify([q,r.query.scope.name,r.total,r.rows[0]?.name]));
   assert.deepEqual([r.query.scope.name,r.query.q,r.query.species],[state,text,fish]);
   assert.ok(r.total&&new Set(r.ids).size===r.total);
-  const totals={'Portland OR':2,'Portland ME':19,'Michigan City salmon':6,'Delaware River':53,'Miami tarpon':14,'':9131};
+  const totals={'Portland OR':2,'Portland ME':19,'Michigan City salmon':6,'Delaware River':53,'Miami tarpon':14,'':9085};
   if(q in totals)assert.equal(r.total,totals[q]);
   if(boat)assert.equal(r.rows[0].name,boat);
   if(!q)assert.equal(r.total,after('lib/scoped-search/live').scopedRecords().length);

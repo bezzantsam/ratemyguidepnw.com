@@ -42,15 +42,6 @@ export const utahPublicListings: readonly UtahPublicListing[] = [
     waterTypes: ["river-or-stream"],
   },
   {
-    id: "ut-epic-recreation",
-    name: "Epic Recreation",
-    region: "northern-utah",
-    locations: [{"kind":"service-area","value":"Bear Lake"}],
-    sources: [{"kind":"official","url":"https://www.epicrecreation.org/guided-fishing"}],
-    species: ["cutthroat-trout","lake-trout","x-carp"],
-    waterTypes: ["lake"],
-  },
-  {
     id: "ut-wasatch-fly-fisher",
     name: "Wasatch Fly Fisher",
     region: "northern-utah",
@@ -82,8 +73,8 @@ export const utahPublicListings: readonly UtahPublicListing[] = [
     name: "Utah Pro Fly Fishing",
     region: "wasatch-front-park-city-and-heber-valley",
     locations: [{"kind":"service-area","value":"Provo and Weber rivers, Utah; Strawberry Reservoir"}],
-    sources: [{"kind":"official","url":"https://flyfishingutah.com/our-guides/"}],
-    species: ["rainbow-trout","trout-general","brown-trout","cutthroat-trout","kokanee"],
+    sources: [{"kind":"official","url":"https://flyfishingutah.com/our-guides/","label":"Utah Pro Fly Fishing"},{"kind":"official","url":"https://www.parkcityflyfishing.com/","label":"Park City Fly Fishing Company"}],
+    species: ["rainbow-trout","trout-general","brown-trout","cutthroat-trout","kokanee","brook-trout"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -139,15 +130,6 @@ export const utahPublicListings: readonly UtahPublicListing[] = [
     sources: [{"kind":"official","url":"https://www.parkcityonthefly.com/our-guides"}],
     species: ["rainbow-trout","brown-trout","cutthroat-trout","brook-trout","x-whitefish"],
     waterTypes: ["river-or-stream"],
-  },
-  {
-    id: "ut-park-city-fly-fishing-company",
-    name: "Park City Fly Fishing Company",
-    region: "wasatch-front-park-city-and-heber-valley",
-    locations: [{"kind":"service-area","value":"Lower and Middle Provo River, Utah; Green River, Weber River"}],
-    sources: [{"kind":"official","url":"https://www.parkcityflyfishing.com/"}],
-    species: ["rainbow-trout","brown-trout","cutthroat-trout","brook-trout"],
-    waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
     id: "ut-uinta-life",

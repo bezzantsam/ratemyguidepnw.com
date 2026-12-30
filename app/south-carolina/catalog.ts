@@ -405,7 +405,7 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     name: "NMB Charters",
     region: "myrtle-beach-and-the-grand-strand",
     locations: [{"kind":"service-area","value":"North Myrtle Beach, SC"}],
-    sources: [{"kind":"official","url":"https://www.nmboutdoors.com/"}],
+    sources: [{"kind":"official","url":"https://www.northmyrtlebeachboatrentalscharters.com/"}],
     species: ["redfish","flounder","black-drum","x-spotted-seatrout"],
   },
   {
@@ -697,15 +697,6 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     waterTypes: ["nearshore","inshore-and-flats","river-or-stream"],
   },
   {
-    id: "sc-port-city-charters",
-    name: "Port City Charters",
-    region: "charleston",
-    locations: [{"kind":"base","value":"Charleston, SC"}],
-    sources: [{"kind":"official","url":"https://www.portcitycharterschs.com/"}],
-    species: ["redfish","flounder","shark","cobia","speckled-trout","black-drum","sheepshead","tarpon"],
-    waterTypes: ["nearshore","inshore-and-flats","river-or-stream"],
-  },
-  {
     id: "sc-salty-angler-fishing-charters",
     name: "Salty Angler Fishing Charters",
     region: "charleston",
@@ -882,13 +873,6 @@ export const southCarolinaPublicListings: readonly SouthCarolinaPublicListing[] 
     locations: [{"kind":"locality","value":"Beaufort, SC"}],
     sources: [{"kind":"official","url":"https://www.tideryder.com/"}],
     species: ["x-wahoo"],
-  },
-  {
-    id: "sc-tide-ride-charters",
-    name: "Tide Ride Charters",
-    region: "beaufort-and-port-royal",
-    locations: [{"kind":"locality","value":"Beaufort, SC"}],
-    sources: [{"kind":"official","url":"https://tideridefishing.com/"}],
   },
   {
     id: "sc-sea-island-adventures",

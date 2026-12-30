@@ -21,14 +21,14 @@ function load(path, imports = {}) {
 
 const expectedIds = ["de-captain-jack-fishing-charters","de-formation-inshore","de-shooter-dog-fishing-charters","de-master-sportfishing-charters","de-catterman-adventures","de-kayak-fishing-delmarva","de-bottom-line-sportfishing","de-one-fish-at-a-time","de-chasin-tail-sportfishing","de-skipjack-sportfishing","de-on-delivery-sportfishing","de-anglers-fishing-center","de-katydid-sportfishing","de-mandalu","de-grizzly-sportfishing","de-captain-s-lady-charter","de-fisherman-s-wharf","de-true-to-life-outdoors","de-tide-runner-adventures","de-capt-ike-ii-charters","de-good-company-charters","de-bam-adventures-llc","de-rusty-reel-charters","de-lil-miss-ene-iii","de-crab-burner-charters","de-jade-ii-fishing-charters","de-nomad-charters","de-sea-dog-charters","de-makai-charters","de-sea-monkey-charters","de-blue-collar-man-sport-fishing-charters","de-route-54-watersports","de-fishing-crabbing","de-hook-em-cook-em-outfitters","de-gale-force-charters","de-mobsquad-fishing","de-fishlosophy","de-jay-sea-ii-sportfishing","de-rock-hard-sportfishing","de-action-jackson-sportfishing","de-no-limit-de","de-michael-d-fishing","de-quick-draw-sport-fishing","de-back-bay-tours"];
 const expectedCount = 44;
-const expectedLinkCount = 51;
-const expectedDigest = "6997f56d1f9991b19bd3aaab5efa4637afe6f8e5c78ab5e277ff38424fd2e9bd";
+const expectedLinkCount = 50;
+const expectedDigest = "5f8a1706ea185268f4598e699f8263f3e5173991c7b74ff5283a57da031f8300";
 const allowed = ['id','name','region','vessel','locations','sources','species','waterTypes'];
 const required = ['id','name','region','locations','sources'];
 const expectedRegions = [["lewes-and-delaware-bay","Lewes and Delaware Bay"],["indian-river-inlet-and-the-delaware-coast","Indian River Inlet and the Delaware coast"]];
 const expectedRegionCounts = {"lewes-and-delaware-bay":19,"indian-river-inlet-and-the-delaware-coast":25};
 const expectedKindCounts = {"locality":27,"service-area":24,"base":11,"departure":2};
-const expectedSourceCounts = {"marketplace":16,"official":35};
+const expectedSourceCounts = {"marketplace":16,"official":34};
 const locationLabels = {"departure":"Trip departure","base":"Operator base","service-area":"Service area","locality":"Listed locality (not a confirmed departure)"};
 const sourceLabels = {"official":"Official website","marketplace":"Marketplace listing"};
 const urlPrefixes = {};

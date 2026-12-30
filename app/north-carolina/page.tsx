@@ -21,6 +21,6 @@ export default function NorthCarolinaPage() {
     <StatePage slug="north-carolina" state="North Carolina" macro={{ slug: "southeast-atlantic", name: "Southeast Atlantic" }}
       regions={northCarolinaRegions} listings={northCarolinaPublicListings} speciesLabels={northCarolinaSpeciesLabels} speciesOptions={northCarolinaSpeciesOptions}
       waterLabels={northCarolinaWaterTypeLabels} waterOptions={northCarolinaWaterTypeOptions} noProfile={[...noProfile]}
-      footnote={"Listings link to operator official websites and tourism directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
+      footnote={"Listings link to operator official websites, public marketplace listings and tourism directory listings. Inclusion is not an endorsement or verification, and a listed locality is not a confirmed departure point."} />
   );
 }

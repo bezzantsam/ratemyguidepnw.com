@@ -984,15 +984,6 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
-    id: "mn-j-rev-outdoors-llc",
-    name: "J Rev Outdoors LLC",
-    region: "brainerd-lakes-and-central-minnesota",
-    locations: [{"kind":"locality","value":"Lowry, MN"}],
-    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/44264"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","panfish","largemouth-bass"],
-    waterTypes: ["lake"],
-  },
-  {
     id: "mn-thalmanns-guide-service",
     name: "Thalmann's Guide Service",
     region: "brainerd-lakes-and-central-minnesota",
@@ -1194,15 +1185,6 @@ export const minnesotaPublicListings: readonly MinnesotaPublicListing[] = [
     locations: [{"kind":"service-area","value":"Lake Mille Lacs"}],
     sources: [{"kind":"official","url":"https://www.mattsfishing.com/"}],
     species: ["walleye","smallmouth-bass","musky","perch"],
-    waterTypes: ["lake"],
-  },
-  {
-    id: "mn-hawthornes-guide-service",
-    name: "Hawthorne's Guide Service",
-    region: "mille-lacs",
-    locations: [{"kind":"service-area","value":"Mille Lacs Lake"}],
-    sources: [{"kind":"official","url":"https://www.millelacslakeguide.com/"}],
-    species: ["walleye","northern-pike","smallmouth-bass","crappie","perch"],
     waterTypes: ["lake"],
   },
   {
