@@ -391,8 +391,13 @@ export class CatalogSearch {
       if (EVERYDAY_TERMS.has(phrase)) return true;
       const before = tokens[at - 1];
       const after = tokens[at + size];
+      // "bass guide on Lake Lanier" reaches here as "bass lake lanier": that lake belongs to the word after it, so this is
+      // the fish on Lake Lanier and not Bass Lake.
+      // "Trout Lake Washington" is a town and its state; Lake Michigan is always the lake.
+      const next = tokens[at + size + 1] ?? '';
+      const lakeAhead = after === 'lake' && this.segmentPairs.has(`lake ${next}`) && (next === 'michigan' || !this.stateLookup.has(next));
       return (before !== undefined && this.placeBigrams.has(`${before} ${tokens[at]}`)) ||
-        (after !== undefined && this.placeBigrams.has(`${tokens[at + size - 1]} ${after}`));
+        (after !== undefined && !lakeAhead && this.placeBigrams.has(`${tokens[at + size - 1]} ${after}`));
     });
   }
 

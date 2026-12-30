@@ -102,3 +102,14 @@ test('/search reads the same words the same way', () => {
   assert.equal(read('striped bass Point Pleasant for 4').query.q, 'point pleasant');
   assert.equal(read('Devils Lake ice fishing').query.q, 'devils lake');
 });
+
+test('a fish on a "Lake Something" is not a place called "<fish> Lake"', () => {
+  for (const question of ['bass guide on Lake Lanier', 'striped bass guide on Lake Lanier', 'bass Lake Lanier']) {
+    const result = run(question);
+    assert.equal(result.species?.asked.length, 1, question);
+    assert.ok(result.rows.length > 0 && result.rows.every((card) => card.state === 'Georgia'), question);
+  }
+  // Bass Lake itself is still a place.
+  assert.match(catalog.search({ text: 'trout lake washington' }).message, /trout/i);
+  for (const question of ['Bass Lake', 'fishing guide Bass Lake California']) assert.ok(run(question).rows.some((card) => /bass lake/i.test(card.locations.map((line) => line.value).join(' '))), question);
+});
