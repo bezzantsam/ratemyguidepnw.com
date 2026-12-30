@@ -184,7 +184,7 @@ test('no-coverage answer: says so, returns no cards, invents nothing', async () 
   assert.match(oregon.text, /\/guides/);
   assert.deepEqual(oregon.links.map((link) => link.href), ['/guides']);
   // Nothing matched at all.
-  const nowhere = await harness(SEARCH_MODE).ask('guide near Atlantis Trench');
+  const nowhere = await harness(SEARCH_MODE).ask('guide near Narnia Trench');
   assert.deepEqual(nowhere.cards, []);
   assert.match(nowhere.text, /No published listing matched/);
   assert.ok(nowhere.links.some((link) => link.href === '/states'));

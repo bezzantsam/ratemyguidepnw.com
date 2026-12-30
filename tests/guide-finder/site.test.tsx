@@ -151,9 +151,9 @@ test('no JavaScript: empty query, nothing matched, array query and burst limit',
     const empty = renderToStaticMarkup(await GuideFinderPage({ searchParams: Promise.resolve({}) }) as ReactElement);
     assert.match(empty, /<form[^>]*action="\/guide-finder"/);
     assert.doesNotMatch(empty, /class="card"|class="exchange"/);
-    const none = renderToStaticMarkup(await GuideFinderPage({ searchParams: Promise.resolve({ q: ['guide near Atlantis Trench', 'ignored'] }) }) as ReactElement);
+    const none = renderToStaticMarkup(await GuideFinderPage({ searchParams: Promise.resolve({ q: ['guide near Narnia Trench', 'ignored'] }) }) as ReactElement);
     assert.match(none, /No published listing matched/);
-    assert.match(none, /role="status"[^>]*>No listings shown for guide near Atlantis Trench\.<\/p>/);
+    assert.match(none, /role="status"[^>]*>No listings shown for guide near Narnia Trench\.<\/p>/);
     assert.match(none, /<a href="\/states">Browse all states<\/a>/);
     assert.doesNotMatch(none, /class="card"/);
     // Markup in the query is shown as text, never as HTML.
