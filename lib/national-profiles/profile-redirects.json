@@ -17,6 +17,11 @@
    "status": 301
   },
   {
+   "from": "/illinois/il-3-pound-fishing",
+   "to": "/illinois/il-3-pound-fishing-guide-service-lake-of-egypt",
+   "status": 301
+  },
+  {
    "from": "/oklahoma/ok-book-n-hook-fishing-guide-catfish",
    "to": "/missouri/mo-book-n-hook-fishing-guide-walleye",
    "status": 301

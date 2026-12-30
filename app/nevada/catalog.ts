@@ -5,8 +5,8 @@ export type NevadaLocationKind = 'departure' | 'base' | 'service-area' | 'locali
 export type NevadaLocation = Readonly<{ kind: NevadaLocationKind; value: string }>;
 export type NevadaSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type NevadaSource = Readonly<{ kind: NevadaSourceKind; url: `https://${string}`; label?: string }>;
-export type NevadaSpeciesId = 'cutthroat-trout' | 'brown-trout' | 'rainbow-trout' | 'trout-general' | 'lake-trout' | 'kokanee' | 'smallmouth-bass' | 'striped-bass' | 'x-bass' | 'x-bonefish' | 'x-brook-trout' | 'x-carp' | 'x-catfish' | 'x-largemouth-bass' | 'x-peacock-bass' | 'x-permit' | 'x-shad' | 'x-tarpon' | 'x-whitefish' | 'x-steelhead' | 'x-perch' | 'x-salmon-other';
-export type NevadaWaterTypeId = 'inshore-and-flats' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
+export type NevadaSpeciesId = 'cutthroat-trout' | 'brown-trout' | 'rainbow-trout' | 'trout-general' | 'lake-trout' | 'kokanee' | 'smallmouth-bass' | 'striped-bass' | 'x-bass' | 'x-brook-trout' | 'x-carp' | 'x-catfish' | 'x-largemouth-bass' | 'x-shad' | 'x-whitefish' | 'x-steelhead' | 'x-perch' | 'x-salmon-other';
+export type NevadaWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NevadaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NevadaPublicListing = Readonly<{
   id: string;
@@ -138,8 +138,8 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "reno-carson-valley-and-the-east-walker-river",
     locations: [{"kind":"service-area","value":"Nevada reach of the Truckee River"}],
     sources: [{"kind":"official","url":"https://mattheronflyfishing.com/truckee-river-fly-fishing-guide-trips/"}],
-    species: ["brown-trout","rainbow-trout","x-bass","x-bonefish","x-brook-trout","x-peacock-bass","x-permit","x-tarpon"],
-    waterTypes: ["inshore-and-flats","lake","river-or-stream","fly-and-wade-water"],
+    species: ["brown-trout","rainbow-trout","x-bass","x-brook-trout"],
+    waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
     id: "nv-walker-river-outfitters",
@@ -357,7 +357,7 @@ export const nevadaPublicListings: readonly NevadaPublicListing[] = [
     region: "elko-the-ruby-mountains-and-northeast-nevada",
     locations: [{"kind":"service-area","value":"Private reservoir near Austin, Nevada"}],
     sources: [{"kind":"official","url":"https://www.gandjoutdoors.com/"}],
-    species: ["trout-general","striped-bass"],
+    species: ["trout-general"],
     waterTypes: ["reservoir","fly-and-wade-water","river-or-stream"],
   },
   {
@@ -444,15 +444,11 @@ export const nevadaSpeciesLabels: Readonly<Record<NevadaSpeciesId, string>> = {
   'smallmouth-bass': 'Smallmouth bass',
   'striped-bass': 'Striped bass',
   'x-bass': 'Bass',
-  'x-bonefish': 'Bonefish',
   'x-brook-trout': 'Brook trout',
   'x-carp': 'Carp',
   'x-catfish': 'Catfish',
   'x-largemouth-bass': 'Largemouth bass',
-  'x-peacock-bass': 'Peacock bass',
-  'x-permit': 'Permit',
   'x-shad': 'Shad',
-  'x-tarpon': 'Tarpon',
   'x-whitefish': 'Whitefish',
   'x-steelhead': 'Steelhead',
   'x-perch': 'Perch',
@@ -468,11 +464,10 @@ export const nevadaSpeciesOptions: readonly NevadaFilterOption<NevadaSpeciesId>[
   { id: 'kokanee', label: 'Kokanee', members: ['kokanee'] },
   { id: 'smallmouth-bass', label: 'Smallmouth bass', members: ['smallmouth-bass'] },
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-bonefish', 'x-brook-trout', 'x-carp', 'x-catfish', 'x-largemouth-bass', 'x-peacock-bass', 'x-permit', 'x-shad', 'x-tarpon', 'x-whitefish', 'x-steelhead', 'x-perch', 'x-salmon-other'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bass', 'x-brook-trout', 'x-carp', 'x-catfish', 'x-largemouth-bass', 'x-shad', 'x-whitefish', 'x-steelhead', 'x-perch', 'x-salmon-other'] },
 ];
 
 export const nevadaWaterTypeLabels: Readonly<Record<NevadaWaterTypeId, string>> = {
-  'inshore-and-flats': 'Inshore and flats',
   'lake': 'Lake',
   'reservoir': 'Reservoir',
   'river-or-stream': 'River or stream',
@@ -480,7 +475,6 @@ export const nevadaWaterTypeLabels: Readonly<Record<NevadaWaterTypeId, string>> 
 };
 
 export const nevadaWaterTypeOptions: readonly NevadaFilterOption<NevadaWaterTypeId>[] = [
-  { id: 'inshore-and-flats', label: 'Inshore and flats', members: ['inshore-and-flats'] },
   { id: 'lake', label: 'Lake', members: ['lake'] },
   { id: 'reservoir', label: 'Reservoir', members: ['reservoir'] },
   { id: 'river-or-stream', label: 'River or stream', members: ['river-or-stream'] },

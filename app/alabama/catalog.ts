@@ -1207,9 +1207,9 @@ export const alabamaPublicListings: readonly AlabamaPublicListing[] = [
     id: "al-great-escape-charters",
     name: "Great Escape Charters",
     region: "orange-beach-and-gulf-shores",
-    locations: [{"kind":"base","value":"Orange Beach, AL"}],
+    locations: [{"kind":"base","value":"Orange Beach, AL"},{"kind":"service-area","value":"Gulf of Mexico, Perdido Pass"}],
     sources: [{"kind":"official","url":"https://greatescapechartersllc.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/1570"}],
-    species: ["red-snapper","king-mackerel","spanish-mackerel","amberjack","cobia","mahi-mahi","wahoo","x-bonito","x-great-barracuda","x-tuna"],
+    species: ["red-snapper","king-mackerel","spanish-mackerel","amberjack","cobia","mahi-mahi","wahoo","x-bonito","x-great-barracuda","x-tuna","x-marlin","x-yellowfin-tuna"],
     waterTypes: ["offshore"],
   },
   {

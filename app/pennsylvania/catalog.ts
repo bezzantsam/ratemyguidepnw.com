@@ -5,7 +5,7 @@ export type PennsylvaniaLocationKind = 'departure' | 'base' | 'service-area' | '
 export type PennsylvaniaLocation = Readonly<{ kind: PennsylvaniaLocationKind; value: string }>;
 export type PennsylvaniaSourceKind = 'official' | 'marketplace' | 'state-directory';
 export type PennsylvaniaSource = Readonly<{ kind: PennsylvaniaSourceKind; url: `https://${string}`; label?: string }>;
-export type PennsylvaniaSpeciesId = 'smallmouth-bass' | 'walleye' | 'steelhead' | 'lake-trout' | 'brown-trout' | 'perch' | 'rainbow-trout' | 'trout-general' | 'musky' | 'striped-bass' | 'brook-trout' | 'catfish' | 'bass-other' | 'largemouth-bass' | 'x-american-shad' | 'x-atlantic-salmon' | 'x-bluefish' | 'x-bluegill' | 'x-bullhead' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-cutthroat-trout' | 'x-hybrid-striped-bass' | 'x-northern-pike' | 'x-panfish' | 'x-redhorse-sucker' | 'x-rock-bass' | 'x-salmon' | 'x-shad' | 'x-weakfish' | 'x-white-bass' | 'x-white-perch' | 'x-freshwater-drum';
+export type PennsylvaniaSpeciesId = 'smallmouth-bass' | 'walleye' | 'steelhead' | 'lake-trout' | 'brown-trout' | 'perch' | 'rainbow-trout' | 'trout-general' | 'musky' | 'striped-bass' | 'brook-trout' | 'catfish' | 'bass-other' | 'largemouth-bass' | 'x-american-shad' | 'x-atlantic-salmon' | 'x-bluegill' | 'x-bullhead' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-cutthroat-trout' | 'x-hybrid-striped-bass' | 'x-northern-pike' | 'x-panfish' | 'x-redhorse-sucker' | 'x-rock-bass' | 'x-salmon' | 'x-shad' | 'x-weakfish' | 'x-white-bass' | 'x-white-perch' | 'x-freshwater-drum';
 export type PennsylvaniaWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type PennsylvaniaFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type PennsylvaniaPublicListing = Readonly<{
@@ -986,7 +986,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "poconos-lehigh-valley-and-the-delaware-river",
     locations: [{"kind":"service-area","value":"Eastern Pennsylvania, Aquashicola Creek, Brodhead Creek, Buckwha Creek, Fishing Creek, Hayes Creek, Hickory Run"}],
     sources: [{"kind":"official","url":"https://www.jimthorpefishingcompany.com/p/guided-trips.html"}],
-    species: ["trout-general","striped-bass","x-bluefish","x-weakfish","brown-trout","rainbow-trout"],
+    species: ["trout-general","striped-bass","x-weakfish","brown-trout","rainbow-trout"],
     waterTypes: ["nearshore","bay","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -1694,7 +1694,7 @@ export const pennsylvaniaPublicListings: readonly PennsylvaniaPublicListing[] = 
     region: "other-pennsylvania-waters",
     locations: [{"kind":"locality","value":"Perkasie, PA"}],
     sources: [{"kind":"official","url":"https://freedomoutfittersofmaine.com/pennsylvania-fishing"},{"kind":"state-directory","url":"https://pfbc.pa.gov/images/admin/guides/Report2.htm","label":"Pennsylvania’s charter boat and fishing guide directory"}],
-    species: ["trout-general","x-atlantic-salmon","brook-trout","smallmouth-bass"],
+    species: ["trout-general"],
   },
   {
     id: "pa-freshwater-krew",
@@ -2669,7 +2669,6 @@ export const pennsylvaniaSpeciesLabels: Readonly<Record<PennsylvaniaSpeciesId, s
   'largemouth-bass': 'Largemouth bass',
   'x-american-shad': 'American shad',
   'x-atlantic-salmon': 'Atlantic salmon',
-  'x-bluefish': 'Bluefish',
   'x-bluegill': 'Bluegill',
   'x-bullhead': 'Bullhead',
   'x-carp': 'Carp',
@@ -2705,7 +2704,7 @@ export const pennsylvaniaSpeciesOptions: readonly PennsylvaniaFilterOption<Penns
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-american-shad', 'x-atlantic-salmon', 'x-bluefish', 'x-bluegill', 'x-bullhead', 'x-carp', 'x-chinook-salmon-king-salmon', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-cutthroat-trout', 'x-hybrid-striped-bass', 'x-northern-pike', 'x-panfish', 'x-redhorse-sucker', 'x-rock-bass', 'x-salmon', 'x-shad', 'x-weakfish', 'x-white-bass', 'x-white-perch', 'x-freshwater-drum'] },
+  { id: 'other-species', label: 'Other species', members: ['x-american-shad', 'x-atlantic-salmon', 'x-bluegill', 'x-bullhead', 'x-carp', 'x-chinook-salmon-king-salmon', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-cutthroat-trout', 'x-hybrid-striped-bass', 'x-northern-pike', 'x-panfish', 'x-redhorse-sucker', 'x-rock-bass', 'x-salmon', 'x-shad', 'x-weakfish', 'x-white-bass', 'x-white-perch', 'x-freshwater-drum'] },
 ];
 
 export const pennsylvaniaWaterTypeLabels: Readonly<Record<PennsylvaniaWaterTypeId, string>> = {

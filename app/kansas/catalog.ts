@@ -303,25 +303,11 @@ export const kansasPublicListings: readonly KansasPublicListing[] = [
     sources: [{"kind":"marketplace","url":"https://www.unreelcharters.com/charters/flatslander-guide-service-saint-george-ks"}],
   },
   {
-    id: "ks-level-creek-outfitters",
-    name: "Level Creek Outfitters",
-    region: "topeka-and-northeast-kansas",
-    locations: [{"kind":"locality","value":"White City, KS"}],
-    sources: [{"kind":"marketplace","url":"https://www.unreelcharters.com/charters/level-creek-outfitters-white-city-ks"}],
-  },
-  {
     id: "ks-guide-lines-guide-service",
     name: "Guide Lines Guide Service",
     region: "topeka-and-northeast-kansas",
     locations: [{"kind":"locality","value":"Topeka, KS"}],
     sources: [{"kind":"marketplace","url":"https://www.unreelcharters.com/charters/guide-lines-guide-service-topeka-ks"}],
-  },
-  {
-    id: "ks-old-school-guide-service",
-    name: "Old School Guide Service",
-    region: "topeka-and-northeast-kansas",
-    locations: [{"kind":"locality","value":"McLouth, KS"}],
-    sources: [{"kind":"marketplace","url":"https://www.unreelcharters.com/charters/old-school-guide-service-mclouth-ks"}],
   },
   {
     id: "ks-cat-daddys-catfishin-adventures",
@@ -343,13 +329,6 @@ export const kansasPublicListings: readonly KansasPublicListing[] = [
     region: "wichita-and-south-central-kansas",
     locations: [{"kind":"locality","value":"El Dorado, KS"}],
     sources: [{"kind":"marketplace","url":"https://www.unreelcharters.com/charters/hookem-guide-el-dorado-ks"}],
-  },
-  {
-    id: "ks-b-r-guide-service",
-    name: "B&R Guide Service",
-    region: "other-kansas-waters",
-    locations: [{"kind":"locality","value":"Montezuma, KS"}],
-    sources: [{"kind":"marketplace","url":"https://www.unreelcharters.com/charters/br-guide-service-montezuma-ks"}],
   },
   {
     id: "ks-grandpa-boones-fishing-guides",

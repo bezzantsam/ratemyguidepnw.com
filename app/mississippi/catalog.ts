@@ -59,7 +59,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "pass-christian-and-bay-st-louis",
     locations: [{"kind":"base","value":"Pass Christian Harbor, Pass Christian, MS"},{"kind":"service-area","value":"Mississippi Sound"}],
     sources: [{"kind":"official","url":"https://legendsofthelowermarsh.com/"},{"kind":"tourism-directory","url":"https://www.coastalmississippi.com/directory/legends-of-the-lower-marsh/"}],
-    species: ["redfish","speckled-trout","shark","flounder","tripletail","black-drum","cobia","jack-crevalle","king-mackerel","red-snapper","sheepshead","spanish-mackerel","x-tarpon"],
+    species: ["redfish","speckled-trout","shark","flounder","tripletail","cobia","jack-crevalle","king-mackerel","red-snapper","sheepshead","spanish-mackerel","x-tarpon"],
     waterTypes: ["inshore-and-flats"],
   },
   {
@@ -191,7 +191,7 @@ export const mississippiPublicListings: readonly MississippiPublicListing[] = [
     region: "pass-christian-and-bay-st-louis",
     locations: [{"kind":"departure","value":"Bay St. Louis, MS"}],
     sources: [{"kind":"official","url":"https://deltaoutfitters.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/43180"}],
-    species: ["redfish","shark","black-drum","spanish-mackerel","flounder","sheepshead","snapper-other","speckled-trout","tripletail"],
+    species: ["redfish","shark","black-drum","spanish-mackerel","flounder","sheepshead","speckled-trout","tripletail"],
     waterTypes: ["inshore-and-flats"],
   },
   {

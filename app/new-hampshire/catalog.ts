@@ -5,7 +5,7 @@ export type NewHampshireLocationKind = 'departure' | 'base' | 'service-area' | '
 export type NewHampshireLocation = Readonly<{ kind: NewHampshireLocationKind; value: string }>;
 export type NewHampshireSourceKind = 'official' | 'marketplace';
 export type NewHampshireSource = Readonly<{ kind: NewHampshireSourceKind; url: `https://${string}`; label?: string }>;
-export type NewHampshireSpeciesId = 'striped-bass' | 'haddock' | 'bluefin-tuna' | 'brook-trout' | 'smallmouth-bass' | 'trout-general' | 'rainbow-trout' | 'mackerel-other' | 'pollock' | 'cod' | 'shark' | 'atlantic-salmon' | 'bluefish' | 'lake-trout' | 'northern-pike' | 'tuna-other' | 'brown-trout' | 'bass-other' | 'largemouth-bass' | 'salmon-other' | 'x-acadian-redfish' | 'x-atlantic-halibut' | 'x-bluegill' | 'x-chain-pickerel' | 'x-crappie' | 'x-cusk' | 'x-flounder' | 'x-hake' | 'x-lingcod' | 'x-panfish' | 'x-red-drum-redfish' | 'x-rock-bass' | 'x-spanish-mackerel' | 'x-squid' | 'x-sunfish-bream' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-winter-flounder' | 'x-wolffish' | 'x-yellow-perch' | 'x-halibut' | 'x-false-albacore' | 'x-black-sea-bass' | 'x-yellowfin-tuna' | 'x-perch';
+export type NewHampshireSpeciesId = 'striped-bass' | 'haddock' | 'bluefin-tuna' | 'brook-trout' | 'smallmouth-bass' | 'trout-general' | 'rainbow-trout' | 'mackerel-other' | 'pollock' | 'cod' | 'shark' | 'atlantic-salmon' | 'bluefish' | 'lake-trout' | 'northern-pike' | 'tuna-other' | 'brown-trout' | 'bass-other' | 'largemouth-bass' | 'salmon-other' | 'x-acadian-redfish' | 'x-atlantic-halibut' | 'x-bluegill' | 'x-chain-pickerel' | 'x-crappie' | 'x-cusk' | 'x-flounder' | 'x-hake' | 'x-lingcod' | 'x-panfish' | 'x-red-drum-redfish' | 'x-rock-bass' | 'x-spanish-mackerel' | 'x-squid' | 'x-sunfish-bream' | 'x-white-perch' | 'x-whiting-kingfish-sea-mullet' | 'x-winter-flounder' | 'x-wolffish' | 'x-yellow-perch' | 'x-halibut' | 'x-false-albacore' | 'x-black-sea-bass' | 'x-perch';
 export type NewHampshireWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NewHampshireFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NewHampshirePublicListing = Readonly<{
@@ -103,7 +103,7 @@ export const newHampshirePublicListings: readonly NewHampshirePublicListing[] = 
     region: "new-hampshire-seacoast",
     locations: [{"kind":"base","value":"Rye, NH"}],
     sources: [{"kind":"official","url":"https://www.pinwheeltunacharters.com/tuna-fishing-charters-new-hampshire"}],
-    species: ["haddock","bluefin-tuna","tuna-other","x-yellowfin-tuna"],
+    species: ["haddock","bluefin-tuna","tuna-other"],
     waterTypes: ["offshore"],
   },
   {
@@ -256,7 +256,7 @@ export const newHampshirePublicListings: readonly NewHampshirePublicListing[] = 
     region: "rye-harbor",
     locations: [{"kind":"departure","value":"Rye Harbor, Rye, NH"},{"kind":"service-area","value":"Gulf of Maine"}],
     sources: [{"kind":"official","url":"https://harvesterfishingcharters.com/"}],
-    species: ["striped-bass","bluefin-tuna","shark","x-red-drum-redfish"],
+    species: ["striped-bass","bluefin-tuna","shark"],
     waterTypes: ["offshore","nearshore","inshore-and-flats"],
   },
   {
@@ -650,7 +650,6 @@ export const newHampshireSpeciesLabels: Readonly<Record<NewHampshireSpeciesId, s
   'x-halibut': 'Halibut',
   'x-false-albacore': 'False albacore',
   'x-black-sea-bass': 'Black sea bass',
-  'x-yellowfin-tuna': 'Yellowfin tuna',
   'x-perch': 'Perch',
 };
 
@@ -675,7 +674,7 @@ export const newHampshireSpeciesOptions: readonly NewHampshireFilterOption<NewHa
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'largemouth-bass', label: 'Largemouth bass', members: ['largemouth-bass'] },
   { id: 'salmon-other', label: 'Salmon (other)', members: ['salmon-other'] },
-  { id: 'other-species', label: 'Other species', members: ['x-acadian-redfish', 'x-atlantic-halibut', 'x-bluegill', 'x-chain-pickerel', 'x-crappie', 'x-cusk', 'x-flounder', 'x-hake', 'x-lingcod', 'x-panfish', 'x-red-drum-redfish', 'x-rock-bass', 'x-spanish-mackerel', 'x-squid', 'x-sunfish-bream', 'x-white-perch', 'x-whiting-kingfish-sea-mullet', 'x-winter-flounder', 'x-wolffish', 'x-yellow-perch', 'x-halibut', 'x-false-albacore', 'x-black-sea-bass', 'x-yellowfin-tuna', 'x-perch'] },
+  { id: 'other-species', label: 'Other species', members: ['x-acadian-redfish', 'x-atlantic-halibut', 'x-bluegill', 'x-chain-pickerel', 'x-crappie', 'x-cusk', 'x-flounder', 'x-hake', 'x-lingcod', 'x-panfish', 'x-red-drum-redfish', 'x-rock-bass', 'x-spanish-mackerel', 'x-squid', 'x-sunfish-bream', 'x-white-perch', 'x-whiting-kingfish-sea-mullet', 'x-winter-flounder', 'x-wolffish', 'x-yellow-perch', 'x-halibut', 'x-false-albacore', 'x-black-sea-bass', 'x-perch'] },
 ];
 
 export const newHampshireWaterTypeLabels: Readonly<Record<NewHampshireWaterTypeId, string>> = {

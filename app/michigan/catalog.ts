@@ -5,7 +5,7 @@ export type MichiganLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type MichiganLocation = Readonly<{ kind: MichiganLocationKind; value: string }>;
 export type MichiganSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type MichiganSource = Readonly<{ kind: MichiganSourceKind; url: `https://${string}`; label?: string }>;
-export type MichiganSpeciesId = 'steelhead' | 'chinook-salmon' | 'walleye' | 'lake-trout' | 'coho-salmon' | 'salmon-other' | 'brown-trout' | 'smallmouth-bass' | 'perch' | 'trout-general' | 'northern-pike' | 'musky' | 'rainbow-trout' | 'atlantic-salmon' | 'bass-other' | 'brook-trout' | 'largemouth-bass' | 'panfish' | 'catfish' | 'sturgeon' | 'x-bluefin-tuna' | 'x-burbot' | 'x-carp' | 'x-cisco' | 'x-crappie' | 'x-freshwater-drum' | 'x-gar' | 'x-herring' | 'x-lake-whitefish' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-smelt' | 'x-sucker' | 'x-white-bass' | 'x-white-perch' | 'x-whitefish' | 'x-char';
+export type MichiganSpeciesId = 'steelhead' | 'chinook-salmon' | 'walleye' | 'lake-trout' | 'coho-salmon' | 'salmon-other' | 'brown-trout' | 'smallmouth-bass' | 'perch' | 'trout-general' | 'northern-pike' | 'musky' | 'rainbow-trout' | 'atlantic-salmon' | 'bass-other' | 'brook-trout' | 'largemouth-bass' | 'panfish' | 'catfish' | 'sturgeon' | 'x-burbot' | 'x-carp' | 'x-cisco' | 'x-crappie' | 'x-freshwater-drum' | 'x-gar' | 'x-herring' | 'x-lake-whitefish' | 'x-muskellunge-muskie' | 'x-rock-bass' | 'x-smelt' | 'x-sucker' | 'x-white-bass' | 'x-white-perch' | 'x-whitefish';
 export type MichiganWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type MichiganFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type MichiganPublicListing = Readonly<{
@@ -560,7 +560,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "saginaw-bay-and-lake-huron",
     locations: [{"kind":"locality","value":"Linwood, MI"},{"kind":"service-area","value":"Lake Huron, Lake Michigan, Lake Superior, Saginaw Bay"}],
     sources: [{"kind":"official","url":"https://reelrespectcharters.com/"}],
-    species: ["steelhead","chinook-salmon","walleye","lake-trout","coho-salmon","perch","x-bluefin-tuna"],
+    species: ["steelhead","chinook-salmon","walleye","lake-trout","coho-salmon","perch"],
     waterTypes: ["offshore","nearshore","bay","lake"],
   },
   {
@@ -832,13 +832,6 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     waterTypes: ["lake"],
   },
   {
-    id: "mi-first-class-excursions",
-    name: "First Class Excursions",
-    region: "southwest-michigan",
-    locations: [{"kind":"locality","value":"Holland, MI"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.michigan.org/property/first-class-excursions"}],
-  },
-  {
     id: "mi-it-il-do-charters",
     name: "IT-IL-DO Charters",
     region: "southwest-michigan",
@@ -998,7 +991,7 @@ export const michiganPublicListings: readonly MichiganPublicListing[] = [
     region: "grand-haven-and-muskegon",
     locations: [{"kind":"base","value":"Ada, MI"},{"kind":"service-area","value":"Grand River"}],
     sources: [{"kind":"official","url":"https://www.werkmanoutfitters.com/"}],
-    species: ["steelhead","chinook-salmon","coho-salmon","smallmouth-bass","northern-pike","x-char","largemouth-bass","rainbow-trout"],
+    species: ["steelhead","chinook-salmon","coho-salmon","smallmouth-bass","northern-pike","largemouth-bass"],
     waterTypes: ["river-or-stream","fly-and-wade-water","lake"],
   },
   {
@@ -2482,7 +2475,6 @@ export const michiganSpeciesLabels: Readonly<Record<MichiganSpeciesId, string>> 
   'panfish': 'Panfish',
   'catfish': 'Catfish',
   'sturgeon': 'Sturgeon',
-  'x-bluefin-tuna': 'Bluefin tuna',
   'x-burbot': 'Burbot',
   'x-carp': 'Carp',
   'x-cisco': 'Cisco',
@@ -2498,7 +2490,6 @@ export const michiganSpeciesLabels: Readonly<Record<MichiganSpeciesId, string>> 
   'x-white-bass': 'White bass',
   'x-white-perch': 'White perch',
   'x-whitefish': 'Whitefish',
-  'x-char': 'Char',
 };
 
 export const michiganSpeciesOptions: readonly MichiganFilterOption<MichiganSpeciesId>[] = [
@@ -2522,7 +2513,7 @@ export const michiganSpeciesOptions: readonly MichiganFilterOption<MichiganSpeci
   { id: 'panfish', label: 'Panfish', members: ['panfish'] },
   { id: 'catfish', label: 'Catfish', members: ['catfish'] },
   { id: 'sturgeon', label: 'Sturgeon', members: ['sturgeon'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bluefin-tuna', 'x-burbot', 'x-carp', 'x-cisco', 'x-crappie', 'x-freshwater-drum', 'x-gar', 'x-herring', 'x-lake-whitefish', 'x-muskellunge-muskie', 'x-rock-bass', 'x-smelt', 'x-sucker', 'x-white-bass', 'x-white-perch', 'x-whitefish', 'x-char'] },
+  { id: 'other-species', label: 'Other species', members: ['x-burbot', 'x-carp', 'x-cisco', 'x-crappie', 'x-freshwater-drum', 'x-gar', 'x-herring', 'x-lake-whitefish', 'x-muskellunge-muskie', 'x-rock-bass', 'x-smelt', 'x-sucker', 'x-white-bass', 'x-white-perch', 'x-whitefish'] },
 ];
 
 export const michiganWaterTypeLabels: Readonly<Record<MichiganWaterTypeId, string>> = {

@@ -203,9 +203,9 @@ export const oklahomaPublicListings: readonly OklahomaPublicListing[] = [
     id: "ok-slab-slayer-guide-service",
     name: "Slab Slayer Guide Service",
     region: "lake-texoma-oklahoma-side",
-    locations: [{"kind":"service-area","value":"Lake Murray and Lake Texoma, southern Oklahoma"}],
+    locations: [{"kind":"service-area","value":"Lake Murray and Lake Texoma, southern Oklahoma; Lake of the Arbuckles"}],
     sources: [{"kind":"official","url":"https://www.laketexomaguide.net/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/29552"}],
-    species: ["striped-bass","catfish","white-bass"],
+    species: ["striped-bass","catfish","white-bass","crappie","smallmouth-bass"],
     waterTypes: ["lake"],
   },
   {

@@ -124,9 +124,9 @@ export const iowaPublicListings: readonly IowaPublicListing[] = [
     id: "ia-let-s-go-fishing-guide-service",
     name: "Let's Go Fishing Guide Service",
     region: "clear-lake",
-    locations: [{"kind":"locality","value":"Ventura, IA"}],
-    sources: [{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/42470"}],
-    species: ["walleye","crappie","white-bass","x-yellow-bass"],
+    locations: [{"kind":"locality","value":"Ventura, IA"},{"kind":"service-area","value":"Clear Lake, Iowa Great Lakes, Lake Okoboji, Spirit Lake"}],
+    sources: [{"kind":"official","url":"https://tdfishingguide.com/"},{"kind":"marketplace","url":"https://fishingbooker.com/charters/view/42470"}],
+    species: ["walleye","crappie","white-bass","x-yellow-bass","panfish"],
     waterTypes: ["lake"],
   },
   {

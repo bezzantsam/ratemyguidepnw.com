@@ -2668,14 +2668,6 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     waterTypes: ["inshore-and-flats","offshore"],
   },
   {
-    id: "fl-reel-eazy-charter",
-    name: "Reel Eazy Charter",
-    region: "pensacola-destin-and-the-emerald-coast",
-    locations: [{"kind":"locality","value":"Pensacola Beach, FL"}],
-    sources: [{"kind":"official","url":"https://www.reeleazy.com/"},{"kind":"tourism-directory","url":"https://www.visitpensacola.com/directory/reel-eazy-charter/"}],
-    species: ["grouper","wahoo","king-mackerel","amberjack","x-mahi-mahi","x-red-snapper"],
-  },
-  {
     id: "fl-reel-way-fishing-charters",
     name: "Reel Way Fishing Charters",
     region: "pensacola-destin-and-the-emerald-coast",
@@ -3182,14 +3174,6 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     sources: [{"kind":"official","url":"https://www.myfishingco.com/"},{"kind":"marketplace","url":"https://captainexperiences.com/guides/my-fishing-co"}],
     species: ["x-red-snapper"],
     waterTypes: ["offshore","nearshore"],
-  },
-  {
-    id: "fl-osprey-charters",
-    name: "Osprey Charters",
-    region: "panama-city-apalachicola-and-the-forgotten-coast",
-    vessel: "Osprey",
-    locations: [{"kind":"locality","value":"Panama City Beach, FL"}],
-    sources: [{"kind":"tourism-directory","url":"https://beachguide.com/panama-city-beach/fishing/osprey-charters"}],
   },
   {
     id: "fl-panhandle-surf-fishing-outfitters",
@@ -5484,13 +5468,6 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     species: ["grouper","snapper-other","mahi-mahi","cobia","wahoo","king-mackerel","sailfish","tuna-other"],
   },
   {
-    id: "fl-seahawk-yacht-charters",
-    name: "Seahawk Yacht Charters",
-    region: "treasure-coast-palm-beaches-and-south-florida",
-    locations: [{"kind":"service-area","value":"Palm Beach, FL"}],
-    sources: [{"kind":"tourism-directory","url":"https://www.thepalmbeaches.com/listing/seahawk-yacht-charters"}],
-  },
-  {
     id: "fl-shoot-da-gator-outfitters-guide-services-llc",
     name: "SHOOT-DA-GATOR OUTFITTERS GUIDE SERVICES LLC",
     region: "treasure-coast-palm-beaches-and-south-florida",
@@ -6064,9 +6041,10 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     id: "fl-unfathomed",
     name: "Unfathomed",
     region: "treasure-coast-palm-beaches-and-south-florida",
-    locations: [{"kind":"service-area","value":"Stuart, FL"}],
+    locations: [{"kind":"service-area","value":"Stuart, FL; Indian River Lagoon, St. Lucie River"}],
     sources: [{"kind":"official","url":"https://www.unfathomedfishing.com/fish-with-me"}],
-    species: ["redfish","snook","sailfish","tuna-other","trout-general","x-mahi-mahi"],
+    species: ["redfish","snook","sailfish","tuna-other","trout-general","x-mahi-mahi","x-marlin","speckled-trout"],
+    waterTypes: ["inshore-and-flats","offshore"],
   },
   {
     id: "fl-florida-keys-inshore-fishing-charters",
@@ -6777,13 +6755,6 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     species: ["x-black-bass"],
   },
   {
-    id: "fl-gobblers-lodge",
-    name: "Gobblers lodge",
-    region: "central-florida-and-the-space-coast",
-    locations: [{"kind":"locality","value":"Osteen, FL"}],
-    sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=1124"}],
-  },
-  {
     id: "fl-guided-bass-trips",
     name: "Guided Bass Trips",
     region: "central-florida-and-the-space-coast",
@@ -7452,13 +7423,6 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     waterTypes: ["inshore-and-flats"],
   },
   {
-    id: "fl-kawtours",
-    name: "kawtours",
-    region: "northeast-florida",
-    locations: [{"kind":"locality","value":"Daytona Beach, FL"}],
-    sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=732"}],
-  },
-  {
     id: "fl-knot-on-duty-fishing-charters-3377",
     name: "Knot On Duty Fishing charters",
     region: "northeast-florida",
@@ -8064,13 +8028,6 @@ export const floridaPublicListings: readonly FloridaPublicListing[] = [
     sources: [{"kind":"official","url":"https://palmcoastfishing.com/"},{"kind":"tourism-directory","url":"https://www.visitstaugustine.com/thing-to-do/palm-coast-fishing"}],
     species: ["redfish","tarpon","snook","shark","cobia","speckled-trout","flounder","x-crevalle-jack-jack-crevalle"],
     waterTypes: ["nearshore","inshore-and-flats","fly-and-wade-water"],
-  },
-  {
-    id: "fl-ripple-effect-ecotours-1275",
-    name: "Ripple Effect Ecotours",
-    region: "northeast-florida",
-    locations: [{"kind":"base","value":"St. Augustine, FL"}],
-    sources: [{"kind":"state-directory","url":"https://app.myfwc.com/hgm/outfitters/Home/Detail?ogid=631"}],
   },
   {
     id: "fl-rod-bender-fishing-charters-1263",

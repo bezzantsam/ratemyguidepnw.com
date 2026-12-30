@@ -816,7 +816,7 @@ export const missouriPublicListings: readonly MissouriPublicListing[] = [
     id: "mo-stl-catfishing",
     name: "STL Catfishing",
     region: "st-louis-area",
-    locations: [{"kind":"departure","value":"St. Louis Arch Boat Ramp, St. Louis, MO"}],
+    locations: [{"kind":"departure","value":"St. Louis Arch Boat Ramp, St. Louis, MO"},{"kind":"service-area","value":"Lake of the Ozarks, Mississippi River, Missouri River"}],
     sources: [{"kind":"official","url":"https://stlcatfishing.com/"}],
     species: ["catfish","paddlefish"],
     waterTypes: ["reservoir","river-or-stream"],

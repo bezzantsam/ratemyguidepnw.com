@@ -5,7 +5,7 @@ export type VermontLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type VermontLocation = Readonly<{ kind: VermontLocationKind; value: string }>;
 export type VermontSourceKind = 'official' | 'marketplace' | 'tourism-directory';
 export type VermontSource = Readonly<{ kind: VermontSourceKind; url: `https://${string}`; label?: string }>;
-export type VermontSpeciesId = 'brown-trout' | 'northern-pike' | 'smallmouth-bass' | 'lake-trout' | 'rainbow-trout' | 'trout-general' | 'atlantic-salmon' | 'bass-other' | 'brook-trout' | 'salmon-other' | 'largemouth-bass' | 'panfish' | 'perch' | 'steelhead' | 'striped-bass' | 'walleye' | 'x-bonefish' | 'x-bowfin' | 'x-bullhead' | 'x-burbot' | 'x-carp' | 'x-chain-pickerel' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-lake-whitefish' | 'x-longnose-gar' | 'x-rock-bass' | 'x-gar' | 'x-catfish' | 'x-musky' | 'x-shad';
+export type VermontSpeciesId = 'brown-trout' | 'northern-pike' | 'smallmouth-bass' | 'lake-trout' | 'rainbow-trout' | 'trout-general' | 'atlantic-salmon' | 'bass-other' | 'brook-trout' | 'salmon-other' | 'largemouth-bass' | 'panfish' | 'perch' | 'steelhead' | 'striped-bass' | 'walleye' | 'x-bowfin' | 'x-bullhead' | 'x-burbot' | 'x-carp' | 'x-chain-pickerel' | 'x-chinook-salmon-king-salmon' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-lake-whitefish' | 'x-longnose-gar' | 'x-rock-bass' | 'x-gar' | 'x-catfish' | 'x-musky' | 'x-shad';
 export type VermontWaterTypeId = 'offshore' | 'nearshore' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type VermontFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type VermontPublicListing = Readonly<{
@@ -386,7 +386,7 @@ export const vermontPublicListings: readonly VermontPublicListing[] = [
     region: "southwestern-vermont-and-the-battenkill",
     locations: [{"kind":"service-area","value":"Manchester area, Battenkill"}],
     sources: [{"kind":"official","url":"https://www.tricounlimited.com/about-trico/"}],
-    species: ["brown-trout","brook-trout","x-bonefish","northern-pike","rainbow-trout","bass-other"],
+    species: ["brown-trout","brook-trout","northern-pike","rainbow-trout","bass-other"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -445,7 +445,6 @@ export const vermontSpeciesLabels: Readonly<Record<VermontSpeciesId, string>> = 
   'steelhead': 'Steelhead',
   'striped-bass': 'Striped bass',
   'walleye': 'Walleye',
-  'x-bonefish': 'Bonefish',
   'x-bowfin': 'Bowfin',
   'x-bullhead': 'Bullhead',
   'x-burbot': 'Burbot',
@@ -480,7 +479,7 @@ export const vermontSpeciesOptions: readonly VermontFilterOption<VermontSpeciesI
   { id: 'steelhead', label: 'Steelhead', members: ['steelhead'] },
   { id: 'striped-bass', label: 'Striped bass', members: ['striped-bass'] },
   { id: 'walleye', label: 'Walleye', members: ['walleye'] },
-  { id: 'other-species', label: 'Other species', members: ['x-bonefish', 'x-bowfin', 'x-bullhead', 'x-burbot', 'x-carp', 'x-chain-pickerel', 'x-chinook-salmon-king-salmon', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-lake-whitefish', 'x-longnose-gar', 'x-rock-bass', 'x-gar', 'x-catfish', 'x-musky', 'x-shad'] },
+  { id: 'other-species', label: 'Other species', members: ['x-bowfin', 'x-bullhead', 'x-burbot', 'x-carp', 'x-chain-pickerel', 'x-chinook-salmon-king-salmon', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-lake-whitefish', 'x-longnose-gar', 'x-rock-bass', 'x-gar', 'x-catfish', 'x-musky', 'x-shad'] },
 ];
 
 export const vermontWaterTypeLabels: Readonly<Record<VermontWaterTypeId, string>> = {

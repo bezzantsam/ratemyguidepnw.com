@@ -5,7 +5,7 @@ export type NewJerseyLocationKind = 'departure' | 'base' | 'service-area' | 'loc
 export type NewJerseyLocation = Readonly<{ kind: NewJerseyLocationKind; value: string }>;
 export type NewJerseySourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type NewJerseySource = Readonly<{ kind: NewJerseySourceKind; url: `https://${string}`; label?: string }>;
-export type NewJerseySpeciesId = 'striped-bass' | 'flounder' | 'black-sea-bass' | 'tautog' | 'bluefish' | 'tuna-other' | 'mahi-mahi' | 'shark' | 'bluefin-tuna' | 'bonito' | 'weakfish' | 'tilefish' | 'yellowfin-tuna' | 'marlin' | 'scup' | 'cobia' | 'triggerfish' | 'false-albacore' | 'black-drum' | 'cod' | 'x-albacore-tuna' | 'x-barrelfish' | 'x-bass' | 'x-brook-trout' | 'x-brown-trout' | 'x-carp' | 'x-catfish' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-crappie' | 'x-croaker' | 'x-drum' | 'x-hake' | 'x-hybrid-striped-bass' | 'x-king-mackerel-kingfish' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-mackerel' | 'x-mahi-mahi' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-panfish' | 'x-perch' | 'x-pollock' | 'x-pufferfish-blowfish' | 'x-rainbow-trout' | 'x-ray' | 'x-red-snapper' | 'x-sailfish' | 'x-sea-robin' | 'x-seatrout' | 'x-shad' | 'x-sheepshead' | 'x-smallmouth-bass' | 'x-spanish-mackerel' | 'x-swordfish' | 'x-tautog-blackfish' | 'x-wahoo' | 'x-walleye' | 'x-white-perch' | 'x-amberjack' | 'x-grouper' | 'x-snapper-other' | 'x-jack-crevalle' | 'x-redfish' | 'x-kingfish-whiting';
+export type NewJerseySpeciesId = 'striped-bass' | 'flounder' | 'black-sea-bass' | 'tautog' | 'bluefish' | 'tuna-other' | 'mahi-mahi' | 'shark' | 'bluefin-tuna' | 'bonito' | 'weakfish' | 'tilefish' | 'yellowfin-tuna' | 'marlin' | 'scup' | 'cobia' | 'triggerfish' | 'false-albacore' | 'black-drum' | 'cod' | 'x-albacore-tuna' | 'x-barrelfish' | 'x-bass' | 'x-brook-trout' | 'x-brown-trout' | 'x-carp' | 'x-catfish' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-crappie' | 'x-croaker' | 'x-drum' | 'x-hake' | 'x-hybrid-striped-bass' | 'x-king-mackerel-kingfish' | 'x-lake-trout' | 'x-largemouth-bass' | 'x-mackerel' | 'x-mahi-mahi' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-panfish' | 'x-perch' | 'x-pollock' | 'x-pufferfish-blowfish' | 'x-rainbow-trout' | 'x-ray' | 'x-red-snapper' | 'x-sailfish' | 'x-sea-robin' | 'x-seatrout' | 'x-shad' | 'x-sheepshead' | 'x-smallmouth-bass' | 'x-spanish-mackerel' | 'x-swordfish' | 'x-tautog-blackfish' | 'x-wahoo' | 'x-walleye' | 'x-white-perch' | 'x-grouper' | 'x-kingfish-whiting';
 export type NewJerseyWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NewJerseyFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NewJerseyPublicListing = Readonly<{
@@ -157,7 +157,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "raritan-bay-and-sandy-hook",
     locations: [{"kind":"service-area","value":"Sandy Hook and Raritan Bay, NJ; Romer Shoal, Round Shoal"}],
     sources: [{"kind":"official","url":"https://billchasercharters.com/"}],
-    species: ["striped-bass","flounder","tautog","bluefish","tuna-other","mahi-mahi","shark","weakfish","marlin","x-amberjack","black-sea-bass","bluefin-tuna","bonito","cobia","x-grouper","x-king-mackerel-kingfish","x-snapper-other","x-wahoo"],
+    species: ["striped-bass","flounder","tautog","bluefish","tuna-other","mahi-mahi","shark","weakfish","marlin","black-sea-bass","bluefin-tuna","x-wahoo"],
     waterTypes: ["offshore","nearshore","bay"],
   },
   {
@@ -440,7 +440,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "belmar-point-pleasant-and-manasquan",
     locations: [{"kind":"base","value":"Point Pleasant Beach, NJ"},{"kind":"service-area","value":"Manasquan River, Raritan Bay"}],
     sources: [{"kind":"official","url":"https://benchmarkfishing.com/"}],
-    species: ["mahi-mahi","bluefin-tuna","yellowfin-tuna","x-sailfish","black-sea-bass","bluefish","bonito","cobia","flounder","x-grouper","x-king-mackerel-kingfish","marlin","shark","x-snapper-other","striped-bass","x-swordfish","x-wahoo"],
+    species: ["mahi-mahi","bluefin-tuna","yellowfin-tuna","x-sailfish","black-sea-bass","bluefish","bonito","flounder","marlin","shark","striped-bass"],
     waterTypes: ["nearshore","bay","offshore"],
   },
   {
@@ -971,7 +971,7 @@ export const newJerseyPublicListings: readonly NewJerseyPublicListing[] = [
     region: "cape-may-county",
     locations: [{"kind":"base","value":"Sea Isle City, NJ"},{"kind":"service-area","value":"Ludlam Bay"}],
     sources: [{"kind":"official","url":"https://www.captainjoehughes.com/"}],
-    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","mahi-mahi","shark","weakfish","marlin","false-albacore","x-grouper","x-jack-crevalle","x-redfish"],
+    species: ["striped-bass","flounder","black-sea-bass","bluefish","tuna-other","mahi-mahi","shark","weakfish","marlin","false-albacore"],
     waterTypes: ["offshore","inshore-and-flats","bay"],
   },
   {
@@ -1421,11 +1421,7 @@ export const newJerseySpeciesLabels: Readonly<Record<NewJerseySpeciesId, string>
   'x-wahoo': 'Wahoo',
   'x-walleye': 'Walleye',
   'x-white-perch': 'White perch',
-  'x-amberjack': 'Amberjack',
   'x-grouper': 'Grouper',
-  'x-snapper-other': 'Snapper (other)',
-  'x-jack-crevalle': 'Jack crevalle',
-  'x-redfish': 'Redfish',
   'x-kingfish-whiting': 'Kingfish (whiting)',
 };
 
@@ -1450,7 +1446,7 @@ export const newJerseySpeciesOptions: readonly NewJerseyFilterOption<NewJerseySp
   { id: 'false-albacore', label: 'False albacore', members: ['false-albacore'] },
   { id: 'black-drum', label: 'Black drum', members: ['black-drum'] },
   { id: 'cod', label: 'Cod', members: ['cod'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-barrelfish', 'x-bass', 'x-brook-trout', 'x-brown-trout', 'x-carp', 'x-catfish', 'x-chain-pickerel', 'x-channel-catfish', 'x-crappie', 'x-croaker', 'x-drum', 'x-hake', 'x-hybrid-striped-bass', 'x-king-mackerel-kingfish', 'x-lake-trout', 'x-largemouth-bass', 'x-mackerel', 'x-mahi-mahi', 'x-muskellunge-muskie', 'x-northern-pike', 'x-panfish', 'x-perch', 'x-pollock', 'x-pufferfish-blowfish', 'x-rainbow-trout', 'x-ray', 'x-red-snapper', 'x-sailfish', 'x-sea-robin', 'x-seatrout', 'x-shad', 'x-sheepshead', 'x-smallmouth-bass', 'x-spanish-mackerel', 'x-swordfish', 'x-tautog-blackfish', 'x-wahoo', 'x-walleye', 'x-white-perch', 'x-amberjack', 'x-grouper', 'x-snapper-other', 'x-jack-crevalle', 'x-redfish', 'x-kingfish-whiting'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-barrelfish', 'x-bass', 'x-brook-trout', 'x-brown-trout', 'x-carp', 'x-catfish', 'x-chain-pickerel', 'x-channel-catfish', 'x-crappie', 'x-croaker', 'x-drum', 'x-hake', 'x-hybrid-striped-bass', 'x-king-mackerel-kingfish', 'x-lake-trout', 'x-largemouth-bass', 'x-mackerel', 'x-mahi-mahi', 'x-muskellunge-muskie', 'x-northern-pike', 'x-panfish', 'x-perch', 'x-pollock', 'x-pufferfish-blowfish', 'x-rainbow-trout', 'x-ray', 'x-red-snapper', 'x-sailfish', 'x-sea-robin', 'x-seatrout', 'x-shad', 'x-sheepshead', 'x-smallmouth-bass', 'x-spanish-mackerel', 'x-swordfish', 'x-tautog-blackfish', 'x-wahoo', 'x-walleye', 'x-white-perch', 'x-grouper', 'x-kingfish-whiting'] },
 ];
 
 export const newJerseyWaterTypeLabels: Readonly<Record<NewJerseyWaterTypeId, string>> = {

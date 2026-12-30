@@ -294,7 +294,6 @@
    "ak-peril-sky",
    "ak-sitka-fishing",
    "ak-sitka-fishing-excursions",
-   "ak-fishing-with-larry",
    "ak-islandview-resort-charters",
    "ak-khaz-charters",
    "ak-s-e-alaska-outdoor-adventures",
@@ -375,7 +374,6 @@
    "ak-alaska-halibut-fishing-charter",
    "ak-jasons-guide-service",
    "ak-fish-and-sons-kenai-charters",
-   "ak-outdoors-international",
    "ak-marlow-s-on-the-kenai",
    "ak-kenai-fly-fish",
    "ak-explore-kenai",
@@ -534,7 +532,6 @@
    "ak-talkeetna-fly-fishing-expeditions",
    "ak-reel-salty-charters",
    "ak-arctic-fishing-adventures",
-   "ak-alaskan-nw-adventures",
    "ak-the-bait-shack",
    "ak-drill-team-six-fishing-excursions",
    "ak-fishermans-choice-charters",
@@ -1561,7 +1558,6 @@
    "fl-pensacola-fishing-charter",
    "fl-proud-pelican-fishing-charters",
    "fl-reel-addiction",
-   "fl-reel-eazy-charter",
    "fl-reel-way-fishing-charters",
    "fl-salty-cedar-charters",
    "fl-six-shooter-charters",
@@ -1620,7 +1616,6 @@
    "fl-madfish-charter",
    "fl-mo-grouper",
    "fl-my-fishing-company",
-   "fl-osprey-charters",
    "fl-panhandle-surf-fishing-outfitters",
    "fl-pisces-fishing-adventures",
    "fl-reel-fun-charters",
@@ -1882,7 +1877,6 @@
    "fl-reel-cranky-sportfishing",
    "fl-sail-king-fishing-charters",
    "fl-sea-mist-iii-3277",
-   "fl-seahawk-yacht-charters",
    "fl-shoot-da-gator-outfitters-guide-services-llc",
    "fl-showtime-sportfishing",
    "fl-sol-search-charters-3273",
@@ -2027,7 +2021,6 @@
    "fl-fishing-in-orlando",
    "fl-florida-kayak-angler-kayak-fishing-charters",
    "fl-gators-big-bass-guide-service",
-   "fl-gobblers-lodge",
    "fl-guided-bass-trips",
    "fl-harris-chain-adventures-bass-guides",
    "fl-latitude-28-fishing",
@@ -2104,7 +2097,6 @@
    "fl-holy-smokes-fishing-charters-3371",
    "fl-houndfish-charters-3328",
    "fl-inland-fishing-charter-with-captain-john-frazier-3381",
-   "fl-kawtours",
    "fl-knot-on-duty-fishing-charters-3377",
    "fl-lucky-strike-sportfishing-charters-3373",
    "fl-make-way-fishing-charters-3351",
@@ -2174,7 +2166,6 @@
    "fl-off-the-grid-charters-1261",
    "fl-old-city-guide-service",
    "fl-palm-coast-fishing-1262",
-   "fl-ripple-effect-ecotours-1275",
    "fl-rod-bender-fishing-charters-1263",
    "fl-sea-charters-1264",
    "fl-sea-love-charter-1265",
@@ -2610,7 +2601,6 @@
    "il-crappie-predator-guide-service",
    "il-sharpshooter-fishing-guides",
    "il-shawnee-expeditions",
-   "il-3-pound-fishing",
    "il-peoria-carp-hunters",
    "il-modified-outdoors-bowfishing-charters"
   ],
@@ -2725,13 +2715,10 @@
    "ks-central-kansas-walleyes",
    "ks-madd-jack-striper-guide",
    "ks-flatslander-guide-service",
-   "ks-level-creek-outfitters",
    "ks-guide-lines-guide-service",
-   "ks-old-school-guide-service",
    "ks-cat-daddys-catfishin-adventures",
    "ks-ark-river-anglers",
    "ks-hookem-guide",
-   "ks-b-r-guide-service",
    "ks-grandpa-boones-fishing-guides",
    "ks-on-the-x-guide-service",
    "ks-fishtech-guide-service",
@@ -3594,7 +3581,6 @@
    "mi-sweet-t-sportfishing",
    "mi-reel-tite-charter",
    "mi-miryha-charters",
-   "mi-first-class-excursions",
    "mi-it-il-do-charters",
    "mi-anglin-outdoors",
    "mi-campbell-s-guided-river-adventures",
@@ -5143,7 +5129,6 @@
    "ny-salt-city-fly-fishing",
    "ny-gordon-mueller",
    "ny-surf-fishing-with-bill-wetzel",
-   "ny-brent-azaert",
    "ny-seajeannie",
    "ny-susan-b",
    "ny-comfort-zone",
@@ -5321,7 +5306,6 @@
    "ny-outlaw-charters",
    "ny-pepacton-guide-service",
    "ny-pocket-water-outfitter",
-   "ny-quality-adventures-inc",
    "ny-rainbow-connection-charters",
    "ny-reel-life-fishing-guide-service",
    "ny-repaks-backpak-bushwak",
@@ -5329,7 +5313,6 @@
    "ny-shaws-guide-service",
    "ny-skeeters-guide-service",
    "ny-t-mason",
-   "ny-the-catskill-angler",
    "ny-trout-encounters",
    "ny-trout-scout-guide-service-llc",
    "ny-upland-fishing-and-hunting-gui",
@@ -6825,7 +6808,6 @@
    "sc-indigo-fishing-charters",
    "sc-lemon-island-fishing-llc",
    "sc-mattson-charter-service",
-   "sc-pirates-of-port-royal-charters",
    "sc-seas-so-shallow-fishing-guide-service",
    "sc-spot-on-charters",
    "sc-tallboy-fishing-charters",
@@ -7502,7 +7484,6 @@
    "ut-park-city-fly-fishing-company",
    "ut-uinta-life",
    "ut-uinta-stillwater-co",
-   "ut-utah-fly-guides",
    "ut-salt-lake-fly-fishing-company",
    "ut-jeremy-allan-utah-fly-fishing",
    "ut-trutta-co-fly-fishing",
@@ -8197,9 +8178,24 @@
   }
  },
  "retired": {
+  "ak-alaskan-nw-adventures": {
+   "state": "alaska",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
+  "ak-fishing-with-larry": {
+   "state": "alaska",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
   "ak-merkels-charter-service": {
    "state": "alaska",
    "reason": "was withheld (probable duplicate cluster C0014); the card is now held: duplicate-of:alaska:ak-merkels-sportfishing-charters",
+   "redirect": null
+  },
+  "ak-outdoors-international": {
+   "state": "alaska",
+   "reason": "owner decision: removed",
    "redirect": null
   },
   "ct-middlebank": {
@@ -8210,6 +8206,36 @@
   "ct-sea-sprite-sportfishing-charters": {
    "state": "connecticut",
    "reason": "was withheld (probable duplicate cluster C0018); the card is now held: duplicate-of:connecticut:ct-sea-sprite-sportfishing",
+   "redirect": null
+  },
+  "fl-gobblers-lodge": {
+   "state": "florida",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
+  "fl-kawtours": {
+   "state": "florida",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
+  "fl-osprey-charters": {
+   "state": "florida",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
+  "fl-reel-eazy-charter": {
+   "state": "florida",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
+  "fl-ripple-effect-ecotours-1275": {
+   "state": "florida",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
+  "fl-seahawk-yacht-charters": {
+   "state": "florida",
+   "reason": "owner decision: removed",
    "redirect": null
   },
   "hi-deep-sea-fishing-kauai": {
@@ -8237,6 +8263,11 @@
    "reason": "was withheld (probable duplicate cluster W0019); the card is now held: duplicate-of:OR:OG.0001786",
    "redirect": null
   },
+  "il-3-pound-fishing": {
+   "state": "illinois",
+   "reason": "duplicate-of:illinois:il-3-pound-fishing-guide-service-lake-of-egypt",
+   "redirect": "/illinois/il-3-pound-fishing-guide-service-lake-of-egypt"
+  },
   "il-kinns-sport-fishing": {
    "state": "illinois",
    "reason": "was withheld (probable duplicate cluster C0022); the card is now held: duplicate-of:wisconsin:wi-kinn-s-sport-fishing",
@@ -8252,9 +8283,44 @@
    "reason": "was withheld (probable duplicate cluster C0025); the card is now held: duplicate-of:michigan:mi-penrod-and-reel",
    "redirect": null
   },
+  "ks-b-r-guide-service": {
+   "state": "kansas",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
+  "ks-level-creek-outfitters": {
+   "state": "kansas",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
+  "ks-old-school-guide-service": {
+   "state": "kansas",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
+  "mi-first-class-excursions": {
+   "state": "michigan",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
+  "ny-brent-azaert": {
+   "state": "new-york",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
+  "ny-quality-adventures-inc": {
+   "state": "new-york",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
   "ny-reel-easy-charters": {
    "state": "new-york",
    "reason": "third audit hold: clear problem on the page",
+   "redirect": null
+  },
+  "ny-the-catskill-angler": {
+   "state": "new-york",
+   "reason": "owner decision: removed",
    "redirect": null
   },
   "oh-wild-cat-guide-service": {
@@ -8272,9 +8338,19 @@
    "reason": "third audit hold: clear problem on the page",
    "redirect": null
   },
+  "sc-pirates-of-port-royal-charters": {
+   "state": "south-carolina",
+   "reason": "owner decision: removed",
+   "redirect": null
+  },
   "sd-tom-tom-s-guide-service": {
    "state": "south-dakota",
    "reason": "was withheld (probable duplicate cluster C0029); the card is now held: duplicate-of:nebraska:ne-tom-toms-guide-service",
+   "redirect": null
+  },
+  "ut-utah-fly-guides": {
+   "state": "utah",
+   "reason": "owner decision: removed",
    "redirect": null
   },
   "wi-angling-adventures-guide-service": {
