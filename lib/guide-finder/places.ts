@@ -120,3 +120,52 @@ export const OUTSIDE_PLACES: ReadonlyMap<string, OutsidePlace> = new Map<string,
 
 /** Longest name, in words. */
 export const OUTSIDE_MAX_WORDS = 3;
+
+// ---- words that look like a place and are not ---------------------------------------------------
+// Shared by Guide Finder (search.ts) and /search (lib/scoped-search/phrase.ts), so both read the same words the same way.
+
+const DIGITS = '\\d{1,2}';
+const NUMBER = '(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)';
+const WHO = '(?:people|persons?|passengers?|anglers|guests|adults|kids|children|of us)';
+const LEAD = '(?:for|party of|group of|family of|take|accommodate|we are|we have|there are)\\s+(?:(?:a )?(?:party|group|family) of\\s+)?';
+// A number followed by these measures something else ("for 4 hours", "for 30 lb stripers", "near 10 Mile Lake").
+const MEASURE = '(?![ -]*(?:hours?|hrs?|days?|nights?|miles?|lbs?|pounds?|feet|foot|ft|inch(?:es)?)\\b)(?![/.:]\\d)';
+// A spelled-out number is a group size only where nothing could be part of a name ("for Seven Seas Charters").
+const ENDS = `(?=\\s*(?:$|[,.;:?!)]|(?:in|on|at|near|around|this|next|to|and)\\b))`;
+
+/** The group size an angler gives: "for 6", "party of six", "family of 5", "2 adults", "6 of us". Never a place. */
+export const PARTY_WORDS = new RegExp([
+  `\\b${LEAD}${DIGITS}\\b${MEASURE}(?:[ -]+${WHO}\\b)?`,
+  `\\b${LEAD}${NUMBER}\\b(?:[ -]+${WHO}\\b|${ENDS})`,
+  `\\b(?:${DIGITS}|${NUMBER})[ -]+(?:of us|people|persons?|passengers?|anglers|guests|adults|kids|children)\\b`,
+].join('|'), 'gi');
+
+export const withoutPartySize = (text: string): string => text.replace(PARTY_WORDS, ' ');
+
+/** What the listings can say about a phrase (already normalised: lower case, single spaces). */
+export interface KnownPlaces {
+  /** Some listing's place or name has these words next to each other. */
+  has(phrase: string): boolean;
+  /** Some listing names exactly this place. */
+  named(phrase: string): boolean;
+  /** Listings both in this state and outside it have these words. */
+  shared(phrase: string, state: string): boolean;
+}
+
+/**
+ * A state's name that is only part of a longer place name: "Kentucky Lake", "Lake Michigan", "Port Washington",
+ * "Colorado Springs". `tokens` are normalised words and the state's name is tokens[at, at + size).
+ * "<State> lake" is also how people say "a lake in that state" ("Colorado lake fishing"), so it is read as a name only
+ * when listings inside and outside the state share it. "Texas lakes" is never a name.
+ */
+export function partOfPlaceName(tokens: readonly string[], at: number, size: number, state: string, known: KnownPlaces): boolean {
+  const name = tokens.slice(at, at + size).join(' ');
+  const before = tokens[at - 1];
+  const after = tokens[at + size];
+  // "Devils Lake North Dakota": there the lake belongs to the word before it, not to the state.
+  // Lake Michigan and Lake Washington are always those lakes ("salmon lake washington" is not Salmon Lake).
+  if (before === 'lake' && known.has(`lake ${name}`) && (name === 'michigan' || name === 'washington' || !known.named(`${tokens[at - 2]} lake`))) return true;
+  if ((before === 'port' || before === 'mount' || before === 'arroyo') && known.has(`${before} ${name}`)) return true;
+  if (after === 'springs') return known.has(`${name} ${after}`);
+  return (after === 'lake' || after === 'sound' || after === 'harbor') && known.shared(`${name} ${after}`, state);
+}
