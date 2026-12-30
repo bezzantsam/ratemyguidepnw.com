@@ -1970,7 +1970,7 @@ export const northCarolinaPublicListings: readonly NorthCarolinaPublicListing[] 
     region: "other-north-carolina-waters",
     locations: [{"kind":"base","value":"Blowing Rock, NC"},{"kind":"service-area","value":"Beaverdam Creek, Helton Creek, Laurel Creek, Watauga River"}],
     sources: [{"kind":"official","url":"https://thespeckledtroutoutfitters.com/pages/guided-fishing"}],
-    species: ["x-brook-trout","x-brown-trout","x-trout","x-rainbow-trout"],
+    species: ["x-brook-trout","x-brown-trout","x-trout"],
     waterTypes: ["river-or-stream"],
   },
   {

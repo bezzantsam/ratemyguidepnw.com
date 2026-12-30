@@ -5,7 +5,7 @@ export type NewYorkLocationKind = 'departure' | 'base' | 'service-area' | 'local
 export type NewYorkLocation = Readonly<{ kind: NewYorkLocationKind; value: string }>;
 export type NewYorkSourceKind = 'official' | 'marketplace' | 'tourism-directory' | 'state-directory';
 export type NewYorkSource = Readonly<{ kind: NewYorkSourceKind; url: `https://${string}`; label?: string }>;
-export type NewYorkSpeciesId = 'striped-bass' | 'flounder' | 'bluefish' | 'black-sea-bass' | 'scup' | 'brown-trout' | 'tautog' | 'lake-trout' | 'steelhead' | 'walleye' | 'chinook-salmon' | 'smallmouth-bass' | 'tuna-other' | 'shark' | 'weakfish' | 'cod' | 'salmon-other' | 'bass-other' | 'perch' | 'rainbow-trout' | 'x-albacore-tuna' | 'x-american-eel' | 'x-atlantic-mackerel' | 'x-atlantic-salmon' | 'x-black-crappie' | 'x-black-drum' | 'x-blue-marlin' | 'x-bluefin-tuna' | 'x-bluegill' | 'x-bonito' | 'x-bowfin' | 'x-brook-trout' | 'x-bullhead' | 'x-carp' | 'x-catfish' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-cobia' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-croaker' | 'x-cusk' | 'x-dogfish' | 'x-freshwater-drum' | 'x-golden-tilefish' | 'x-gray-triggerfish' | 'x-haddock' | 'x-hake' | 'x-halibut' | 'x-herring' | 'x-king-mackerel-kingfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-lobster' | 'x-mackerel' | 'x-mahi-mahi' | 'x-marlin' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-panfish' | 'x-pollock' | 'x-pufferfish-blowfish' | 'x-pumpkinseed' | 'x-red-drum-redfish' | 'x-rock-bass' | 'x-sea-robin' | 'x-skate' | 'x-smelt' | 'x-smooth-dogfish' | 'x-spanish-mackerel' | 'x-splake' | 'x-spot' | 'x-spotted-seatrout' | 'x-steelhead' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tautog-blackfish' | 'x-tiger-muskie' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-wahoo' | 'x-white-marlin' | 'x-white-perch' | 'x-wreckfish' | 'x-yellowfin-tuna' | 'x-sheepshead' | 'x-sturgeon' | 'x-kingfish-whiting' | 'x-jack-crevalle' | 'x-pompano';
+export type NewYorkSpeciesId = 'striped-bass' | 'flounder' | 'bluefish' | 'black-sea-bass' | 'scup' | 'brown-trout' | 'tautog' | 'lake-trout' | 'steelhead' | 'walleye' | 'chinook-salmon' | 'smallmouth-bass' | 'tuna-other' | 'shark' | 'weakfish' | 'cod' | 'salmon-other' | 'bass-other' | 'perch' | 'rainbow-trout' | 'x-albacore-tuna' | 'x-american-eel' | 'x-atlantic-mackerel' | 'x-atlantic-salmon' | 'x-black-crappie' | 'x-black-drum' | 'x-blue-marlin' | 'x-bluefin-tuna' | 'x-bluegill' | 'x-bonito' | 'x-bowfin' | 'x-brook-trout' | 'x-bullhead' | 'x-carp' | 'x-catfish' | 'x-chain-pickerel' | 'x-channel-catfish' | 'x-cobia' | 'x-coho-salmon-silver-salmon' | 'x-crappie' | 'x-croaker' | 'x-cusk' | 'x-dogfish' | 'x-freshwater-drum' | 'x-golden-tilefish' | 'x-gray-triggerfish' | 'x-haddock' | 'x-hake' | 'x-halibut' | 'x-herring' | 'x-king-mackerel-kingfish' | 'x-largemouth-bass' | 'x-little-tunny-false-albacore' | 'x-lobster' | 'x-mackerel' | 'x-mahi-mahi' | 'x-marlin' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-panfish' | 'x-pollock' | 'x-pufferfish-blowfish' | 'x-pumpkinseed' | 'x-red-drum-redfish' | 'x-rock-bass' | 'x-sea-robin' | 'x-skate' | 'x-smelt' | 'x-smooth-dogfish' | 'x-spanish-mackerel' | 'x-splake' | 'x-spot' | 'x-spotted-seatrout' | 'x-steelhead' | 'x-sunfish-bream' | 'x-swordfish' | 'x-tautog-blackfish' | 'x-tiger-muskie' | 'x-tilefish' | 'x-triggerfish' | 'x-trout' | 'x-wahoo' | 'x-white-marlin' | 'x-white-perch' | 'x-wreckfish' | 'x-yellowfin-tuna' | 'x-sturgeon' | 'x-kingfish-whiting';
 export type NewYorkWaterTypeId = 'offshore' | 'nearshore' | 'inshore-and-flats' | 'bay' | 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type NewYorkFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type NewYorkPublicListing = Readonly<{
@@ -127,7 +127,7 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "lake-erie-and-chautauqua-lake",
     locations: [{"kind":"departure","value":"Lewiston Landing, Lewiston, NY"},{"kind":"service-area","value":"Lake Erie, Lake Ontario, Niagara River"}],
     sources: [{"kind":"official","url":"https://captainbarry.com/"}],
-    species: ["brown-trout","lake-trout","steelhead","walleye","chinook-salmon","smallmouth-bass","perch","x-catfish","x-muskellunge-muskie","x-sheepshead"],
+    species: ["brown-trout","lake-trout","steelhead","walleye","chinook-salmon","smallmouth-bass","perch","x-catfish","x-muskellunge-muskie"],
     waterTypes: ["lake","river-or-stream"],
   },
   {
@@ -2749,8 +2749,8 @@ export const newYorkPublicListings: readonly NewYorkPublicListing[] = [
     region: "catskills",
     locations: [{"kind":"base","value":"Roscoe, NY"},{"kind":"service-area","value":"Beaverkill River, Delaware River, Willowemoc Creek"}],
     sources: [{"kind":"official","url":"https://www.baxterhouse.net/"}],
-    species: ["brown-trout","smallmouth-bass","x-brook-trout","x-carp","x-cobia","x-jack-crevalle","x-pompano","x-red-drum-redfish","x-sheepshead","x-spanish-mackerel","walleye"],
-    waterTypes: ["river-or-stream","fly-and-wade-water","inshore-and-flats"],
+    species: ["brown-trout","smallmouth-bass","x-brook-trout","x-carp","walleye"],
+    waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
     id: "ny-freestone-expeditions",
@@ -4844,11 +4844,8 @@ export const newYorkSpeciesLabels: Readonly<Record<NewYorkSpeciesId, string>> = 
   'x-white-perch': 'White perch',
   'x-wreckfish': 'Wreckfish',
   'x-yellowfin-tuna': 'Yellowfin tuna',
-  'x-sheepshead': 'Sheepshead',
   'x-sturgeon': 'Sturgeon',
   'x-kingfish-whiting': 'Kingfish (whiting)',
-  'x-jack-crevalle': 'Jack crevalle',
-  'x-pompano': 'Pompano',
 };
 
 export const newYorkSpeciesOptions: readonly NewYorkFilterOption<NewYorkSpeciesId>[] = [
@@ -4872,7 +4869,7 @@ export const newYorkSpeciesOptions: readonly NewYorkFilterOption<NewYorkSpeciesI
   { id: 'bass-other', label: 'Bass (other)', members: ['bass-other'] },
   { id: 'perch', label: 'Perch', members: ['perch'] },
   { id: 'rainbow-trout', label: 'Rainbow trout', members: ['rainbow-trout'] },
-  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-american-eel', 'x-atlantic-mackerel', 'x-atlantic-salmon', 'x-black-crappie', 'x-black-drum', 'x-blue-marlin', 'x-bluefin-tuna', 'x-bluegill', 'x-bonito', 'x-bowfin', 'x-brook-trout', 'x-bullhead', 'x-carp', 'x-catfish', 'x-chain-pickerel', 'x-channel-catfish', 'x-cobia', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-croaker', 'x-cusk', 'x-dogfish', 'x-freshwater-drum', 'x-golden-tilefish', 'x-gray-triggerfish', 'x-haddock', 'x-hake', 'x-halibut', 'x-herring', 'x-king-mackerel-kingfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-lobster', 'x-mackerel', 'x-mahi-mahi', 'x-marlin', 'x-muskellunge-muskie', 'x-northern-pike', 'x-panfish', 'x-pollock', 'x-pufferfish-blowfish', 'x-pumpkinseed', 'x-red-drum-redfish', 'x-rock-bass', 'x-sea-robin', 'x-skate', 'x-smelt', 'x-smooth-dogfish', 'x-spanish-mackerel', 'x-splake', 'x-spot', 'x-spotted-seatrout', 'x-steelhead', 'x-sunfish-bream', 'x-swordfish', 'x-tautog-blackfish', 'x-tiger-muskie', 'x-tilefish', 'x-triggerfish', 'x-trout', 'x-wahoo', 'x-white-marlin', 'x-white-perch', 'x-wreckfish', 'x-yellowfin-tuna', 'x-sheepshead', 'x-sturgeon', 'x-kingfish-whiting', 'x-jack-crevalle', 'x-pompano'] },
+  { id: 'other-species', label: 'Other species', members: ['x-albacore-tuna', 'x-american-eel', 'x-atlantic-mackerel', 'x-atlantic-salmon', 'x-black-crappie', 'x-black-drum', 'x-blue-marlin', 'x-bluefin-tuna', 'x-bluegill', 'x-bonito', 'x-bowfin', 'x-brook-trout', 'x-bullhead', 'x-carp', 'x-catfish', 'x-chain-pickerel', 'x-channel-catfish', 'x-cobia', 'x-coho-salmon-silver-salmon', 'x-crappie', 'x-croaker', 'x-cusk', 'x-dogfish', 'x-freshwater-drum', 'x-golden-tilefish', 'x-gray-triggerfish', 'x-haddock', 'x-hake', 'x-halibut', 'x-herring', 'x-king-mackerel-kingfish', 'x-largemouth-bass', 'x-little-tunny-false-albacore', 'x-lobster', 'x-mackerel', 'x-mahi-mahi', 'x-marlin', 'x-muskellunge-muskie', 'x-northern-pike', 'x-panfish', 'x-pollock', 'x-pufferfish-blowfish', 'x-pumpkinseed', 'x-red-drum-redfish', 'x-rock-bass', 'x-sea-robin', 'x-skate', 'x-smelt', 'x-smooth-dogfish', 'x-spanish-mackerel', 'x-splake', 'x-spot', 'x-spotted-seatrout', 'x-steelhead', 'x-sunfish-bream', 'x-swordfish', 'x-tautog-blackfish', 'x-tiger-muskie', 'x-tilefish', 'x-triggerfish', 'x-trout', 'x-wahoo', 'x-white-marlin', 'x-white-perch', 'x-wreckfish', 'x-yellowfin-tuna', 'x-sturgeon', 'x-kingfish-whiting'] },
 ];
 
 export const newYorkWaterTypeLabels: Readonly<Record<NewYorkWaterTypeId, string>> = {

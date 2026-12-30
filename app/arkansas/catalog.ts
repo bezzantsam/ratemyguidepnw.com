@@ -5,7 +5,7 @@ export type ArkansasLocationKind = 'departure' | 'base' | 'service-area' | 'loca
 export type ArkansasLocation = Readonly<{ kind: ArkansasLocationKind; value: string }>;
 export type ArkansasSourceKind = 'official' | 'marketplace';
 export type ArkansasSource = Readonly<{ kind: ArkansasSourceKind; url: `https://${string}`; label?: string }>;
-export type ArkansasSpeciesId = 'brown-trout' | 'crappie' | 'rainbow-trout' | 'striped-bass' | 'bass-other' | 'trout-general' | 'largemouth-bass' | 'smallmouth-bass' | 'walleye' | 'catfish' | 'hybrid-striped-bass' | 'panfish' | 'cutthroat-trout' | 'brook-trout' | 'white-bass' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-gar' | 'x-paddlefish-spoonbill' | 'x-peacock-bass' | 'x-redhorse-sucker' | 'x-salmon' | 'x-saugeye';
+export type ArkansasSpeciesId = 'brown-trout' | 'crappie' | 'rainbow-trout' | 'striped-bass' | 'bass-other' | 'trout-general' | 'largemouth-bass' | 'smallmouth-bass' | 'walleye' | 'catfish' | 'hybrid-striped-bass' | 'panfish' | 'cutthroat-trout' | 'brook-trout' | 'white-bass' | 'x-carp' | 'x-chinook-salmon-king-salmon' | 'x-gar' | 'x-paddlefish-spoonbill' | 'x-redhorse-sucker' | 'x-salmon' | 'x-saugeye';
 export type ArkansasWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type ArkansasFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type ArkansasPublicListing = Readonly<{
@@ -577,7 +577,7 @@ export const arkansasPublicListings: readonly ArkansasPublicListing[] = [
     region: "little-red-river-and-greers-ferry-lake",
     locations: [{"kind":"service-area","value":"Little Red, White and Norfork rivers, AR; Buffalo River, Greers Ferry Lake"}],
     sources: [{"kind":"official","url":"https://emptycreelflyfishing.com/"}],
-    species: ["brown-trout","rainbow-trout","bass-other","x-chinook-salmon-king-salmon","x-peacock-bass","x-salmon"],
+    species: ["brown-trout","rainbow-trout","bass-other","x-chinook-salmon-king-salmon","x-salmon"],
     waterTypes: ["lake","river-or-stream","fly-and-wade-water"],
   },
   {
@@ -924,7 +924,6 @@ export const arkansasSpeciesLabels: Readonly<Record<ArkansasSpeciesId, string>> 
   'x-chinook-salmon-king-salmon': 'Chinook salmon (king salmon)',
   'x-gar': 'Gar',
   'x-paddlefish-spoonbill': 'Paddlefish (spoonbill)',
-  'x-peacock-bass': 'Peacock bass',
   'x-redhorse-sucker': 'Redhorse sucker',
   'x-salmon': 'Salmon',
   'x-saugeye': 'Saugeye',
@@ -946,7 +945,7 @@ export const arkansasSpeciesOptions: readonly ArkansasFilterOption<ArkansasSpeci
   { id: 'cutthroat-trout', label: 'Cutthroat trout', members: ['cutthroat-trout'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
   { id: 'white-bass', label: 'White bass', members: ['white-bass'] },
-  { id: 'other-species', label: 'Other species', members: ['x-carp', 'x-chinook-salmon-king-salmon', 'x-gar', 'x-paddlefish-spoonbill', 'x-peacock-bass', 'x-redhorse-sucker', 'x-salmon', 'x-saugeye'] },
+  { id: 'other-species', label: 'Other species', members: ['x-carp', 'x-chinook-salmon-king-salmon', 'x-gar', 'x-paddlefish-spoonbill', 'x-redhorse-sucker', 'x-salmon', 'x-saugeye'] },
 ];
 
 export const arkansasWaterTypeLabels: Readonly<Record<ArkansasWaterTypeId, string>> = {

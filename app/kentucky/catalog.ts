@@ -276,7 +276,7 @@ export const kentuckyPublicListings: readonly KentuckyPublicListing[] = [
     region: "lake-cumberland-and-the-cumberland-river",
     locations: [{"kind":"service-area","value":"Lake Cumberland, KY; Cave Run Lake, Dale Hollow Lake, Laurel River Lake"}],
     sources: [{"kind":"official","url":"https://www.striperfun.com/"},{"kind":"tourism-directory","url":"https://lakecumberlandvacation.com/fishing-guides/10561-2/"}],
-    species: ["striped-bass","walleye","catfish","crappie","x-hybrid-striped-bass","x-muskellunge-muskie","panfish","x-perch","trout-general"],
+    species: ["striped-bass","walleye","catfish","crappie","x-muskellunge-muskie","panfish","x-perch","trout-general"],
     waterTypes: ["lake","river-or-stream"],
   },
   {

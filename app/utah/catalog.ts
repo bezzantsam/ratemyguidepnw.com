@@ -5,7 +5,7 @@ export type UtahLocationKind = 'departure' | 'base' | 'service-area' | 'locality
 export type UtahLocation = Readonly<{ kind: UtahLocationKind; value: string }>;
 export type UtahSourceKind = 'official' | 'tourism-directory';
 export type UtahSource = Readonly<{ kind: UtahSourceKind; url: `https://${string}`; label?: string }>;
-export type UtahSpeciesId = 'rainbow-trout' | 'trout-general' | 'brown-trout' | 'cutthroat-trout' | 'kokanee' | 'lake-trout' | 'brook-trout' | 'x-arctic-grayling' | 'x-bass' | 'x-black-crappie' | 'x-bluegill' | 'x-bonefish' | 'x-burbot' | 'x-carp' | 'x-catfish' | 'x-channel-catfish' | 'x-crappie' | 'x-giant-trevally-ulua' | 'x-hybrid-striped-bass' | 'x-largemouth-bass' | 'x-milkfish' | 'x-mountain-whitefish' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-panfish' | 'x-perch' | 'x-red-drum-redfish' | 'x-salmon' | 'x-smallmouth-bass' | 'x-striped-bass' | 'x-sunfish-bream' | 'x-triggerfish' | 'x-walleye' | 'x-white-crappie' | 'x-whitefish' | 'x-yellow-perch';
+export type UtahSpeciesId = 'rainbow-trout' | 'trout-general' | 'brown-trout' | 'cutthroat-trout' | 'kokanee' | 'lake-trout' | 'brook-trout' | 'x-arctic-grayling' | 'x-bass' | 'x-black-crappie' | 'x-bluegill' | 'x-burbot' | 'x-carp' | 'x-catfish' | 'x-channel-catfish' | 'x-crappie' | 'x-hybrid-striped-bass' | 'x-largemouth-bass' | 'x-mountain-whitefish' | 'x-muskellunge-muskie' | 'x-northern-pike' | 'x-panfish' | 'x-perch' | 'x-salmon' | 'x-smallmouth-bass' | 'x-striped-bass' | 'x-sunfish-bream' | 'x-walleye' | 'x-white-crappie' | 'x-whitefish' | 'x-yellow-perch';
 export type UtahWaterTypeId = 'lake' | 'reservoir' | 'river-or-stream' | 'fly-and-wade-water';
 export type UtahFilterOption<T extends string> = Readonly<{ id: string; label: string; members: readonly T[] }>;
 export type UtahPublicListing = Readonly<{
@@ -298,7 +298,7 @@ export const utahPublicListings: readonly UtahPublicListing[] = [
     region: "wasatch-front-park-city-and-heber-valley",
     locations: [{"kind":"service-area","value":"Provo and Weber rivers in the Heber Valley area, Green River"}],
     sources: [{"kind":"official","url":"https://fishheadsflyshop.com/"}],
-    species: ["trout-general","x-bonefish","x-giant-trevally-ulua","x-milkfish","x-red-drum-redfish","x-triggerfish","brown-trout","cutthroat-trout","kokanee","rainbow-trout"],
+    species: ["trout-general","brown-trout","cutthroat-trout","kokanee","rainbow-trout"],
     waterTypes: ["river-or-stream","fly-and-wade-water"],
   },
   {
@@ -612,27 +612,22 @@ export const utahSpeciesLabels: Readonly<Record<UtahSpeciesId, string>> = {
   'x-bass': 'Bass',
   'x-black-crappie': 'Black crappie',
   'x-bluegill': 'Bluegill',
-  'x-bonefish': 'Bonefish',
   'x-burbot': 'Burbot',
   'x-carp': 'Carp',
   'x-catfish': 'Catfish',
   'x-channel-catfish': 'Channel catfish',
   'x-crappie': 'Crappie',
-  'x-giant-trevally-ulua': 'Giant trevally (ulua)',
   'x-hybrid-striped-bass': 'Hybrid striped bass',
   'x-largemouth-bass': 'Largemouth bass',
-  'x-milkfish': 'Milkfish',
   'x-mountain-whitefish': 'Mountain whitefish',
   'x-muskellunge-muskie': 'Muskellunge (muskie)',
   'x-northern-pike': 'Northern pike',
   'x-panfish': 'Panfish',
   'x-perch': 'Perch',
-  'x-red-drum-redfish': 'Red drum (redfish)',
   'x-salmon': 'Salmon',
   'x-smallmouth-bass': 'Smallmouth bass',
   'x-striped-bass': 'Striped bass',
   'x-sunfish-bream': 'Sunfish (bream)',
-  'x-triggerfish': 'Triggerfish',
   'x-walleye': 'Walleye',
   'x-white-crappie': 'White crappie',
   'x-whitefish': 'Whitefish',
@@ -647,7 +642,7 @@ export const utahSpeciesOptions: readonly UtahFilterOption<UtahSpeciesId>[] = [
   { id: 'kokanee', label: 'Kokanee', members: ['kokanee'] },
   { id: 'lake-trout', label: 'Lake trout', members: ['lake-trout'] },
   { id: 'brook-trout', label: 'Brook trout', members: ['brook-trout'] },
-  { id: 'other-species', label: 'Other species', members: ['x-arctic-grayling', 'x-bass', 'x-black-crappie', 'x-bluegill', 'x-bonefish', 'x-burbot', 'x-carp', 'x-catfish', 'x-channel-catfish', 'x-crappie', 'x-giant-trevally-ulua', 'x-hybrid-striped-bass', 'x-largemouth-bass', 'x-milkfish', 'x-mountain-whitefish', 'x-muskellunge-muskie', 'x-northern-pike', 'x-panfish', 'x-perch', 'x-red-drum-redfish', 'x-salmon', 'x-smallmouth-bass', 'x-striped-bass', 'x-sunfish-bream', 'x-triggerfish', 'x-walleye', 'x-white-crappie', 'x-whitefish', 'x-yellow-perch'] },
+  { id: 'other-species', label: 'Other species', members: ['x-arctic-grayling', 'x-bass', 'x-black-crappie', 'x-bluegill', 'x-burbot', 'x-carp', 'x-catfish', 'x-channel-catfish', 'x-crappie', 'x-hybrid-striped-bass', 'x-largemouth-bass', 'x-mountain-whitefish', 'x-muskellunge-muskie', 'x-northern-pike', 'x-panfish', 'x-perch', 'x-salmon', 'x-smallmouth-bass', 'x-striped-bass', 'x-sunfish-bream', 'x-walleye', 'x-white-crappie', 'x-whitefish', 'x-yellow-perch'] },
 ];
 
 export const utahWaterTypeLabels: Readonly<Record<UtahWaterTypeId, string>> = {
