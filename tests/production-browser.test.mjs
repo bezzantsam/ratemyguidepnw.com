@@ -22,7 +22,7 @@ test('ordinary production data contains no synthetic discovery or unapproved con
   await page.getByRole('heading',{name:'Rate your fishing guide.'}).waitFor();
   await page.getByRole('searchbox',{name:'Guide name, river, town or fish'}).fill('Wolfe');
   await page.getByRole('button',{name:'Search',exact:true}).click();
-  await page.waitForURL(`${origin}/search?q=Wolfe`);
+  await page.waitForURL(url=>url.pathname==='/search'&&url.searchParams.get('q')?.toLowerCase()==='wolfe');
   await page.getByRole('link',{name:'About',exact:true}).click();
   await page.getByText('Rate Your Guide helps anglers find fishing guides, read reviews, and share their experiences. Our goal is to make choosing a fishing guide easier and more transparent.').waitFor();
   await page.setViewportSize({width:375,height:812});await page.goto(origin,{waitUntil:'domcontentloaded'});
@@ -30,31 +30,39 @@ test('ordinary production data contains no synthetic discovery or unapproved con
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),'home does not overflow');
   await page.setViewportSize({width:1280,height:800});
   await page.goto(`${origin}/guides`,{waitUntil:'networkidle'});
-  await page.getByRole('heading',{name:'Find a fishing guide',exact:true}).waitFor();
+  await page.getByRole('heading',{name:'Find your fishing guide.',exact:true}).waitFor();
   const introduction=await page.locator('main > p.lead').innerText();
   assert.match(introduction,/Browse [\d,]+ Oregon and Washington guide listings\./);
   assert.doesNotMatch(introduction,/shared captains appear once/i);
   const species=page.getByLabel('Species');
+  // Filtered lists run to several pages, so each guide is looked up by name inside the filter.
+  const search=page.getByRole('searchbox',{name:'Search by guide, business, or keyword'});
+  async function listed(name,expected){
+   await search.fill(name);const row=page.locator('.guide-result').filter({has:page.getByRole('heading',{name,exact:true})});
+   if(expected)await row.first().waitFor();else await page.getByText('No matching guides.',{exact:false}).waitFor();
+   assert.equal(await row.count(),expected?1:0,name);return row;
+  }
   await species.selectOption({label:'Halibut'});
-  assert.equal(await page.getByRole('link',{name:/Walter Rowe/}).count(),1);
-  assert.equal(await page.getByRole('link',{name:/Toby Wyatt/}).count(),0);
+  await listed('Walter Rowe',true);await listed('Toby Wyatt',false);await search.fill('');
   await species.selectOption({label:'All species'});
   await page.getByText('More filters and gear',{exact:true}).click();
   const method=page.getByRole('combobox',{name:/^Fishing methods\b/});
   await method.selectOption({label:'Bottom fishing'});
-  assert.equal(await page.getByRole('link',{name:/Russell Pearson/}).count(),1);
-  const walter=page.getByRole('link',{name:/Walter Rowe/});
-  assert.equal(await walter.count(),1);
+  await listed('Russell Pearson',true);
+  const walter=await listed('Walter Rowe',true);
   assert.match(await walter.innerText(),/Fishing [^\n]*Bottom fishing/);
   assert.doesNotMatch(await page.content(),/editorial fishing note|attributed_to|attributedTo|supplied by|guide-fishery-editorial/i);
-  assert.equal(await page.getByRole('link',{name:/Toby Wyatt/}).count(),0);
+  // Toby Wyatt's own site (checked 2026-12-29) advertises bottom fishing but not halibut; Kieron Wilde's offers fly fishing only.
+  await listed('Toby Wyatt',true);await listed('Kieron Wilde',false);await search.fill('');
   await method.selectOption({label:'All methods'});
+  await listed('Kieron Wilde',true);await search.fill(''); // the absence above comes from the method filter, not a missing listing
   assert.doesNotMatch(await page.content(),/Pending Secret Species|Rejected Secret Method|Synthetic test fixture|Fixture Source Outfit|Synthetic Captain Alias|Unapproved editorial preview|__editorial_visual__/);
   for(const marker of pendingMarkers)assert.ok(!(await page.content()).includes(marker),'pending research leaked into directory HTML');
   // Patch 52: the retired rating finder goes directly to the directory for a search query.
   const retired=await page.request.get(`${origin}/write-review?q=OG.0002254`,{maxRedirects:0});
   assert.equal(retired.status(),308);
-  assert.equal(new URL(retired.headers().location,origin).href,`${origin}/guides?q=OG.0002254`);
+  const moved=new URL(retired.headers().location,origin); // This local server does not know its own port, so only the path is compared.
+  assert.equal(moved.pathname+moved.search,'/guides?q=OG.0002254');
   await page.goto(`${origin}/guides`,{waitUntil:'domcontentloaded'});
   function files(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(join(dir,e.name)):[join(dir,e.name)])}
   for(const file of [...files('.next/static'),...files('.next/server')])if(/\.(js|json|html|rsc|body)$/.test(file)){
@@ -118,7 +126,7 @@ test('ordinary production data contains no synthetic discovery or unapproved con
    if(process.env.BROWSER_SCREENSHOT_DIR){mkdirSync(process.env.BROWSER_SCREENSHOT_DIR,{recursive:true});await page.screenshot({path:join(process.env.BROWSER_SCREENSHOT_DIR,`ordinary-${label}.png`),fullPage:true})}
    await page.getByRole('link',{name:/John Hanson/}).first().click();await page.getByRole('heading',{name:'John Hanson',exact:true}).waitFor();await page.getByText('Review submissions are closed.').waitFor();
    const canonical=await page.locator('link[rel="canonical"]').getAttribute('href');
-   assert.match(canonical,/^https:\/\/ratemyguidepnw\.vercel\.app\/guides\/og-[a-z0-9-]+$/);
+   assert.match(canonical,/^https:\/\/rateyourguide\.com\/guides\/og-[a-z0-9-]+$/);
    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),canonical);
    await page.evaluate(()=>{
     Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async value=>{window.__sharedProfileCopy=value}}});

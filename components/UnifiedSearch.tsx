@@ -145,6 +145,7 @@ export default function UnifiedSearch({entries:sourceEntries,charters=noCharters
  const [fallback,setFallback]=useState(false);
  const listRef=useRef<HTMLDivElement>(null);
  const resultsRef=useRef<HTMLDivElement>(null);
+ const focusResults=useRef(false);
  const searchRef=useRef<HTMLInputElement>(null),areaRef=useRef<HTMLSelectElement>(null),waterRef=useRef<HTMLSelectElement>(null),speciesRef=useRef<HTMLSelectElement>(null),methodRef=useRef<HTMLSelectElement>(null),allRef=useRef<HTMLButtonElement>(null);
  const equipmentRef=useRef<HTMLElement>(null);
  const portRef=useRef<HTMLSelectElement>(null);
@@ -289,6 +290,8 @@ export default function UnifiedSearch({entries:sourceEntries,charters=noCharters
  const visibleRatings=ratings?.guides===visibleGuides?ratings.summaries:null;
  const primaryGear=gear??linkedGear?.id??'';
  const firstTimersRef=useRef<HTMLInputElement>(null),lengthRef=useRef<HTMLInputElement>(null);
+ // The results summary moves in the page when a search is cleared, so focus waits until the new results are shown.
+ useEffect(()=>{if(focusResults.current){focusResults.current=false;resultsRef.current?.focus()}},[selection]);
  useEffect(()=>{if(lengthRef.current)lengthRef.current.value=String(minBoatLengthFt??'');},[minBoatLengthFt]);
  function commitLength(input:HTMLInputElement){
   if(!input.validity.valid)return;
@@ -626,7 +629,7 @@ export default function UnifiedSearch({entries:sourceEntries,charters=noCharters
    </li>})}</ul>
   </section>;
  const emptyResults=!filtered.length&&!matchingCharters.length&&<DirectoryEmptyState entries={entries} selection={selection}
-  tackleDiscovery={showDiscovery} strictWater onChoose={next=>{change(next);resultsRef.current?.focus()}}/>;
+  tackleDiscovery={showDiscovery} strictWater onChoose={next=>{focusResults.current=true;change(next)}}/>;
 
  const stateControls=<div className="state-switch" role="group" aria-label="Filter guides by state">
   {(['All','Oregon','Washington'] as const).map(s=><button key={s} ref={s==='All'?allRef:undefined} type="button" className={state===s?'active':''}
