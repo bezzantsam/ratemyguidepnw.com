@@ -256,7 +256,7 @@ test('limit is capped and limit 0 returns a summary only', () => {
 });
 
 test('unknown places and empty queries do not produce rows', () => {
-  assert.equal(catalog.plainSearch('guide near Atlantis Trench').status, 'no_match');
+  assert.equal(catalog.plainSearch('guide near Narnia Trench').status, 'no_match');
   assert.equal(catalog.search({}).status, 'invalid');
   assert.equal(catalog.search({ state: 'Narnia' }).status, 'invalid');
   // Nothing searchable: the published coverage, with no rows.
