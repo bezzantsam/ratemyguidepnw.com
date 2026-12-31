@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: 'North Carolina fishing guides and charters | Rate Your Guide',
   description,
   alternates: { canonical: '/north-carolina' },
-  openGraph: { type: 'website', url: '/north-carolina', title: 'North Carolina fishing guides and charters | Rate Your Guide', description, siteName: 'Rate Your Guide', images: [{ url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
+  openGraph: { type: 'website', url: '/north-carolina', title: 'North Carolina fishing guides and charters | Rate Your Guide', description, siteName: 'Rate Your Guide', images: [{ url: '/share-card.png?v=2', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory' }] },
   robots: { index: true, follow: true },
 };
 

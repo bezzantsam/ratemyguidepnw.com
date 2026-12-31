@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(PUBLIC_ORIGIN),
   title: `${BRAND_NAME} | Fishing guide reviews`,
   applicationName: BRAND_NAME,
-  openGraph: { siteName: BRAND_NAME, images: [{ url: '/share-card.png', width: 1200, height: 630, alt: `${BRAND_NAME} fishing guide directory` }] },
+  openGraph: { siteName: BRAND_NAME, images: [{ url: '/share-card.png?v=2', width: 1200, height: 630, alt: `${BRAND_NAME} fishing guide directory` }] },
   description: process.env.NEXT_PUBLIC_RMG_LAUNCH_ENABLED==='true'?'Browse fishing guide and charter listings by state, with transparent source information and angler reviews.':'Browse fishing guide and charter listings by state, with transparent source information. Reviews and profile claims are currently unavailable.',
   robots: { index: false, follow: false },
 };

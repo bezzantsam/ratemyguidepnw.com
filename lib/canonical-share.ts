@@ -170,7 +170,7 @@ export function isSearchPagePath(path: string) {
 }
 
 function shareMetadata(url: string, title: string, description: string) {
-  const image = `${PUBLIC_ORIGIN}/share-card.png`;
+  const image = `${PUBLIC_ORIGIN}/share-card.png?v=2`;
   return {
     title, description,
     // The request-time header excludes query variants and noncanonical hosts.

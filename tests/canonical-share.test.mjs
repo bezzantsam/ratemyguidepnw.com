@@ -76,7 +76,7 @@ test('social metadata points to the canonical guide and makes no verification or
   const metadata=exports.profileShareMetadata('/washington/wa-000','Example Guide','Example Fishing');
   assert.equal(metadata.alternates.canonical,'https://rateyourguide.com/washington/wa-000');
   assert.equal(metadata.openGraph.url,metadata.alternates.canonical);
-  assert.equal(metadata.openGraph.images[0].url,'https://rateyourguide.com/share-card.png');
+  assert.equal(metadata.openGraph.images[0].url,'https://rateyourguide.com/share-card.png?v=2');
   assert.match(metadata.title,/Example Guide/);
   assert.match(metadata.description,/Example Fishing/);
   assert.doesNotMatch(metadata.description,/verified|licensed|five.star/i);

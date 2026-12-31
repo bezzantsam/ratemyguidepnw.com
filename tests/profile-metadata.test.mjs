@@ -47,7 +47,7 @@ test('both profile routes publish matching canonical social metadata for the act
     assert.equal(meta.twitter.title,meta.title);
     assert.equal(meta.twitter.description,meta.description);
   }
-  assert.equal(wa.openGraph.images[0].url,'https://rateyourguide.com/share-card.png');
+  assert.equal(wa.openGraph.images[0].url,'https://rateyourguide.com/share-card.png?v=2');
   const suppressed=await washington.generateMetadata({params:Promise.resolve({id:'wa-100'})});
   assert.equal(suppressed.robots.index,false);
   assert.equal(suppressed.alternates,undefined);

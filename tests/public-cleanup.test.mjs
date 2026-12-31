@@ -48,7 +48,7 @@ test('Share tags: every state page and /states carries og:url (its canonical URL
     assert.equal(og.title, metadata.title, slug);
     assert.equal(og.description, metadata.description, slug);
     assert.equal(og.siteName, 'Rate Your Guide', slug);
-    assert.deepEqual(og.images, [{url: '/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory'}], slug);
+    assert.deepEqual(og.images, [{url: '/share-card.png?v=2', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory'}], slug);
     assert.equal(metadata.robots.index, true, slug);                   // indexing is unchanged
   }
 });
