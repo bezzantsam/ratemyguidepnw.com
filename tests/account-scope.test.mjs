@@ -59,7 +59,7 @@ function fixture(clock={}){
     './ClaimForm':{ClaimForm:'claim'},'./AmenitiesChecklist':{AmenitiesChecklist:'checklist',
       draftFromListing:()=>({}),amenitiesFromDraft:amenities=>({amenities})},
     './guide-amenities-client':{createAmenitiesClient:()=>({save:()=>requests.push('amenities')})},
-    './website-request-client':{readFoundingSpots:async()=>null,sendClaimWebsiteRequest:()=>requests.push('website')},
+    './website-request-client':{sendClaimWebsiteRequest:()=>requests.push('website')},
     '@/lib/guide-amenities/quick-picks.mjs':{quickPickRegion:()=>''},
     '@/lib/site-preview/paths.mjs':{sitePreviewPath:()=>null},
   };

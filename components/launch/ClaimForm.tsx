@@ -7,22 +7,16 @@
 // Next never blocks on an empty step. Nothing in the evidence area is required (migration 38).
 import {useEffect,useId,useRef,useState,type ReactNode} from 'react';
 import {claimWebsite,composeClaimEvidence,noteRoom,type ClaimWebsiteAnswer} from '@/lib/claim-evidence.mjs';
-import {FOUNDING_OFFER,WEBSITE_PLANS} from '@/lib/website-plans/plans.mjs';
+import {WEBSITE_PLANS} from '@/lib/website-plans/plans.mjs';
 import {INTAKE_INTRO} from './AmenitiesChecklist';
 import {SubmissionStatus} from './SubmissionViews';
 import {isSubmissionReceipt,validateClaimDraft,type ClaimDraft,type SubmissionReceipt} from './submission-model';
-import type {FoundingSpots} from './website-request-client';
 
 export type ClaimFormDraft=ClaimDraft&{website:ClaimWebsiteAnswer};
 type Step='website'|'intake'|'you';
 
 const STARTER_PRICE=WEBSITE_PLANS[0].monthly;
-/** The offer card's wording: the founding line only while spots are left. */
-export function websiteOfferText(spots:FoundingSpots|null|undefined):string {
-  return spots&&spots.left>0
-    ?`We build websites for guides. $${STARTER_PRICE}/month, and as one of our first ${spots.cap} founding guides your first ${FOUNDING_OFFER.trialDays} days are free. Cancel before then and you pay nothing.`
-    :`We build websites for guides. $${STARTER_PRICE}/month.`;
-}
+export const WEBSITE_OFFER_TEXT=`We build websites for guides. $${STARTER_PRICE}/month.`;
 export const PREVIEW_LINK_LABEL='See a free preview of your site';
 export const WEBSITE_INTEREST_LABEL='Yes, I’m interested — contact me about a website';
 
@@ -31,11 +25,10 @@ export const WEBSITE_INTEREST_LABEL='Yes, I’m interested — contact me about 
  * with an intake, the business name the guide gave there (sent with the claim); without one, the listing's name,
  * which prefills this form's own business field. initialWebsite: the listing's website, prefilled under "Yes".
  */
-export function ClaimForm({onSubmit,intake,businessName='',initialWebsite='',foundingSpots,previewHref}:{
+export function ClaimForm({onSubmit,intake,businessName='',initialWebsite='',previewHref}:{
   onSubmit:(draft:ClaimFormDraft)=>Promise<SubmissionReceipt>;intake?:ReactNode;businessName?:string;initialWebsite?:string;
   /** Patch 43: this listing's website preview, linked from the "Not yet" answer. */
   previewHref?:string|null;
-  foundingSpots?:FoundingSpots|null;
 }) {
   const prefix=useId();
   const steps:Step[]=intake?['website','intake','you']:['website','you'];
@@ -126,7 +119,7 @@ export function ClaimForm({onSubmit,intake,businessName='',initialWebsite='',fou
           maxLength={200} value={url} disabled={busy} onChange={event=>{clearFieldError();setUrl(event.target.value)}}/>
       </>}
       {hasWebsite==='no'&&<div className="claim-website-offer">
-        <p>{websiteOfferText(foundingSpots)}</p>
+        <p>{WEBSITE_OFFER_TEXT}</p>
         {previewHref&&<p><a href={previewHref} target="_blank" rel="noopener">{PREVIEW_LINK_LABEL}<span className="sr-only"> (opens in a new tab)</span></a></p>}
         <label><input type="checkbox" checked={wantsWebsite} disabled={busy} onChange={event=>setWantsWebsite(event.target.checked)}/>
           {' '}{WEBSITE_INTEREST_LABEL}</label>

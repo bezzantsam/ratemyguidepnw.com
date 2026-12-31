@@ -15,7 +15,6 @@ test('the page has the headline, the button to the form, and the whole plans sec
   assert.match(page, /<h1>Get a website that books you direct\.<\/h1>/);
   assert.match(page, /We build it, host it and keep it updated\. No setup fee\./);
   assert.ok(page.indexOf('href="#website-request">Get my website<') < page.indexOf('<WebsitePlans/>'));
-  assert.match(page, /export const dynamic = 'force-dynamic';/, 'the founding offer is never frozen into a built page');
   assert.match(read('components/WebsitePlans.tsx'), /id="website-request"/);
   assert.doesNotMatch(read('app/for-guides/page.tsx'), /WebsitePlans|#websites/);
 });
@@ -44,10 +43,10 @@ test('the claim confirmation offers a website only when the listing and the clai
   assert.equal(shows({website: null}, {kind: 'none', wantsWebsite: true}), false, 'already asked us for one');
 });
 
-test('no page counts down the founding spots', () => {
-  for (const file of ['components/WebsitePlans.tsx', 'components/WebsiteCheckout.tsx', 'components/launch/ClaimForm.tsx', 'lib/website-plans/founding.mjs'])
-    assert.doesNotMatch(read(file), /spots left[.`<]/, file);
-  assert.match(read('components/WebsitePlans.tsx'), /For the first \{founding\.cap\} guides\./);
+test('no page offers a founding guide trial', () => {
+  for (const file of ['app/guide-websites/page.tsx', 'components/WebsitePlans.tsx', 'components/WebsiteCheckout.tsx', 'components/SitePreview.tsx',
+    'components/launch/ClaimForm.tsx', 'lib/site-preview/model.mjs', 'lib/guide-finder/site-knowledge.ts'])
+    assert.doesNotMatch(read(file), /founding (?:guide|spot|offer)|FOUNDING_OFFER|days free/i, file);
 });
 
 test('old links move: the section, a preview’s prefilled form, and a sign-in return with its tokens', () => {

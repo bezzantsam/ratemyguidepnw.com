@@ -4,25 +4,11 @@
 import {isStateCode} from '@/lib/website-plans/plans.mjs';
 import type {GuideSource} from '@/lib/launch-client';
 
-export type FoundingSpots={left:number;cap:number};
 type Token=()=>Promise<string|null>;
 
 async function post(token:string,body:Record<string,unknown>,signal?:AbortSignal){
   return fetch('/api/website-requests',{method:'POST',cache:'no-store',credentials:'omit',signal,
     headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`},body:JSON.stringify(body)});
-}
-
-/** Live founding-guide spots, or null (none left, unknown, or any failure: the offer then shows the plain price). */
-export async function readFoundingSpots(getToken:Token,signal?:AbortSignal):Promise<FoundingSpots|null> {
-  try{
-    const token=await getToken();
-    if(!token)return null;
-    const response=await post(token,{operation:'founding_spots'},signal);
-    if(!response.ok)return null;
-    const spots=(await response.json())?.spots;
-    return spots&&Number.isSafeInteger(spots.left)&&Number.isSafeInteger(spots.cap)&&spots.left>0&&spots.left<=spots.cap
-      ?{left:spots.left,cap:spots.cap}:null;
-  }catch{return null;}
 }
 
 /** The state a website request is filed under: the listing's own (a national card id starts with its state code). */

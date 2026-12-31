@@ -2,9 +2,6 @@ import {publicPageMetadata} from '@/lib/canonical-share';
 import AdVisit from '@/components/AdVisit';
 import WebsitePlans from '@/components/WebsitePlans';
 
-// Read on every visit: the founding offer must disappear as soon as its spots are gone.
-export const dynamic = 'force-dynamic';
-
 export function generateMetadata() {
   return publicPageMetadata('/guide-websites', 'Websites for fishing guides | Rate Your Guide',
     'A professional website for your guide business. We build it, host it and keep it updated. No setup fee.');

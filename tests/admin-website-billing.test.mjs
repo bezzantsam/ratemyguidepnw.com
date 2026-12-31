@@ -97,10 +97,10 @@ function harness({response=()=>Response.json({billing:raw})}={}){
   return {settle,calls};
 }
 
-test('the billing panel shows founding spots, active rows, and highlights follow-up subscriptions',async()=>{
+test('the billing panel shows active rows, and highlights follow-up subscriptions',async()=>{
   const h=harness();const tree=await h.settle();
   assert.equal(textOf(find(tree,n=>n.type==='h2')).includes('Website billing'),true);
-  assert.match(textOf(find(tree,n=>n.props?.role==='status')),/3 of 10 founding spots used · 7 remaining · 2 active · 3 need follow-up/);
+  assert.match(textOf(find(tree,n=>n.props?.role==='status')),/^2 active · 3 need follow-up/);
   const cards=findAll(tree,n=>typeof n.props?.className==='string'&&n.props.className.includes('admin-billing-card'));
   assert.equal(cards.length,5);
   assert.deepEqual(cards.map(card=>card.props.className.includes('needs-attention')),[true,true,true,false,false]);

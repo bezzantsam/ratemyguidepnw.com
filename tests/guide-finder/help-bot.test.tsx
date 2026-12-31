@@ -25,7 +25,7 @@ import { SITE_TOPICS, claimsOpen, matchSiteFacts, siteFacts, siteRules } from '.
 import { executeTool, CardRegistry } from '../../lib/guide-finder/tools';
 import type { SiteFactCard } from '../../lib/guide-finder/types';
 import { claimAvailability } from '../../lib/guide-claims';
-import { FOUNDING_OFFER, OPEN_WEBSITE_PLANS, WEBSITE_PLANS, annualPrice } from '../../lib/website-plans/plans.mjs';
+import { OPEN_WEBSITE_PLANS, WEBSITE_PLANS, annualPrice } from '../../lib/website-plans/plans.mjs';
 import { readReply } from './helpers';
 
 const tree = process.env.GF_TREE ?? '';
@@ -191,7 +191,7 @@ test('site facts: website plan prices are exactly the ones in plans.mjs, and no 
     for (const plan of OPEN_WEBSITE_PLANS) {
       assert.ok(websites.lines.some((line) => line.startsWith(`${plan.name}: ${usd(plan.monthly)} per month, or ${usd(annualPrice(plan.monthly))} per year (two months free).`)), plan.name);
     }
-    assert.match(factText([websites]), new RegExp(`first ${FOUNDING_OFFER.trialDays} days free`));
+    assert.doesNotMatch(factText([websites]), /founding|days free/i);
     const allowed = new Set(OPEN_WEBSITE_PLANS.flatMap((plan) => [usd(plan.monthly), usd(annualPrice(plan.monthly))]));
     for (const amount of factText(facts).match(/\$[\d,.]+/g) ?? []) assert.ok(allowed.has(amount.replace(/\.$/, '')), `${amount} comes from plans.mjs`);
   }

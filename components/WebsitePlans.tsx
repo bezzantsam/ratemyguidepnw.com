@@ -1,23 +1,13 @@
-import {createClient} from '@supabase/supabase-js';
-import {FOUNDING_OFFER, WEBSITE_PLANS, annualPrice} from '@/lib/website-plans/plans.mjs';
-import {FOUNDING_HEADLINE, foundingSpots} from '@/lib/website-plans/founding.mjs';
+import {WEBSITE_PLANS, annualPrice} from '@/lib/website-plans/plans.mjs';
 import WebsiteRequestForm from './WebsiteRequestForm';
 
 const usd = (n: number) => '$' + n.toLocaleString('en-US');
 
-export default async function WebsitePlans() {
-  // Shown only while spots remain; hidden whenever the count cannot be read.
-  const founding = await foundingSpots({createClient, env: process.env, signal: AbortSignal.timeout(3000)});
+export default function WebsitePlans() {
   return <section id="websites" className="website-plans" aria-labelledby="website-plans-title">
     <h2 id="website-plans-title">Plans and prices</h2>
     <p className="lead">A professional site for your guide business, built and hosted for you. Keep your Rate Your Guide
       listing free either way. Your plan never changes your rating or where you appear in search.</p>
-    {founding && <div className="website-founding" role="note">
-      <p><strong>{FOUNDING_HEADLINE}</strong></p>
-      <p>For the first {founding.cap} guides. Your card is saved at checkout but not charged
-        for {FOUNDING_OFFER.trialDays} days. After that your plan renews at its normal price. Cancel any time before
-        then and you pay nothing.</p>
-    </div>}
     <div className="website-plan-grid">
       {WEBSITE_PLANS.map(plan => <article key={plan.id} className="website-plan">
         <h3>{plan.name}</h3>
@@ -25,9 +15,6 @@ export default async function WebsitePlans() {
           <p className="website-plan-price"><strong>{usd(plan.monthly)}</strong> per month</p>
           <p className="website-plan-note">or {usd(annualPrice(plan.monthly))} per year (two months free)</p>
         </>}
-        {founding && !plan.comingSoon && <p className="website-plan-founding">Founding guides: first {FOUNDING_OFFER.trialDays} days free,
-          then {usd(plan.monthly)}/month (or {usd(annualPrice(plan.monthly))}/year). Cancel any time before then and you
-          pay nothing.</p>}
         <p>{plan.summary}</p>
         <ul>{plan.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
       </article>)}

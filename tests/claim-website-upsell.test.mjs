@@ -159,17 +159,15 @@ test('"Yes" takes one web address, prefilled from the listing; an invalid addres
   assert.deepEqual({...sent.website}, {kind: 'yes', url: 'https://reeldeal.example'});
 });
 
-test('"Not yet" shows the website offer, founding line only while spots are left; the checkbox starts unchecked', async () => {
+test('"Not yet" shows the website offer at the plain price; the checkbox starts unchecked', async () => {
   assert.equal(plans.WEBSITE_PLANS[0].monthly, 19);
-  const founding = {left: 4, cap: 10};
   let sent;
-  const {mod, render} = formFor({foundingSpots: founding, onSubmit: async draft => { sent = draft; return {id: claimId, status: 'pending'}; }});
+  const {mod, render} = formFor({onSubmit: async draft => { sent = draft; return {id: claimId, status: 'pending'}; }});
   let tree = render();
   findAll(tree, n => n.type === 'input' && n.props.type === 'radio')[1].props.onChange();
   tree = render();
   const offer = find(tree, n => n.props?.className === 'claim-website-offer');
-  assert.equal(text(offer.props.children[0]), 'We build websites for guides. $19/month, and as one of our first 10 founding guides your first 90 days are free. Cancel before then and you pay nothing.');
-  assert.doesNotMatch(text(offer), /spots? left/, 'no countdown of founding spots');
+  assert.equal(text(offer.props.children[0]), 'We build websites for guides. $19/month.');
   const box = find(offer, n => n.type === 'input' && n.props.type === 'checkbox');
   assert.equal(box.props.checked, false);
   assert.match(text(offer), /Yes, I’m interested — contact me about a website/);
@@ -182,7 +180,7 @@ test('"Not yet" shows the website offer, founding line only while spots are left
   assert.deepEqual({...sent.website}, {kind: 'none', wantsWebsite: true});
   assert.equal(sent.businessName, 'Reel Deal');
   // No spots left (or unknown): just the price.
-  for (const spots of [null, undefined, {left: 0, cap: 10}]) assert.equal(mod.websiteOfferText(spots), 'We build websites for guides. $19/month.');
+  assert.equal(mod.WEBSITE_OFFER_TEXT, 'We build websites for guides. $19/month.');
 });
 
 test('the note may be empty and is capped so the stored evidence stays within 1,200 characters', () => {
@@ -244,22 +242,6 @@ test('website request: reuses the website-request submit (same validation), keye
   assert.deepEqual(calls.map(([url, b, auth]) => [url, b.requestId, b.state, auth]), [['/api/website-requests', claimId, 'WA', 'Bearer tok']]);
   const failing = load('components/launch/website-request-client.ts', {'@/lib/website-plans/plans.mjs': plans}, {fetch: async () => new Response('{}', {status: 503})});
   assert.equal(await failing.sendClaimWebsiteRequest(async () => 'tok', {claimId, source: {jurisdiction: 'OR', sourceId: 'OG.1'}, businessName: 'Reel Deal', profilePath: '/p'}), 'failed');
-});
-
-test('founding spots: the signed-in claim form reads the live count through the website-request route', async () => {
-  const env = {NEXT_PUBLIC_SUPABASE_URL: 'https://db.example', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'pk', RMG_PREMIUM_STRIPE_MODE: 'test'};
-  const user = {id: 'u', email_confirmed_at: '2026-01-01', is_anonymous: false};
-  const rpcs = [];
-  const createClient = () => ({auth: {getUser: async () => ({data: {user}, error: null})},
-    rpc: (name, params) => { rpcs.push([name, params]); const r = Promise.resolve({data: {cap: 10, left: 4}, error: null}); r.abortSignal = () => r; return r; }});
-  const req = (body, headers = {}) => new Request('https://x/api/website-requests', {method: 'POST',
-    headers: {'content-type': 'application/json', authorization: 'Bearer t', ...headers}, body: JSON.stringify(body)});
-  const res = await handleWebsiteRequests(req({operation: 'founding_spots'}), createClient, env);
-  assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), {spots: {left: 4, cap: 10}});
-  assert.deepEqual(rpcs, [['rmg_website_founding_spots_v1', {p_live_mode: false}]]);
-  assert.equal((await handleWebsiteRequests(req({operation: 'founding_spots', extra: 1}), createClient, env)).status, 400);
-  assert.equal((await handleWebsiteRequests(req({operation: 'founding_spots'}, {authorization: ''}), createClient, env)).status, 401);
 });
 
 test('claim profile: answers and the website request follow the claim; neither failure undoes it', () => {
