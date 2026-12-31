@@ -364,9 +364,9 @@ test('share card: Open Graph and Twitter name the business, reuse the site share
   assert.equal(meta.openGraph.type, 'website');
   assert.equal(meta.openGraph.siteName, 'Rate Your Guide');
   assert.deepEqual(JSON.parse(JSON.stringify(meta.openGraph.images)),
-    [{url: 'https://rateyourguide.com/share-card.png', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory'}]);
+    [{url: 'https://rateyourguide.com/share-card.png?v=2', width: 1200, height: 630, alt: 'Rate Your Guide fishing guide directory'}]);
   assert.equal(meta.twitter.card, 'summary_large_image');
-  assert.deepEqual(JSON.parse(JSON.stringify(meta.twitter.images)), ['https://rateyourguide.com/share-card.png']);
+  assert.deepEqual(JSON.parse(JSON.stringify(meta.twitter.images)), ['https://rateyourguide.com/share-card.png?v=2']);
   assert.deepEqual({...meta.robots, googleBot: {...meta.robots.googleBot}}, {index: false, follow: false, nocache: true, googleBot: {index: false, follow: false}},
     'noindex even in production');
   assert.equal(meta.alternates, undefined, 'no canonical for a noindex page');

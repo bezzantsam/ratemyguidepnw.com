@@ -76,7 +76,7 @@ export function profileMetadata(data: StateProfiles, profile: NationalProfile): 
   const url = canonicalProfileUrl(profilePath(data.slug, profile.id));
   const title = `${profile.name} | Fishing guide in ${data.state} | ${BRAND_NAME}`;
   const description = profileDescription(data.state, profile);
-  const image = `${PUBLIC_ORIGIN}/share-card.png`;
+  const image = `${PUBLIC_ORIGIN}/share-card.png?v=2`;
   return {
     title,
     description,
