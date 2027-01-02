@@ -226,6 +226,14 @@
       "source": "https://www.northriverboats.com/recreational/"
     },
     {
+      "brand": "River Wild",
+      "models": [],
+      "aliases": [
+        "River Wild Boats"
+      ],
+      "source": "https://www.riverwildboats.com/"
+    },
+    {
       "brand": "Stabicraft",
       "models": [
         "1450 Explorer",
