@@ -2,6 +2,7 @@
 
 import {useEffect, useId, useRef, useState, type ReactNode} from 'react';
 import OverallRating from '@/components/launch/OverallRating';
+import StarRating from './StarRating';
 import {FishingPlacePicker} from './FishingPlacePicker';
 import {EquipmentTripPicker} from './EquipmentTripPicker';
 import {fishingPlaceById} from '@/lib/trip-features/waters.mjs';
@@ -432,16 +433,8 @@ function ReviewDimensionFields({ratings,onChange,children}:{
   onChange:(key:ReviewDimension,value:string)=>void;
   children?:React.ReactNode;
 }) {
-  const prefix=useId();
   function renderScore({key,label}:typeof REVIEW_DIMENSIONS[number]) {
-    const id=`${prefix}-${key}`;
-    return <div key={key}>
-      <label htmlFor={id}>{label}</label>
-      <select id={id} value={ratings[key]??''} onChange={event=>onChange(key,event.target.value)}>
-        <option value="">Not rated</option>
-        {[1,2,3,4,5].map(value=><option key={value} value={value}>{value} / 5</option>)}
-      </select>
-    </div>;
+    return <StarRating key={key} label={label} value={String(ratings[key]??'')} onChange={value=>onChange(key,value)}/>;
   }
 
   return <fieldset className="review-dimensions">

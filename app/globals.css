@@ -180,9 +180,9 @@
 .review-book-again-options label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid var(--line-2);border-radius:8px;cursor:pointer}
 .review-book-again-options input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 .review-dimensions p{margin:6px 0 10px}
-.review-dimension-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:10px}
+.review-dimension-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:10px}
 .review-dimension-fields>div{display:grid;gap:4px}
-.review-dimensions details>div.review-dimension-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:10px;margin:0}
+.review-dimensions details>div.review-dimension-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:10px;margin:0}
 .published-review-dimensions{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0}
 .published-review-dimensions>div{display:flex;gap:6px;align-items:baseline}
 .published-review-dimensions dd{font-weight:700;margin:0}

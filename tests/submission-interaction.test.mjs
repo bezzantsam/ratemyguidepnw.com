@@ -18,6 +18,7 @@ function OverallRating(){}
 function TripFeaturesEditor(){}
 function RestroomQuestion(){}
 function FishingPlacePicker(){}
+function StarRating(){}
 function compile(path, imports={}) {
   const code=ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
   const exports={};
@@ -38,6 +39,7 @@ function compileSubmissionViews(hooks,model) {
     './TripFeaturesEditor':{TripFeaturesEditor,RestroomQuestion},
     './review-draft-storage':{},
     '@/components/launch/OverallRating':{default:OverallRating},
+    './StarRating':{default:StarRating},
   });
 }
 function hookHarness() {
