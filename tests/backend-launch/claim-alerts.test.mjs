@@ -3,14 +3,17 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {randomUUID} from 'node:crypto';
 import {deliverClaimAlertNow,deliverClaimAlerts,claimAlertMessage,CLAIM_ALERT_ADMIN_URL} from '../../lib/claim-alerts/delivery.mjs';
+import {readFileSync} from 'node:fs';
 import {handleLaunch} from '../../lib/backend-launch/handler.mjs';
 
 const endpoint='https://fixture.invalid/api/private/claim-alerts';
 const secret='synthetic-private-job-credential-00031';
-const config={VERCEL_ENV:'production',RMG_REVIEW_ALERT_JOB_SECRET:secret,RMG_REVIEW_ALERT_OWNER_EMAIL:'owner@fixture.invalid',
+const cronSecret='synthetic-vercel-cron-credential-00088';
+const config={VERCEL_ENV:'production',RMG_REVIEW_ALERT_JOB_SECRET:secret,CRON_SECRET:cronSecret,RMG_REVIEW_ALERT_OWNER_EMAIL:'owner@fixture.invalid',
   RMG_REVIEW_ALERT_FROM:'alerts@fixture.invalid',RMG_REVIEW_ALERT_RESEND_API_KEY:'synthetic-provider',
   RMG_REVIEW_ALERT_DB_KEY:'d'.repeat(64),NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'synthetic-public',NEXT_PUBLIC_SUPABASE_URL:'https://db.invalid'};
 const request=(options={},url=endpoint)=>new Request(url,{method:'POST',headers:{Authorization:'Bearer '+secret},...options});
+const cron=(options={},url=endpoint)=>new Request(url,{method:'GET',headers:{Authorization:'Bearer '+cronSecret,'User-Agent':'vercel-cron/1.0'},...options});
 const claim=randomUUID(),provider=randomUUID();
 const job=(overrides={})=>({claim,lease:randomUUID(),submitted:'2026-12-09T17:30:00Z',guide:'Registry Name',
   listing:{jurisdiction:'OR',source:'OG.9999001'},claimant:'Pat Guide',business:'Pat Charters',
@@ -71,9 +74,9 @@ test('missing or malformed configuration sends nothing: immediate is skipped, th
   assert.equal(touched,false);
 });
 
-test('the backup worker is a secret-only, empty-body production POST',async()=>{
+test('the GitHub backup is a secret-only, empty-body production POST',async()=>{
   for(const [req,env,status] of [
-    [request({method:'GET'}),config,405],[request({headers:{}}),config,404],[request({headers:{Authorization:'Bearer wrong'}}),config,404],
+    [request({method:'PUT'}),config,405],[request({method:'GET'}),config,404],[request({headers:{}}),config,404],[request({headers:{Authorization:'Bearer wrong'}}),config,404],
     [request(),{...config,VERCEL_ENV:'preview'},404],[request(),{...config,RMG_REVIEW_ALERT_JOB_SECRET:'short'},404],
     [request({body:JSON.stringify({to:'other@fixture.invalid'})}),config,400],[request({},endpoint+'?to=other'),config,400],
   ]){
@@ -81,6 +84,65 @@ test('the backup worker is a secret-only, empty-body production POST',async()=>{
     const response=await deliverClaimAlerts(req,env,touch,describe,touch);
     assert.equal(response.status,status);assert.equal(touched,false);
   }
+});
+
+test('the Vercel Cron GET needs its own secret and fails closed with the same empty answer',async()=>{
+  const {CRON_SECRET:_unset,...without}=config,long='x'.repeat(40);
+  for(const [req,env,status] of [
+    [cron({headers:{}}),config,404],[cron({headers:{Authorization:'Bearer wrong'}}),config,404],[cron({headers:{Authorization:cronSecret}}),config,404],
+    [cron({headers:{'User-Agent':'vercel-cron/1.0','x-vercel-cron-schedule':'*/10 * * * *'}}),config,404],
+    // Missing, blank or short secret: closed even to a caller who presents exactly that value.
+    [cron(),without,404],[cron({headers:{Authorization:'Bearer undefined'}}),without,404],[cron({headers:{Authorization:'Bearer '}}),{...config,CRON_SECRET:''},404],
+    [cron({headers:{Authorization:'Bearer '}}),{...config,CRON_SECRET:'   '},404],[cron({headers:{Authorization:'Bearer short'}}),{...config,CRON_SECRET:'short'},404],
+    // Neither secret opens the other method.
+    [cron({headers:{Authorization:'Bearer '+secret}}),config,404],[request({headers:{Authorization:'Bearer '+cronSecret}}),config,404],
+    [cron(),{...config,CRON_SECRET:long},404],[cron(),{...config,VERCEL_ENV:'preview'},404],
+    [cron({method:'HEAD'}),config,405],[cron({},endpoint+'?limit=100'),config,400],
+  ]){
+    let touched=false;const touch=()=>{touched=true};
+    const response=await deliverClaimAlerts(req,env,touch,describe,touch,[touch]);
+    assert.equal(response.status,status);assert.equal(await response.text(),'');assert.equal(touched,false);
+    assert.equal(response.headers.get('Cache-Control'),'private, no-store');
+  }
+});
+
+test('the Vercel Cron GET does the same work as the POST: alerts, then the further queues',async()=>{
+  const q=queue(),sent=[];let drained=0;
+  const response=await deliverClaimAlerts(cron(),config,q.open,describe,async(_url,options)=>{sent.push(options.headers['Idempotency-Key']);return accepted()},
+    [async()=>{drained++;return {sent:0,pending:0,failed:false}}]);
+  assert.equal(response.status,204);assert.deepEqual(sent,['guide-claim/'+claim]);assert.deepEqual(finishes(q),['sent']);assert.equal(drained,1);
+  assert.equal((await deliverClaimAlerts(cron(),config,queue().open,describe,async()=>{throw Error('down')})).status,503);
+  // The job secret is not needed for the cron run, and the cron secret is not needed for the POST.
+  assert.equal((await deliverClaimAlerts(cron(),{...config,RMG_REVIEW_ALERT_JOB_SECRET:''},queue([]).open,describe,accepted)).status,204);
+  assert.equal((await deliverClaimAlerts(request(),{...config,CRON_SECRET:''},queue([]).open,describe,accepted)).status,204);
+});
+
+test('Vercel Cron and GitHub running at the same moment send each email once',async()=>{
+  // One shared table with the lease rule of rmg_lease_claim_alert_v1: a leased row is not handed out again.
+  const rows=Array.from({length:4},()=>({claim:randomUUID(),state:'ready',lease:null})),keys=[];
+  const open=()=>({rpc:async(name,args)=>{
+    await null;
+    if(name==='rmg_lease_claim_alert_v1'){
+      const row=rows.find(r=>r.state==='ready'&&!r.lease);if(!row)return {data:null,error:null};
+      row.lease=randomUUID();return {data:job({claim:row.claim,lease:row.lease}),error:null};
+    }
+    const row=rows.find(r=>r.claim===args.p_claim&&r.lease===args.p_lease&&r.state==='ready');
+    if(row)Object.assign(row,{state:args.p_outcome,lease:null});return {data:Boolean(row),error:null};
+  }});
+  const transport=async(_url,options)=>{keys.push(options.headers['Idempotency-Key']);await new Promise(r=>setTimeout(r,2));return accepted()};
+  const both=await Promise.all([cron(),request(),cron()].map(r=>deliverClaimAlerts(r,config,open,describe,transport)));
+  assert.deepEqual(both.map(r=>r.status),[204,204,204]);
+  assert.deepEqual(keys.sort(),rows.map(r=>'guide-claim/'+r.claim).sort());assert.ok(rows.every(r=>r.state==='sent'));
+});
+
+test('the cron is configured, the route exports it, and the GitHub backup stays',()=>{
+  // vercel.json here is the packaged one during a production build, so a release that drops the cron fails its build.
+  const vercel=JSON.parse(readFileSync('vercel.json','utf8'));
+  assert.deepEqual(vercel.crons,[{path:'/api/private/claim-alerts',schedule:'*/10 * * * *'}]);
+  const route=readFileSync('app/api/private/claim-alerts/route.ts','utf8');
+  assert.match(route,/export const GET = deliver;/);assert.match(route,/export const POST = deliver;/);assert.match(route,/export const dynamic = 'force-dynamic'/);
+  const workflow=readFileSync('.github/workflows/private-claim-alerts.yml','utf8');
+  assert.match(workflow,/--request POST/);assert.match(workflow,/RMG_REVIEW_ALERT_JOB_SECRET/);
 });
 
 test('a lost provider response is retried later with the same key and is never sent twice',async()=>{

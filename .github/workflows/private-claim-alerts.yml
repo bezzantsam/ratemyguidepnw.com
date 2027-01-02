@@ -1,6 +1,8 @@
 name: Deliver private claim alerts
 # Backup for patch 31. Claim alerts are normally emailed by the claim submit request itself;
 # this retries any alert that request could not confirm (provider outage, timeout, cold start).
+# Second backup: Vercel Cron (vercel.json `crons`) calls the same endpoint every 10 minutes. GitHub runs this schedule
+# only every few hours. Both may run at once: the database leases each email and the provider key is fixed per email.
 on:
   schedule:
     - cron: '*/10 * * * *'

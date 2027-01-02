@@ -71,6 +71,27 @@
   opacity: 0.55;
 }
 
+.choices .clear {
+  min-block-size: 44px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.875rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.group .notApplicable {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-block-size: 44px;
+  cursor: pointer;
+}
+
 @media (forced-colors: active) {
   .target {
     color: CanvasText;

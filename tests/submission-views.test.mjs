@@ -25,7 +25,8 @@ function compile(path, imports={}) {
 const model=compile('components/launch/submission-model.ts');
 const equipmentTripPicker={EquipmentTripPicker:()=>null};
 const trip=compile('components/launch/trip-responses.ts',{'../../lib/guide-offerings/review-species.mjs':reviewSpecies});
-const details=compile('components/launch/TripDetails.tsx',{'../../lib/trip-features/catalog.mjs':tripCatalog,'./trip-responses':trip});
+const starRating=compile('components/launch/StarRating.tsx',{'./OverallRating.module.css':{default:{}}});
+const details=compile('components/launch/TripDetails.tsx',{'./StarRating':starRating,'../../lib/trip-features/catalog.mjs':tripCatalog,'./trip-responses':trip});
 const stars=compile('components/launch/OverallRating.tsx',{'./OverallRating.module.css':{default:{}}});
 const views=compile('components/launch/SubmissionViews.tsx',{
   '@/lib/trip-features/waters.mjs':waterCatalog,
@@ -39,6 +40,7 @@ const views=compile('components/launch/SubmissionViews.tsx',{
   './TripFeaturesEditor':{TripFeaturesEditor:()=>null,RestroomQuestion:()=>null},
   './review-draft-storage':{},
   '@/components/launch/OverallRating':stars,
+  './StarRating':starRating,
 });
 const queue=compile('components/launch/ModerationQueue.tsx',{'./submission-model':model,'./SubmissionViews':views});
 const published=compile('components/launch/PublishedReviews.tsx',{...ANGLERS_SAY_STUBS,'./submission-model':model,'./TripFeaturesEditor':{TripFeaturesSummary:()=>null},'./CatchPhoto':{},'./GuideReviewReply':{GuideReviewReply:()=>null},'./ReviewShare':{ReviewShare:()=>null},'./ReportReview':{ReportReview:()=>null}});
@@ -195,11 +197,14 @@ test('new form needs only stars and confirms a firsthand trip without a relation
   const order=['Overall quality','Add details (optional)','Would you book again?','Rate individual aspects (optional)','Your experience','By submitting, I confirm I personally took this trip.','Confirm and submit review'];
   assert.doesNotMatch(html,/relationship|none to disclose/i);
   assert.deepEqual(order.map(text=>html.indexOf(text)).sort((a,b)=>a-b),order.map(text=>html.indexOf(text)));
-  assert.equal((html.match(/type="radio"/g)??[]).length,5);
+  assert.equal((html.match(/aria-label="[1-5] stars?"/g)??[]).length,5);
   assert.equal((html.match(/required=""/g)??[]).length,5);
   assert.match(html,/<details><summary>Add details \(optional\)/);
   assert.doesNotMatch(html,/checked=""/);
-  assert.equal((html.match(/selected="">Not rated/g)??[]).length,7);
+  // Every detail rating is its own optional row of stars, with nothing chosen and no Clear button yet.
+  assert.equal((html.match(/aria-label="1 of 5"/g)??[]).length,(html.match(/aria-label="5 of 5"/g)??[]).length);
+  for(const label of ['Safety','Kindness','Organization','Finding fish','Communication','Professionalism','Equipment','Knowledge','Effort','Value'])assert.ok(html.includes(`<legend>${label}</legend>`),label);
+  assert.doesNotMatch(html,/Not rated|aria-label="Clear /);
 });
 
 test('published detail presents explicit No and only the dimension answers actually supplied',()=>{
@@ -219,12 +224,12 @@ test('published detail presents explicit No and only the dimension answers actua
 
 test('form leads with safety, survey ratings and catch and asks for organization only once',()=>{
   const html=renderToStaticMarkup(React.createElement(views.ReviewSubmission,{onSubmit:async()=>({status:'pending'}),allowTripResponses:true}));
-  const ordered=['Overall quality','Would you book again?','>Safety</label>','>Kindness</label>','>Organization</label>','>Finding fish</label>','How many fish did your group land?','Your experience'];
+  const ordered=['Overall quality','Would you book again?','>Safety</legend>','>Kindness</legend>','>Organization</legend>','>Finding fish</legend>','How many fish did your group land?','Your experience'];
   const offsets=ordered.map(label=>html.indexOf(label));
   assert.ok(offsets.every(offset=>offset>=0));
   assert.deepEqual(offsets,[...offsets].sort((a,b)=>a-b));
-  assert.equal((html.match(/>Organization<\/label>/g)??[]).length,1);
-  assert.equal((html.match(/>Effort<\/label>/g)??[]).length,1);
+  assert.equal((html.match(/>Organization<\/legend>/g)??[]).length,1);
+  assert.equal((html.match(/>Effort<\/legend>/g)??[]).length,1);
   assert.match(html,/Include fish your group released\. Enter 0 if none landed\./);
 });
 

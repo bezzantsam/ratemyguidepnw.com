@@ -1,5 +1,4 @@
-import {headers} from 'next/headers';
-import {isProductionApex, publicPageMetadata} from '@/lib/canonical-share';
+import {isProductionBuild, publicPageMetadata} from '@/lib/canonical-share';
 import {premiumProfileControls} from '@/lib/guide-premium/profile-controls';
 import GuideFinder from '@/components/GuideFinder';
 import HomeWaters from '@/components/HomeWaters';
@@ -12,11 +11,12 @@ const homeMetadata = publicPageMetadata(
   'Search fishing guide listings and charter profiles across the US by species and place, and read angler reviews.',
 );
 
-export async function generateMetadata() {
+// Decided when the page is built, so the page stays static and is served from the cache: only a production build carries the
+// Search Console tag. Reading the request here would make every visit render on the server. Another host serving a production
+// build shows the same public tag, and the middleware still marks that host noindex on every request.
+export function generateMetadata() {
   const token = process.env.RMG_GOOGLE_SITE_VERIFICATION?.trim();
-  if (!token || !isProductionApex((await headers()).get('host'))) {
-    return homeMetadata;
-  }
+  if (!token || !isProductionBuild()) return homeMetadata;
   return {...homeMetadata, verification: {google: token}};
 }
 

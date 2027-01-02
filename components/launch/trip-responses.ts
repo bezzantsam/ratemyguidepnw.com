@@ -36,7 +36,10 @@ export const CATCH_CARE_FIELDS:readonly TripField[]=[
     options:[{value:'yes',label:'Yes'},{value:'no',label:'No'},{value:'unsure',label:'Unsure'}]},
   {key:'catch_care',label:'How well was your catch cared for?',kind:'rating',since:3,notApplicableLabel:false},
 ];
+export const GUIDE_SMOKED_FIELD:TripField={key:'guide_smoked',label:'Did the guide smoke during your trip?',kind:'enum',since:3,
+  notApplicableLabel:false,options:[{value:'yes',label:'Yes'},{value:'no',label:'No'},{value:'unsure',label:'Not sure'}]};
 export const TRIP_FIELDS:readonly TripField[]=[
+  GUIDE_SMOKED_FIELD,
   ...CATCH_CARE_FIELDS,
   {key:'target_species',label:'What species were you targeting?',kind:'species'},
   {key:'setting',label:'What kind of water did you fish?',kind:'enum',options:options('river','ocean','estuary','other','unknown')},
@@ -89,7 +92,7 @@ export function encodeTripResponses(draft:TripDraft,version:TripSurveyVersion=1)
       answers[field.key]={state:'answered',value:[...entry]};if(version===1)version=2;continue;
     }
     if(entry==='na') {
-      if(field.notApplicableLabel===false)return {value:null,error:`Choose a rating or leave blank: ${field.label}`};
+      if(field.notApplicableLabel===false)return {value:null,error:`Choose an answer or leave blank: ${field.label}`};
       answers[field.key]={state:'not_applicable'};continue;
     }
     if(!entry.startsWith('value:')) return {value:null,error:`Complete or clear: ${field.label}`};

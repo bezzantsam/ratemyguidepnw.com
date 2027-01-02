@@ -126,3 +126,18 @@ test('ad: other visits are never counted as the ad, and blocked storage never br
   assert.match(read('app/guide-websites/page.tsx'), /<AdVisit\/>/);
   assert.match(read('components/WebsiteRequestForm.tsx'), /setSent\(true\);\s+try\{if\(adRequest/);
 });
+
+test('guides can look at a made-up example first, and every reply says what happens after a request', async () => {
+  const {GUIDE_SITE_EXAMPLE_URL} = await import('../lib/website-plans/plans.mjs');
+  assert.equal(GUIDE_SITE_EXAMPLE_URL, 'https://sites.rateyourguide.com');
+  const link = read('components/WebsiteExampleLink.tsx');
+  assert.match(link, /href=\{GUIDE_SITE_EXAMPLE_URL\} target="_blank" rel="noopener noreferrer">See an example site<span className="sr-only"> \(opens in a new tab\)<\/span>/);
+  assert.match(link, /It’s for a made-up guide business\./);
+  for (const file of ['app/guide-websites/page.tsx', 'components/WebsiteRequestForm.tsx']) assert.match(read(file), /<WebsiteExampleLink\/>/, file);
+  const flat = file => read(file).replace(/\s+/g, ' ');
+  for (const file of ['components/WebsitePlans.tsx', 'components/WebsiteRequestForm.tsx', 'components/launch/ClaimProfile.tsx', 'lib/guide-finder/site-knowledge.ts']) {
+    assert.match(flat(file), /We’ll personally review your (website )?request and email you a checkout link\./, file);
+    assert.match(flat(file), /(Nothing is|You won’t be) charged until you approve it\./, file);
+    assert.doesNotMatch(flat(file), /founding spot|first 10|days free/i, file);
+  }
+});

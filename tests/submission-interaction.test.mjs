@@ -18,6 +18,7 @@ function OverallRating(){}
 function TripFeaturesEditor(){}
 function RestroomQuestion(){}
 function FishingPlacePicker(){}
+function StarRating(){}
 function compile(path, imports={}) {
   const code=ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
   const exports={};
@@ -38,6 +39,7 @@ function compileSubmissionViews(hooks,model) {
     './TripFeaturesEditor':{TripFeaturesEditor,RestroomQuestion},
     './review-draft-storage':{},
     '@/components/launch/OverallRating':{default:OverallRating},
+    './StarRating':{default:StarRating},
   });
 }
 function hookHarness() {
@@ -456,7 +458,7 @@ test('boat amenities have one optional survey input and stay independent of stor
   tripResponses:{version:2,answers:{boat_heat:{state:'answered',value:false}}}};
  const edit=setup(capture,true,{...flags,initial,mode:'revision'});
  assert.equal(find(edit.render(),node=>node.type===details.TripDetails).props.showBoatAmenities,false);
- assert.deepEqual(Array.from(amenities(edit.render).fields,field=>field.key),['boat_cover','boat_heat']);
+ assert.deepEqual(Array.from(amenities(edit.render).fields,field=>field.key),['boat_cover','boat_heat','forward_sonar','forward_sonar_skill','forward_sonar_explanation']);
  assert.equal(amenities(edit.render).draft.boat_cover,undefined);
  assert.equal(amenities(edit.render).draft.boat_heat,'value:no');
  await edit.render().props.onSubmit({preventDefault(){}});
@@ -534,4 +536,82 @@ test('a booking retry while discovery is closed discards each new observation ed
   assert.equal(received.length,1);
   assert.deepEqual(JSON.parse(JSON.stringify(received[0].tripFeatures)),{...booking,...previous});
  }
+});
+
+// Every place the form asks about sonar: the survey question wherever it is rendered, and the electronics checkbox.
+function sonarPrompts(render) {
+ const editor=openEquipmentEditor(render),form=render();
+ const more=find(form,node=>node.type===details.TripDetails);
+ const asked=fields=>Array.from(fields??[]).some(field=>field.key==='forward_sonar');
+ const suggested=find(more.props.inlineQuestions,node=>node.type===details.TripFields);
+ return {electronics:asked(editor.props.boatAmenities?.props?.fields),suggested:asked(suggested?.props.fields),
+  tellUsMore:!asked(more.props.inlineFields),checkbox:!editor.props.inlineSonar};
+}
+
+test('forward-facing sonar is asked exactly once, whatever the trip',()=>{
+ const flags={instantPublication:true,allowTripFeatures:true,allowNamedWater:true};
+ const accept=async()=>({id:receiptId,status:'published'});
+ const plain=setup(accept,true,flags);
+ assert.deepEqual(sonarPrompts(plain.render),{electronics:true,suggested:false,tellUsMore:false,checkbox:false});
+ find(plain.render(),node=>node.type===details.TripDetails).props.onChange({target_species:['Walleye']});
+ assert.deepEqual(sonarPrompts(plain.render),{electronics:false,suggested:true,tellUsMore:false,checkbox:false});
+ // Without the electronics choices, the question keeps its place in the trip details.
+ const older=setup(accept,true,{...flags,allowNamedWater:false});
+ const more=find(older.render(),node=>node.type===details.TripDetails);
+ assert.equal(openEquipmentEditor(older.render).props.allowObservedFishing,false);
+ assert.equal(more.props.inlineFields.some(field=>field.key==='forward_sonar'),false);
+});
+
+test('a sonar checkbox saved earlier shows as used, supports follow-ups and can be corrected',async()=>{
+ const initial={quality:5,intensity:null,wouldBookAgain:null,body:'',firsthand:false,relationship:'none',tripMonth:null,
+  tripFeatures:{gearIds:['forward-facing-sonar','marine-radar']}};
+ let sent;
+ const open=()=>setup(async draft=>{sent=draft;return {id:receiptId,status:'approved'}},true,
+  {initial,mode:'revision',instantPublication:true,allowTripFeatures:true,allowNamedWater:true});
+ const question=render=>openEquipmentEditor(render).props.boatAmenities.props;
+
+ const untouched=open();
+ assert.equal(question(untouched.render).draft.forward_sonar,'value:used');
+ question(untouched.render).onChange({...question(untouched.render).draft,boat_heat:'value:yes'});
+ await untouched.render().props.onSubmit({preventDefault(){}});
+ assert.equal(Object.hasOwn(sent.tripResponses.answers,'forward_sonar'),false,'an unrelated answer adds no sonar answer');
+ assert.equal(Object.hasOwn(sent,'tripFeatures'),false);
+
+ const rated=open();
+ question(rated.render).onChange({...question(rated.render).draft,forward_sonar_skill:'value:4'});
+ await rated.render().props.onSubmit({preventDefault(){}});
+ assert.equal(sent.tripResponses.answers.forward_sonar.value,'used');
+ assert.equal(sent.tripResponses.answers.forward_sonar_skill.value,4);
+
+ const corrected=open();
+ question(corrected.render).onChange({forward_sonar:'value:unused'});
+ await corrected.render().props.onSubmit({preventDefault(){}});
+ assert.equal(sent.tripResponses.answers.forward_sonar.value,'unused');
+ assert.deepEqual(Array.from(sent.tripFeatures.gearIds),['marine-radar']);
+});
+
+const smoking=render=>find(render(),node=>node.type===details.TripFields&&Array.from(node.props.fields).some(field=>field.key==='guide_smoked'));
+
+test('the smoking question waits for its switch, starts unanswered and is sent only as answered',async()=>{
+ let sent;
+ const capture=async draft=>{sent=draft;return {id:receiptId,status:'pending'}};
+ assert.equal(smoking(setup(capture,true).render),undefined);
+ assert.equal(smoking(setup(capture,false,{allowSmokingQuestion:true}).render),undefined);
+ const {render}=setup(capture,true,{allowSmokingQuestion:true});
+ enterReview(render);
+ assert.equal(smoking(render).props.draft.guide_smoked,undefined);
+ smoking(render).props.onChange({guide_smoked:'value:unsure'});
+ await render().props.onSubmit({preventDefault(){}});
+ assert.deepEqual(JSON.parse(JSON.stringify(sent.tripResponses)),{version:3,answers:{guide_smoked:{state:'answered',value:'unsure'}}});
+ const skipped=setup(capture,true,{allowSmokingQuestion:true});
+ enterReview(skipped.render);
+ await skipped.render().props.onSubmit({preventDefault(){}});
+ assert.equal(sent.tripResponses,undefined);
+});
+
+test('a saved smoking answer stays editable if the question is switched off',()=>{
+ const initial={quality:5,intensity:null,wouldBookAgain:null,body:'',firsthand:false,relationship:'none',tripMonth:null,
+  tripResponses:{version:3,answers:{guide_smoked:{state:'answered',value:'no'}}}};
+ const {render}=setup(async()=>({id:receiptId,status:'approved'}),true,{initial,mode:'revision'});
+ assert.equal(smoking(render).props.draft.guide_smoked,'value:no');
 });

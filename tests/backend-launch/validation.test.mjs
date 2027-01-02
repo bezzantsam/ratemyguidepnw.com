@@ -99,6 +99,13 @@ test('trip v2 accepts catalog species, boat comfort and observed sonar independe
  for(const version of [1,2])assert.ok(validateTripResponses({version,answers:{target_species:answered('chinook')}}));
 });
 
+test('trip v3 accepts an observed smoking answer and nothing else in its place',()=>{
+ const valid=(answer,version=3)=>validateTripResponses({version,answers:{guide_smoked:answer}});
+ for(const value of ['yes','no','unsure'])assert.ok(valid({state:'answered',value}));
+ for(const answer of [{state:'answered',value:'maybe'},{state:'answered',value:true},{state:'answered'},{state:'not_applicable'}])assert.equal(valid(answer),false);
+ for(const version of [1,2])assert.equal(valid({state:'answered',value:'no'},version),false);
+});
+
 test('PostgreSQL and the review picker use the same species catalog',async()=>{
  const {reviewSpecies}=await import('../../lib/guide-offerings/review-species.mjs');
  const sql=installedTaxonomySql('review-trip-details-v2.sql','rmg_private.valid_trip_responses(jsonb)');

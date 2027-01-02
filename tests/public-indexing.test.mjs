@@ -159,26 +159,26 @@ test('unrelated, cross-border, fixture and single-operator records cannot establ
   assert.deepEqual([...topics[0].guides].map(guide=>guide.name),['one','three','two']);
 });
 
-test('optional Search Console ownership metadata appears on the production apex homepage only', async () => {
+test('Search Console ownership metadata is decided at build time, for a production build only, so the home page stays static', () => {
   const token = 'synthetic-verification';
-  async function homeMetadata(host, environment, value) {
+  function homeMetadata(environment, value) {
     const env = {VERCEL_ENV:environment, RMG_GOOGLE_SITE_VERIFICATION:value};
+    // No next/headers here: load() fails on an unlisted import, so a home page that reads the request again fails this test.
     const deps = Object.fromEntries(['react/jsx-runtime','next/link','./home.module.css','@/lib/guide-finder/config','@/lib/guide-premium/profile-controls','@/lib/review-availability','@/components/HomeWaters','@/components/WebsiteOfferBand','@/components/GuideFinder'].map(key=>[key,{}]));
-    const share = load('lib/canonical-share.ts',{},env);
-    const home = load('app/page.tsx', {...deps,
-      'next/headers':{headers:async()=>new Headers({host})},
-      '@/lib/canonical-share':share,
-    },env);
-    return home.generateMetadata();
+    return load('app/page.tsx', {...deps, '@/lib/canonical-share':load('lib/canonical-share.ts',{},env)}, env).generateMetadata();
   }
-  const canonical = await homeMetadata(apex,'production',token);
+  const canonical = homeMetadata('production',token);
   assert.equal(canonical.verification.google,token);
   assert.equal(canonical.alternates.canonical,'https://rateyourguide.com/');
-  for (const [host, environment, value] of [[apex,'production',undefined],[apex,'production',' '],
-    ['fallback.vercel.app','production',token],[apex,'preview',token]]) {
-    const metadata = await homeMetadata(host,environment,value);
+  for (const [environment, value] of [['production',undefined],['production',' '],['preview',token],['development',token],[undefined,token]]) {
+    const metadata = homeMetadata(environment,value);
     assert.equal(metadata.verification,undefined);
     assert.equal(metadata.openGraph.url,canonical.openGraph.url);
     assert.equal(metadata.description,canonical.description);
   }
+  // The cached page is the same on every host; the middleware still decides indexing on each request.
+  assert.equal(requestPolicy().header('/'), null);
+  assert.equal(requestPolicy().header('/?utm_source=x'), 'noindex, nofollow');
+  assert.equal(requestPolicy('fallback.vercel.app').header('/'), 'noindex, nofollow');
+  assert.equal(requestPolicy(apex, {VERCEL_ENV:'preview'}).header('/'), 'noindex, nofollow');
 });

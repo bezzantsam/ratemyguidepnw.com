@@ -11,6 +11,12 @@ const reviewer='10000000-0000-4000-8000-000000000001',operator='20000000-0000-40
 const jwt=id=>`${Buffer.from('{"alg":"none"}').toString('base64url')}.${Buffer.from(JSON.stringify({sub:id,exp:Math.floor(Date.now()/1000)+3600,role:'authenticated'})).toString('base64url')}.fixture`;
 const tokens={[reviewer]:jwt(reviewer),[operator]:jwt(operator),[reporter]:jwt(reporter)};
 
+// Detail ratings are star groups. Each star reads "4 of 5" so it is never mistaken for the overall "4 stars".
+const detailStar=(root,label,score)=>root.getByRole('group',{name:label,exact:true}).getByRole('radio',{name:`${score} of 5`,exact:true});
+// Restored answers are also read while their section is closed.
+const detailAnswer=(root,label)=>root.getByRole('group',{name:label,exact:true,includeHidden:true}).evaluate(group=>group.querySelector('input:checked')?.value??'');
+const clearDetail=(root,label)=>root.getByRole('button',{name:`Clear ${label}`,exact:true}).click();
+
 async function openDetail(root, label) {
  const summary=root.getByText(label, {exact:true});
  if(!(await summary.evaluate(el=>el.parentElement.open)))await summary.click();
@@ -111,10 +117,10 @@ test('reviews and edits publish automatically, while flags wait for an authorize
   await page.getByRole('radio',{name:'5 stars'}).check();
   await page.getByText('Add details (optional)',{exact:true}).click();
   await page.getByLabel('Would you book again? (optional)').selectOption('yes');
-  await openDetail(page,'Guide and catch ratings');await page.getByLabel('Organization',{exact:true}).selectOption('value:3');
+  await openDetail(page,'Guide and catch ratings');await detailStar(page,'Organization',3).check();
   await page.getByLabel('How many fish did your group land?',{exact:false}).fill('0');
   await openDetail(page,'Guide and catch ratings');await page.getByText('More ratings (optional)',{exact:true}).click();
-  await page.getByLabel('Communication',{exact:true}).selectOption('4');await page.getByLabel('Value',{exact:true}).selectOption('3');
+  await detailStar(page,'Communication',4).check();await detailStar(page,'Value',3).check();
   await page.getByLabel('Your experience').fill('A good firsthand trip.');
   await page.getByText('Tell us more',{exact:true}).click();await page.getByLabel('Trip month (optional)').fill('2026-07');
   await page.getByRole('button',{name:'Confirm and submit review'}).click();
@@ -161,13 +167,13 @@ test('reviews and edits publish automatically, while flags wait for an authorize
   await page.setViewportSize({width:390,height:844});await page.reload({waitUntil:'domcontentloaded'});await page.locator('#reviews').getByText('A good firsthand trip.',{exact:true}).waitFor();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
   await page.getByRole('button',{name:'Edit your review'}).click();
   const editor=page.locator('form').filter({has:page.getByRole('heading',{name:'Edit your review'})});
-  await openDetail(editor,'Guide and catch ratings');await editor.getByText('More ratings (optional)',{exact:true}).click();assert.equal(await editor.getByLabel('Communication',{exact:true}).inputValue(),'4');assert.equal(await editor.getByLabel('Would you book again? (optional)').inputValue(),'yes');
-  const organization=editor.getByLabel('Organization',{exact:true});assert.equal(await organization.inputValue(),'value:3');await organization.selectOption('');
-  assert.equal(await editor.getByLabel('How many fish did your group land?',{exact:false}).inputValue(),'0');await editor.getByLabel('Value',{exact:true}).selectOption('');
+  await openDetail(editor,'Guide and catch ratings');await editor.getByText('More ratings (optional)',{exact:true}).click();assert.equal(await detailAnswer(editor,'Communication'),'4');assert.equal(await editor.getByLabel('Would you book again? (optional)').inputValue(),'yes');
+  assert.equal(await detailAnswer(editor,'Organization'),'3');await clearDetail(editor,'Organization');
+  assert.equal(await editor.getByLabel('How many fish did your group land?',{exact:false}).inputValue(),'0');await clearDetail(editor,'Value');
   await editor.getByRole('radio',{name:'4 stars'}).check();await editor.getByLabel('Your experience').fill('A good firsthand trip with a corrected detail.');
   await page.reload({waitUntil:'domcontentloaded'});await page.getByRole('button',{name:'Edit your review'}).click();await editor.getByLabel('Your experience').waitFor();
   assert.equal(await editor.getByLabel('Your experience').inputValue(),'A good firsthand trip with a corrected detail.');assert.equal(await editor.getByRole('radio',{name:'4 stars'}).isChecked(),true);
-  await openDetail(editor,'Guide and catch ratings');await editor.getByText('More ratings (optional)',{exact:true}).click();assert.equal(await editor.getByLabel('Value',{exact:true}).inputValue(),'');assert.equal(await editor.getByLabel('Organization',{exact:true}).inputValue(),'');await editor.getByText(/By submitting, I confirm I personally took this trip/).waitFor();
+  await openDetail(editor,'Guide and catch ratings');await editor.getByText('More ratings (optional)',{exact:true}).click();assert.equal(await detailAnswer(editor,'Value'),'');assert.equal(await detailAnswer(editor,'Organization'),'');await editor.getByText(/By submitting, I confirm I personally took this trip/).waitFor();
   await editor.getByRole('button',{name:'Confirm and submit changes',exact:true}).click();
   await page.getByRole('status').filter({hasText:'Review edit: approved'}).getByText('Your changes have been published.',{exact:true}).waitFor();
   await page.locator('#reviews').getByText('A good firsthand trip with a corrected detail.',{exact:true}).waitFor();await page.getByRole('link',{name:'4.0 / 5 · 1 review'}).waitFor();
@@ -208,6 +214,9 @@ test('phone review drafts survive interruption, reload and auth refresh without 
   localStorage.setItem('sb-127-auth-token',JSON.stringify(sessions[reviewer]));
  },{sessions,reviewer,origin});
  const first='OG.0002254',second='OG.0002193';
+ let rejectedLookupCount=0;
+ const previousRejection={id:'70000000-0000-4000-8000-000000000007',status:'rejected'};
+ stored.set(reviewer+':'+first,previousRejection);
  const guidePath=id=>'/guides/'+id.toLowerCase().replace('.','-')+'?intent=review#write-review';
  const expectedText='A firsthand review that must stay in this form.';
  const error={error:'service_unavailable'};
@@ -238,15 +247,18 @@ test('phone review drafts survive interruption, reload and auth refresh without 
     case 'claim_availability': return json(route,{available:false});
     case 'claim_status': return json(route,{status:'none'});
     case 'session': return actor?json(route,{authenticated:true,operator:false}):json(route,error,401);
-    case 'my_submissions': return json(route,{items:[],offset:0,limit:50});
+    case 'my_submissions': return json(route,{items:actor===reviewer?[{...previousRejection,kind:'review',created_at:'2026-11-19T00:00:00Z',jurisdiction:'OR',source_id:first,review_id:null}]:[],offset:0,limit:50});
     case 'own_review_for_guide': {
      if(failStatus){failStatus=false;return json(route,error,503);}
-     return json(route,{review:stored.get(key)??null});
+     const review=stored.get(key)??null;
+     // Older servers return the rejected row. The current lookup returns only reviews that block a new one.
+     if(review?.status==='rejected'&&++rejectedLookupCount>1)return json(route,{review:null});
+     return json(route,{review});
     }
     case 'submit_review': {
      attempts.push({actor,source:input.sourceId,body:input.body});
      if(input.sourceId===first&&attempts.length===1)return json(route,error,503);
-     if(stored.has(key))return json(route,{error:'duplicate_review'},409);
+     if(stored.has(key)&&stored.get(key).status!=='rejected')return json(route,{error:'duplicate_review'},409);
      const receipt={id:reviewId,status:'published'};
      stored.set(key,receipt);
      return input.sourceId===second?json(route,error,503):json(route,receipt);
@@ -288,11 +300,11 @@ test('phone review drafts survive interruption, reload and auth refresh without 
   }
   // This is still an unfinished draft: no submit or explicit save has occurred.
   await fill(first,expectedText);
-  await openDetail(page,'Guide and catch ratings');await page.getByLabel('Safety',{exact:true}).selectOption('4');
-  await openDetail(page,'Guide and catch ratings');await page.getByLabel('Organization',{exact:true}).selectOption('value:3');
+  await openDetail(page,'Guide and catch ratings');await detailStar(page,'Safety',4).check();
+  await openDetail(page,'Guide and catch ratings');await detailStar(page,'Organization',3).check();
   await page.getByLabel('How many fish did your group land?',{exact:false}).fill('0');
   await openDetail(page,'Guide and catch ratings');await page.getByText('More ratings (optional)',{exact:true}).click();
-  await page.getByLabel('Communication',{exact:true}).selectOption('2');
+  await detailStar(page,'Communication',2).check();
   await page.getByText('Tell us more',{exact:true}).click();
   await page.getByLabel('Trip month (optional)').fill('2026-07');
   await page.getByLabel('Trip intensity (optional)').selectOption('3');
@@ -306,11 +318,11 @@ test('phone review drafts survive interruption, reload and auth refresh without 
   assert.equal(await page.getByLabel('Would you book again? (optional)').inputValue(),'no');
   assert.equal(await page.getByLabel('Your relationship to this guide or business').count(),0);
   await page.getByText(/By submitting, I confirm I personally took this trip/).waitFor();
-  assert.equal(await page.getByLabel('Safety',{exact:true}).inputValue(),'4');
-  assert.equal(await page.getByLabel('Organization',{exact:true}).inputValue(),'value:3');
+  assert.equal(await detailAnswer(page,'Safety'),'4');
+  assert.equal(await detailAnswer(page,'Organization'),'3');
   assert.equal(await page.getByLabel('How many fish did your group land?',{exact:false}).inputValue(),'0');
   await openDetail(page,'Guide and catch ratings');await page.getByText('More ratings (optional)',{exact:true}).click();
-  assert.equal(await page.getByLabel('Communication',{exact:true}).inputValue(),'2');
+  assert.equal(await detailAnswer(page,'Communication'),'2');
   await page.getByText('Tell us more',{exact:true}).click();
   assert.equal(await page.getByLabel('Trip month (optional)').inputValue(),'2026-07');
   assert.equal(await page.getByLabel('Trip intensity (optional)').inputValue(),'3');
@@ -318,7 +330,8 @@ test('phone review drafts survive interruption, reload and auth refresh without 
   assert.equal(await page.getByLabel('What duration did you agree on, in minutes?',{exact:true}).inputValue(),'value');
   assert.equal(await page.getByLabel('Minutes',{exact:true}).inputValue(),'');
   await page.getByLabel('What duration did you agree on, in minutes?',{exact:true}).selectOption('');
-  assert.equal(attempts.length,0,'restoring an unfinished draft must not submit it');
+  await page.locator('#your-submissions').getByText('rejected',{exact:true}).waitFor();
+  assert.equal(attempts.length,0,'an earlier rejection keeps the fresh draft editable on reload');
 
   // Simulate browser lifecycle notifications and Supabase's same-account refocus notifications.
   // Real iOS process eviction is represented separately by a complete page reload above.
@@ -357,12 +370,14 @@ test('phone review drafts survive interruption, reload and auth refresh without 
   assert.equal(await submit.isDisabled(),true);
   assert.equal(await text.inputValue(),expectedText);
   await check.click();
-  await page.getByText('No review was found. You can submit your draft again.').waitFor();
+  await page.getByText('You can submit your draft again.',{exact:true}).waitFor();
   assert.equal(attempts.length,1);
   await submit.click();
   await page.locator('#your-submissions').getByText('Your review is published.').waitFor();
   assert.deepEqual(attempts.slice(0,2),[0,1].map(()=>({actor:reviewer,source:first,body:expectedText})));
   assert.deepEqual(await draftEntries(),[],'a confirmed receipt clears the saved draft');
+  assert.equal(await page.locator('#your-submissions').getByText('rejected',{exact:true}).count(),1,'the earlier rejection appears once beside the active review');
+  assert.equal(await submit.count(),0,'a published replacement keeps its usual edit flow');
 
   await fill(second,'A review saved before its response arrived.');
   await submit.click();
