@@ -12,15 +12,22 @@ const code = path => read(path).replace(/^\s*\/\/.*$/gm, '');
 
 test('/search: a question goes to ask-anything only with q (and a state page scope), read as a question and NOT read cleanly, or about conditions', () => {
   const page = code('app/search/page.tsx');
-  const ask = page.indexOf('(asksConditions(asked) || operatorPlan(asked).specialty || (isQuestionLike(asked)');
+  const ask = page.indexOf('(asksConditions(asked) || (await operatorFacts()).operatorPlan(asked).specialty || (isQuestionLike(asked)');
   const plain = page.indexOf('if (query.q && dropped.length === 0 && Object.keys(raw).every((key) => key === \'q\'))');
   assert.ok(ask > 0 && plain > ask, 'the ask branch runs first and the original phrase branch is still there, unchanged');
   // Patch 56: or a question about conditions at a covered water ("Kenai flows"), which a plain place alone never is.
-  assert.match(page, /Object\.keys\(raw\)\.every\(\(key\) => key === 'q' \|\| key === 'scope'\)\s*&& \(asksConditions\(asked\) \|\| operatorPlan\(asked\)\.specialty \|\| \(isQuestionLike\(asked\) && !interpretPhrase\(query\.q, scopedRecords\(\), scopeGeo, captain\)\.clean\)\)\)/);
+  assert.match(page, /Object\.keys\(raw\)\.every\(\(key\) => key === 'q' \|\| key === 'scope'\)\s*&& \(asksConditions\(asked\) \|\| \(await operatorFacts\(\)\)\.operatorPlan\(asked\)\.specialty \|\| \(isQuestionLike\(asked\) && !interpretPhrase\(query\.q, scopedRecords\(\), scopeGeo, captain\)\.clean\)\)\)/);
   assert.match(page, /if \(ask\.status === 'ok'\) \{/, 'flag off or rate limited: the ordinary search answers');
   // The original redirect for a clean phrase and the canonical redirect are untouched.
   assert.match(page, /if \(read\.clean\) \{\s*const target = scopedUrl\(read\.query\);\s*if \(target !== scopedUrl\(query\)\) redirect\(target\);/);
   assert.match(page, /const clean = note \? undefined : canonicalRedirect\(raw, query, dropped\);/);
+});
+
+test('/search loads the Guide Finder indexes only for a search with words, never to browse', () => {
+  const page = code('app/search/page.tsx');
+  assert.doesNotMatch(page, /^import .*guide-finder\/(?:service|operator-facts)/m);
+  assert.match(page, /const guideFinder = \(\) => import\('@\/lib\/guide-finder\/service'\);/);
+  assert.match(page, /const operatorFacts = \(\) => import\('@\/lib\/guide-finder\/operator-facts'\);/);
 });
 
 test('the home and state search boxes are unchanged GET forms to /search (no script added to them)', () => {

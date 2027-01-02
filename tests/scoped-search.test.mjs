@@ -420,3 +420,19 @@ test('phrase: a place with a state name in it is kept when the other words match
   // "Walker Lake" is its own water, so the state after it is the state.
   assert.equal(read_('Walker Lake Nevada').query.scope.name, 'Nevada');
 });
+
+test('a browse is in name order, and a place name in a query must be carried whole', () => {
+  const g = {regions: ['South'], stateRegion: {Kentucky: 'South', Ohio: 'South'}};
+  const record = (id, name, hay) => ({id, source: 'national', href: '/x/' + id, name, state: 'Kentucky', species: [], waterTypes: [], hay});
+  const list = [
+    record('d', 'Zed Guides', 'zed guides | kentucky | barkley lake'),
+    record('c', 'The Alpha Charters, LLC', 'the alpha charters llc | kentucky lake'),
+    record('b', 'Capt. Mike', 'capt mike | lake erie'),
+    record('a', 'Alpha Charters', 'alpha charters | lake barkley | erie county'),
+  ];
+  const ids = q => core.runScopedSearch(list, g, {...core.DEFAULT_QUERY, q}, {recover: false}).ids;
+  assert.deepEqual(ids(''), ['a', 'c', 'b', 'd'], 'by name key ("The", "Capt." and "LLC" left out), then id');
+  assert.deepEqual(ids('kentucky lake'), ['c'], 'not every lake in Kentucky');
+  assert.deepEqual(ids('lake erie'), ['b'], 'not "lake" and "erie" apart');
+  assert.deepEqual(ids('lake'), ['a', 'c', 'b', 'd'], 'one ordinary word stays loose');
+});

@@ -311,3 +311,18 @@ test('bare names, broad requests and explicit filters take the correct public se
   assert.equal(scoped.props.result.total, 0);
   assert.equal(scoped.props.namesakes, undefined);
 });
+
+test('/search reads at most one question length of a very long q', async () => {
+  const seen = [];
+  const page = load('app/search/page.tsx', {
+    'next/headers': {headers: async () => new Headers()},
+    'next/navigation': {redirect: href => { throw new Error('redirect ' + href); }},
+    '@/components/AskAnswer': {__esModule: true, default: () => null},
+    '@/lib/guide-finder/service': {askSearch: async text => { seen.push(text.length); return {status: 'off'}; }},
+    '@/lib/guide-finder/operator-facts': {operatorPlan: text => { seen.push(text.length); return {specialty: true}; }},
+    '@/lib/scoped-search/captain-live': {captainFacts: async () => undefined},
+    '@/lib/guide-premium/sponsored-search': {sponsoredNationalCards: async () => undefined},
+  });
+  await page.default({searchParams: Promise.resolve({q: 'zqx '.repeat(3500)})}).catch(error => assert.match(error.message, /^redirect /));
+  assert.ok(seen.length === 2 && seen.every(length => length <= 300), JSON.stringify(seen));
+});
