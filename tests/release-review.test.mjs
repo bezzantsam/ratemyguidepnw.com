@@ -304,7 +304,7 @@ test('profile and moderation switches individually, with missing dependencies an
     const claims=on('RMG_CLAIMS_ENABLED'), visible=on('NEXT_PUBLIC_RMG_CLAIMS_ENABLED'), wa=claims&&on('RMG_WA_CLAIMS_ENABLED');
     const booking=on('RMG_PREMIUM_BOOKING_ENABLED'), photos=on('RMG_GUIDE_PHOTOS_ENABLED');
     const gates={reviews:ui,claims:visible,instantPublication:on('RMG_INSTANT_REVIEWS_ENABLED'),
-      legacyLivePublication:on('RMG_LEGACY_LIVE_REVIEWS_ENABLED'),tripFeatures:on('RMG_TRIP_FEATURES_ENABLED'),
+      legacyLivePublication:on('RMG_LEGACY_LIVE_REVIEWS_ENABLED'),tripFeatures:on('RMG_TRIP_FEATURES_ENABLED'),smokingQuestion:on('RMG_GUIDE_SMOKED_QUESTION_ENABLED'),
       photos:claims&&visible&&photos,trips:on('RMG_GUIDE_OFFERINGS_ENABLED'),amenities:on('RMG_GUIDE_AMENITIES_ENABLED'),
       equipment:on('RMG_OWNER_EQUIPMENT_UPDATES_ENABLED')&&on('RMG_TRIP_DISCOVERY_ENABLED'),premium:visible&&claims&&booking};
     assert.deepEqual(f,gates);
@@ -315,6 +315,7 @@ test('profile and moderation switches individually, with missing dependencies an
     for(const page of [orPage,usPage,waPage]){
       const western=page===waPage;
       const claim=page.find(n=>n.type==='ClaimProfile'), reviews=page.find(n=>n.type==='GuideEngagement');
+      if(reviews)assert.equal(reviews.props.smokingQuestionEnabled,on('RMG_GUIDE_SMOKED_QUESTION_ENABLED'));
       assert.equal(!!reviews,western?api&&on('RMG_WA_CATALOG_REVIEWS_ENABLED'):ui);
       assert.equal(!!claim,western?wa:visible);
       if(!claim)continue;

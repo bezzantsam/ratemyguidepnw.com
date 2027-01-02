@@ -3,7 +3,7 @@
 import {Fragment,useId} from 'react';
 import {saltwaterFirstSpecies,selectableSpeciesLabels,speciesChoiceLabel,updateSpeciesChoice} from '../../lib/trip-features/catalog.mjs';
 import StarRating from './StarRating';
-import {BOAT_AMENITY_FIELDS,CATCH_CARE_FIELDS,FISH_LANDED_MAX,REVIEW_SPECIES,selectedSpecies,TRIP_FIELDS,isTripHighlight,type TripDraft,type TripField} from './trip-responses';
+import {BOAT_AMENITY_FIELDS,CATCH_CARE_FIELDS,FISH_LANDED_MAX,GUIDE_SMOKED_FIELD,REVIEW_SPECIES,selectedSpecies,TRIP_FIELDS,isTripHighlight,type TripDraft,type TripField} from './trip-responses';
 
 /** Optional, versioned questions; the caller must validate before submission. */
 export function TripDetails({draft,onChange,children,showBoatAmenities=true,inlineFields=[],inlineQuestions}:{draft:TripDraft;onChange:(draft:TripDraft)=>void;children?:React.ReactNode;inlineQuestions?:React.ReactNode;inlineFields?:readonly TripField[];showBoatAmenities?:boolean}) {
@@ -21,7 +21,7 @@ export function TripDetails({draft,onChange,children,showBoatAmenities=true,inli
 }
 
 // Earlier effort responses remain in the draft without asking for the typed effort rating twice.
-const otherTripFields=TRIP_FIELDS.filter(field=>field.key!=='effort'&&!isTripHighlight(field.key)&&!CATCH_CARE_FIELDS.includes(field));
+const otherTripFields=TRIP_FIELDS.filter(field=>field.key!=='effort'&&field!==GUIDE_SMOKED_FIELD&&!isTripHighlight(field.key)&&!CATCH_CARE_FIELDS.includes(field));
 const tripFieldsWithoutBoatAmenities=otherTripFields.filter(field=>!BOAT_AMENITY_FIELDS.includes(field));
 
 export function TripFields({fields,draft,onChange,afterSetting}:{

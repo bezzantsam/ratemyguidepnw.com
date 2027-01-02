@@ -98,6 +98,19 @@ if [[ ${1:-} == --helpful-votes ]]; then
 fi
 "${ps[@]}" --file="$root/tests/backend-launch/automatic-review-publication-v1.sql"
 "${ps[@]}" --file="$root/tests/backend-launch/review-trip-details-v2.sql"
+# Rehearse the smoking question on top of catch care: install, exercise, undo, then install again.
+"${ps[@]}" --single-transaction --file="$root/supabase/review-candidates/review-catch-care-v3.sql"
+smoked="$root/supabase/review-candidates/review-guide-smoked-v1"
+trip_functions="SELECT md5(pg_get_functiondef('rmg_private.valid_trip_responses(jsonb)'::regprocedure)||pg_get_functiondef('rmg_private.retain_trip_details_v2()'::regprocedure));"
+before=$("${ps[@]}" -qAt --command="$trip_functions")
+"${ps[@]}" --single-transaction --file="$smoked.sql"
+"${ps[@]}" --file="$root/tests/backend-launch/review-guide-smoked-v1.sql"
+"${ps[@]}" --single-transaction --file="$smoked-rollback.sql"
+if [[ "$before" != "$("${ps[@]}" -qAt --command="$trip_functions")" ]]; then
+  echo 'The smoking question rollback did not restore the original functions.' >&2
+  exit 1
+fi
+"${ps[@]}" --single-transaction --file="$smoked.sql"
 "${ps[@]}" --file="$root/tests/backend-launch/automatic-review-publication-rollback-before.sql" \
  --file="$root/supabase/review-candidates/automatic-review-publication-v1-rollback.sql" \
  --file="$root/tests/backend-launch/automatic-review-publication-rollback-after.sql"

@@ -263,3 +263,23 @@ test('a shared review water keeps the old reach on edit and defaults a fresh cho
  state().props.onChange({target:{value:'WA'}});
  assert.equal(saved,'wa-columbia-river');
 });
+
+test('the smoking answer keeps yes, no and not sure apart and never appears among the extra questions',()=>{
+  const details=compile('components/launch/TripDetails.tsx',{'./StarRating':{default:StarRating},'../../lib/trip-features/catalog.mjs':tripCatalog,
+    react:{useId:()=>':test:'},'./trip-responses':model});
+  const control=find(details.TripFields({fields:[model.GUIDE_SMOKED_FIELD],draft:{},onChange(){}}),node=>node.type==='select');
+  assert.equal(control.props.value,'');
+  assert.deepEqual(Array.from(control.props.children.flat(Infinity).filter(Boolean),option=>option.props.children),['Not answered','Yes','No','Not sure']);
+  for(const [value,label] of [['yes','Yes'],['no','No'],['unsure','Not sure']]){
+    const doc=model.encodeTripResponses({guide_smoked:'value:'+value}).value;
+    assert.deepEqual(plain(doc),{version:3,answers:{guide_smoked:{state:'answered',value}}});
+    assert.deepEqual(plain(model.decodeTripResponses(doc)),{guide_smoked:'value:'+value});
+    assert.deepEqual(Array.from(model.describeTripResponses(doc)),['Did the guide smoke during your trip? '+label]);
+  }
+  assert.ok(model.encodeTripResponses({guide_smoked:'na'}).error);
+  assert.equal(model.decodeTripResponses({version:2,answers:{guide_smoked:{state:'answered',value:'no'}}}),null);
+  const more=details.TripDetails({draft:{},onChange(){}});
+  const listed=[];
+  (function walk(node){if(!node||typeof node!=='object')return;if(node.type===details.TripFields)listed.push(...node.props.fields);[node.props?.children].flat(Infinity).forEach(walk)})(more);
+  assert.ok(listed.length);assert.equal(listed.includes(model.GUIDE_SMOKED_FIELD),false);
+});

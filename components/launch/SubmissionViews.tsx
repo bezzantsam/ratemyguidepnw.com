@@ -12,7 +12,7 @@ import {REVIEW_DIMENSIONS, type ReviewDimension, type ReviewDimensions, type Rev
 import {suggestedTripGear} from '../../lib/trip-features/context-options.mjs';
 import {projectFishingOptionIds} from '../../lib/captain-fishing/catalog.mjs';
 import {TripDetails,TripFields} from './TripDetails';
-import {BOAT_AMENITY_FIELDS,FISH_LANDED_FIELD,REVIEW_TRIP_RATINGS,TRIP_FIELDS,selectedSpecies,decodeTripResponses,encodeTripResponses,isTripHighlight} from './trip-responses';
+import {BOAT_AMENITY_FIELDS,FISH_LANDED_FIELD,GUIDE_SMOKED_FIELD,REVIEW_TRIP_RATINGS,TRIP_FIELDS,selectedSpecies,decodeTripResponses,encodeTripResponses,isTripHighlight,type TripDraft} from './trip-responses';
 import {clearReviewDraft,clearStarterRating,readReviewDraft, restoreReviewSurvey,reviewDraftStorageKey,saveReviewDraft,type ReviewDraftScope,type SavedReviewDraft} from './review-draft-storage';
 
 type SubmitReview = (draft: ReviewDraft, requestId?: string) => Promise<SubmissionReceipt>;
@@ -72,12 +72,14 @@ function initialReviewForm(initial?: ReviewDraft): SavedReviewDraft {
   };
 }
 
-export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripResponses=false, allowTripFeatures=false, allowNamedWater=false, charter=false, writeAvailable=true, initial, mode='review', draftScope, priorRevisionId, onClose, listedTripDetails, instantPublication=false, legacyLivePublication=false}: {
+export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripResponses=false, allowTripFeatures=false, allowNamedWater=false, allowSmokingQuestion=false, charter=false, writeAvailable=true, initial, mode='review', draftScope, priorRevisionId, onClose, listedTripDetails, instantPublication=false, legacyLivePublication=false}: {
   onSubmit: SubmitReview;
   onCheckBeforeRetry?: (priorRevisionId?: string | null) => Promise<ReviewRetryStatus>;
   allowTripResponses?: boolean;
   allowTripFeatures?: boolean;
   allowNamedWater?:boolean;
+  /** Off until the review validator accepts the answer. A saved answer always stays editable. */
+  allowSmokingQuestion?:boolean;
   charter?:boolean;
   writeAvailable?: boolean;
   initial?: ReviewDraft;
@@ -121,11 +123,13 @@ export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripRespons
     boatType:features?.boat?.model,charter});
   const inlineSonar=suggestions.includes('forward-facing-sonar');
   const inlineRestroom=canEditFishing&&suggestions.includes('onboard-restroom');
-  const inlineFields=TRIP_FIELDS.filter(field=>inlineSonar&&(field.key==='forward_sonar'||field.requiresSonarUse)||
+  const inlineFields=TRIP_FIELDS.filter(field=>inlineSonar&&SONAR_FIELDS.includes(field)||
     field.key==='boat_heat'&&suggestions.includes('heated-boat')||field.key==='boat_cover'&&suggestions.includes('covered-boat'));
-  const advancedBoatFields=BOAT_AMENITY_FIELDS.filter(field=>!inlineFields.includes(field));
+  // Sonar is asked once: beside the suggestions when the trip calls for it, otherwise with the boat and electronics.
+  const singleSonar=canEditFishing&&!!tripDraft;
+  const equipmentFields=[...BOAT_AMENITY_FIELDS,...SONAR_FIELDS].filter(field=>!inlineFields.includes(field));
   const reportedSonar=features?.gearIds?.some(id=>projectFishingOptionIds([id],'gear').includes('forward-facing-sonar'));
-  const surveyForPrompts=tripDraft&&inlineSonar&&reportedSonar&&!tripDraft.forward_sonar?{...tripDraft,forward_sonar:'value:used'}:tripDraft;
+  const surveyForPrompts=tripDraft&&(inlineSonar||singleSonar)&&reportedSonar&&!tripDraft.forward_sonar?{...tripDraft,forward_sonar:'value:used'}:tripDraft;
   // A national card (US) links its owner's published trips the same way an Oregon listing does.
   const canLinkEquipmentTrip=canEditFishing&&!!draftScope;
   const savedEquipmentTrip=initial?.equipmentTrip??null;
@@ -320,6 +324,17 @@ export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripRespons
       clearOnboardRestroom:typeof initial?.tripFeatures?.onboardRestroom==='boolean'&&value.onboardRestroom===undefined&&
         (values.clearOnboardRestroom||typeof features?.onboardRestroom==='boolean')?true:undefined});
   }
+  function changeSurvey(next:TripDraft){
+    const sonarChanged=next.forward_sonar!==surveyForPrompts?.forward_sonar;
+    const patch={...next};
+    // A saved gear checkbox already reports that the sonar was used. Record that as an answer only once a follow-up needs it.
+    if(!sonarChanged&&!tripDraft?.forward_sonar&&!SONAR_FIELDS.some(field=>field.requiresSonarUse&&next[field.key]))delete patch.forward_sonar;
+    if(sonarChanged&&reportedSonar&&next.forward_sonar!=='value:used'&&features){
+      const gearIds=features.gearIds?.filter(id=>!projectFishingOptionIds([id],'gear').includes('forward-facing-sonar'));
+      const remaining={...features};if(gearIds?.length)remaining.gearIds=gearIds;else delete remaining.gearIds;
+      updateInput({tripDraft:patch,tripFeatures:Object.keys(remaining).length?remaining:null});
+    }else updateInput({tripDraft:patch});
+  }
   const restroomQuestion=<RestroomQuestion role="angler" value={features?.onboardRestroom} onChange={answer=>{
     const next={...features};
     if(answer===undefined)delete next.onboardRestroom;else next.onboardRestroom=answer;
@@ -340,6 +355,7 @@ export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripRespons
       <select id={`${prefix}-again`} value={wouldBookAgain} onChange={event=>updateInput({wouldBookAgain:event.target.value})}>
         <option value="" disabled={mode==='revision'&&initial?.wouldBookAgain!=null}>Not answered</option><option value="yes">Yes</option><option value="no">No</option>
       </select>
+      {allowTripResponses&&tripDraft&&(allowSmokingQuestion||!!tripDraft.guide_smoked)&&<TripFields fields={smokingFields} draft={tripDraft} onChange={tripDraft=>updateInput({tripDraft})}/>}
       <details><summary>Guide and catch ratings</summary>
       <ReviewDimensionFields ratings={ratings} onChange={(key,value)=>{
         const next={...latest.current.values.ratings};
@@ -353,8 +369,8 @@ export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripRespons
       {canEditFeatures&&<details onToggle={event=>{if(event.currentTarget.open)setEquipmentOpened(true)}}>
         <summary>{canEditFishing?'Boat, electronics and fishing details':'Equipment, ports, prices and catch'}</summary>
         {equipmentOpened&&<><TripFeaturesEditor role="angler" value={features??{}} allowObservedFishing={canEditFishing}
-          allowObservedMonth={!useLegacyMonth} inlineRestroom={inlineRestroom} inlineSonar={inlineSonar}
-          boatAmenities={canEditFishing&&tripDraft&&<TripFields fields={advancedBoatFields} draft={tripDraft} onChange={tripDraft=>updateInput({tripDraft})}/>}
+          allowObservedMonth={!useLegacyMonth} inlineRestroom={inlineRestroom} inlineSonar={inlineSonar||singleSonar}
+          boatAmenities={singleSonar&&surveyForPrompts&&<TripFields fields={equipmentFields} draft={surveyForPrompts} onChange={changeSurvey}/>}
           onChange={changeFeatures}/>
         {canLinkEquipmentTrip&&draftScope&&<EquipmentTripPicker
           source={{jurisdiction:draftScope.jurisdiction,sourceId:draftScope.sourceId}}
@@ -364,19 +380,9 @@ export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripRespons
         </>}
       </details>}
       {allowTripResponses && tripDraft && <TripDetails draft={tripDraft} showBoatAmenities={!canEditFishing} onChange={tripDraft=>updateInput({tripDraft})}
-        inlineFields={inlineFields} inlineQuestions={(inlineFields.length>0||inlineRestroom&&!charter)&&<fieldset>
+        inlineFields={singleSonar?[...inlineFields,...SONAR_FIELDS]:inlineFields} inlineQuestions={(inlineFields.length>0||inlineRestroom&&!charter)&&<fieldset>
           <legend>Suggested trip details</legend>
-          {surveyForPrompts&&<TripFields fields={inlineFields} draft={surveyForPrompts} onChange={next=>{
-            const sonarChanged=next.forward_sonar!==surveyForPrompts.forward_sonar;
-            // A pre-existing gear checkbox is also a report that the sonar was used.
-            const patch={...next};
-            if(!sonarChanged&&!tripDraft.forward_sonar)delete patch.forward_sonar;
-            if(sonarChanged&&reportedSonar&&next.forward_sonar!=='value:used'&&features){
-              const gearIds=features.gearIds?.filter(id=>!projectFishingOptionIds([id],'gear').includes('forward-facing-sonar'));
-              const remaining={...features};if(gearIds?.length)remaining.gearIds=gearIds;else delete remaining.gearIds;
-              updateInput({tripDraft:patch,tripFeatures:Object.keys(remaining).length?remaining:null});
-            }else updateInput({tripDraft:patch});
-          }}/>}
+          {surveyForPrompts&&<TripFields fields={inlineFields} draft={surveyForPrompts} onChange={changeSurvey}/>}
           {inlineRestroom&&!charter&&restroomQuestion}
         </fieldset>}>
         {canEditWater&&<FishingPlacePicker defaultState={draftScope?.jurisdiction==='US'?undefined:draftScope?.jurisdiction} value={(values.tripWaterwayId===undefined?initial?.tripWaterwayId:values.tripWaterwayId)??null}
@@ -427,6 +433,8 @@ export function ReviewSubmission({onSubmit, onCheckBeforeRetry, allowTripRespons
 }
 
 const catchFields=[FISH_LANDED_FIELD];
+const smokingFields=[GUIDE_SMOKED_FIELD];
+const SONAR_FIELDS=TRIP_FIELDS.filter(field=>field.key==='forward_sonar'||field.requiresSonarUse);
 
 function ReviewDimensionFields({ratings,onChange,children}:{
   ratings:ReviewDimensions;
