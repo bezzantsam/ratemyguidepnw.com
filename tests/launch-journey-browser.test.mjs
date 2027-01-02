@@ -13,7 +13,8 @@ const tokens={[reviewer]:jwt(reviewer),[operator]:jwt(operator),[reporter]:jwt(r
 
 // Detail ratings are star groups. Each star reads "4 of 5" so it is never mistaken for the overall "4 stars".
 const detailStar=(root,label,score)=>root.getByRole('group',{name:label,exact:true}).getByRole('radio',{name:`${score} of 5`,exact:true});
-const detailAnswer=(root,label)=>root.getByRole('group',{name:label,exact:true}).locator('input:checked').evaluateAll(items=>items[0]?.value??'');
+// Restored answers are also read while their section is closed.
+const detailAnswer=(root,label)=>root.getByRole('group',{name:label,exact:true,includeHidden:true}).evaluate(group=>group.querySelector('input:checked')?.value??'');
 const clearDetail=(root,label)=>root.getByRole('button',{name:`Clear ${label}`,exact:true}).click();
 
 async function openDetail(root, label) {
