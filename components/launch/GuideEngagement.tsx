@@ -21,6 +21,10 @@ import type {ReviewDraft} from './submission-model';
 type DetailsState={status:'loading'|'error'}|{status:'ready';value:OwnerDetails|null};
 type OwnReviewState={status:'loading'|'error'}|{status:'ready';review:OwnStatus|null};
 type RevisionWrite={epoch:number;accountId:string;editorId:number};
+// A rejected review stays in the author's history but does not use up their one review for this guide.
+function blocksNewReview(review:OwnStatus|null):review is OwnStatus {
+  return review!==null&&review.status!=='rejected';
+}
 function latestEdit(items:readonly OwnSubmission[],reviewId:string) {
   return items.find(item=>item.kind==='revision'&&item.reviewId===reviewId);
 }
@@ -93,7 +97,7 @@ export function GuideEngagement({source,profilePath,guideName,businessName,revie
       if(epoch===availabilityEpoch.current)setWriteReady('error');
     }
   },[api,stableSource,washington]);
-  const loadOwnReview=useCallback(async(epoch=authEpoch.current)=>{setOwnReview({status:'loading'});try{const review=await api.ownReviewForGuide(stableSource);if(epoch===authEpoch.current){if(review&&reviewAccountRef.current){clearReviewDraft({...stableSource,accountId:reviewAccountRef.current});clearStarterRating(stableSource);setStarterRating('');}setOwnReview({status:'ready',review})}}catch{if(epoch===authEpoch.current)setOwnReview({status:'error'})}},[api,stableSource]);
+  const loadOwnReview=useCallback(async(epoch=authEpoch.current)=>{setOwnReview({status:'loading'});try{const review=await api.ownReviewForGuide(stableSource);if(epoch===authEpoch.current){if(blocksNewReview(review)&&reviewAccountRef.current){clearReviewDraft({...stableSource,accountId:reviewAccountRef.current});clearStarterRating(stableSource);setStarterRating('');}setOwnReview({status:'ready',review})}}catch{if(epoch===authEpoch.current)setOwnReview({status:'error'})}},[api,stableSource]);
   function recordWriteFailure(error:unknown){
     if(!(error instanceof LaunchClientError))return;
     const closed=error.code==='launch_unavailable'||
@@ -159,6 +163,8 @@ export function GuideEngagement({source,profilePath,guideName,businessName,revie
   },[linkedId,listReady,guideKey,reviews.status]);
   const own=(submissions??[]).filter(item=>item.identities.some(identity=>identity.jurisdiction===source.jurisdiction&&identity.sourceId===source.sourceId));
   const existingReview=ownReview.status==='ready'?ownReview.review:null;
+  const hasActiveReview=blocksNewReview(existingReview);
+  const history=own.filter(item=>item.kind!=='review'||(item.status==='rejected'&&item.id!==existingReview?.id));
   const pendingRevision=existingReview&&own.some(item=>item.kind==='revision'&&item.reviewId===existingReview.id&&item.status==='pending');
   const availabilityError=writeReady==='error'||reviews.status==='error';
   const availabilityMessage=writeReady===null||reviews.status==='loading'
@@ -180,7 +186,7 @@ export function GuideEngagement({source,profilePath,guideName,businessName,revie
     }
   }
   const offerReview = canReview && !!page;
-  const inviteFirst = offerReview && (session==='signed_out' || (session==='signed_in' && ownReview.status==='ready' && !existingReview));
+  const inviteFirst = offerReview && (session==='signed_out' || (session==='signed_in' && ownReview.status==='ready' && !hasActiveReview));
   function refreshPublication(epoch=authEpoch.current){
     if(epoch===authEpoch.current)setPublishedVersion(version=>version+1);
     notifyGuideRatingChange(stableSource);
@@ -284,7 +290,7 @@ export function GuideEngagement({source,profilePath,guideName,businessName,revie
     const epoch=authEpoch.current;
     const existing=await reviewApi.ownReviewForGuide(stableSource);
     if(epoch!==authEpoch.current)throw new Error('Review account changed');
-    if(existing){
+    if(blocksNewReview(existing)){
       if(reviewAccount)clearReviewDraft({...stableSource,accountId:reviewAccount});
       setOwnReview({status:'ready',review:existing});
       void loadSubmissions(0,epoch);
@@ -318,7 +324,7 @@ export function GuideEngagement({source,profilePath,guideName,businessName,revie
   return <>
     {compactProfile ? <section className="guide-actions" aria-label="Profile actions">
       <ProfileSharing profilePath={profilePath} guideName={guideName} reviewAvailable={offerReview}
-        primaryAction={page && existingReview
+        primaryAction={page && hasActiveReview
           ? <a className="button guide-rate" href="#your-submissions">View your review status</a>
           : offerReview
           ? <a className="button guide-rate" href="#write-review">Rate {reviewName}</a>
@@ -332,7 +338,7 @@ export function GuideEngagement({source,profilePath,guideName,businessName,revie
       {saveAction}
     </section> : <section className="section" aria-label={`Rate ${reviewName}`}>
       {canReview&&reviews.status==='ready'
-        ? existingReview
+        ? hasActiveReview
           ? <a className="button" href="#your-submissions">View your review status</a>
           : <a className="button" href="#write-review">Rate {reviewName}</a>
         : <><h2>Rate {reviewName}</h2><p role="status">{availabilityMessage}</p>{availabilityError&&<button type="button" onClick={()=>{void loadWriteReady();if(reviews.status==='error')void loadReviews()}}>Retry review availability</button>}</>}
@@ -356,7 +362,7 @@ export function GuideEngagement({source,profilePath,guideName,businessName,revie
       </>}
         {session==='loading'&&<p role="status">Checking your account…</p>}{session==='error'&&<p role="status">Your account status is temporarily unavailable.</p>}
         {session==='signed_in'&&<>{ownReview.status==='loading'&&<p role="status">Checking your review for this guide…</p>}{ownReview.status==='error'&&<><p role="status">Your review status is temporarily unavailable.</p><button type="button" onClick={()=>void loadOwnReview()}>Retry review status</button></>}
-          {reviewAccount&&ownReview.status==='ready'&&!existingReview&&(canReview||formActivated)&&<ReviewSubmission charter={charter} key={`${guideKey}:${reviewAccount}`} draftScope={{...stableSource,accountId:reviewAccount}} {...(listedTripDetails?{listedTripDetails}:{})} allowTripResponses allowTripFeatures={tripFeaturesEnabled&&instantPublication} allowNamedWater={namedWatersEnabled&&instantPublication} instantPublication={instantPublication} legacyLivePublication={legacyLivePublication} writeAvailable={canReview} onCheckBeforeRetry={checkBeforeRetry} onSubmit={submitFirstReview}/>}
+          {reviewAccount&&ownReview.status==='ready'&&!hasActiveReview&&(canReview||formActivated)&&<ReviewSubmission charter={charter} key={`${guideKey}:${reviewAccount}`} draftScope={{...stableSource,accountId:reviewAccount}} {...(listedTripDetails?{listedTripDetails}:{})} allowTripResponses allowTripFeatures={tripFeaturesEnabled&&instantPublication} allowNamedWater={namedWatersEnabled&&instantPublication} instantPublication={instantPublication} legacyLivePublication={legacyLivePublication} writeAvailable={canReview} onCheckBeforeRetry={checkBeforeRetry} onSubmit={submitFirstReview}/>}
           {!compactProfile&&writeReady===false&&<><p role="status">Reviews aren’t available for this guide right now.</p>{source.jurisdiction!=='WA'&&<button type="button" onClick={()=>void loadWriteReady()}>Check review availability</button>}</>}
           {!compactProfile&&writeReady==='error'&&<p role="status">We couldn’t check review availability. Try again before submitting.</p>}
           <section id="your-submissions"><h3>Your submissions</h3>{existingReview&&<div><p>Review: <strong>{existingReview.status}</strong></p><p>{existingReview.status==='pending'?'Your review is private and has not been published.':existingReview.status==='published'?'Your review is published.':existingReview.status==='removed'?'Your review is no longer published.':'Your review was not published.'}</p>{instantPublication&&canReview&&existingReview.status==='pending'&&<details>
@@ -373,7 +379,7 @@ export function GuideEngagement({source,profilePath,guideName,businessName,revie
                 const current=(await authClient?.auth.getSession())?.data.session;
                 return current?.user.id===reviewAccount?current.access_token:null;
               }} onChanged={()=>setPublishedVersion(version=>version+1)}/>
-          }{canReview&&existingReview.status==='published'&&!pendingRevision&&!more&&submissions!==null&&!statusError&&<button type="button" disabled={revisionBusy} onClick={()=>void editReview(existingReview.id)}>Edit your review</button>}{existingReview.status==='published'&&<p><a href={`#review-${existingReview.id}`}>View your published review</a></p>}{existingReview.status==='published'&&pendingRevision&&<p>Your earlier edit is private. The published review is unchanged.</p>}</div>}{statusError?<><p role="status">Your submission status is temporarily unavailable.</p><button type="button" onClick={()=>void loadSubmissions()}>Retry status</button></>:submissions===null?<p role="status">Loading your submissions…</p>:<>{own.filter(item=>item.kind!=='review').map(item=><div key={`${item.kind}:${item.id}`}><p>{item.kind==='revision'?'Review edit':'Claim request'}: <strong>{item.status}</strong></p><p>{nextSteps(item)}</p></div>)}{more&&<><p>Load the remaining submissions to check your full review history.</p><button type="button" onClick={()=>void loadSubmissions(nextOffset)}>Load more submissions</button></>}</>}
+          }{canReview&&existingReview.status==='published'&&!pendingRevision&&!more&&submissions!==null&&!statusError&&<button type="button" disabled={revisionBusy} onClick={()=>void editReview(existingReview.id)}>Edit your review</button>}{existingReview.status==='published'&&<p><a href={`#review-${existingReview.id}`}>View your published review</a></p>}{existingReview.status==='published'&&pendingRevision&&<p>Your earlier edit is private. The published review is unchanged.</p>}</div>}{statusError?<><p role="status">Your submission status is temporarily unavailable.</p><button type="button" onClick={()=>void loadSubmissions()}>Retry status</button></>:submissions===null?<p role="status">Loading your submissions…</p>:<>{history.map(item=><div key={`${item.kind}:${item.id}`}><p>{item.kind==='review'?'Earlier review':item.kind==='revision'?'Review edit':'Claim request'}: <strong>{item.status}</strong></p><p>{nextSteps(item)}</p></div>)}{more&&<><p>Load the remaining submissions to check your full review history.</p><button type="button" onClick={()=>void loadSubmissions(nextOffset)}>Load more submissions</button></>}</>}
             {revisionError&&<p role="alert">{revisionError}</p>}{revision&&reviewAccount&&<ReviewSubmission charter={charter} key={`${guideKey}:${reviewAccount}:${revision.id}:${revision.editorId}`} draftScope={{...stableSource,accountId:reviewAccount,reviewId:revision.id}} initial={revision.initial} mode="revision" {...(listedTripDetails?{listedTripDetails}:{})} allowTripResponses allowTripFeatures={tripFeaturesEnabled&&instantPublication} allowNamedWater={namedWatersEnabled&&instantPublication} instantPublication={instantPublication} legacyLivePublication={legacyLivePublication} writeAvailable={canReview} priorRevisionId={revision.priorRevisionId} onCheckBeforeRetry={checkRevisionBeforeRetry} onClose={()=>setRevision(null)} onSubmit={submitRevision}/>}
           </section>
         </>}
