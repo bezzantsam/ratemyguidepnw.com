@@ -9,5 +9,11 @@
       "codex/rmg-guide-search-corrections-20261117": false
     }
   },
+  "crons": [
+    {
+      "path": "/api/private/claim-alerts",
+      "schedule": "*/10 * * * *"
+    }
+  ],
   "installCommand": "node scripts/check-release-dependencies.mjs && npm ci --no-audit --no-fund"
 }

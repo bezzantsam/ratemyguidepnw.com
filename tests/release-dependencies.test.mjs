@@ -34,6 +34,26 @@ test('unversioned and local linked entries are refused',()=>fixture(({root,lock,
 test('insecure, credentialed, local and alternate registries are refused',()=>fixture(({root,lock,save})=>{for(const url of ['http://registry.npmjs.org/a.tgz','https://example.test/a.tgz','file:../package','https://user:pass@registry.npmjs.org/a.tgz','https://registry.npmjs.org/a.tgz?token=synthetic']){lock.packages['node_modules/example'].resolved=url;save();assert.throws(()=>run(root),/credential-free HTTPS/);}}));
 test('missing or malformed integrity metadata is refused',()=>fixture(({root,lock,save})=>{for(const integrity of [undefined,'sha1-aaaa','sha512-YQ==']){lock.packages['node_modules/example'].integrity=integrity;save();assert.throws(()=>run(root),/SHA-512/);}}));
 test('CLI succeeds offline and fails on missing lock without writing it',()=>fixture(({root})=>{let result=spawnSync(process.execPath,[checker],{cwd:root,encoding:'utf8'});assert.equal(result.status,0,result.stderr);assert.equal(JSON.parse(result.stdout).locked_packages,2);unlinkSync(join(root,'package-lock.json'));result=spawnSync(process.execPath,[checker],{cwd:root,encoding:'utf8'});assert.equal(result.status,1);assert.match(result.stderr,/Missing package-lock/)}));
+test('an override must be exact and must be what the lock really installs',()=>fixture(({root,pkg,lock,save})=>{
+ const nested='node_modules/example/node_modules/inner',entry=version=>({...lock.packages['node_modules/example'],version});
+ pkg.overrides={example:{inner:'1.2.3'}};save();assert.throws(()=>run(root),/inner under example does not match/);
+ lock.packages['node_modules/inner']=entry('1.2.3');save();assert.equal(run(root).locked_packages,3);
+ lock.packages[nested]=entry('1.0.0');save();assert.throws(()=>run(root),/does not match the package.json override/);
+ lock.packages[nested]=entry('1.2.3');save();assert.equal(run(root).locked_packages,4);
+ for(const version of ['^1.2.3','latest',{}]){pkg.overrides={example:{inner:version}};save();assert.throws(()=>run(root),/one exact version/);}
+ for(const overrides of [{inner:'1.2.3'},{absent:{inner:'1.2.3'}}]){pkg.overrides=overrides;save();assert.throws(()=>run(root),/must name a locked package/);}
+ pkg.overrides=[];save();assert.throws(()=>run(root),/must be an object/);
+}));
+// next 15 still declares postcss 8.4.31, which has four published advisories; 8.5.23 is the first version without them
+// and the one Next 16.5 ships. Remove the override once the installed next declares 8.5.23 or later itself.
+test('the postcss used by next is the patched one',()=>{
+ const pkg=JSON.parse(readFileSync('package.json','utf8')),packages=JSON.parse(readFileSync('package-lock.json','utf8')).packages;
+ assert.deepEqual(pkg.overrides,{next:{postcss:'8.5.23'}});
+ const copies=Object.entries(packages).filter(([name])=>name.endsWith('node_modules/postcss')).map(([,entry])=>entry.version);
+ assert.deepEqual(copies,['8.5.23']);
+ const [major,minor,patch]=packages['node_modules/next'].version.split('.').map(Number);
+ assert.ok(major===15&&minor===5&&patch>=31,'next 15.5.31 or a later 15.5 patch');
+});
 test('CI, Vercel and both snapshot modes use the frozen install contract',()=>{
  const read=p=>readFileSync(p,'utf8');const pkg=JSON.parse(read('package.json'));const config=JSON.parse(read('vercel.json'));
  assert.equal(pkg.scripts.prebuild,'node scripts/check-release-dependencies.mjs');

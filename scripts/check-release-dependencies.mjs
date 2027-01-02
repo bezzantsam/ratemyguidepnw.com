@@ -48,6 +48,17 @@ export function checkReleaseDependencies({root=process.cwd(),runtimeVersion=proc
  for(const name of Object.keys({...pkg.dependencies,...pkg.devDependencies,...pkg.optionalDependencies})){
   requireCondition(object(lock.packages[`node_modules/${name}`]),'The lockfile is missing a declared direct dependency.');
  }
+ // npm does not record overrides in the lockfile, so a lock regenerated without them would pass npm's own reading of
+ // the file here. Only the form {parent:{child:exact version}} is supported.
+ requireCondition(pkg.overrides===undefined||object(pkg.overrides),'package.json overrides must be an object.');
+ for(const [parent,children] of Object.entries(pkg.overrides??{})){
+  requireCondition(object(children)&&object(lock.packages[`node_modules/${parent}`]),'An override must name a locked package and its dependencies.');
+  for(const [child,version] of Object.entries(children)){
+   requireCondition(typeof version==='string'&&/^\d+\.\d+\.\d+$/.test(version),'An override must pin one exact version.');
+   const entry=lock.packages[`node_modules/${parent}/node_modules/${child}`]??lock.packages[`node_modules/${child}`];
+   requireCondition(entry?.version===version,`Lockfile ${child} under ${parent} does not match the package.json override.`);
+  }
+ }
  return {schema:'rmg-release-dependencies/1',node:runtimeVersion,node_major:NODE_MAJOR,lockfile_version:lock.lockfileVersion,locked_packages:count,lock_sha256:createHash('sha256').update(lockText).digest('hex')};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(resolve(process.argv[1])).href){
