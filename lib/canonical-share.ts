@@ -160,8 +160,11 @@ export function fishingTripPath(slug: FishingTripSlug) {
   return `/explore/${slug}` as const;
 }
 
+/** Fixed when the site is built: Vercel sets VERCEL_ENV for the build and the running server alike. */
+export const isProductionBuild = () => process.env.VERCEL_ENV === 'production';
+
 export function isProductionApex(host: string | null) {
-  return process.env.VERCEL_ENV === 'production' && host?.toLowerCase() === PUBLIC_HOST;
+  return isProductionBuild() && host?.toLowerCase() === PUBLIC_HOST;
 }
 
 export function isSearchPagePath(path: string) {
@@ -174,7 +177,7 @@ function shareMetadata(url: string, title: string, description: string) {
   return {
     title, description,
     // The request-time header excludes query variants and noncanonical hosts.
-    robots: process.env.VERCEL_ENV === 'production' ? null : {index: false, follow: false},
+    robots: isProductionBuild() ? null : {index: false, follow: false},
     alternates: {canonical: url},
     openGraph: {
       type: 'website' as const, url, title, description, siteName: BRAND_NAME,

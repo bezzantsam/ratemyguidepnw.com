@@ -1,11 +1,10 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { operatorPlan } from '@/lib/guide-finder/operator-facts';
 import AskAnswer from '@/components/AskAnswer';
 import { asksConditions, isQuestionLike } from '@/lib/ask-anything/detect';
+import { MAX_QUESTION_CHARS } from '@/lib/guide-finder/types';
 import { askResults } from '@/lib/ask-anything/results';
-import { askSearch } from '@/lib/guide-finder/service';
 import { ScopedSearchView } from '@/components/ScopedSearchView';
 import { canonicalRedirect, parseScopedQuery, resolveScope, scopedUrl, singleStateName } from '@/lib/scoped-search/core';
 import { captainFacts } from '@/lib/scoped-search/captain-live';
@@ -14,6 +13,11 @@ import { exactListingName, interpretPhrase, listingsCalled } from '@/lib/scoped-
 import { sponsoredNationalCards } from '@/lib/guide-premium/sponsored-search';
 
 type Params = Promise<Record<string, string | string[] | undefined>>;
+
+// Guide Finder's two indexes are 15 MB of server code, so they are loaded only when the box held words. A browse (the plain page, a
+// region or state link, a filter) starts without them.
+const guideFinder = () => import('@/lib/guide-finder/service');
+const operatorFacts = () => import('@/lib/guide-finder/operator-facts');
 
 // Every view of the search is a query string, so it is never an indexable page of its own (the
 // middleware already sends noindex for any URL with a query string). The canonical link is always the clean URL.
@@ -42,16 +46,17 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
   // Tillamook") is answered by the Guide Finder engine with review passages, scoped to the state page it came from, above the
   // guide cards. Only q (and a state page's scope) may be present, it must read as a question, and the phrase must NOT be read
   // cleanly as species + place + name: everything the box understood before goes on exactly as before.
-  const asked = typeof raw.q === 'string' ? raw.q.trim() : '';
+  // Cut to the longest question the answer reads, so a very long address cannot make the word readers below work through all of it.
+  const asked = typeof raw.q === 'string' ? raw.q.trim().slice(0, MAX_QUESTION_CHARS).trimEnd() : '';
   // Patch 56: a question about conditions at a covered water ("Kenai flows", "tides at Garibaldi today") is answered here too.
   // A name may contain a trip type or conditions term. When a bare query also
   // describes a broad trip, show the namesakes separately from filtered results.
   const exact = asked && exactListingName(asked, scopedRecords(), scopeGeo);
   const namesakes = !exact && asked && Object.keys(raw).length === 1 ? listingsCalled(asked, scopedRecords()) : undefined;
   if (asked && dropped.length === 0 && !exact && Object.keys(raw).every((key) => key === 'q' || key === 'scope')
-    && (asksConditions(asked) || operatorPlan(asked).specialty || (isQuestionLike(asked) && !interpretPhrase(query.q, scopedRecords(), scopeGeo, captain).clean))) {
+    && (asksConditions(asked) || (await operatorFacts()).operatorPlan(asked).specialty || (isQuestionLike(asked) && !interpretPhrase(query.q, scopedRecords(), scopeGeo, captain).clean))) {
     const pageState = singleStateName(query.scope);
-    const ask = await askSearch(asked, pageState, await headers());
+    const ask = await (await guideFinder()).askSearch(asked, pageState, await headers());
     if (ask.status === 'ok') {
       const read = interpretPhrase(query.q, scopedRecords(), scopeGeo, captain);
       // Patch 56: the guide cards follow the town's state, and a conditions answer lists the same guides it names.

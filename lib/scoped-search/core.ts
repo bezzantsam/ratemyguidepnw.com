@@ -408,15 +408,20 @@ const PLACE_NAMES = new Set(['lake erie', 'lake michigan', 'lake ontario', 'lake
 // A state's name inside a place name is one name: "Kentucky Lake" is not every lake in Kentucky.
 const STATE_WORD = '(?:alabama|alaska|arizona|arkansas|california|colorado|connecticut|delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|kentucky|louisiana|maine|maryland|massachusetts|michigan|minnesota|mississippi|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|virginia|washington|west virginia|wisconsin|wyoming)';
 const STATE_PLACE = new RegExp(`\\b(?:${STATE_WORD} (?:lake|sound|harbor|springs|river|city|beach|bay|inlet)|(?:lake|port|mount|arroyo) ${STATE_WORD})\\b`, 'g');
-function matchesWords(hay: string, words: readonly string[]): boolean {
-  for (const [name] of words.join(' ').matchAll(STATE_PLACE)) if (!(` ${hay} `).includes(` ${name} `)) return false;
-  if (words.length >= 2) {
-    for (let at = 1; at < words.length; at++) {
-      const pair = words[at - 1] + ' ' + words[at];
-      if (PLACE_NAMES.has(pair) && !(` ${hay} `).includes(` ${pair} `)) return false;
-    }
+/** The multi-word place names in a query, which a listing must carry whole. Worked out once per word list: a search tests thousands of listings with the same one. */
+const wholeNames = new WeakMap<readonly string[], readonly string[]>();
+function wholeNamesIn(words: readonly string[]): readonly string[] {
+  let names = wholeNames.get(words);
+  if (!names) {
+    const pairs = words.slice(1).map((word, at) => `${words[at]} ${word}`);
+    names = [...Array.from(words.join(' ').matchAll(STATE_PLACE), ([name]) => name), ...pairs.filter((pair) => PLACE_NAMES.has(pair))];
+    wholeNames.set(words, names);
   }
-  return words.every(word => hay.includes(word));
+  return names;
+}
+function matchesWords(hay: string, words: readonly string[]): boolean {
+  if (words.length === 0) return true;
+  return words.every((word) => hay.includes(word)) && wholeNamesIn(words).every((name) => ` ${hay} `.includes(` ${name} `));
 }
 
 /**
@@ -561,7 +566,7 @@ export function runScopedSearch(records: readonly ScopedRecord[], geo: ScopeGeo,
   const plan = planOf(query, captain);
   const words = plan.words;
   // A listing whose captain confirmed what was asked comes right after name matches, and says why.
-  const found: { record: ScopedRecord; met: number; score: number }[] = [];
+  const found: { record: ScopedRecord; met: number; score: number; key: string }[] = [];
   for (const original of records) {
     const match = matchingView(original, query, geo, plan, 'none');
     if (!match) continue;
@@ -570,10 +575,11 @@ export function runScopedSearch(records: readonly ScopedRecord[], geo: ScopeGeo,
     const reason = met.length && captain ? captain.reason(record.captainIds?.[0] ?? record.id, met).split(' · ').filter(Boolean).slice(0, MAX_CAPTAIN_REASONS).join(' · ') : '';
     // Finder shows the directory profile even when another state's checklist matched.
     const attribution = reason && record.stateCards?.length ? `${record.state} · ${reason}` : reason;
-    found.push({ record: attribution ? { ...record, captain: attribution } : record, met: reason ? met.length : 0, score: scoreOf(record, words) });
+    found.push({ record: attribution ? { ...record, captain: attribution } : record, met: reason ? met.length : 0, score: scoreOf(record, words), key: nameKey(record.name) });
   }
   const nameHit = (entry: { score: number }): number => (entry.score < 3 ? entry.score : 3);
-  found.sort((a, b) => nameHit(a) - nameHit(b) || b.met - a.met || nameKey(a.record.name).localeCompare(nameKey(b.record.name)) || a.record.id.localeCompare(b.record.id));
+  // The name key is part of each entry: working it out inside the comparison costs more than the rest of the search together.
+  found.sort((a, b) => nameHit(a) - nameHit(b) || b.met - a.met || a.key.localeCompare(b.key) || a.record.id.localeCompare(b.record.id));
   const matches = placeSponsored(found.map((entry) => entry.record), words, options.sponsored);
   const total = matches.length;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));

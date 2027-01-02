@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 const read=p=>readFileSync(p,'utf8');
 test('RMG homepage (patch 14, 46): default rating headline and search to /search, no promotion of the separate research product',()=>{
   const source=read('app/page.tsx');
@@ -48,4 +48,32 @@ test('automatic deployments are disabled for main and the listed work branches, 
     'codex/rmg-mobile-css-08':false,
     'codex/rmg-guide-search-corrections-20261117':false,
   });
+});
+test('every response carries the security headers',async()=>{
+  const {default:config}=await import('../next.config.ts');
+  const rules=await config.headers();
+  assert.equal(rules[0].source,'/:path*');
+  const headers=Object.fromEntries(rules[0].headers.map(({key,value})=>[key,value]));
+  assert.deepEqual(headers,{
+    'X-Content-Type-Options':'nosniff',
+    'Referrer-Policy':'strict-origin-when-cross-origin',
+    'X-Frame-Options':'DENY',
+    'Permissions-Policy':'camera=(), microphone=(), geolocation=(), payment=()',
+    'Content-Security-Policy':"frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'",
+  });
+  // These rules win over a route's own header, so the booking link's stricter value is the last rule.
+  assert.deepEqual(rules.slice(1),[{source:'/api/guide-premium/booking',headers:[{key:'Referrer-Policy',value:'no-referrer'}]}]);
+  assert.match(read('lib/premium-booking/handler.mjs'),/'Referrer-Policy':'no-referrer'/);
+  // The copy and share buttons need these two, so the policy must never switch them off.
+  assert.doesNotMatch(headers['Permissions-Policy'],/clipboard|web-share/);
+});
+// The headers above refuse these outright, so code that starts to use one has to change the policy in the same commit.
+test('no page uses what the security headers refuse',()=>{
+  const files=dir=>readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?files(dir+'/'+entry.name):/\.(?:tsx?|mjs)$/.test(entry.name)?[dir+'/'+entry.name]:[]);
+  for(const file of ['app','components','lib'].flatMap(files)){
+    const source=read(file);
+    assert.doesNotMatch(source,/<(?:iframe|object|embed|base)[\s>]/,file);
+    assert.doesNotMatch(source,/navigator\.(?:geolocation|mediaDevices)|PaymentRequest\(/,file);
+    assert.doesNotMatch(source,/<form\b[^>]*\baction=["'{`]+(?:https?:|mailto:|\/\/)/,file+': forms post to this site only');
+  }
 });
