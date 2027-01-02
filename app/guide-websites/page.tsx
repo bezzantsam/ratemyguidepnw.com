@@ -1,5 +1,6 @@
 import {publicPageMetadata} from '@/lib/canonical-share';
 import AdVisit from '@/components/AdVisit';
+import WebsiteExampleLink from '@/components/WebsiteExampleLink';
 import WebsitePlans from '@/components/WebsitePlans';
 
 export function generateMetadata() {
@@ -12,6 +13,7 @@ export default function GuideWebsites() {
     <h1>Get a website that books you direct.</h1>
     <p className="lead">We build it, host it and keep it updated. No setup fee.</p>
     <a className="website-offer-button" href="#website-request">Get my website</a>
+    <WebsiteExampleLink/>
     <WebsitePlans/>
     <AdVisit/>
   </main>;

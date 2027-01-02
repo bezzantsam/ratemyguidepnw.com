@@ -2,6 +2,7 @@
 
 import {useEffect,useId,useRef,useState,type FormEvent} from 'react';
 import AuthPanel from './AuthPanel';
+import WebsiteExampleLink from './WebsiteExampleLink';
 import {countOffer} from './offerCount';
 import {useAccountScope,type AccountScope} from './useAccountScope';
 import {AD_RETURN,WEBSITE_RETURN,adRequest} from '@/lib/website-plans/ad.mjs';
@@ -136,7 +137,8 @@ function RequestDraft({account}:{account:AccountScope}){
 
   if(sent)return <div className="website-request-done" role="status">
     <h4>Request received</h4>
-    <p>Thanks. We’ll email you with a plan and a quote. Nothing is charged until you approve it.</p>
+    <p>Thanks. We’ll personally review your request and email you a checkout link. Nothing is charged until you approve it.</p>
+    <WebsiteExampleLink/>
   </div>;
   if(!draft)return <p role="status">Loading…</p>;
   return <>

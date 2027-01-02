@@ -551,6 +551,7 @@ nav.crumbs, nav.state-regions, nav.state-jump, nav.state-links, nav.footer-state
 .website-plan h3 { margin-top: 0; }
 .website-plan-price { font-size: 1.15rem; margin-bottom: 2px; }
 .website-plan-price strong { font-size: 2rem; }
+.website-example-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .18em; }
 .website-plan-note { color: color-mix(in srgb, currentColor 70%, transparent); }
 .website-plan ul { padding-left: 20px; }
 .website-request-form { max-width: 560px; }
