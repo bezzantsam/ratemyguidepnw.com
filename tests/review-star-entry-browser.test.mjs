@@ -95,7 +95,7 @@ test('select a guide, confirm stars after sign-in and submit the stars alone', {
     const listed=form.getByText('This guide’s trips and gear (optional)',{exact:true});
     assert.equal(await listed.count(),0);
     await gear.click();await listed.waitFor();await gear.click();
-    assert.equal(await form.getByLabel('Safety',{exact:true}).isVisible(),false);
+    assert.equal(await form.getByRole('group',{name:'Safety',exact:true}).isVisible(),false);
     await more.click();
     await form.getByRole('button',{name:'Confirm and publish review'}).click();
     await callback.locator('#your-submissions').getByText('Your review is published.').waitFor();

@@ -102,6 +102,7 @@ export function engagementFlags(env: EngagementEnv) {
     instantPublication: env.RMG_INSTANT_REVIEWS_ENABLED === 'true',
     legacyLivePublication: env.RMG_LEGACY_LIVE_REVIEWS_ENABLED === 'true',
     tripFeatures: env.RMG_TRIP_FEATURES_ENABLED === 'true',
+    smokingQuestion: env.RMG_GUIDE_SMOKED_QUESTION_ENABLED === 'true',
     // Oregon: claimsEnabled && RMG_CLAIMS_ENABLED && RMG_GUIDE_PHOTOS_ENABLED; Premium: claimsEnabled && RMG_CLAIMS_ENABLED && pilot.
     photos: env.NEXT_PUBLIC_RMG_CLAIMS_ENABLED === 'true' && env.RMG_CLAIMS_ENABLED === 'true' && env.RMG_GUIDE_PHOTOS_ENABLED === 'true',
     trips: env.RMG_GUIDE_OFFERINGS_ENABLED === 'true',
@@ -155,7 +156,7 @@ export function ProfileEngagement({ profile, path, env }: { profile: NationalPro
   // Named-water and guide-listed-trip pickers cover Oregon and Washington only, so they stay off for a national card.
   return <GuideEngagement key={profile.id} compactProfile source={source} profilePath={path} guideName={profile.name}
     businessName={profile.name} instantPublication={flags.instantPublication} legacyLivePublication={flags.legacyLivePublication}
-    tripFeaturesEnabled={flags.tripFeatures} namedWatersEnabled={false} saveAction={save}>{claim}</GuideEngagement>;
+    tripFeaturesEnabled={flags.tripFeatures} namedWatersEnabled={false} smokingQuestionEnabled={flags.smokingQuestion} saveAction={save}>{claim}</GuideEngagement>;
 }
 
 export function ProfilePage({ data, profile, env = process.env }: { data: StateProfiles; profile: NationalProfile; env?: EngagementEnv }) {

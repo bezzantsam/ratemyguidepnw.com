@@ -36,6 +36,9 @@ const profile=source=>'/washington/'+source.sourceId;
 const known=new Set([charles.sourceId,andy.sourceId,held.sourceId,rod.sourceId]);
 const publicOps=new Set(['public_review_summaries','review_write_availability','public_reviews','review_detail','claim_availability','profile_details']);
 
+// Detail ratings are star groups. Each star reads "4 of 5" so it is never mistaken for the overall "4 stars".
+const detailStar=(root,label,score)=>root.getByRole('group',{name:label,exact:true}).getByRole('radio',{name:`${score} of 5`,exact:true});
+
 test('two separate unclaimed WA guides can be reviewed, with pending privacy and a held neighbor', {timeout:120000},async()=>{
   const browser=await chromium.launch({executablePath,headless:true});
   const calls=[];
@@ -128,20 +131,20 @@ test('two separate unclaimed WA guides can be reviewed, with pending privacy and
     assert.equal(await booking.getByRole('radio',{checked:true}).count(),0);
     assert.ok((await booking.boundingBox()).y<(await optional.boundingBox()).y);
     assert.equal(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
-    assert.deepEqual(await optional.getByRole('combobox').evaluateAll(items=>items.map(item=>item.value)),Array(4).fill(''));
+    assert.equal(await optional.locator('input:checked').count(),0);
     await phone.getByLabel('Overall quality').selectOption('5');
     await booking.getByRole('radio',{name:'Yes',exact:true}).focus();
     await phone.keyboard.press('ArrowRight');
     assert.equal(await booking.getByRole('radio',{name:'No',exact:true}).isChecked(),true);
-    await optional.getByLabel('Kindness',{exact:true}).selectOption('value:4');
-    await optional.getByLabel('Organization',{exact:true}).selectOption('value:3');
-    await optional.getByLabel('Finding fish',{exact:true}).selectOption('value:5');
+    await detailStar(optional,'Kindness',4).check();
+    await detailStar(optional,'Organization',3).check();
+    await detailStar(optional,'Finding fish',5).check();
     const fishLanded=phone.getByLabel('How many fish did your group land?',{exact:false});
     assert.equal(await fishLanded.inputValue(),'');
     await fishLanded.fill('0');
     await optional.getByText('More ratings (optional)',{exact:true}).click();
-    await optional.getByLabel('Professionalism').selectOption('4');
-    await optional.getByLabel('Safety').selectOption('2');
+    await detailStar(optional,'Professionalism',4).check();
+    await detailStar(optional,'Safety',2).check();
     assert.equal(await phone.getByLabel('Your relationship to this guide or business').count(),0);
     await phone.getByLabel('Your experience').fill('Private firsthand fixture trip.');
     await phone.getByLabel('I personally took this trip.').check();
@@ -150,7 +153,7 @@ test('two separate unclaimed WA guides can be reviewed, with pending privacy and
     assert.equal(await phone.getByLabel('Your experience').inputValue(),'Private firsthand fixture trip.');
     assert.equal(await phone.getByRole('button',{name:'Submit review'}).isDisabled(),true);
     await phone.getByRole('button',{name:'Check before retrying'}).click();
-    await phone.getByText('No review was found. You can submit your draft again.').waitFor();
+    await phone.getByText('You can submit your draft again.').waitFor();
     await phone.getByRole('button',{name:'Submit review'}).click();
     const privateReceipt=phone.getByText('Your review is awaiting review and is not public.');
     await privateReceipt.waitFor();

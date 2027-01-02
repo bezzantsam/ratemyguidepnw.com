@@ -71,7 +71,7 @@ export default async function Page({params}:{params:Promise<{id:string}>}){
     </div>
     {premiumEnabled&&<PublicBookingLink key={photoSource.sourceId} {...photoSource}/>}
     {canCheckReviews
-      ? <GuideEngagement key={g.id} compactProfile instantPublication={process.env.RMG_INSTANT_REVIEWS_ENABLED==='true'} legacyLivePublication={process.env.RMG_LEGACY_LIVE_REVIEWS_ENABLED==='true'} tripFeaturesEnabled={process.env.RMG_TRIP_FEATURES_ENABLED==='true'} namedWatersEnabled={process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'} source={{jurisdiction:'WA',sourceId:g.id}} profilePath={path} businessName={g.business} guideName={g.name} saveAction={save}/>
+      ? <GuideEngagement key={g.id} compactProfile instantPublication={process.env.RMG_INSTANT_REVIEWS_ENABLED==='true'} legacyLivePublication={process.env.RMG_LEGACY_LIVE_REVIEWS_ENABLED==='true'} tripFeaturesEnabled={process.env.RMG_TRIP_FEATURES_ENABLED==='true'} namedWatersEnabled={process.env.RMG_TRIP_DISCOVERY_ENABLED==='true'} smokingQuestionEnabled={process.env.RMG_GUIDE_SMOKED_QUESTION_ENABLED==='true'} source={{jurisdiction:'WA',sourceId:g.id}} profilePath={path} businessName={g.business} guideName={g.name} saveAction={save}/>
       : <><WashingtonReviewStatus/>
           <ProfileSharing profilePath={path} guideName={g.name} reviewAvailable={false}/>
           {save}

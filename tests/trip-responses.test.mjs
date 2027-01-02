@@ -6,6 +6,7 @@ import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import vm from 'node:vm';
 const require=createRequire(import.meta.url),ts=require('typescript');
+function StarRating(){}
 function compile(path,imports={}) {
   const code=ts.transpileModule(readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,jsx:ts.JsxEmit.ReactJSX}}).outputText;
   const exports={};vm.runInNewContext(code,{exports,require:name=>imports[name]??require(name)});return exports;
@@ -36,7 +37,7 @@ test('editing round trips recognized answers and rejects unknown or malformed ve
 });
 
 test('optional controls start unanswered and never collect names or free text',()=>{
-  const views=compile('components/launch/TripDetails.tsx',{'../../lib/trip-features/catalog.mjs':tripCatalog,react:{useId:()=>':test:'},'./trip-responses':model});
+  const views=compile('components/launch/TripDetails.tsx',{'./StarRating':{default:StarRating},'../../lib/trip-features/catalog.mjs':tripCatalog,react:{useId:()=>':test:'},'./trip-responses':model});
   let draft={};const render=()=>views.TripFields({fields:model.TRIP_FIELDS,draft,onChange:value=>{draft=value}});
   assert.equal(views.TripDetails({draft,onChange:()=>{}}).type,'details');
   let tree=render();
@@ -81,17 +82,18 @@ test('cleared survey ratings and catch display as unanswered without changing st
     'Were children on the trip? Not applicable','Kindness: Unanswered','Organization: Unanswered',
     'Finding fish: Unanswered','Fish landed by the group: Unanswered',
   ]);
-  const views=compile('components/launch/TripDetails.tsx',{'../../lib/trip-features/catalog.mjs':tripCatalog,react:{useId:()=>':test:'},'./trip-responses':model});
+  const views=compile('components/launch/TripDetails.tsx',{'./StarRating':{default:StarRating},'../../lib/trip-features/catalog.mjs':tripCatalog,react:{useId:()=>':test:'},'./trip-responses':model});
   const tree=views.TripFields({fields:[...model.REVIEW_TRIP_RATINGS,model.FISH_LANDED_FIELD],draft,onChange:()=>{}});
   for(const key of ['kindness','organization','fishiness','fish_landed']) {
-    const field=find(tree,node=>(node.type==='select'||node.type==='input')&&node.props.id.endsWith('-'+key));
+    const field=find(tree,node=>node.key===key&&node.type===StarRating)??find(tree,node=>node.type==='input'&&node.props.id.endsWith('-'+key));
     assert.equal(field.props.value,'');
+    assert.equal(field.props.notApplicableLabel,undefined);
   }
   assert.equal(find(tree,node=>node.type==='option'&&node.props.value==='na'),undefined);
 });
 
 test('species picker adds and removes multiple canonical targets and edits legacy singles',()=>{
-  const views=compile('components/launch/TripDetails.tsx',{'../../lib/trip-features/catalog.mjs':tripCatalog,'./trip-responses':model});
+  const views=compile('components/launch/TripDetails.tsx',{'./StarRating':{default:StarRating},'../../lib/trip-features/catalog.mjs':tripCatalog,'./trip-responses':model});
   const field=model.TRIP_FIELDS.find(item=>item.kind==='species');
   let entry='value:chinook';
   const render=()=>views.SpeciesChoices({field,entry,onChange:value=>{entry=value}});
@@ -115,7 +117,7 @@ test('species picker adds and removes multiple canonical targets and edits legac
 });
 
 test('angler editing preserves retired targets and historic albacore while offering one Tuna and a named black cod choice',()=>{
- const views=compile('components/launch/TripDetails.tsx',{'../../lib/trip-features/catalog.mjs':tripCatalog,'./trip-responses':model});
+ const views=compile('components/launch/TripDetails.tsx',{'./StarRating':{default:StarRating},'../../lib/trip-features/catalog.mjs':tripCatalog,'./trip-responses':model});
  const field=model.TRIP_FIELDS.find(item=>item.kind==='species');
  let entry=['Flatfish','Albacore tuna','Tuna'];
  const render=()=>views.SpeciesChoices({field,entry,onChange:next=>{entry=next}});
@@ -133,10 +135,13 @@ test('angler editing preserves retired targets and historic albacore while offer
 });
 
 test('boat and forward-facing sonar answers round trip and only observed use opens follow-ups',()=>{
-  const views=compile('components/launch/TripDetails.tsx',{'../../lib/trip-features/catalog.mjs':tripCatalog,react:{useId:()=>':test:'},'./trip-responses':model});
+  const views=compile('components/launch/TripDetails.tsx',{'./StarRating':{default:StarRating},'../../lib/trip-features/catalog.mjs':tripCatalog,react:{useId:()=>':test:'},'./trip-responses':model});
   let draft={};
-  const control=key=>find(views.TripFields({fields:model.TRIP_FIELDS,draft,onChange:value=>{draft=value}}),n=>n.type==='select'&&n.props.id.endsWith('-'+key));
-  const choose=(key,value)=>control(key).props.onChange({target:{value}});
+  const control=key=>find(views.TripFields({fields:model.TRIP_FIELDS,draft,onChange:value=>{draft=value}}),n=>n.key===key&&n.type===StarRating||n.type==='select'&&n.props.id.endsWith('-'+key));
+  const choose=(key,value)=>{
+    const field=control(key);
+    if(field.type===StarRating)field.props.onChange(value.replace('value:',''));else field.props.onChange({target:{value}});
+  };
   assert.equal(control('forward_sonar_skill'),undefined);
   for(const [key,value] of Object.entries({boat_cover:'value:yes',boat_heat:'value:no',boat_seating:'na',boat_comfort:'value:4',
     forward_sonar:'value:used',forward_sonar_skill:'value:5',forward_sonar_explanation:'value:2'}))choose(key,value);
@@ -154,7 +159,7 @@ test('boat and forward-facing sonar answers round trip and only observed use ope
 });
 
 test('marine suggestions precede freshwater targets without reordering recorded species',()=>{
- const views=compile('components/launch/TripDetails.tsx',{'../../lib/trip-features/catalog.mjs':tripCatalog,'./trip-responses':model});
+ const views=compile('components/launch/TripDetails.tsx',{'./StarRating':{default:StarRating},'../../lib/trip-features/catalog.mjs':tripCatalog,'./trip-responses':model});
  const field=model.TRIP_FIELDS.find(candidate=>candidate.kind==='species');
  const selected=['Walleye','Halibut'];
  const picker=views.SpeciesChoices({field,entry:selected,onChange:()=>{}});
@@ -203,7 +208,7 @@ test('water search only narrows the choices; the angler must select the named wa
 
 
 test('catch care stays optional and independent with exact version-three answers',()=>{
-  const details=compile('components/launch/TripDetails.tsx',{'../../lib/trip-features/catalog.mjs':tripCatalog,
+  const details=compile('components/launch/TripDetails.tsx',{'./StarRating':{default:StarRating},'../../lib/trip-features/catalog.mjs':tripCatalog,
     react:{useId:()=>':test:'},'./trip-responses':model});
   let draft={};
   const view=details.TripDetails({draft,onChange:value=>{draft=value}});
@@ -213,9 +218,10 @@ test('catch care stays optional and independent with exact version-three answers
   const select=(tree,key)=>find(tree,node=>node.type==='select'&&node.props.id.endsWith('-'+key));
   const choices=control=>control.props.children.flat(Infinity).filter(Boolean).map(option=>option.props.children);
   assert.deepEqual(Array.from(choices(select(fields(),'catch_iced'))),['Not answered','Not applicable (no fish kept)','Yes','No','Unsure']);
-  assert.deepEqual(Array.from(choices(select(fields(),'catch_care'))),['Not answered','1 / 5','2 / 5','3 / 5','4 / 5','5 / 5']);
+  const stars=()=>find(fields(),node=>node.key==='catch_care'&&node.type===StarRating);
+  assert.equal(stars().props.value,'');assert.equal(stars().props.notApplicableLabel,undefined);
   assert.equal(model.encodeTripResponses(draft).value,null);
-  select(fields(),'catch_care').props.onChange({target:{value:'value:4'}});
+  stars().props.onChange('4');assert.equal(stars().props.value,'4');
   select(fields(),'catch_iced').props.onChange({target:{value:'na'}});
   const result=model.encodeTripResponses({...draft,target_species:['Halibut'],boat_heat:'value:yes'}).value;
   assert.deepEqual(plain(result),{version:3,answers:{catch_care:{state:'answered',value:4},catch_iced:{state:'not_applicable'},
@@ -224,7 +230,7 @@ test('catch care stays optional and independent with exact version-three answers
     'Did the crew put your catch on ice? Not applicable (no fish kept)','How well was your catch cared for? 4 / 5']);
   select(fields(),'catch_iced').props.onChange({target:{value:''}});
   assert.deepEqual(plain(model.encodeTripResponses(draft,3).value),{version:3,answers:{catch_care:{state:'answered',value:4}}});
-  select(fields(),'catch_care').props.onChange({target:{value:''}});
+  stars().props.onChange('');
   assert.deepEqual(plain(model.encodeTripResponses(draft,3).value),{version:3,answers:{}});
   assert.equal(model.decodeTripResponses({version:2,answers:{catch_iced:{state:'answered',value:'yes'}}}),null);
   assert.equal(model.decodeTripResponses({version:3,answers:{catch_care:{state:'not_applicable'}}}),null);
@@ -256,4 +262,24 @@ test('a shared review water keeps the old reach on edit and defaults a fresh cho
  assert.equal(saved,'or-columbia-river');
  state().props.onChange({target:{value:'WA'}});
  assert.equal(saved,'wa-columbia-river');
+});
+
+test('the smoking answer keeps yes, no and not sure apart and never appears among the extra questions',()=>{
+  const details=compile('components/launch/TripDetails.tsx',{'./StarRating':{default:StarRating},'../../lib/trip-features/catalog.mjs':tripCatalog,
+    react:{useId:()=>':test:'},'./trip-responses':model});
+  const control=find(details.TripFields({fields:[model.GUIDE_SMOKED_FIELD],draft:{},onChange(){}}),node=>node.type==='select');
+  assert.equal(control.props.value,'');
+  assert.deepEqual(Array.from(control.props.children.flat(Infinity).filter(Boolean),option=>option.props.children),['Not answered','Yes','No','Not sure']);
+  for(const [value,label] of [['yes','Yes'],['no','No'],['unsure','Not sure']]){
+    const doc=model.encodeTripResponses({guide_smoked:'value:'+value}).value;
+    assert.deepEqual(plain(doc),{version:3,answers:{guide_smoked:{state:'answered',value}}});
+    assert.deepEqual(plain(model.decodeTripResponses(doc)),{guide_smoked:'value:'+value});
+    assert.deepEqual(Array.from(model.describeTripResponses(doc)),['Did the guide smoke during your trip? '+label]);
+  }
+  assert.ok(model.encodeTripResponses({guide_smoked:'na'}).error);
+  assert.equal(model.decodeTripResponses({version:2,answers:{guide_smoked:{state:'answered',value:'no'}}}),null);
+  const more=details.TripDetails({draft:{},onChange(){}});
+  const listed=[];
+  (function walk(node){if(!node||typeof node!=='object')return;if(node.type===details.TripFields)listed.push(...node.props.fields);[node.props?.children].flat(Infinity).forEach(walk)})(more);
+  assert.ok(listed.length);assert.equal(listed.includes(model.GUIDE_SMOKED_FIELD),false);
 });

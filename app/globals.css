@@ -180,9 +180,9 @@
 .review-book-again-options label{display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border:1px solid var(--line-2);border-radius:8px;cursor:pointer}
 .review-book-again-options input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 .review-dimensions p{margin:6px 0 10px}
-.review-dimension-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:10px}
+.review-dimension-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:10px}
 .review-dimension-fields>div{display:grid;gap:4px}
-.review-dimensions details>div.review-dimension-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:10px;margin:0}
+.review-dimensions details>div.review-dimension-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:10px;margin:0}
 .published-review-dimensions{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0}
 .published-review-dimensions>div{display:flex;gap:6px;align-items:baseline}
 .published-review-dimensions dd{font-weight:700;margin:0}
@@ -551,6 +551,7 @@ nav.crumbs, nav.state-regions, nav.state-jump, nav.state-links, nav.footer-state
 .website-plan h3 { margin-top: 0; }
 .website-plan-price { font-size: 1.15rem; margin-bottom: 2px; }
 .website-plan-price strong { font-size: 2rem; }
+.website-example-link { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: .18em; }
 .website-plan-note { color: color-mix(in srgb, currentColor 70%, transparent); }
 .website-plan ul { padding-left: 20px; }
 .website-request-form { max-width: 560px; }

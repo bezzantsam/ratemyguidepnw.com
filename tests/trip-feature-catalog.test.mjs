@@ -9,7 +9,8 @@ test('equipment suggestions resolve by type and alias and fit the persisted text
       for (const name of [row.brand, ...row.aliases]) assert.equal(matchEquipmentBrand(kind, name), row);
       assert.ok(row.source.startsWith('https://'));
       assert.equal(new Set(row.models.map(name => name.toLowerCase())).size, row.models.length);
-      assert.ok(row.models.length && row.models.every(model => model.trim() === model && [...model].length <= 80));
+      // River Wild is the one make listed without models; anglers type their own.
+      assert.ok((row.models.length || row.brand === 'River Wild') && row.models.every(model => model.trim() === model && [...model].length <= 80));
     }
   }
   assert.equal(matchEquipmentBrand('boat', 'Clackamcraft').brand, 'ClackaCraft');
@@ -40,4 +41,13 @@ test('the picker moves ocean targets to the top without rewriting species or los
   const ordered = saltwaterFirstSpecies(species);
   assert.ok(ordered.indexOf('Rockfish') < ordered.indexOf('Salmon'));
   assert.deepEqual(ordered.toSorted(), species.toSorted());
+});
+
+test('River Wild is a boat make in the catalog itself, with no model needed and no build-time patch', async () => {
+  const {readFile} = await import('node:fs/promises');
+  const makes = equipmentCatalog.boat.filter(({brand}) => brand === 'River Wild');
+  assert.equal(makes.length, 1);
+  assert.equal(matchEquipmentBrand('boat', ' river wild boats '), makes[0]);
+  assert.deepEqual(Array.from(makes[0].models), []);
+  assert.doesNotMatch(await readFile(new URL('../scripts/build-production.sh', import.meta.url), 'utf8'), /equipment\.json/);
 });
